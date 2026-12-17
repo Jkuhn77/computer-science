@@ -1,0 +1,139 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Binary search tree • deleteNode</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081323;color:#eef6ff;font:1.28em system-ui;display:grid;place-items:center;height:100dvh}
+main{width:min(100vw,174dvh);font-size:min(1vw,1.74dvh);padding:1em 2em}
+header,nav,section,article,.row{display:flex;align-items:center;gap:.65em}
+header{font-weight:bold;font-size:2.1em}small{color:#7dccff;font: .84em monospace}#counter{margin-left:auto;color:#adc2d8;font: .62em monospace}
+section{margin:1em 0}section div,article>div,footer{background:#12243a;border-radius:.65em}
+section div{flex:1;padding:.8em;color:#bed1e5;font:1.12em monospace}strong{float:right;color:#56efcd;font-size:1.22em}
+article>div{height:35em;padding:1.1em;overflow:hidden}#python{width:55%}#visual{flex:1}
+b{color:#54eaca;font-size:1.12em;letter-spacing:.05em}#code{margin-top:.65em;font:1.06em/1.21 monospace;white-space:pre}
+i{display:inline-block;width:3em;font-style:normal;color:#91aac4;text-align:center}em{color:#82ceff;font-style:normal}
+.active{background:#493b25;outline:1.5px solid #ffcf61;border-radius:.25em;color:#ffe7a9}
+svg{display:block;width:100%;height:19.8em}g{transition:transform .55s,opacity .45s}
+.row{justify-content:space-between;color:#acbfd7;font-size:1em}hr{border:0;border-top:1px solid #33506b}
+#stack,#order{font:1.32em monospace;margin:.55em 0;color:#e3efff}span{color:#ffd36b}
+footer{margin:.85em 0;background:#19334d;padding:.72em 1em;font-size:1.43em;height:4.15em;display:flex;align-items:center;font-weight:550}
+button,select{background:#1b3652;color:white;border:0;border-radius:.48em;padding:.6em .95em;font:1.18em system-ui;cursor:pointer}button:hover,select:hover{background:#295577}button:disabled{opacity:.45}#next{background:#5ce4c9;color:#092239;font-weight:bold}input{flex:1;min-width:0;accent-color:#58e6c6}
+</style>
+<main><header>Binary search tree <small id="heading"></small><div id="counter"></div></header>
+<section id="vars"></section>
+<article><div id="python"><div class="row"><b>PYTHON &nbsp; / &nbsp; deleteNode</b>Highlighted line • current step</div><div id="code"></div></div>
+<div id="visual"><div class="row"><b>TREE</b><span>● self</span><em>● Waiting</em><b>◎ Successor</b></div>
+<svg viewBox="0 0 500 260" id="tree"></svg>
+<hr><div class="row"><b>CALL STACK</b>self.item (itemDelete) &nbsp; → &nbsp; current</div><div id="stack"></div>
+<hr><div class="row"><b>IN-ORDER</b><label id="status"></label></div><div id="order"></div></div></article>
+<footer id="note"></footer>
+<nav><button id="back">← Back</button><button id="next">Next →</button><select id="chapter" aria-label="Deletion case"></select><button id="play">▶ Play</button><select id="speed" aria-label="Speed"><option value="4200">Slow</option><option value="2600" selected>Normal</option><option value="1250">Fast</option></select><input id="seek" type="range" min="0" aria-label="Step"><button id="full">Full screen</button></nav>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const src=`def deleteNode(self, itemDelete):
+    if itemDelete < self.item:
+        if self.leftPointer is not None:
+            self.leftPointer = self.leftPointer.deleteNode(itemDelete)
+    elif itemDelete > self.item:
+        if self.rightPointer is not None:
+            self.rightPointer = self.rightPointer.deleteNode(itemDelete)
+    else:
+        if self.leftPointer is None and self.rightPointer is None:
+            return None
+        elif self.leftPointer is None:
+            return self.rightPointer
+        elif self.rightPointer is None:
+            return self.leftPointer
+        else:
+            successorPointer = self.rightPointer
+            while successorPointer.leftPointer is not None:
+                successorPointer = successorPointer.leftPointer
+            self.item = successorPointer.item
+            self.rightPointer = self.rightPointer.deleteNode(
+                successorPointer.item)
+    return self`.split('\n')
+let root,call=[],steps=[],title,target
+function add(v){let n={v,l:null,r:null,id:v};if(!root)return root=n;let p=root;while(true){let k=v<p.v?'l':'r';if(!p[k])return p[k]=n;p=p[k]}}
+const ids=[27,14,35,10,19,30,40,5];ids.forEach(add)
+function snap(line,msg,ret='—'){
+ let a=call.at(-1),p=a?.p,pos={},order=[]
+ function walk(n,x=250,y=31,d=125){if(!n)return;pos[n.id]={x,y,v:n.v,kids:[n.l?.id,n.r?.id].filter(Boolean)};walk(n.l,x-d,y+66,d/2);order.push(n.v);walk(n.r,x+d,y+66,d/2)}
+ walk(root)
+ steps.push({title,target,line,msg,ret,pos,order,stack:call.map(f=>[f.p.id,f.p.v,f.t]),s:call.findLast(f=>f.s)?.s?.id,vars:[a?.t??target,p?.v??'—',p?p.l?.v??'None':'—',p?p.r?.v??'None':'—',a?.s?.v??'—',ret]})
+}
+function del(p,t){
+ let a={p,t};call.push(a)
+ function done(n,line,msg){snap(line,msg,n?.v??'None');call.pop();return n}
+ function follow(k,line,v){
+ let name=k=='l'?'leftPointer':'rightPointer',old=p[k].v
+ snap(line,'Call deleteNode('+v+') on node '+old+'. Node '+p.v+' waits for the returned subtree before updating '+name+'.')
+ let r=del(p[k],v);p[k]=r
+ snap(line,'Back at '+p.v+', assign '+name+' = '+(r?.v??'None')+'. '+(!r?'The link to '+old+' is removed.':r.v==old?'The same child remains linked.':'Node '+r.v+' now takes the place of '+old+'.'),r?.v??'None')
+ }
+ snap(1,'This call starts at node '+p.v+'. Its local itemDelete is '+t+'.')
+ snap(2,t+' < '+p.v+' is '+(t<p.v?'True. Check the left child.':'False. Test the other direction.'))
+ if(t>=p.v)snap(5,t+' > '+p.v+' is '+(t>p.v?'True. Check the right child.':'False. The values match.'))
+ if(t!=p.v){
+ let k=t<p.v?'l':'r',l=k=='l'?3:6
+ snap(l,'The '+(k=='l'?'left':'right')+' child is '+p[k].v+', so the recursive call can proceed.')
+ follow(k,l+1,t)
+ }else{
+ snap(8,'Found '+t+'. Which of its child pointers contain None?')
+ snap(9,!p.l&&!p.r?'Both pointers are None. This is a leaf.':'At least one child exists. Check for a single child.')
+ if(!p.l&&!p.r)return done(null,10,'Return None. The leaf stays linked until the caller assigns this result to its pointer.')
+ snap(11,p.l?'A left child exists, so skip the right-child return.':'Only the right child remains.')
+ if(!p.l)return done(p.r,12,'Return the right child.')
+ snap(13,p.r?'The right child also exists.':'The right pointer is None. The only child is '+p.l.v+'.')
+ if(!p.r)return done(p.l,14,'Return node '+p.l.v+'. The caller will link directly to this child, bypassing '+p.v+'.')
+ snap(15,'Two children. Find the in-order successor, the smallest value in the right subtree.')
+ a.s=p.r;snap(16,'Start at the right child, '+a.s.v+'. Look left for a smaller value that still exceeds '+t+'.')
+ while(true){snap(17,a.s.l?'A left child exists. Follow it.':'No left child remains. The successor is '+a.s.v+'.');if(!a.s.l)break;a.s=a.s.l;snap(18,'Move successorPointer to '+a.s.v+'. The current node is still '+p.v+'.')}
+ p.v=a.s.v;snap(19,'Copy '+p.v+' into the node that held '+t+'. Two nodes temporarily contain '+p.v+'. The green ring marks the original successor.')
+ snap(21,'Pass '+a.s.v+' as the new itemDelete. Start in the right subtree so the copied value stays in place.')
+ follow('r',20,a.s.v)
+ }
+ return done(p,22,'Return self, node '+p.v+', as the root of this updated subtree.')
+}
+for(let [v,label] of [[19,'Leaf'],[10,'One child'],[35,'Two children'],[27,'Root']]){
+ target=v;title=label+' · Delete '+v
+ $('chapter').add(new Option(title,steps.length))
+ snap(0,'Start at rootPointer = '+root.v+'. Trace the path to '+v+' and predict which pointer will change.')
+ root=del(root,v)
+ snap(23,'Deletion complete. rootPointer refers to '+root.v+'. Read the in-order sequence to check that '+v+' is gone and the remaining values are sorted.',root.v)
+}
+let index=0,timer
+$('tree').innerHTML='<path id="edges" stroke="#6887a8" stroke-width="3" fill="none"/>'+ids.map(id=>'<g id="n'+id+'"><circle r="24" stroke-width="3"/><text text-anchor="middle" y="7" font-family="system-ui" font-weight="700" font-size="21"></text></g>').join('')
+function show(i){
+ index=Math.max(0,Math.min(+i,steps.length-1))
+ let f=steps[index],cur=f.stack.at(-1)?.[0],prev=steps[index-1]
+ $('heading').textContent=f.title;$('counter').textContent=(index+1)+' / '+steps.length
+ $('vars').innerHTML=['itemDelete','self.item','leftPointer','rightPointer','successorPointer','Return'].map((k,j)=>'<div>'+k+'<strong style="color:'+(prev?.vars[j]!==f.vars[j]?'#ffcf61':'#60edcd')+'">'+f.vars[j]+'</strong></div>').join('')
+ $('code').innerHTML=['rootPointer = rootPointer.deleteNode('+f.target+')',...src,'rootPointer.inOrderTraversal()'].map((s,j)=>'<div class="'+(j==f.line?'active':'')+'"><i>'+(j==0||j==23?'▶':j)+'</i>'+s.replaceAll('<','&lt;').replace(/\b(def|if|elif|else|while|return|is|None|not|and)\b/g,'<em>$1</em>')+'</div>').join('')
+ let path=''
+ for(let id of ids){
+ let p=f.pos[id],g=$('n'+id),active=id===cur,wait=f.stack.some(a=>a[0]==id)
+ g.style.opacity=p?1:0;if(!p)continue
+ g.style.transform='translate('+p.x+'px,'+p.y+'px)'
+ for(let kid of p.kids){let q=f.pos[kid];path+='M'+p.x+' '+p.y+' L'+q.x+' '+q.y}
+ g.firstChild.setAttribute('fill',active?'#ffcf61':wait?'#20548b':'#203953')
+ g.firstChild.setAttribute('stroke',id==f.s?'#4ef5bd':active?'#ffcf61':wait?'#77caff':'#94aec7')
+ g.lastChild.textContent=p.v;g.lastChild.setAttribute('fill',active?'#142539':'white')
+ }
+ $('edges').setAttribute('d',path)
+ $('stack').textContent=f.stack.map(a=>a[1]+' ('+a[2]+')').join(' → ')||'Main program'
+ $('order').textContent=f.order.join('  ·  ')
+ $('status').textContent=new Set(f.order).size<f.order.length?'Temporary duplicate':f.line==23?'✓ Sorted':'Current values'
+ $('note').textContent=f.msg
+ $('chapter').selectedIndex=[...$('chapter').options].findIndex(o=>o.text==f.title)
+ $('seek').value=index;$('back').disabled=!index;$('next').disabled=index==steps.length-1
+ if($('next').disabled)stopPlay()
+}
+function stopPlay(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(i){stopPlay();show(i)}
+$('play').onclick=()=>{if(timer)return stopPlay();if(index==steps.length-1)show(0);$('play').textContent='Ⅱ Pause';timer=setInterval(()=>show(index+1),+$('speed').value)}
+$('speed').onchange=()=>{if(timer){stopPlay();$('play').click()}}
+$('seek').max=steps.length-1;$('seek').oninput=e=>go(e.target.value)
+$('chapter').onchange=e=>go(e.target.value)
+$('back').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1)
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onkeydown=e=>{if(e.target.tagName=='SELECT')return;let fn={ArrowRight:()=>go(index+1),ArrowLeft:()=>go(index-1),' ':()=>$('play').click(),Home:()=>go(0),End:()=>go(steps.length-1)}[e.key];if(fn){e.preventDefault();fn()}}
+show(0)
+</script>
