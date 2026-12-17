@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Round Robin · CPU lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1260px;padding:24px 3%;background:#080f1c;color:#edf5ff;font:15px/1.5 system-ui;--m:#60efd0;--b:#293a50;--f:#acbed5}header,nav,.row,.tools,.queue,.metrics{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{margin-bottom:20px}small,h3{font:bold 12px monospace;letter-spacing:1.5px;color:var(--m);text-transform:uppercase}h1{font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin:0;line-height:1.25}h2{font-size:19px;margin:0}h3{margin:0 0 12px;color:var(--f)}p{margin:6px 0;color:var(--f)}button,input,select{font:inherit;background:#18273c;border:1px solid #364a63;border-radius:9px;color:inherit;padding:8px 12px;min-height:38px}button,select{cursor:pointer}button:hover{border-color:var(--m)}button:disabled{opacity:.42;cursor:default}#play{background:var(--m);color:#082238;font-weight:bold;min-width:100px}input[type=number]{width:65px;padding:6px;text-align:center;background:#091423}main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px}section,aside{border:1px solid var(--b);background:#101c2d;border-radius:18px;padding:20px;min-width:0}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}th{font-size:13px;color:var(--f);font-weight:500}td,th{padding:8px 3px;border-bottom:1px solid var(--b)}td button{padding:0 8px;background:transparent;border:none}aside .row{margin-top:16px}.tools{margin-top:14px}.tools button{font-size:14px;padding:7px 10px}#err{color:#ffb39e}#clock{font:bold 29px monospace;color:var(--m)}.stage{display:grid;grid-template-columns:1fr 160px 1fr;gap:12px;margin:18px 0}.lane,.cpu{background:#091422;padding:14px;border-radius:14px;min-height:158px}.cpu{text-align:center;border:1px solid var(--m);background:radial-gradient(#143a41,#0c1a29)}.cpu strong{font:700 33px monospace}.queue{gap:7px}.chip{background:var(--c);color:#091422;border-radius:8px;font:bold 16px monospace;text-align:center;padding:9px;animation:enter .12s ease-out}.chip span{display:block;font:12px system-ui}.muted{color:var(--f);font-size:13px}@keyframes enter{from{transform:translateY(-3px);opacity:.9}}#note{background:#142c3c;border-left:3px solid var(--m);border-radius:5px;padding:12px 15px;min-height:82px;margin:12px 0}#scrub{padding:0;width:100%;accent-color:var(--m);cursor:pointer}nav{gap:7px}nav button,select{padding:8px 10px;font-size:14px}.wide{grid-column:1/-1}.scroll{overflow:auto}#chart{display:flex;padding:12px 14px 28px;width:100%}.block{position:relative;min-width:0;background:var(--c);color:#081321;text-align:center;line-height:44px;font-weight:bold;border-right:2px solid #0e1929;border-radius:5px;flex-shrink:0}.block span{position:absolute;left:0;top:48px;color:var(--f);font:13px monospace;transform:translateX(-50%)}.block .last{left:100%;color:var(--m)}.metrics{margin:14px 0;gap:12px}.metrics div{flex:1;background:#0a1525;padding:12px;border-radius:10px;color:var(--f);min-width:120px}.metrics b{display:block;color:white;font: bold 22px monospace;margin-top:5px}details{margin-top:12px;color:var(--f)}summary{cursor:pointer}#results{min-width:580px}a{color:var(--m)}@media(max-width:940px){main{grid-template-columns:1fr}aside{grid-row:3}aside table{max-width:500px;margin:auto}}@media(max-width:570px){section,aside{padding:13px}.stage{grid-template-columns:1fr 1fr}.cpu{grid-column:1/-1;grid-row:1;min-height:0}.lane{padding:10px;min-height:94px}.chip{font-size:14px;padding:6px}header{margin-bottom:12px}.metrics{gap:6px}}
+
+body{padding:12px 2.4%}header{margin-bottom:10px}header p{display:none}h1{font-size:32px;line-height:1.1}main{gap:10px;grid-template-columns:285px minmax(0,1fr)}
+section,aside{padding:13px 16px}aside td,aside th{padding:3px}aside input[type=number],td button{min-height:29px;padding:3px 6px}aside .row,.tools,details{margin-top:8px}.tools{gap:6px}.tools button{padding:5px 8px;min-height:32px;font-size:13px}aside p{margin:3px 0}aside p:last-of-type{font-size:12px;line-height:1.3}
+.stage{margin:7px 0;grid-template-columns:1fr 154px 1fr}.lane,.cpu{min-height:122px;padding:10px}h3{margin-bottom:6px}.cpu strong{font-size:28px}.chip{padding:6px}.queue{gap:5px}#clock{font-size:24px}#note{margin:7px 0;padding:8px 12px;min-height:62px}#scrub{min-height:22px;margin:2px 0}nav{gap:6px}nav button,select{padding:6px 9px;min-height:35px}#play{min-width:84px}#chart{padding-top:7px}.block{line-height:37px}.block span{top:41px}
+@media(min-width:941px){aside{max-height:365px;overflow:auto}main>section:first-of-type{display:flex;flex-direction:column;justify-content:space-between}}
+@media(max-width:940px){main{grid-template-columns:1fr}}
+@media(max-width:570px){.stage{grid-template-columns:1fr 1fr}.cpu{min-height:0}.lane{min-height:82px}section,aside{padding:10px}h1{font-size:26px}header small{font-size:10px}#full{font-size:12px;padding:5px}}
+.stage{position:relative;isolation:isolate}.cpu strong{display:inline-block}.chip{animation:none}.flight{position:absolute;left:0;top:0;z-index:5;pointer-events:none;display:grid;place-items:center;width:47px;height:40px;color:#071526;font:bold 19px monospace;border-radius:10px;box-shadow:0 6px 16px #02071199,0 0 0 2px #ffffff77;will-change:transform}
+
+.stage{grid-template-columns: minmax(0,1.8fr) 154px minmax(0,1fr);padding-bottom:48px;gap:24px}
+#ready{flex-flow:row-reverse nowrap;min-height:48px;gap:4px}
+#ready .chip{flex:0 1 43px;min-width:0;padding:6px 0}
+#ready .chip span{white-space:nowrap;font-size:11px}
+.lane:first-child{min-width:0}
+.ends{display:flex;justify-content:space-between;color:#91c8db;letter-spacing:1px;font:700 11px monospace;margin:0 0 3px}
+#cpu{position:relative;padding-top:10px}
+#cpu strong{margin-top:19px}
+#cpu:before,#cpu:after{content:'→';position:absolute;top:66px;transform:translateY(-50%);left:-23px;color:#67ebd3;font-size:21px}
+#cpu:after{left:auto;right:-23px}
+#track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#loopLine{stroke:#59c9b6;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+#routeLabel{position:absolute;bottom:11px;background:#101c2d;color:#81dfcd;padding:0 9px;font:12px/22px system-ui;transform:translateX(-50%);white-space:nowrap}
+#cpu,#ready,.lane{z-index:1}.flight{z-index:6}
+@media(max-width:1100px){.stage{grid-template-columns:minmax(0,2fr) 122px minmax(0,1fr)}#ready .chip span{font-size:10px}}
+@media(max-width:740px){.stage{grid-template-columns:minmax(0,1fr) 108px;gap:24px;padding-bottom:0}#cpu{grid-row:1;grid-column:2}#cpu:after{display:none}.stage .lane:nth-child(3){grid-column:1/-1;min-height:0;margin-top:24px;display:flex;align-items:center;gap:10px}.stage .lane:nth-child(3) h3{margin:0}#ready .chip{font-size:12px}#ready .chip span{white-space:normal}#ready{gap:2px}.lane:first-child{padding:9px 5px}}
+</style>
+<header><div><small>Jaco Kuhn　/　Operating systems</small><h1>Round Robin<span style="color:var(--m)">.</span></h1><p>Follow each process through the ready queue and CPU.</p></div><button id="full">⛶ Full screen</button></header>
+<main><aside><h2>Process settings</h2><p class="muted">All times in milliseconds</p><table><thead><tr><th>ID</th><th>Arrival</th><th>Burst</th><th></th></tr></thead><tbody id="inputs"></tbody></table>
+<div class="tools"><button id="add">+ Process</button><button id="random">Randomise</button><button id="example">Example</button></div>
+<div class="row"><label for="q">Time quantum (ms)</label><input id="q" type="number" value="3" min="1" max="30" required></div><p id="err" role="alert"></p>
+<details><summary>Settings and scheduling rules</summary><p class="muted">Editing a value restarts the simulation. Use 1–8 processes, arrivals 0–99, bursts and quantum 1–30.</p><p>One CPU, no I/O and zero switching time. New arrivals join the tail before an expired process returns at the same instant. Simultaneous arrivals follow table order. An unfinished process gets a fresh quantum even if it is the only one ready.</p></details></aside>
+<section><div class="row"><h2>Live simulation</h2><output id="clock"></output></div>
+<div class="stage"><div class="lane"><h3>Ready queue</h3><div class="ends"><span>BACK</span><span>FRONT</span></div><div id="ready" class="queue"></div></div><div class="cpu" id="cpu"></div><div class="lane"><h3>Completed</h3><div class="queue" id="done"></div></div><svg id="track" aria-hidden="true"><path id="loopLine"/><path id="arrow" fill="#60efd0"/></svg><span id="routeLabel">← Return if unfinished</span></div>
+<p class="muted" id="future"></p><div id="note" aria-live="polite"></div>
+<input type="range" min="0" value="0" id="scrub" aria-label="Simulation time">
+<nav><button id="reset">↺ Reset</button><button id="prev">−1 ms</button><button id="play">▶ Play</button><button id="next">+1 ms</button><button id="back">← Previous turn</button><button id="slice">Next turn →</button><select id="speed" aria-label="Playback speed"><option value="1800">0.5×</option><option selected value="900">1×</option><option value="450">2×</option><option value="180">5×</option></select></nav></section>
+<section class="wide"><div class="row"><h2>Gantt chart</h2><span class="muted">Each block is one CPU turn or an idle interval · ms</span></div><div class="scroll" id="strip"><div id="chart"></div></div></section>
+<section class="wide"><div class="row"><h2>Results</h2><button id="finish">Show final results →</button></div><div class="metrics" id="stats"></div><div class="scroll"><table id="results"></table></div><details><summary>How are the results calculated?</summary><p>Turnaround = completion − arrival. Waiting = turnaround − burst. Response = first CPU start − arrival. CPU utilisation = busy time ÷ elapsed time × 100. Averages appear when all processes finish. Times are in ms.</p></details></section></main>
+<script>
+const $=id=>document.getElementById(id),colors=['#64e7cd','#ffb478','#bda5ff','#77caff','#f994b4','#edda7c','#a4dc71','#ef997b']
+let frames=[],pos=0,timer=null,valid=true
+function simulate(data,q){
+ const jobs=data.map(([a,b],i)=>({a,b,i,r:b})),queue=[],done=[],out=[]
+ let cpu=null,used=0,turn=0,busy=0
+ for(let t=0;;t++){
+  let msg=[],boundary=false
+  if(cpu&&cpu.r===0){cpu.end=t;done.push(cpu.i);msg.push('P'+(cpu.i+1)+' finishes.');cpu=null;boundary=true}
+  for(const j of jobs)if(j.a===t){queue.push(j);msg.push('P'+(j.i+1)+' arrives.')}
+  if(cpu&&used===q){queue.push(cpu);msg.push('P'+(cpu.i+1)+' uses its quantum and rejoins the tail with '+cpu.r+' ms left.');cpu=null;boundary=true}
+  if(!cpu&&queue.length){cpu=queue.shift();used=0;turn++;boundary=true;cpu.start??=t;msg.push('P'+(cpu.i+1)+' takes the CPU for up to '+Math.min(q,cpu.r)+' ms.')}
+  else if(cpu)msg.push('P'+(cpu.i+1)+' keeps the CPU. '+(q-used)+' ms of its quantum remain.')
+  else msg.push(done.length===jobs.length?'All processes have finished.':'CPU idle until the next arrival.')
+  out.push({jobs:jobs.map(j=>({...j})),queue:queue.map(j=>j.i),done:[...done],id:cpu?.i,turn,used,q,busy,boundary,msg:msg.join(' ')})
+  if(done.length===jobs.length)return out
+  if(cpu){cpu.r--;used++;busy++}
+ }
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function setup(data,q){
+ $('inputs').innerHTML=data.map((row,i)=>'<tr><td style="color:'+colors[i]+'">P'+(i+1)+'</td>'+row.map((v,k)=>'<td><input required aria-label="P'+(i+1)+(k?' burst':' arrival')+'" type="number" min="'+k+'" max="'+(k?30:99)+'" value="'+v+'"></td>').join('')+'<td><button aria-label="Remove P'+(i+1)+'" data-i="'+i+'" '+(data.length===1?'disabled':'')+'>×</button></td></tr>').join('')
+ $('q').value=q;update()
+}
+function data(){return Array.from($('inputs').rows,r=>Array.from(r.querySelectorAll('input'),e=>+e.value))}
+function update(){
+ stop();valid=[...document.querySelectorAll('input[type=number]')].every(e=>e.validity.valid)
+ $('err').textContent=valid?'':'Enter whole numbers within the ranges below. Simulation paused at the last valid settings.'
+ document.querySelectorAll('nav button,#finish,#scrub,#add,#inputs button').forEach(e=>e.disabled=!valid)
+ $('add').disabled=!valid||data().length>=8
+ if(data().length===1)$('inputs').querySelector('button').disabled=true
+ if(!valid)return
+ frames=simulate(data(),+$('q').value);$('scrub').max=frames.length-1;draw(0,false)
+}
+const stage=document.querySelector('.stage')
+const tokens=()=>Array.from(stage.querySelectorAll('[data-job]'))
+function centre(el){
+ const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect()
+ return [r.left+r.width/2-s.left,r.top+r.height/2-s.top]
+}
+function layout(){
+ const cpu=centre($('cpu')),lane=$('ready').parentElement
+ const x=centre(lane)[0]-lane.offsetWidth/2+21,y=lane.offsetHeight+24
+ const end=lane.offsetHeight
+ $('loopLine').setAttribute('d', 'M'+cpu[0]+' '+$('cpu').offsetHeight+' V'+(y-14)+' q0 14 -14 14 H'+(x+14)+' q-14 0 -14 -14 V'+end)
+ $('arrow').setAttribute('d','M'+x+' '+end+' l-5 8 h10 Z')
+ $('routeLabel').style.left=((x+cpu[0])/2)+'px'
+ $('routeLabel').style.top=(y-11)+'px'
+ $('routeLabel').style.bottom='auto'
+ return [x,y]
+}
+new ResizeObserver(layout).observe(stage)
+function beforeMove(){
+ stage.querySelectorAll('.flight').forEach(el=>el.remove())
+ return new Map(tokens().map(el=>[+el.dataset.job,centre(el)]))
+}
+function moveCards(old,from,to){
+ if(!old.size||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const ms=timer?Math.min(1250,+$('speed').value*.92):960
+ const anchor=centre($('ready'))
+ const cpu=centre($('cpu'))
+ for(const el of tokens()){
+  const id=+el.dataset.job, dest=centre(el), entering=to.id===id, leaving=from.id===id
+  let src=old.get(id)
+  if(!src){
+   if(!entering||from.id===to.id)continue
+   // An arrival may have occurred between two manual turn steps.
+   src=anchor
+  }
+  const dx=dest[0]-src[0],dy=dest[1]-src[1]
+  if(Math.hypot(dx,dy)<2)continue
+  if(!entering&&!leaving){
+   el.animate([{transform:'translate('+(-dx)+'px,'+(-dy)+'px)'},{transform:'none'}],{duration:ms*.65,easing:'ease-out'})
+   continue
+  }
+  const card=document.createElement('div')
+  card.className='flight'
+  card.style.background=colors[id]
+  card.textContent='P'+(id+1)
+  card.setAttribute('aria-hidden','true')
+  stage.append(card)
+  const forward=to.busy>from.busy
+  const returning=forward ? leaving&&to.queue.includes(id) : entering&&from.queue.includes(id)
+  const [back,low]=layout()
+  const path=[]
+  if(returning){
+   const start=forward?src:dest,finish=forward?dest:src
+   const x=Math.min(back,finish[0]),y=low,r=18
+   const curve=document.createElementNS('http://www.w3.org/2000/svg','path')
+   curve.setAttribute('d','M'+start.join(' ')+' V'+(y-r)+' q0 '+r+' -18 18 H'+(x+r)+' q-18 0 -18 -18 V'+(finish[1]+r)+' Q'+x+' '+finish[1]+' '+finish.join(' '))
+   const len=curve.getTotalLength()
+   for(let k=0;k<=64;k++){
+    const pt=curve.getPointAtLength(len*(forward?k:64-k)/64)
+    path.push({transform:'translate('+pt.x+'px,'+pt.y+'px) translate(-50%,-50%)'})
+   }
+  }else{
+   if(!old.has(id))src=[anchor[0]+$('ready').offsetWidth/2-22,anchor[1]]
+   for(const p of [src,dest])path.push({transform:'translate('+p.join('px,')+'px) translate(-50%,-50%)'})
+  }
+  el.style.visibility='hidden'
+  const anim=card.animate(path,{duration:returning?ms:ms*.62,delay:!forward&&!returning?ms*.32:0,easing:returning?'cubic-bezier(.28,.14,.62,.94)':'ease-in-out',fill:'both'})
+  anim.onfinish=()=>{
+   card.remove()
+   el.style.visibility=''
+   if(el.isConnected)el.animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:ms*.24})
+  }
+ }
+}
+function draw(t,motion=true){
+ const from=frames[pos],old=beforeMove()
+
+ pos=t;const f=frames[t],j=f.jobs[f.id],end=t===frames.length-1
+ if(end)stop()
+ $('clock').textContent=t+' ms';$('scrub').value=t
+ $('back').disabled=$('prev').disabled=!t;$('next').disabled=$('slice').disabled=end
+ $('play').textContent=end?'↻ Replay':timer?'Ⅱ Pause':'▶ Play'
+ function chips(ids,ready){return ids.map(i=>'<div class="chip" data-job="'+i+'" style="--c:'+colors[i]+'">P'+(i+1)+(ready?'<span>'+f.jobs[i].r+' ms</span>':'')+'</div>').join('')||'<span class="muted">Empty</span>'}
+ $('ready').style.flexWrap=f.queue.length*30>$('ready').clientWidth?'wrap':'nowrap';$('ready').innerHTML=chips(f.queue,true);$('done').innerHTML=chips(f.done,false)
+ $('cpu').innerHTML='<h3>CPU</h3>'+(j?'<strong data-job="'+j.i+'" style="color:'+colors[j.i]+'">P'+(j.i+1)+'</strong><br>'+j.r+' ms left<br><span class="muted">Used '+f.used+' / '+f.q+' ms</span>':end?'Finished':'Idle')
+ layout();if(motion&&from)moveCards(old,from,f)
+ $('future').textContent='Yet to arrive · '+(f.jobs.filter(x=>x.a>t).map(x=>'P'+(x.i+1)+' at '+x.a+' ms').join('  ·  ')||'None')
+ $('note').textContent=f.msg
+ let blocks=[]
+ for(let k=0;k<t;k++){let x=frames[k],last=blocks.at(-1);if(last&&last.turn===x.turn&&last.id===x.id)last.len++;else blocks.push({turn:x.turn,id:x.id,start:k,len:1})}
+ const chart=$('chart'),scale=Math.max(34,($('strip').clientWidth-28)/(frames.length-1))
+ chart.innerHTML=blocks.map((b,i)=>'<div class="block" style="--c:'+(colors[b.id]||'#98abc0')+';width:'+scale*b.len+'px">'+(b.id===undefined?'Idle':'P'+(b.id+1))+'<span>'+b.start+'</span>'+(i===blocks.length-1?'<span class="last">'+t+'</span>':'')+'</div>').join('')||'<p>Press Play or +1 ms to begin.</p>'
+ chart.style.width=t?28+t*scale+'px':'100%';$('strip').scrollLeft=chart.scrollWidth
+ const avg=fn=>end?(f.jobs.reduce((s,x)=>s+fn(x),0)/f.jobs.length).toFixed(2)+' ms':'—'
+ $('stats').innerHTML=[['Mean waiting',avg(x=>x.end-x.a-x.b)],['Mean turnaround',avg(x=>x.end-x.a)],['Mean response',avg(x=>x.start-x.a)],['CPU utilisation',t?(100*f.busy/t).toFixed(1)+'%':'—']].map(([l,v])=>'<div>'+l+'<b>'+v+'</b></div>').join('')
+ $('results').innerHTML='<tr>'+['Process','Arrival','Burst','Remaining','Completion','Turnaround','Waiting','Response'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+f.jobs.map(x=>'<tr><td style="color:'+colors[x.i]+'">P'+(x.i+1)+'</td>'+[x.a,x.b,x.r,x.end,x.end-x.a,x.end-x.a-x.b,x.start-x.a].map(v=>'<td>'+(Number.isFinite(v)?v:'—')+'</td>').join('')+'</tr>').join('')
+}
+function jump(t,motion=true){stop();draw(t,motion)}
+function play(){if(timer)return stop();if(pos===frames.length-1)draw(0,false);timer=setInterval(()=>draw(pos+1),+$('speed').value);$('play').textContent='Ⅱ Pause'}
+$('speed').onchange=()=>{if(timer){stop();play()}}
+$('play').onclick=play;$('reset').onclick=()=>jump(0,false);$('prev').onclick=()=>jump(pos-1);$('next').onclick=()=>jump(pos+1)
+$('back').onclick=()=>{
+ let t=pos-1
+ while(t>0&&!frames[t].boundary)t--
+ jump(Math.max(0,t))
+}
+$('slice').onclick=()=>jump(frames.findIndex((f,i)=>i>pos&&f.boundary))
+$('finish').onclick=()=>jump(frames.length-1,false);$('scrub').oninput=e=>jump(+e.target.value,false)
+$('inputs').oninput=$('q').oninput=update
+$('inputs').onclick=e=>{if(e.target.tagName==='BUTTON')setup(data().filter((_,i)=>i!==+e.target.dataset.i),$('q').value)}
+$('add').onclick=()=>setup([...data(),[0,4]],$('q').value)
+$('random').onclick=()=>setup(data().map((_,i)=>[i?Math.floor(Math.random()*10):0,1+Math.floor(Math.random()*10)]),$('q').validity.valid?$('q').value:3)
+$('example').onclick=()=>setup([[0,10],[2,4],[4,3],[7,5]],3)
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+$('full').hidden=!document.fullscreenEnabled
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+$('example').click()
+</script></html>
