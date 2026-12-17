@@ -142,7 +142,9 @@ const tabs=[...document.querySelectorAll('.tabs button')]
 lessons.forEach(([file,title,desc,keys,color,art],i)=>{
  const card=document.createElement('article')
  card.style.setProperty('--c',color)
-card.innerHTML=`<a href="${file}"><div class="art">${diagram(320,170,art)}</div><div class="copy"><div class="tag">${tabs[lessons[i][6] ?? (i===2?2:1)].textContent}</div><h3>${title}</h3><p>${desc}</p><span class="go">Open lesson　→</span></div></a><button class="save" aria-label="Save ${title}"><svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2H15V20L9 16L3 20Z"/></svg></button>` bookmarks=bookmarks.includes(file)?bookmarks.filter(f=>f!==file):[...bookmarks,file]
+card.innerHTML=`<a href="${file}"><div class="art">${diagram(320,170,art)}</div><div class="copy"><div class="tag">${tabs[lessons[i][6] ?? (i===2?2:1)].textContent}</div><h3>${title}</h3><p>${desc}</p><span class="go">Open lesson　→</span></div></a><button class="save" aria-label="Save ${title}"><svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2H15V20L9 16L3 20Z"/></svg></button>`
+ card.querySelector('button').onclick=()=>{
+ bookmarks=bookmarks.includes(file)?bookmarks.filter(f=>f!==file):[...bookmarks,file]
  try{localStorage.setItem('jk-lessons',JSON.stringify(bookmarks))}catch{}
  render()
  }
@@ -159,7 +161,7 @@ function render(){
  const saved=bookmarks.includes(lessons[i][0])
  card.querySelector('button').setAttribute('aria-pressed',saved)
  const words=(card.textContent+' '+lessons[i][3]).toLowerCase()
- card.hidden=(onlySaved&&!saved)||(topic!==0&&topic!==(i===2?2:1))||!$('query').value.toLowerCase().trim().split(/\s+/).every(w=>words.includes(w))
+ card.hidden=(onlySaved&&!saved)||(topic!==0&&topic!==(lessons[i][6] ?? (i===2?2:1)))||!$('query').value.toLowerCase().trim().split(/\s+/).every(w=>words.includes(w))
  if(!card.hidden)count++
  })
  $('empty').hidden=count>0
