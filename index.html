@@ -1,10 +1,76 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Computer Science | Interactive lessons</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Science · Jaco Kuhn</title>
 <style>
-*{box-sizing:border-box}body{background:#091424;color:#f4f8ff;font:17px/1.5 system-ui;margin:0}main{max-width:980px;margin:auto;padding:7vh 6%}small{color:#65dfcc;font:bold 14px monospace;letter-spacing:2px}h1{font-size:clamp(34px,6vw,65px);letter-spacing:-.05em;margin:14px 0 0}p{color:#b4c7df;margin:4px 0}h2{font-size:21px;margin:36px 0 12px}a{display:flex;align-items:center;gap:20px;padding:20px;background:#12243b;border:1px solid #2b425f;border-radius:14px;margin-bottom:12px;color:inherit;text-decoration:none}a:hover,a:focus{border-color:#65dfcc;background:#18314d}a:after{content:'→';margin-left:auto;color:#65dfcc;font-size:26px}b{font-size:20px}span{font: bold 22px monospace;color:#65dfcc}a p{font-size:15px}
-</style><main><small>A LEVEL / INTERACTIVE LESSONS</small><h1>Computer Science</h1><p>Choose an animation. Use your browser’s Back button to return here.</p>
-<h2>Binary search trees</h2>
-<a href="bst_insertion.html"><span>01</span><div><b>Insert a node</b><p>Follow the comparisons to find an empty position.</p></div></a>
-<a href="bst_deletion.html"><span>02</span><div><b>Delete a node</b><p>Trace how the pointers change when a node is removed.</p></div></a>
-<h2>Recursion</h2>
-<a href="factorial.html"><span>03</span><div><b>Recursive factorial</b><p>Watch the call stack grow, then follow each multiplication as the calls return.</p></div></a>
-</main></html>
+*{box-sizing:border-box}body{margin:0;background:#08111f;color:#f4f8ff;font:16px/1.5 system-ui,sans-serif;--mint:#63efcf;--line:#24364b;--muted:#a8bbd1}button,input{font:inherit;color:inherit;background:none;border:0}button,a{cursor:pointer}button{padding:0}a{text-decoration:none;color:inherit}button:hover,a:hover{color:var(--mint)}:focus-visible{outline:3px solid #67e8ff;outline-offset:3px}main,nav,footer{width:min(1140px,91%);margin:auto}header{border-bottom:1px solid var(--line)}nav,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{height:74px;font-size:15px;font-weight:600}nav strong{margin-right:auto;letter-spacing:-.4px;font-size:18px}nav b{background:var(--mint);color:#082132;padding:7px;border-radius:10px;font:900 19px monospace}nav button{height:100%;margin-left:14px;border-bottom:2px solid transparent;color:var(--muted)}nav [aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;margin:32px 0 42px;border:1px solid #264359;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 82% 45%,#10434c,transparent 55%),linear-gradient(115deg,#11233b,#0d192e)}
+.intro{padding:38px 0 38px 7%}small,.tag{font:700 12px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--mint)}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.6vw,65px);line-height:1.13;letter-spacing:-.06em;margin:12px 0}p{color:var(--muted)}.intro p{max-width:440px;font-size:17px}.demo{background:radial-gradient(#93e9ff22 1px,transparent 1.4px) center/18px 18px;text-align:center;padding:18px 0}.demo svg{height:178px;max-width:100%;display:block;margin:auto}.demo button,#reset{background:var(--mint);color:#07252b;padding:9px 18px;border-radius:30px;font-weight:bold;font-size:14px}.demo button:hover{background:white}svg text{text-anchor:middle;dominant-baseline:central;font:600 16px monospace;fill:#edf7ff}circle{fill:#11273a;stroke:var(--c);stroke-width:1.6}.lit circle{fill:var(--c);filter:drop-shadow(0 0 7px #54ffce66)}.lit text{fill:#082033}
+h2{font-size:29px;letter-spacing:-1px}label{border:1px solid #31445a;background:#0e1b2c;display:flex;align-items:center;padding:10px 14px;border-radius:12px;gap:10px;color:var(--muted)}input{width:230px;min-width:0;font-size:15px}input::placeholder{color:#a7bad1}.tabs{justify-content:start;gap:8px;margin:18px 0 22px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-radius:24px;padding:7px 15px;font-size:14px;color:#b9c9dd}.tabs button:hover,.tabs [aria-pressed=true]{color:var(--mint);border-color:#338376;background:#113334}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}article{position:relative;background:#101d30;border-radius:19px;border:1px solid var(--line);overflow:hidden;transition:.2s}article:hover{transform:translateY(-3px);border-color:var(--c)}article a{display:block;height:100%}.art{background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--c) 16%,transparent),transparent 80%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),#0b1728;background-size:auto,25px 25px,25px 25px,auto;border-bottom:1px solid var(--line)}.art svg{display:block;width:100%;height:166px}.copy{padding:21px}.tag,.go{color:var(--c)}h3{font-size:22px;letter-spacing:-.65px;margin:6px 0}.copy p{font-size:15px;min-height:4.5em}.go{display:block;font-weight:600;font-size:14px;margin-top:12px}.save{position:absolute;right:12px;top:12px;background:#0b1528;border:1px solid #33455b;border-radius:11px;width:37px;height:37px;display:grid;place-items:center}.save[aria-pressed=true]{color:var(--mint)}.save[aria-pressed=true] svg{fill:currentColor}footer{margin-top:42px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}#empty{text-align:center;padding:30px}#reset{margin-top:15px}
+@media(max-width:900px){#grid{grid-template-columns:repeat(2,1fr)}.intro p{font-size:15px}.demo svg{width:95%}}
+@media(max-width:680px){nav{gap:7px;height:62px}nav strong{font-size:15px}nav button{font-size:13px;margin-left:5px}.hero,#grid{grid-template-columns:1fr}.intro{padding:24px 20px 4px}.hero{margin:20px 0 26px}.demo{padding:6px 0 18px}.demo svg{height:144px}.row{display:block}label{margin-top:12px}.tabs button{padding:6px 10px;font-size:13px}.copy p{min-height:0}input{width:100%}footer{font-size:12px}}
+</style></head>
+<body><header><nav><b>&lt;/&gt;</b><strong>Jaco Kuhn</strong><button aria-pressed="true" id="all">Lessons</button><button aria-pressed="false" id="saved">Saved (0)</button></nav></header>
+<main><section class="hero"><div class="intro"><small>Cambridge International · A Level 9618</small><h1>Computer Science<span style="color:var(--mint)">.</span></h1><p>Trace algorithms one step at a time. Follow the pointers in a tree or watch a recursive call return.</p></div>
+<div class="demo" style="--c:var(--mint)"><div id="tree"></div><button id="run" aria-live="polite">▶　Find 60 in the tree</button></div></section>
+<div class="row"><h2 id="heading">Interactive lessons</h2><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input type="search" placeholder="Search lessons…" aria-label="Search lessons" id="query"></label></div>
+<div class="tabs"><button aria-pressed="true">All topics</button><button aria-pressed="false">Binary search trees</button><button aria-pressed="false">Recursion</button></div>
+<div id="grid"></div><div hidden id="empty"><p id="msg"></p><button id="reset">Show all lessons</button></div>
+<noscript><a href="bst_insertion.html">Insert a node</a> · <a href="bst_deletion.html">Delete a node</a> · <a href="factorial.html">Recursive factorial</a></noscript></main>
+<footer><span>Jaco Kuhn · Computer Science</span><a href="#">Back to top ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+function node(x,y,n,active=false,r=18){return `<g class="${active?'lit':''}"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}">${n}</text></g>`}
+function diagram(width,height,body){return `<svg aria-hidden="true" viewBox="0 0 ${width} ${height}">${body}</svg>`}
+function line(d,dash=''){return `<path d="${d}" stroke="var(--c)" stroke-opacity=".7" fill="none" stroke-width="2" stroke-dasharray="${dash||'none'}"/>`}
+$('tree').innerHTML=diagram(420,180,line('M210 24L108 87 54 150M108 87L162 150M210 24L312 87 258 150M312 87L366 150')+[[210,24,50],[108,87,30],[312,87,70],[54,150,20],[162,150,40],[258,150,60],[366,150,80]].map(a=>node(...a,false,21)).join(''))
+let step=0
+$('run').onclick=()=>{
+ const groups=document.querySelectorAll('#tree g')
+ if(step===3){groups.forEach(g=>g.classList.remove('lit'));step=0}
+ groups[[0,2,5][step]].classList.add('lit')
+ $('run').textContent=['60 > 50 · Go right →','60 < 70 · Go left →','Found 60 in 3 steps · Replay ↻'][step++]
+}
+const lessons=[
+['bst_insertion.html','Insert a node','Follow each comparison and see how Python stores a new node in a 2D array.','insertion python pointers add BST','#63efcf',line('M150 35L89 89M150 35L211 89')+line('M89 89L137 139','5 4')+node(150,35,50)+node(89,89,30)+node(211,89,70)+node(137,139,40,true)],
+['bst_deletion.html','Delete a node','Choose a leaf, a parent or the root and trace how the pointers change.','deletion remove children BST','#ffb382',line('M150 35L89 91M150 35L211 91M211 91L163 139M211 91L259 139')+node(150,35,27)+node(89,91,10)+node(211,91,35,true)+node(163,139,30)+node(259,139,42)],
+['factorial.html','Recursive factorial','Build the call stack for 5! and follow each multiplication as the calls return.','recursion unwind base case function','#bfabff',[5,4,3].map((n,i)=>`<rect x="${62+i*20}" y="${104-i*39}" width="146" height="33" rx="8" fill="${i===2?'var(--c)':'#202641'}" stroke="var(--c)"/><text x="${135+i*20}" y="${120-i*39}" style="fill:${i===2?'#111932':'white'}">factorial(${n})</text>`).join('')]]
+let bookmarks=[]
+try{bookmarks=JSON.parse(localStorage.getItem('jk-lessons')||'[]')}catch{}
+let topic=0,onlySaved=false
+const tabs=[...document.querySelectorAll('.tabs button')]
+lessons.forEach(([file,title,desc,keys,color,art],i)=>{
+ const card=document.createElement('article')
+ card.style.setProperty('--c',color)
+ card.innerHTML=`<a href="${file}"><div class="art">${diagram(320,170,art)}</div><div class="copy"><div class="tag">${tabs[i===2?2:1].textContent}</div><h3>${title}</h3><p>${desc}</p><span class="go">Open lesson　→</span></div></a><button class="save" aria-label="Save ${title}"><svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2H15V20L9 16L3 20Z"/></svg></button>`
+ card.querySelector('button').onclick=()=>{
+ bookmarks=bookmarks.includes(file)?bookmarks.filter(f=>f!==file):[...bookmarks,file]
+ try{localStorage.setItem('jk-lessons',JSON.stringify(bookmarks))}catch{}
+ render()
+ }
+ $('grid').append(card)
+})
+function render(){
+ $('saved').textContent='Saved ('+bookmarks.length+')'
+ $('saved').setAttribute('aria-pressed',onlySaved)
+ $('all').setAttribute('aria-pressed',!onlySaved)
+ $('heading').textContent=onlySaved?'Saved lessons':'Interactive lessons'
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',topic===i))
+ let count=0
+ Array.from($('grid').children).forEach((card,i)=>{
+ const saved=bookmarks.includes(lessons[i][0])
+ card.querySelector('button').setAttribute('aria-pressed',saved)
+ const words=(card.textContent+' '+lessons[i][3]).toLowerCase()
+ card.hidden=(onlySaved&&!saved)||(topic!==0&&topic!==(i===2?2:1))||!$('query').value.toLowerCase().trim().split(/\s+/).every(w=>words.includes(w))
+ if(!card.hidden)count++
+ })
+ $('empty').hidden=count>0
+ $('msg').textContent=onlySaved&&!bookmarks.length?'Select the bookmark on a lesson to save it in this browser.':'No lessons match your search and topic.'
+}
+function show(saved){onlySaved=saved;topic=0;$('query').value='';render();$('heading').scrollIntoView({block:'nearest'})}
+$('all').onclick=$('reset').onclick=()=>show(false)
+$('saved').onclick=()=>show(true)
+tabs.forEach((b,i)=>b.onclick=()=>{topic=i;render()})
+$('query').oninput=render
+render()
+</script></body></html>
