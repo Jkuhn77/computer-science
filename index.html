@@ -35,6 +35,44 @@ const lessons=[
 ['bst_insertion.html','Insert a node','Follow each comparison and see how Python stores a new node in a 2D array.','insertion python pointers add BST','#63efcf',line('M150 35L89 89M150 35L211 89')+line('M89 89L137 139','5 4')+node(150,35,50)+node(89,89,30)+node(211,89,70)+node(137,139,40,true)],
 ['bst_deletion.html','Delete a node','Choose a leaf, a parent or the root and trace how the pointers change.','deletion remove children BST','#ffb382',line('M150 35L89 91M150 35L211 91M211 91L163 139M211 91L259 139')+node(150,35,27)+node(89,91,10)+node(211,91,35,true)+node(163,139,30)+node(259,139,42)],
 ['factorial.html','Recursive factorial','Build the call stack for 5! and follow each multiplication as the calls return.','recursion unwind base case function','#bfabff',[5,4,3].map((n,i)=>`<rect x="${62+i*20}" y="${104-i*39}" width="146" height="33" rx="8" fill="${i===2?'var(--c)':'#202641'}" stroke="var(--c)"/><text x="${135+i*20}" y="${120-i*39}" style="fill:${i===2?'#111932':'white'}">factorial(${n})</text>`).join('')]]
+// ==================================================
+// Tree traversal illustrations
+// ==================================================
+
+function traversal(left) {
+  return line('M160 35L95 90L50 140M160 35L225 90')
+    + node(160,35,50,true)
+    + node(95,90,30,true)
+    + node(50,140,20,left)
+    + node(225,90,70,!left)
+}
+
+// ==================================================
+// Depth-First Traversal
+// ==================================================
+
+lessons.push([
+  'Depth First.html',
+  'Depth-first traversal',
+  'Follow a stack down the left branch before backtracking.',
+  'DFS stack pre-order',
+  '#74caff',
+  traversal(true)
+])
+
+// ==================================================
+// Breadth-First Traversal
+// ==================================================
+
+lessons.push([
+  'Breadth First.html',
+  'Breadth-first traversal',
+  'Use a queue to visit the tree one level at a time.',
+  'BFS queue level order',
+  '#f7cd68',
+  traversal(false)
+])
+
 let bookmarks=[]
 try{bookmarks=JSON.parse(localStorage.getItem('jk-lessons')||'[]')}catch{}
 let topic=0,onlySaved=false
