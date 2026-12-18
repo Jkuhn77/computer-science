@@ -337,6 +337,7 @@
         maxScale: 2.0,
         // Display presentation control arrows
         controls: false,
+        scrollActivationWidth: 0,
         // Help the user learn the controls by providing hints, for example by
         // bouncing the down arrow when they first encounter a vertical slide
         controlsTutorial: true,
@@ -540,5 +541,64 @@
         }
       );
     </script>
+    <!-- Breadth-first traversal navigation -->
+<style>
+  body { --bar: 66px; background:#0b1120 }
+  body .reveal { height:calc(100% - var(--bar)) !important }
+  #steps {
+    position:fixed; bottom:0; left:0; right:0; height:var(--bar);
+    display:flex; align-items:center; justify-content:center;
+    gap:14px; background:#101c2d; border-top:1px solid #29415b;
+    color:#e7f2ff; font:15px system-ui; z-index:100; cursor:auto;
+  }
+  #steps button {
+    background:#182d42; color:#e7f2ff; border:1px solid #426078;
+    border-radius:10px; padding:10px 18px; font:600 15px system-ui;
+    cursor:pointer;
+  }
+  #steps #forward {background:#60efd0;color:#08111f}
+  #steps button:disabled {opacity:.45;cursor:default}
+  #steps button:focus-visible {outline:3px solid white;outline-offset:3px}
+  #steps output {color:#b4cbe0;font-variant-numeric:tabular-nums}
+  @media(max-width:800px){
+    #steps {gap:8px;flex-wrap:wrap;align-content:center}
+    #steps button {padding:8px 12px}
+    #hint {width:100%;text-align:center;font-size:13px}
+    body {--bar:88px}
+  }
+  @media(max-height:500px){
+    #hint {display:none}
+    body {--bar:50px}
+  }
+</style>
+<nav id="steps" aria-label="Traversal controls">
+  <span id="hint">Click Next or press → to step through the tree.</span>
+  <button id="previous" disabled>← Back</button>
+  <output id="position" aria-live="polite"></output>
+  <button id="forward">Next →</button>
+</nav>
+<script>
+(() => {
+  const back = document.getElementById('previous')
+  const next = document.getElementById('forward')
+  const count = document.getElementById('position')
+  function refresh() {
+    const current = Reveal.getIndices().h + 1
+    const total = Reveal.getTotalSlides()
+    back.disabled = current === 1
+    count.textContent = current + ' / ' + total
+    next.textContent = current === total ? 'Restart ↻' : 'Next →'
+    document.getElementById('hint').textContent = current === total
+      ? 'Traversal complete. Select Restart to try again.'
+      : 'Click Next or press → to step through the tree.'
+  }
+  back.onclick = () => Reveal.prev()
+  next.onclick = () => Reveal.isLastSlide() ? Reveal.slide(0) : Reveal.next()
+  Reveal.on('slidechanged', refresh)
+  function ready() { Reveal.layout(); refresh() }
+  if (Reveal.isReady()) ready()
+  else Reveal.on('ready', ready)
+})()
+</script>
   </body>
 </html>
