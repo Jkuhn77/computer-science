@@ -195,7 +195,42 @@ lessons.push([
   3
 
 ])
- 
+
+// CPU scheduling · non-pre-emptive algorithms
+function cpuTimeline(order, times) {
+  const colours = ['#19665f', '#974e22', '#6851a0', '#27658b']
+  const x = t => 28 + 12 * t
+  return '<text x="160" y="35">CPU SCHEDULING</text>' +
+    order.map((id, i) => {
+      const start = x(times[i])
+      const width = x(times[i + 1]) - start
+      return `<rect x="${start}" y="64" width="${width - 2}"
+        height="42" rx="5" fill="${colours[id - 1]}"/>
+        <text x="${start + width / 2}" y="85">P${id}</text>`
+    }).join('') +
+    times.map(t => `<text x="${x(t)}" y="126">${t}</text>`).join('')
+}
+
+lessons.push([
+  'fcfs.html',
+  'First Come, First Served',
+  'Run processes in arrival order and see how a long first job affects waiting times.',
+  'FCFS FIFO CPU scheduling non-pre-emptive queue simulator',
+  '#ffb478',
+  cpuTimeline([1, 2, 3, 4], [0, 10, 14, 17, 22]),
+  3
+])
+
+lessons.push([
+  'sjf.html',
+  'Shortest Job First',
+  'Compare the burst times of waiting processes each time the CPU becomes free.',
+  'SJF CPU scheduling non-pre-emptive shortest burst simulator',
+  '#bfabff',
+  cpuTimeline([1, 3, 2, 4], [0, 10, 13, 17, 22]),
+  3
+])
+
 let bookmarks=[]
 try{bookmarks=JSON.parse(localStorage.getItem('jk-lessons')||'[]')}catch{}
 let topic=0,onlySaved=false
