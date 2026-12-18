@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-    <title>Manim Slides</title>
+    <title>Depth-First Traversal</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
@@ -570,15 +570,79 @@
     #hint {display:none}
     body {--bar:50px}
   }
+
+  #steps * {box-sizing:border-box}
+  #steps .home-button, #steps #full {
+    display:inline-flex; align-items:center; justify-content:center;
+    gap:7px; color:#60efd0; border:1px solid #429685;
+    text-decoration:none; padding:10px 14px; border-radius:10px;
+    background:#101c2d; font:600 15px system-ui;
+  }
+  #steps a:focus-visible {outline:3px solid white;outline-offset:3px}
+  #steps :is(a,button:enabled):hover {filter:brightness(1.25);border-color:#60efd0}
+  #steps svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+  #steps #full[hidden] {display:none}
+  @media(max-width:1050px){
+    #steps {gap:8px;flex-wrap:wrap;align-content:center}
+    #hint {width:100%;text-align:center;order:-1;font-size:13px}
+    body {--bar:88px}
+  }
+  @media(max-width:600px){
+    #steps {gap:5px;font-size:13px}
+    #steps .home-button,#steps #full,#steps button {padding:8px;font-size:13px;min-height:40px}
+    #steps .caption {display:none}
+    #hint {font-size:12px}
+  }
+  @media(max-height:500px){
+    body {--bar:50px}
+    #hint {display:none}
+  }
+  @media(max-width:345px){
+    #steps button,#steps .home-button,#steps #full {padding:6px}
+  }
 </style>
 <nav id="steps" aria-label="Traversal controls">
   <span id="hint">Click Next or press → to step through the tree.</span>
+  <a class="home-button" href="index.html" aria-label="Home" title="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>
+    <span class="caption">Home</span>
+  </a>
   <button id="previous" disabled>← Back</button>
   <output id="position" aria-live="polite"></output>
   <button id="forward">Next →</button>
+  <button id="full" aria-label="Full screen" title="Full screen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
+    <span class="caption">Full screen</span>
+  </button>
 </nav>
 <script>
 (() => {
+  const root = document.documentElement
+  const full = document.getElementById('full')
+  const enter = root.requestFullscreen || root.webkitRequestFullscreen
+  const exit = document.exitFullscreen || document.webkitExitFullscreen
+  const active = () => document.fullscreenElement || document.webkitFullscreenElement
+  full.hidden = !enter || !exit
+  function syncScreen() {
+    const label = active() ? 'Exit full screen' : 'Full screen'
+    full.title = label
+    full.setAttribute('aria-label', label)
+    full.querySelector('.caption').textContent = label
+    full.querySelector('path').setAttribute('d', active()
+      ? 'M9 3V9H3M15 3V9H21M15 21V15H21M9 21V15H3'
+      : 'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')
+    requestAnimationFrame(() => Reveal.layout())
+  }
+  full.onclick = async () => {
+    try {
+      if (active()) await exit.call(document)
+      else await enter.call(root)
+    } catch {
+      document.getElementById('hint').textContent = 'Full screen is unavailable in this browser window.'
+    }
+  }
+  document.addEventListener('fullscreenchange', syncScreen)
+  document.addEventListener('webkitfullscreenchange', syncScreen)
   const back = document.getElementById('previous')
   const next = document.getElementById('forward')
   const count = document.getElementById('position')
