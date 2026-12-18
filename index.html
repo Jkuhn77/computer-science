@@ -135,6 +135,67 @@ lessons.push([
   3
 
 ])
+// ==================================================
+// SRTF - Gantt chart illustration
+// ==================================================
+
+function srtfCard() {
+
+  const processes = [
+    ['P1', 0, 2, '#19665f'],
+    ['P2', 2, 6, '#974e22'],
+    ['P3', 6, 9, '#6851a0'],
+    ['P4', 9, 14, '#27658b'],
+    ['P1', 14, 22, '#19665f']
+  ]
+
+  return processes.map(([id, start, end, colour]) => {
+
+    const x = 28 + start * 12
+    const width = (end - start) * 12
+
+    return `<rect x="${x}" y="64"
+      width="${width - 2}" height="42" rx="5"
+      fill="${colour}"/>
+
+      <text x="${x + width / 2}" y="85"
+      style="font-size:12px">${id}</text>`
+
+  }).join('')
+
+  + '<text x="160" y="35">CPU SCHEDULING</text>'
+
+  + [0,2,6,9,14,22].map(t =>
+
+    `<text x="${28 + t * 12}" y="126"
+    style="font-size:12px">${t}</text>`
+
+  ).join('')
+}
+
+
+// ==================================================
+// Shortest Remaining Time First Simulator
+// ==================================================
+
+lessons.push([
+
+  'srtf.html',
+
+  'Shortest Remaining Time First',
+
+  'Explore pre-emptive scheduling and see how shorter processes interrupt running processes.',
+
+  'CPU scheduling SRTF shortest remaining time first pre-emption burst arrival waiting time calculator',
+
+  '#74caff',
+
+  srtfCard(),
+
+  3
+
+])
+ 
 let bookmarks=[]
 try{bookmarks=JSON.parse(localStorage.getItem('jk-lessons')||'[]')}catch{}
 let topic=0,onlySaved=false
