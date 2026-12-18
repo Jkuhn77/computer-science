@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCSE Computer Science · Jaco Kuhn</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#63efcf;--violet:#b8a5ff;--c:var(--mint);--line:#283b53;--muted:#aec1d6}
+body{margin:0;color:#f4f8ff;background:radial-gradient(ellipse at 10% 12%,#10304566,transparent 46%),#08111f;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+nav,main,footer{width:min(1140px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#08111fcc}
+nav,.row,footer,.links,.brand{display:flex;align-items:center;gap:12px}
+nav,footer,.row{justify-content:space-between}
+nav{height:74px;font-weight:600}
+.brand{font-size:19px;letter-spacing:-.6px}
+.brand b{color:#082132;background:var(--mint);font:bold 20px monospace;border-radius:11px;padding:8px}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;background:#0d1b2e;border:1px solid #354c65;border-radius:10px;padding:9px 14px;min-width:0}
+button,a,select{cursor:pointer;transition:.18s}
+button:hover,a:hover{color:var(--c);border-color:var(--c)}
+:focus-visible{outline:3px solid #73d5ff;outline-offset:3px}
+.links a{color:var(--muted);font-size:15px;padding:8px 14px;border-radius:10px}
+.links a:hover,.links a[aria-current]{background:#153238;color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,5.5vw,74px);letter-spacing:-.066em;line-height:1.12;margin:10px 0 14px}
+h1 span{color:var(--c)}
+h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.05em;line-height:1.2}
+p{color:var(--muted)}
+small,.tag{font:bold 12px/1.5 monospace;letter-spacing:1.6px;color:var(--c);text-transform:uppercase}
+.lead{padding:42px 0 32px;text-align:center}
+.lead p{font-size:18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.course,.lab{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#101d30;scroll-margin:20px}
+.course{border-top:2px solid var(--c)}
+.pad,.lab{padding:26px 30px}
+.pad h2,.lab h2{margin:5px 0 10px}
+.stage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;min-height:240px;padding:16px;background:radial-gradient(#91c5ff20 1px,transparent 1px) center/18px 18px,radial-gradient(ellipse at center,color-mix(in srgb,var(--c) 16%,transparent),transparent 80%),#0a1627;border-block:1px solid var(--line)}
+.cta{display:flex;align-items:center;justify-content:space-between;border-radius:12px;background:var(--c);color:#081423;font-weight:750;padding:12px 18px}
+.cta:hover{filter:brightness(1.09);color:#081423;transform:translateY(-2px)}
+.cta span{font-size:22px}
+.bits{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(3px,.5vw,8px);width:min(100%,440px)}
+.bits button{padding:0;font:700 clamp(18px,2.1vw,28px) monospace;height:54px;width:100%;margin-top:7px}
+.bits div{text-align:center;color:#bdd2e5;font:14px monospace}
+.bits button[aria-pressed=true]{background:var(--mint);color:#092228;border-color:transparent}
+output{color:var(--c);font:600 17px/1.5 monospace;text-align:center}
+#tree{width:100%;max-width:390px}
+#tree svg{display:block;width:100%;height:150px}
+svg text{text-anchor:middle;dominant-baseline:central;font:600 16px monospace;fill:#edf7ff}
+circle{fill:#11273a;stroke:var(--c);stroke-width:1.6}
+.lit circle{fill:var(--c)}.lit text{fill:#081423}
+#run{color:var(--c);font-weight:600;font-size:14px}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.examples a{font-size:14px;line-height:1.35;color:#d9e6f5;padding:12px;background:#0a1627;border:1px solid var(--line);border-radius:12px}
+.examples a:hover{color:var(--c);border-color:var(--c)}
+.examples b{display:block;color:var(--c);font:bold 15px monospace;margin-bottom:8px}
+.lab{margin-bottom:20px}
+.lab h2{font-size:28px}
+.lab .stage{margin:20px -30px -26px;min-height:180px}
+.lab .row{justify-content:center;flex-wrap:wrap}
+.lab input{width:85px}
+.lab #word{width:180px}
+.lab label{display:grid;gap:4px;color:#cad9ef;font-size:14px}
+code{font:600 18px monospace;color:#ffd494;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var(--muted);font-size:13px}
+@media(max-width:850px){.pair{grid-template-columns:1fr}.stage{min-height:210px}.pad,.lab{padding:20px}.lab .stage{margin:18px -20px -20px}}
+@media(max-width:600px){.brand{font-size:15px;gap:6px}.brand b{font-size:15px;padding:6px}.links{gap:1px}.links a{padding:7px;font-size:13px}.lead{padding:28px 0 22px}.lead p{font-size:16px}.examples{gap:5px}.examples a{font-size:12px;padding:9px 6px}.examples b{font-size:13px}.bits div{font-size:12px}.stage p{font-size:14px;text-align:center}output{font-size:15px}.lab .row{gap:7px}.lab input{width:68px}.lab #word{width:132px}nav{height:62px}}
+@media(max-width:375px){.brand{font-size:0}.lab .row{flex-wrap:wrap}}
+</style>
+</head>
+<body id="top">
+<header><nav aria-label="Courses">
+<a class="brand" href="index.html"><b>&lt;/&gt;</b> Jaco Kuhn</a>
+<div class="links"><a href="index.html">Home</a><a href="gcse.html" aria-current="page">GCSE</a><a href="alevel.html">A Level</a></div>
+</nav></header>
+<main>
+
+<div class="lead"><small>Pearson Edexcel · 1CP2</small><h1>GCSE Computer Science<span>.</span></h1>
+<p>Try a prediction before changing a value.</p></div>
+<section class="lab" id="binary"><small>01 / Data representation</small>
+<h2>Binary and hexadecimal</h2><p>Each column shows its place value. Add the values above the 1s to find the denary number.</p>
+<div class="stage"><p>Toggle the bits to make <strong>42</strong> in binary.</p>
+<div id="bits" class="bits"></div><output id="result"></output><button id="resetBits">Reset bits</button></div></section>
+<section class="lab" id="shift" style="--c:#ffb478"><small>02 / Data representation</small><h2>Logical shifts</h2>
+<p>Try shifting 130 left by one place. Which bit falls outside the eight available positions?</p>
+<div class="stage"><div class="row"><label>Denary<input id="num" type="number" min="0" max="255" value="13" required></label>
+<label>Direction<select id="dir"><option>Left</option><option>Right</option></select></label>
+<label>Places<input type="number" id="places" min="1" max="7" value="1" required></label></div>
+<output id="shiftResult"></output><p id="lost"></p></div></section>
+<section class="lab" id="slice" style="--c:var(--violet)"><small>03 / Python programming</small><h2>String slicing</h2>
+<p>Start at index 0. Python includes the start position and stops before the end position. Can you extract PUT from COMPUTER?</p>
+<div class="stage"><div class="row"><label>Text<input id="word" maxlength="24" value="COMPUTER"></label>
+<label>Start<input id="start" type="number" value="1" required></label>
+<label>Stop<input id="stop" type="number" value="4" required></label></div>
+<code id="expr"></code><output id="answer"></output></div></section>
+</main>
+<footer><span>Jaco Kuhn · Computer Science</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+function node(x,y,n,active=false,r=18){return `<g class="${active?'lit':''}"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}">${n}</text></g>`}
+function diagram(width,height,body){return `<svg aria-hidden="true" viewBox="0 0 ${width} ${height}">${body}</svg>`}
+function line(d,dash=''){return `<path d="${d}" stroke="var(--c)" stroke-opacity=".7" fill="none" stroke-width="2" stroke-dasharray="${dash||'none'}"/>`}
+
+let value=38
+for(let n=7;n>=0;n--){
+  const cell=document.createElement('div')
+  const weight=2**n
+  cell.textContent=weight
+  const bit=document.createElement('button')
+  bit.setAttribute('aria-label','Bit worth '+weight)
+  bit.onclick=()=>{value^=weight; updateBits()}
+  cell.append(bit)
+  $('bits').append(cell)
+}
+function updateBits(){
+  document.querySelectorAll('#bits button').forEach((b,i)=>{
+    const on=!!(value & (128>>i))
+    b.textContent=Number(on)
+    b.setAttribute('aria-pressed',on)
+  })
+  $('result').textContent=(value===42?'Correct!  ':'')+'Denary '+value+'  ·  Hex '+value.toString(16).toUpperCase().padStart(2,'0')
+}
+updateBits()
+
+$('resetBits').onclick=()=>{value=38;updateBits()}
+function shift(){
+ $('lost').textContent=''
+ if(!$('num').validity.valid||!$('places').validity.valid){
+  $('shiftResult').textContent='Use a whole number from 0 to 255 and 1 to 7 places.'
+  return
+ }
+ const x=+$('num').value,k=+$('places').value,left=$('dir').value==='Left'
+ const bin=n=>n.toString(2).padStart(8,'0')
+ const y=left?(x<<k)&255:x>>k
+ $('shiftResult').textContent=bin(x)+' → '+bin(y)+' = '+y
+ $('lost').textContent='Discarded bits: '+(left?bin(x).slice(0,k):bin(x).slice(-k))+(left&&x*2**k>255?' · Overflow in 8 bits':' · Vacant positions fill with zero')
+}
+function slice(){
+ const a=$('start'),b=$('stop')
+ const w=$('word').value
+ $('expr').textContent='word = '+JSON.stringify(w)
+ if(!a.validity.valid||!b.validity.valid){$('answer').textContent='Enter two integer indices.';return}
+ $('answer').textContent='word['+(+a.value)+':'+(+b.value)+'] = '+JSON.stringify(Array.from(w).slice(+a.value,+b.value).join(''))
+}
+$('shift').oninput=shift
+$('slice').oninput=slice
+shift()
+slice()
+
+</script>
+</body>
+</html>

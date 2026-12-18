@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Level Computer Science · Jaco Kuhn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08111f;color:#f4f8ff;font:16px/1.5 system-ui,sans-serif;--mint:#63efcf;--line:#24364b;--muted:#a8bbd1}button,input{font:inherit;color:inherit;background:none;border:0}button,a{cursor:pointer}button{padding:0}a{text-decoration:none;color:inherit}button:hover,a:hover{color:var(--mint)}:focus-visible{outline:3px solid #67e8ff;outline-offset:3px}main,nav,footer{width:min(1140px,91%);margin:auto}header{border-bottom:1px solid var(--line)}nav,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{height:74px;font-size:15px;font-weight:600}nav strong{margin-right:auto;letter-spacing:-.4px;font-size:18px}nav b{background:var(--mint);color:#082132;padding:7px;border-radius:10px;font:900 19px monospace}nav button{height:100%;margin-left:14px;border-bottom:2px solid transparent;color:var(--muted)}nav [aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;margin:32px 0 42px;border:1px solid #264359;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 82% 45%,#10434c,transparent 55%),linear-gradient(115deg,#11233b,#0d192e)}
+.intro{padding:38px 0 38px 7%}small,.tag{font:700 12px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--mint)}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.6vw,65px);line-height:1.13;letter-spacing:-.06em;margin:12px 0}p{color:var(--muted)}.intro p{max-width:440px;font-size:17px}.demo{background:radial-gradient(#93e9ff22 1px,transparent 1.4px) center/18px 18px;text-align:center;padding:18px 0}.demo svg{height:178px;max-width:100%;display:block;margin:auto}.demo button,#reset{background:var(--mint);color:#07252b;padding:9px 18px;border-radius:30px;font-weight:bold;font-size:14px}.demo button:hover{background:white}svg text{text-anchor:middle;dominant-baseline:central;font:600 16px monospace;fill:#edf7ff}circle{fill:#11273a;stroke:var(--c);stroke-width:1.6}.lit circle{fill:var(--c);filter:drop-shadow(0 0 7px #54ffce66)}.lit text{fill:#082033}
+h2{font-size:29px;letter-spacing:-1px}label{border:1px solid #31445a;background:#0e1b2c;display:flex;align-items:center;padding:10px 14px;border-radius:12px;gap:10px;color:var(--muted)}input{width:230px;min-width:0;font-size:15px}input::placeholder{color:#a7bad1}.tabs{justify-content:start;gap:8px;margin:18px 0 22px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-radius:24px;padding:7px 15px;font-size:14px;color:#b9c9dd}.tabs button:hover,.tabs [aria-pressed=true]{color:var(--mint);border-color:#338376;background:#113334}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}article{position:relative;background:#101d30;border-radius:19px;border:1px solid var(--line);overflow:hidden;transition:.2s}article:hover{transform:translateY(-3px);border-color:var(--c)}article a{display:block;height:100%}.art{background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--c) 16%,transparent),transparent 80%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),#0b1728;background-size:auto,25px 25px,25px 25px,auto;border-bottom:1px solid var(--line)}.art svg{display:block;width:100%;height:166px}.copy{padding:21px}.tag,.go{color:var(--c)}h3{font-size:22px;letter-spacing:-.65px;margin:6px 0}.copy p{font-size:15px;min-height:4.5em}.go{display:block;font-weight:600;font-size:14px;margin-top:12px}.save{position:absolute;right:12px;top:12px;background:#0b1528;border:1px solid #33455b;border-radius:11px;width:37px;height:37px;display:grid;place-items:center}.save[aria-pressed=true]{color:var(--mint)}.save[aria-pressed=true] svg{fill:currentColor}footer{margin-top:42px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}#empty{text-align:center;padding:30px}#reset{margin-top:15px}
+@media(max-width:900px){#grid{grid-template-columns:repeat(2,1fr)}.intro p{font-size:15px}.demo svg{width:95%}}
+@media(max-width:680px){nav{gap:7px;height:62px}nav strong{font-size:15px}nav button{font-size:13px;margin-left:5px}.hero,#grid{grid-template-columns:1fr}.intro{padding:24px 20px 4px}.hero{margin:20px 0 26px}.demo{padding:6px 0 18px}.demo svg{height:144px}.row{display:block}label{margin-top:12px}.tabs button{padding:6px 10px;font-size:13px}.copy p{min-height:0}input{width:100%}footer{font-size:12px}}
+
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#63efcf;--violet:#b8a5ff;--c:var(--mint);--line:#283b53;--muted:#aec1d6}
+body{margin:0;color:#f4f8ff;background:radial-gradient(ellipse at 10% 12%,#10304566,transparent 46%),#08111f;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+nav,main,footer{width:min(1140px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#08111fcc}
+nav,.row,footer,.links,.brand{display:flex;align-items:center;gap:12px}
+nav,footer,.row{justify-content:space-between}
+nav{height:74px;font-weight:600}
+.brand{font-size:19px;letter-spacing:-.6px}
+.brand b{color:#082132;background:var(--mint);font:bold 20px monospace;border-radius:11px;padding:8px}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;background:#0d1b2e;border:1px solid #354c65;border-radius:10px;padding:9px 14px;min-width:0}
+button,a,select{cursor:pointer;transition:.18s}
+button:hover,a:hover{color:var(--c);border-color:var(--c)}
+:focus-visible{outline:3px solid #73d5ff;outline-offset:3px}
+.links a{color:var(--muted);font-size:15px;padding:8px 14px;border-radius:10px}
+.links a:hover,.links a[aria-current]{background:#153238;color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,5.5vw,74px);letter-spacing:-.066em;line-height:1.12;margin:10px 0 14px}
+h1 span{color:var(--c)}
+h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.05em;line-height:1.2}
+p{color:var(--muted)}
+small,.tag{font:bold 12px/1.5 monospace;letter-spacing:1.6px;color:var(--c);text-transform:uppercase}
+.lead{padding:42px 0 32px;text-align:center}
+.lead p{font-size:18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.course,.lab{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#101d30;scroll-margin:20px}
+.course{border-top:2px solid var(--c)}
+.pad,.lab{padding:26px 30px}
+.pad h2,.lab h2{margin:5px 0 10px}
+.stage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;min-height:240px;padding:16px;background:radial-gradient(#91c5ff20 1px,transparent 1px) center/18px 18px,radial-gradient(ellipse at center,color-mix(in srgb,var(--c) 16%,transparent),transparent 80%),#0a1627;border-block:1px solid var(--line)}
+.cta{display:flex;align-items:center;justify-content:space-between;border-radius:12px;background:var(--c);color:#081423;font-weight:750;padding:12px 18px}
+.cta:hover{filter:brightness(1.09);color:#081423;transform:translateY(-2px)}
+.cta span{font-size:22px}
+.bits{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(3px,.5vw,8px);width:min(100%,440px)}
+.bits button{padding:0;font:700 clamp(18px,2.1vw,28px) monospace;height:54px;width:100%;margin-top:7px}
+.bits div{text-align:center;color:#bdd2e5;font:14px monospace}
+.bits button[aria-pressed=true]{background:var(--mint);color:#092228;border-color:transparent}
+output{color:var(--c);font:600 17px/1.5 monospace;text-align:center}
+#tree{width:100%;max-width:390px}
+#tree svg{display:block;width:100%;height:150px}
+svg text{text-anchor:middle;dominant-baseline:central;font:600 16px monospace;fill:#edf7ff}
+circle{fill:#11273a;stroke:var(--c);stroke-width:1.6}
+.lit circle{fill:var(--c)}.lit text{fill:#081423}
+#run{color:var(--c);font-weight:600;font-size:14px}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.examples a{font-size:14px;line-height:1.35;color:#d9e6f5;padding:12px;background:#0a1627;border:1px solid var(--line);border-radius:12px}
+.examples a:hover{color:var(--c);border-color:var(--c)}
+.examples b{display:block;color:var(--c);font:bold 15px monospace;margin-bottom:8px}
+.lab{margin-bottom:20px}
+.lab h2{font-size:28px}
+.lab .stage{margin:20px -30px -26px;min-height:180px}
+.lab .row{justify-content:center;flex-wrap:wrap}
+.lab input{width:85px}
+.lab #word{width:180px}
+.lab label{display:grid;gap:4px;color:#cad9ef;font-size:14px}
+code{font:600 18px monospace;color:#ffd494;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var(--muted);font-size:13px}
+@media(max-width:850px){.pair{grid-template-columns:1fr}.stage{min-height:210px}.pad,.lab{padding:20px}.lab .stage{margin:18px -20px -20px}}
+@media(max-width:600px){.brand{font-size:15px;gap:6px}.brand b{font-size:15px;padding:6px}.links{gap:1px}.links a{padding:7px;font-size:13px}.lead{padding:28px 0 22px}.lead p{font-size:16px}.examples{gap:5px}.examples a{font-size:12px;padding:9px 6px}.examples b{font-size:13px}.bits div{font-size:12px}.stage p{font-size:14px;text-align:center}output{font-size:15px}.lab .row{gap:7px}.lab input{width:68px}.lab #word{width:132px}nav{height:62px}}
+@media(max-width:375px){.brand{font-size:0}.lab .row{flex-wrap:wrap}}
+
+#query{background:none;border:0;padding:0}
+.links button[aria-pressed=true]{color:var(--mint);background:#123539;border-color:#358572}
+.save{padding:0}
+#run{color:#081423}
+@media(min-width:851px){.pad p{min-height:48px}}
+@media(max-width:680px){.row label{margin-top:12px}.links{gap:4px}nav .links a{padding:6px}nav{gap:2px}}
+</style>
+</head>
+<body id="top">
+<header><nav aria-label="Courses">
+<a class="brand" href="index.html"><b>&lt;/&gt;</b> Jaco Kuhn</a>
+<div class="links"><a href="index.html">Home</a><a href="gcse.html">GCSE</a><a href="alevel.html" aria-current="page">A Level</a></div>
+</nav></header>
+<main>
+<div class="lead" style="--c:var(--violet)"><small>Cambridge International · 9618</small><h1>A Level Computer Science<span>.</span></h1><p>Trace tree algorithms, explore recursion and compare CPU scheduling policies.</p></div><div class="row"><div class="links"><button aria-pressed="true" id="all">Lessons</button><button aria-pressed="false" id="saved">Saved (0)</button></div><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input type="search" placeholder="Search lessons…" aria-label="Search lessons" id="query"></label></div>
+<div class="tabs"><button aria-pressed="true">All topics</button><button aria-pressed="false">Binary search trees</button><button aria-pressed="false">Recursion</button></div>
+<h2 id="heading" style="font-size:23px;margin-bottom:16px">Interactive lessons</h2><div id="grid"></div><div hidden id="empty"><p id="msg"></p><button id="reset">Show all lessons</button></div>
+
+</main>
+<footer><span>Jaco Kuhn · Computer Science</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+function node(x,y,n,active=false,r=18){return `<g class="${active?'lit':''}"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}">${n}</text></g>`}
+function diagram(width,height,body){return `<svg aria-hidden="true" viewBox="0 0 ${width} ${height}">${body}</svg>`}
+function line(d,dash=''){return `<path d="${d}" stroke="var(--c)" stroke-opacity=".7" fill="none" stroke-width="2" stroke-dasharray="${dash||'none'}"/>`}
+const lessons=[
+['bst_insertion.html','Insert a node','Follow each comparison and see how Python stores a new node in a 2D array.','insertion python pointers add BST','#63efcf',line('M150 35L89 89M150 35L211 89')+line('M89 89L137 139','5 4')+node(150,35,50)+node(89,89,30)+node(211,89,70)+node(137,139,40,true)],
+['bst_deletion.html','Delete a node','Choose a leaf, a parent or the root and trace how the pointers change.','deletion remove children BST','#ffb382',line('M150 35L89 91M150 35L211 91M211 91L163 139M211 91L259 139')+node(150,35,27)+node(89,91,10)+node(211,91,35,true)+node(163,139,30)+node(259,139,42)],
+['factorial.html','Recursive factorial','Build the call stack for 5! and follow each multiplication as the calls return.','recursion unwind base case function','#bfabff',[5,4,3].map((n,i)=>`<rect x="${62+i*20}" y="${104-i*39}" width="146" height="33" rx="8" fill="${i===2?'var(--c)':'#202641'}" stroke="var(--c)"/><text x="${135+i*20}" y="${120-i*39}" style="fill:${i===2?'#111932':'white'}">factorial(${n})</text>`).join('')]]
+// ==================================================
+// Tree traversal illustrations
+// ==================================================
+
+function traversal(left) {
+  return line('M160 35L95 90L50 140M160 35L225 90')
+    + node(160,35,50,true)
+    + node(95,90,30,true)
+    + node(50,140,20,left)
+    + node(225,90,70,!left)
+}
+
+// ==================================================
+// Depth-First Traversal
+// ==================================================
+
+lessons.push([
+  'Depth First.html',
+  'Depth-first traversal',
+  'Follow a stack down the left branch before backtracking.',
+  'DFS stack pre-order',
+  '#74caff',
+  traversal(true)
+])
+
+// ==================================================
+// Breadth-First Traversal
+// ==================================================
+
+lessons.push([
+  'Breadth First.html',
+  'Breadth-first traversal',
+  'Use a queue to visit the tree one level at a time.',
+  'BFS queue level order',
+  '#f7cd68',
+  traversal(false)
+])
+// ==================================================
+// OPERATING SYSTEMS - New category
+// ==================================================
+
+const osTab = document.createElement('button')
+
+osTab.textContent = 'Operating systems'
+
+document.querySelector('.tabs').append(osTab)
+
+
+// ==================================================
+// CPU Scheduling - Gantt chart illustration
+// ==================================================
+
+function schedulingCard() {
+
+  const turns = ['P1', 'P2', 'P3', 'P1']
+
+  return turns.map((id, i) => {
+
+    const x = 30 + i * 64
+
+    return `<rect x="${x}" y="64"
+      width="60" height="42" rx="6"
+      fill="${['#19665f','#974e22',
+               '#6851a0','#19665f'][i]}"/>
+
+      <text x="${x+30}" y="85">${id}</text>`
+
+  }).join('')
+
+  + '<text x="156" y="35">CPU SCHEDULING</text>'
+
+  + [0,3,6,9,12].map((t,i) =>
+
+    `<text x="${30+i*64}" y="126">${t}</text>`
+
+  ).join('')
+}
+
+
+// ==================================================
+// Round Robin Simulator
+// ==================================================
+
+lessons.push([
+
+  'round_robin.html',
+
+  'Round Robin simulator',
+
+  'Change the time quantum and watch the ready queue and Gantt chart update.',
+
+  'CPU scheduling RR burst arrival waiting time calculator',
+
+  '#63efcf',
+
+  schedulingCard(),
+
+  3
+
+])
+// ==================================================
+// SRTF - Gantt chart illustration
+// ==================================================
+
+function srtfCard() {
+
+  const processes = [
+    ['P1', 0, 2, '#19665f'],
+    ['P2', 2, 6, '#974e22'],
+    ['P3', 6, 9, '#6851a0'],
+    ['P4', 9, 14, '#27658b'],
+    ['P1', 14, 22, '#19665f']
+  ]
+
+  return processes.map(([id, start, end, colour]) => {
+
+    const x = 28 + start * 12
+    const width = (end - start) * 12
+
+    return `<rect x="${x}" y="64"
+      width="${width - 2}" height="42" rx="5"
+      fill="${colour}"/>
+
+      <text x="${x + width / 2}" y="85"
+      style="font-size:12px">${id}</text>`
+
+  }).join('')
+
+  + '<text x="160" y="35">CPU SCHEDULING</text>'
+
+  + [0,2,6,9,14,22].map(t =>
+
+    `<text x="${28 + t * 12}" y="126"
+    style="font-size:12px">${t}</text>`
+
+  ).join('')
+}
+
+
+// ==================================================
+// Shortest Remaining Time First Simulator
+// ==================================================
+
+lessons.push([
+
+  'srtf.html',
+
+  'Shortest Remaining Time First',
+
+  'Explore pre-emptive scheduling and see how shorter processes interrupt running processes.',
+
+  'CPU scheduling SRTF shortest remaining time first pre-emption burst arrival waiting time calculator',
+
+  '#74caff',
+
+  srtfCard(),
+
+  3
+
+])
+
+// CPU scheduling · non-pre-emptive algorithms
+function cpuTimeline(order, times) {
+  const colours = ['#19665f', '#974e22', '#6851a0', '#27658b']
+  const x = t => 28 + 12 * t
+  return '<text x="160" y="35">CPU SCHEDULING</text>' +
+    order.map((id, i) => {
+      const start = x(times[i])
+      const width = x(times[i + 1]) - start
+      return `<rect x="${start}" y="64" width="${width - 2}"
+        height="42" rx="5" fill="${colours[id - 1]}"/>
+        <text x="${start + width / 2}" y="85">P${id}</text>`
+    }).join('') +
+    times.map(t => `<text x="${x(t)}" y="126">${t}</text>`).join('')
+}
+
+lessons.push([
+  'fcfs.html',
+  'First Come, First Served',
+  'Run processes in arrival order and see how a long first job affects waiting times.',
+  'FCFS FIFO CPU scheduling non-pre-emptive queue simulator',
+  '#ffb478',
+  cpuTimeline([1, 2, 3, 4], [0, 10, 14, 17, 22]),
+  3
+])
+
+lessons.push([
+  'sjf.html',
+  'Shortest Job First',
+  'Compare the burst times of waiting processes each time the CPU becomes free.',
+  'SJF CPU scheduling non-pre-emptive shortest burst simulator',
+  '#bfabff',
+  cpuTimeline([1, 3, 2, 4], [0, 10, 13, 17, 22]),
+  3
+])
+
+let bookmarks=[]
+try{bookmarks=JSON.parse(localStorage.getItem('jk-lessons')||'[]')}catch{}
+let topic=0,onlySaved=false
+const tabs=[...document.querySelectorAll('.tabs button')]
+lessons.forEach(([file,title,desc,keys,color,art],i)=>{
+ const card=document.createElement('article')
+ card.style.setProperty('--c',color)
+card.innerHTML=`<a href="${file}"><div class="art">${diagram(320,170,art)}</div><div class="copy"><div class="tag">${tabs[lessons[i][6] ?? (i===2?2:1)].textContent}</div><h3>${title}</h3><p>${desc}</p><span class="go">Open lesson　→</span></div></a><button class="save" aria-label="Save ${title}"><svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2H15V20L9 16L3 20Z"/></svg></button>`
+ card.querySelector('button').onclick=()=>{
+ bookmarks=bookmarks.includes(file)?bookmarks.filter(f=>f!==file):[...bookmarks,file]
+ try{localStorage.setItem('jk-lessons',JSON.stringify(bookmarks))}catch{}
+ render()
+ }
+ $('grid').append(card)
+})
+function render(){
+ $('saved').textContent='Saved ('+bookmarks.length+')'
+ $('saved').setAttribute('aria-pressed',onlySaved)
+ $('all').setAttribute('aria-pressed',!onlySaved)
+ $('heading').textContent=onlySaved?'Saved lessons':'Interactive lessons'
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',topic===i))
+ let count=0
+ Array.from($('grid').children).forEach((card,i)=>{
+ const saved=bookmarks.includes(lessons[i][0])
+ card.querySelector('button').setAttribute('aria-pressed',saved)
+ const words=(card.textContent+' '+lessons[i][3]).toLowerCase()
+ card.hidden=(onlySaved&&!saved)||(topic!==0&&topic!==(lessons[i][6] ?? (i===2?2:1)))||!$('query').value.toLowerCase().trim().split(/\s+/).every(w=>words.includes(w))
+ if(!card.hidden)count++
+ })
+ $('empty').hidden=count>0
+ $('msg').textContent=onlySaved&&!bookmarks.length?'Select the bookmark on a lesson to save it in this browser.':'No lessons match your search and topic.'
+}
+function show(saved){onlySaved=saved;topic=0;$('query').value='';render();$('heading').scrollIntoView({block:'nearest'})}
+$('all').onclick=$('reset').onclick=()=>show(false)
+$('saved').onclick=()=>show(true)
+tabs.forEach((b,i)=>b.onclick=()=>{topic=i;render()})
+$('query').oninput=render
+render()
+
+</script>
+</body>
+</html>
