@@ -44,83 +44,82 @@ body{padding:10px 2%}.grid{grid-template-columns:49fr 51fr}section{padding:13px}
 nav{margin:10px 0}input[type=range]{flex:1;accent-color:var(--mint)}form{margin:10px 0}#target{width:85px}
 @media(max-height:760px){.src{line-height:1.38}h1{font-size:27px}#scene{gap:7px}.cell b{padding:6px 0}section{padding:10px}}
 @media(max-width:900px){.grid{display:flex;flex-direction:column-reverse}nav{position:sticky;bottom:0;background:var(--bg);padding:6px 0}nav button{padding:7px}body{padding:8px}.vars{grid-template-columns:repeat(3,1fr)}.cell{font-size:10px}}
+form input{width:165px}.src{font-size:clamp(11px,1.12vw,15px)}.cell b{font-size:clamp(13px,1.55vw,21px);padding:6px 0}.cell.done b{animation:none}
+@media(max-height:760px){#diagram{gap:5px}#note{min-height:76px;padding:8px}.cell b{padding:4px 0}}
+@media(max-width:600px){form label{width:100%}.cell b{font-size:12px}.cells{gap:2px}}
 </style></head><body>
 <header>
-<div><small>GCSE · Pearson Edexcel · Version 1</small><h1>Merge sort<span style="color:var(--mint)">.</span></h1></div>
+<div><small>GCSE · Pearson Edexcel · Algorithms</small><h1>Merge sort · Final merge<span style="color:var(--mint)">.</span></h1></div>
 <div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">GCSE</a><button id="full">⛶ Full screen</button></div>
 </header>
-<form class="tools"><label>Array <input id="values" required></label><label id="goal">Target <input id="target" value="23"></label><button>Apply</button><button type="button" id="example"></button><span id="problem" role="alert"></span></form>
+<form class="tools"><label>pList1 <input id="a" value="4, 9, 18, 34"></label><label>pList2 <input id="b" value="2, 7, 13, 23"></label><button>Apply</button><button type="button" id="example">Try equal values</button><span id="problem" role="alert"></span></form>
 <main class="grid"><section><div class="row"><h2>Python</h2><small id="label"></small></div><div id="code"></div></section>
 <section id="scene"><div class="row"><h2 id="heading"></h2><small id="count"></small></div><div class="vars"></div><div id="diagram"></div><div class="legend" id="key"></div><div id="note" aria-live="polite"><div id="phase"></div><div id="message"></div></div></section></main>
 <nav><button id="reset">↺ Reset</button><button id="prev">← Previous</button><button id="play">▶ Play</button><button id="next">Next →</button><input type="range" min="0" aria-label="Step"><span id="step"></span><select aria-label="Speed"><option value="1700">0.5×</option><option value="850" selected>1×</option><option value="425">2×</option></select></nav>
 <script>
-const $=s=>document.querySelector(s), kind='merge', merge=kind==='merge', binary=kind==='binary', range=$('[type=range]')
-let frames=[],pos=0,timer,focus=false
-$('#values').value=binary?'2,4,7,9,13,18,23,34':'18,4,34,9,23,2,13,7'
-$('#goal').hidden=merge
-$('#example').textContent=merge?'Trace final merge':'Try a missing value'
-$('#key').textContent=merge?'Gold marks the current items. Mint shows the output.':'Gold marks the item being tested. Faded items are excluded. Mint marks a match.'
-const source=`def mergeSort(pList1, pList2):
-    outList = []
-    index1 = 0
-    index2 = 0
-    while (index1 < len(pList1) and
-           index2 < len(pList2)):
-        if pList1[index1] <= pList2[index2]:
-            outList.append(pList1[index1])
-            index1 = index1 + 1
-        else:
-            outList.append(pList2[index2])
-            index2 = index2 + 1
-    outList.extend(pList1[index1:])
-    outList.extend(pList2[index2:])
-    return outList`
-function cells(name,a,hot=-1,lo=0,hi=a.length-1,done=false,tags={},size=a.length){
-return '<div><small>'+name+'</small><div class="cells">'+Array.from({length:size},(_,i)=>'<div class="cell '+(i<lo||i>hi?'dim':done&&(hot===i||hot===-1)?'done':i===hot?'hot':'')+'">'+i+'<b>'+(a[i]??'·')+'</b>'+(tags[i]||'')+'</div>').join('')+'</div></div>'}
-function trace(a,t){
-let comparisons=0
-function add(line,phase,msg,vars,html,src=source){frames.push({line,phase,msg,vars,html,src,comparisons})}
-
-const split=`def splitSort(items):
-    if len(items) <= 1:
-        return items
-    mid = len(items) // 2
-    left = splitSort(items[:mid])
-    right = splitSort(items[mid:])
-    return mergeSort(left, right)`
-function sort(x,d=0){
-let mid,L,R
-function walk(n,p,msg){if(!focus)add(n,p,msg,{depth:d,mid,length:x.length},cells('items',x)+(mid?cells(L?'left · sorted':'left',L||x.slice(0,mid))+cells(R?'right · sorted':'right',R||x.slice(mid)):''),split)}
-walk(1,'Call splitSort','Work on ['+x+'].')
-walk(2,'Check size','Does this list contain at most one item?')
-if(x.length===1){walk(3,'Base case','One item is already sorted. Return it.');return x}
-mid=Math.floor(x.length/2);walk(4,'Divide','Split before index '+mid+'.')
-walk(5,'Sort the left half','Pause this call while the left half is sorted.');L=sort(x.slice(0,mid),d+1)
-walk(6,'Sort the right half','Keep ['+L+'] and sort the right half.');R=sort(x.slice(mid),d+1)
-walk(7,'Combine','Pass both sorted halves to mergeSort.')
-let i,j,o=[],visible=!focus||!d
-function step(n,p,msg){if(visible)add(n,p,msg,{index1:i,index2:j,depth:d},cells('pList1',L,i,i)+cells('pList2',R,j,j)+cells('outList',o,-1,0,o.length-1,true,{},x.length))}
-step(1,'Merge two sorted lists',focus?'The two halves have already been sorted. Compare their first unused values.':'Each half is sorted. Build one sorted list.')
-step(2,'Initialise','Create an empty output list.')
-i=0;step(3,'First pointer','Start at pList1[0].')
-j=0;step(4,'Second pointer','Start at pList2[0].')
-while(i<L.length&&j<R.length){
-step(5,'Check both lists','Both lists have unused items.')
-let left=L[i]<=R[j]
-if(visible)comparisons++
-step(7,'Compare',L[i]+' ≤ '+R[j]+' is '+(left?'True':'False')+'. '+(L[i]===R[j]?'Take the left item first to preserve the order of equal values.':'Take the smaller value.'))
-if(!left)step(10,'Choose the right list','The right item is smaller.')
-o.push(left?L[i]:R[j]);step(left?8:11,'Append '+o.at(-1),'Copy this item into outList before moving its pointer.')
-if(left)i++;else j++
-step(left?9:12,'Advance index'+(left?1:2),'Only the pointer for the chosen list moves.')
+const $=s=>document.querySelector(s), range=$('[type=range]')
+let frames=[],pos=0,timer
+// Each key identifies a Python instruction. The highlight follows the key, even if lines move.
+const python={
+ call:'def mergeSort(pList1, pList2):',
+ init:'    outList = []',
+ first:'    index1 = 0',
+ second:'    index2 = 0',
+ both:'    while (index1 < len(pList1)) and (index2 < len(pList2)):',
+ compare:'        if pList1[index1] <= pList2[index2]:',
+ take1:'            outList.append(pList1[index1])',
+ move1:'            index1 += 1',
+ other:'        else:',
+ take2:'            outList.append(pList2[index2])',
+ move2:'            index2 += 1',
+ rest1:'    outList.extend(pList1[index1:])',
+ rest2:'    outList.extend(pList2[index2:])',
+ result:'    return outList'
 }
-step(5,'Stop comparing','One input list is exhausted.')
-o.push(...L.slice(i));step(13,'Copy the left remainder','Append '+(L.length-i)+' remaining item(s) from pList1.')
-o.push(...R.slice(j));step(14,'Copy the right remainder','Append '+(R.length-j)+' remaining item(s) from pList2.')
-step(15,d?'Return to the caller':'Sort complete','Return ['+o.join(', ')+'].')
-return o}
-sort(a)
-
+const source=Object.values(python).join('\n')
+$('#key').textContent='Gold marks each current index. Faded values have been copied. Mint shows the merged list.'
+function row(name,a,index,size=a.length,output=false){
+ const state=output?(a.length+' / '+size):index==null?'':index===size?'Exhausted':'Index '+index
+ return '<div><div class="row"><small>'+name+'</small><span class="muted">'+state+'</span></div><div class="cells">'+Array.from({length:size},(_,k)=>{
+ let style=output?(k<a.length?'done':''):k===index?'hot':k<index?'dim':''
+ return '<div class="cell '+style+'">'+k+'<b>'+(a[k]??'·')+'</b></div>'
+ }).join('')+'</div></div>'
+}
+function trace(A,B){
+ let i,j,out,comparisons=0
+ function step(key,phase,msg){
+  const line=Object.keys(python).indexOf(key)+1
+  if(!line)throw Error(key)
+  frames.push({line,phase,msg,comparisons,src:source,vars:{index1:i,index2:j,'len(outList)':out?.length},
+    html:row('pList1',A,i)+row('pList2',B,j)+row('outList',out??[],null,A.length+B.length,true)})
+ }
+ step('call','Two sorted lists','Both lists are already in ascending order. Which value should go into outList first?')
+ out=[];step('init','Create outList','Start with an empty list. Each append adds one value at the end.')
+ i=0;step('first','Set index1 to 0','The first value in pList1 is '+A[i]+'.')
+ j=0;step('second','Set index2 to 0','The first value in pList2 is '+B[j]+'.')
+ while(i<A.length && j<B.length){
+  step('both','Check both indices',i+' < '+A.length+' and '+j+' < '+B.length+' are both true. Each list has a value to compare.')
+  let left=A[i]<=B[j]
+  comparisons++
+  step('compare','Compare the current values',A[i]+' ≤ '+B[j]+' is '+(left?'True':'False')+'. '+(A[i]===B[j]?'On a tie, take the value from pList1 first.':'Take the smaller value from pList'+(left?1:2)+'.'))
+  if(left){
+   out.push(A[i]);step('take1','Append '+A[i],'Copy pList1['+i+'] into outList['+(out.length-1)+']. The indices have not moved yet.')
+   i++;step('move1','Advance index1','index1 is now '+i+'. index2 stays at '+j+'.')
+  }else{
+   step('other','Take the else branch',B[j]+' is smaller than '+A[i]+'.')
+   out.push(B[j]);step('take2','Append '+B[j],'Copy pList2['+j+'] into outList['+(out.length-1)+']. The indices have not moved yet.')
+   j++;step('move2','Advance index2','index2 is now '+j+'. index1 stays at '+i+'.')
+  }
+ }
+ step('both','Leave the loop',(i===A.length?'index1 equals len(pList1)':'index2 equals len(pList2)')+'. The condition is False. The remaining values are already sorted.')
+ function remainder(list,n,start){
+  const tail=list.slice(start)
+  out.push(...tail)
+  step('rest'+n,'Copy the remainder of pList'+n,'pList'+n+'['+start+':] gives ['+tail.join(', ')+']. '+(tail.length?'extend adds these values in order without changing the index.':'The slice is empty, so outList stays the same.'))
+ }
+ remainder(A,1,i);remainder(B,2,j)
+ step('result','Return outList','The merged list is ['+out.join(', ')+'].')
+ return out
 }
 function show(i){
 pos=Math.max(0,Math.min(i,frames.length-1))
@@ -128,9 +127,9 @@ let f=frames[pos]
 $('#code').innerHTML=f.src.split('\n').map((x,j)=>'<div class="src '+(j+1===f.line?'on':'')+'"><b>'+(j+1)+'</b>'+x.replaceAll('<','&lt;').replace(/\b(def|while|and|not|if|else|elif|return|True|False|len|print)\b/g,'<i>$1</i>').replace(/\b(\d+)\b/g,'<em>$1</em>')+'</div>').join('')
 $('.vars').innerHTML=Object.entries(f.vars).map(([k,v])=>'<div class="'+(frames[pos-1]?.vars[k]!==v?'change':'')+'">'+k+'<strong>'+(v??'—')+'</strong></div>').join('')
 $('#diagram').innerHTML=f.html
-$('#label').textContent=merge?(f.src===source?'mergeSort':'splitSort'):'Line '+f.line
-$('#heading').textContent=merge?'Split and merge':binary?'Sorted array':'One-dimensional array'
-$('#count').textContent=(merge?"Comparisons · ":"Items tested · ")+f.comparisons
+$('#label').textContent='Line '+f.line
+$('#heading').textContent='Final merge'
+$('#count').textContent='Comparisons · '+f.comparisons
 $('#phase').textContent=f.phase
 $('#message').textContent=f.msg
 range.max=frames.length-1;range.value=pos
@@ -141,18 +140,20 @@ if($('#next').disabled)stop()
 }
 function stop(){clearInterval(timer);timer=null;$('#play').textContent='▶ Play'}
 function go(i){stop();show(i)}
-function build(missing=false){
-stop()
-let parts=$('#values').value.split(',').map(x=>x.trim()),a=parts.map(Number),valid=x=>/^-?\d{1,2}$/.test(x)
-let err=parts.length<2||parts.length>8||!parts.every(valid)?'Enter 2–8 comma-separated integers from −99 to 99.':binary&&a.some((x,i)=>x<a[i-1])?'Put the numbers in ascending order.':''
-if(missing&&!merge){let n=10;while(a.includes(n))n++;$('#target').value=String(n)}
-if(!merge&&!valid($('#target').value.trim()))err='Enter a target from −99 to 99.'
-$('#problem').textContent=err
-if(err)return
-frames=[];trace(a,+$('#target').value);go(0)
+function build(){
+ stop()
+ const lists=['#a','#b'].map(id=>$(id).value.split(',').map(x=>x.trim()))
+ let error=''
+ for(const [k,list] of lists.entries()){
+  if(list.length>5||!list.every(x=>/^-?\d{1,2}$/.test(x))){error='Enter 1 to 5 comma-separated integers from −99 to 99 in each list.';break}
+  if(list.some((v,i)=>i>0&&+v<+list[i-1])){error='Put pList'+(k+1)+' in ascending order before merging.';break}
+ }
+ $('#problem').textContent=error
+ if(error)return
+ frames=[];trace(...lists.map(list=>list.map(Number)));go(0)
 }
 $('form').onsubmit=e=>{e.preventDefault();build()}
-$('#example').onclick=()=>{if(merge){focus=!focus;$('#example').textContent=focus?'Show full sort':'Trace final merge'}build(true)}
+$('#example').onclick=()=>{$('#a').value='2, 7, 12, 19';$('#b').value='3, 7, 9';build()}
 $('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1);$('#reset').onclick=()=>go(0)
 range.oninput=()=>go(+range.value)
 $('#play').onclick=()=>{if(timer)return stop();if($('#next').disabled)show(0);$('#play').textContent='Ⅱ Pause';timer=setInterval(()=>show(pos+1),+$('select').value)}
