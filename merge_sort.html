@@ -30,31 +30,44 @@ section,details{min-width:0;border-radius:17px;border:1px solid var(--line);back
 .src.on b{color:var(--mint)}
 .src i{font-style:normal;color:var(--purple)}.src em{font-style:normal;color:#ffca87}
 .muted,.foot,.legend{color:var(--dim);font-size:13px}
-.vars{display:grid;grid-template-columns:1.4fr 1fr 1fr}
-.vars div,#memory{background:#0b1728;border:1px solid var(--line);padding:8px 12px;border-radius:10px;color:var(--dim);font:14px monospace}
-.vars strong,#memory strong{font:700 19px monospace;display:block;margin-top:3px;color:white}
-.vars .change,#memory.change{border-color:var(--purple);background:#262443}
-
-body{padding:10px 2%}.grid{grid-template-columns:49fr 51fr}section{padding:13px}.src{font-size:clamp(11px,1.05vw,15px);line-height:1.55}#code{margin:8px 0 0}.vars{grid-template-columns:repeat(auto-fit,minmax(99px,1fr))}.vars div{padding:6px;font-size:13px}
-#scene{min-height:min(435px,60vh);display:flex;flex-direction:column;gap:12px}#diagram{margin:auto 0;display:grid;gap:11px}
-.cells{display:flex;gap:4px;margin-top:4px}.cell{flex:1;text-align:center;min-width:0;font:12px monospace;color:var(--dim)}
-.cell b{display:block;background:#193451;border:1px solid #406384;color:white;border-radius:8px;font:bold clamp(14px,1.7vw,24px) monospace;padding:10px 0;margin:4px 0}
-.dim b{opacity:.32}.hot b,.done b{background:var(--gold);color:#081422;animation:pop .25s}.done b{background:var(--mint)}@keyframes pop{from{transform:translateY(-5px)}}
-#note{background:#0a182a;padding:12px;border-radius:10px;min-height:84px;border-left:3px solid var(--mint)}#phase{color:var(--mint);font-weight:bold}
-nav{margin:10px 0}input[type=range]{flex:1;accent-color:var(--mint)}form{margin:10px 0}#target{width:85px}
-@media(max-height:760px){.src{line-height:1.38}h1{font-size:27px}#scene{gap:7px}.cell b{padding:6px 0}section{padding:10px}}
-@media(max-width:900px){.grid{display:flex;flex-direction:column-reverse}nav{position:sticky;bottom:0;background:var(--bg);padding:6px 0}nav button{padding:7px}body{padding:8px}.vars{grid-template-columns:repeat(3,1fr)}.cell{font-size:10px}}
-form input{width:165px}.src{font-size:clamp(11px,1.12vw,15px)}.cell b{font-size:clamp(13px,1.55vw,21px);padding:6px 0}.cell.done b{animation:none}
-@media(max-height:760px){#diagram{gap:5px}#note{min-height:76px;padding:8px}.cell b{padding:4px 0}}
-@media(max-width:600px){form label{width:100%}.cell b{font-size:12px}.cells{gap:2px}}
+body{max-width:1450px;padding:16px;font-size:14px}header{margin-bottom:14px}h1{font-size:29px}h2{font-size:17px}small{font-size:11px}
+.grid{grid-template-columns:48fr 52fr;gap:14px}.left,#scene{display:flex;flex-direction:column;gap:12px;min-width:0}#scene{justify-content:space-between}
+form{margin:0}.inputs label{display:flex;align-items:center;gap:10px;font:bold 14px monospace;margin:9px 0}.inputs input{flex:1;background:#081422;color:white;font:16px monospace}.inputs p{margin-top:7px;font-size:12px}
+.primary{background:var(--mint);color:#08241f}.badge{background:#192e46;color:var(--dim);font:12px monospace;border-radius:7px;padding:6px 9px}
+#code{margin:10px 0 0}.src{font-size:clamp(11px,1.05vw,15px);line-height:1.7}
+.blue{color:#77baff}.purple{color:var(--purple)}
+.title{display:flex;justify-content:space-between;font:bold 14px monospace;margin-bottom:5px}
+.cells{display:flex;gap:6px}.cell{flex:1;min-width:0;text-align:center;font:12px monospace;color:var(--dim)}
+.cell b{display:block;font:bold clamp(17px,2vw,26px) monospace;border:1px solid #395571;border-radius:9px;background:#1a304a;color:white;padding:10px 0;margin-top:4px}
+.current b{background:#473b20;outline:2px solid var(--gold);outline-offset:-2px;color:var(--gold)}
+.used b{opacity:.24}.empty b{background:#0b1728;border:1px dashed #3c526b;color:#49627e}
+.filled b{background:#164a43;color:var(--mint);border-color:#318376}
+.new b,.chosen b{background:var(--mint);color:#08241f}.new b{animation:arrive .4s}
+@keyframes arrive{from{transform:translateY(-15px);opacity:0}}
+.pointer{height:20px;color:var(--gold);padding-top:4px}
+.compare{display:grid;grid-template-columns:1fr 54px 1fr;align-items:center;text-align:center;gap:8px;background:#081422;border-radius:13px;padding:12px}
+.candidate{padding:9px;border-radius:10px;border:1px solid #344d68;background:#13243a}
+.winner{border-color:var(--mint);background:#143e39}.candidate strong{display:block;font:bold 31px monospace}.candidate code{font-size:12px}
+.operator{font:bold 26px monospace;color:var(--gold)}.decision{grid-column:1/-1;color:var(--mint);font-weight:600;min-height:21px}
+#note{background:#0a1728;border-radius:10px;border-left:3px solid var(--mint);padding:12px;min-height:82px}
+#phase{font-weight:bold;color:var(--mint);margin-bottom:3px}
+nav{margin-top:13px;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:13px}
+nav input{flex:1;min-width:70px;accent-color:var(--mint);padding:0}#step{font:13px monospace;color:var(--dim)}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.left{display:contents}.inputs{order:1}#scene{order:2}.python{order:3}nav{position:sticky;bottom:0;z-index:5}body{padding:9px}.src{font-size:12px}nav button{padding:8px}.cell b{font-size:clamp(11px,3vw,17px)}.cells{gap:2px}}
+@media(max-height:780px) and (min-width:851px){section{padding:11px}.src{line-height:1.5}#scene{gap:7px}.cell b{padding:7px 0}.compare{padding:8px}.candidate{padding:5px}.candidate strong{font-size:25px}header{margin-bottom:9px}body{padding:10px}}
 </style></head><body>
-<header>
-<div><small>GCSE · Pearson Edexcel · Algorithms</small><h1>Merge sort · Final merge<span style="color:var(--mint)">.</span></h1></div>
-<div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">GCSE</a><button id="full">⛶ Full screen</button></div>
-</header>
-<form class="tools"><label>pList1 <input id="a" value="4, 9, 18, 34"></label><label>pList2 <input id="b" value="2, 7, 13, 23"></label><button>Apply</button><button type="button" id="example">Try equal values</button><span id="problem" role="alert"></span></form>
-<main class="grid"><section><div class="row"><h2>Python</h2><small id="label"></small></div><div id="code"></div></section>
-<section id="scene"><div class="row"><h2 id="heading"></h2><small id="count"></small></div><div class="vars"></div><div id="diagram"></div><div class="legend" id="key"></div><div id="note" aria-live="polite"><div id="phase"></div><div id="message"></div></div></section></main>
+<header><div><small>GCSE · Pearson Edexcel · Algorithms</small><h1>Merge sort<span style="color:var(--mint)">.</span></h1></div>
+<div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">GCSE</a><button id="full">⛶ Full screen</button><span class="badge">FINAL MERGE</span></div></header>
+<main class="grid"><div class="left"><section class="inputs">
+<div class="row"><h2>Input arrays</h2><small>Ascending order</small></div>
+<form><label class="blue">pList1<input id="a" value="4, 9, 18, 34"></label>
+<label class="purple">pList2<input id="b" value="2, 7, 13, 23"></label>
+<div class="row"><button class="primary">Load arrays</button><button type="button" id="random">Random arrays</button><button type="button" id="example">Equal values</button></div>
+<div id="problem" role="alert"></div><p class="muted">Enter 1–5 integers per array, separated by commas.</p></form></section>
+<section class="python"><div class="row"><h2>Python</h2><small id="label"></small></div><div id="code"></div></section></div>
+<section id="scene"><div class="row"><h2>Merge visualisation</h2><div class="badge" id="count"></div></div>
+<div id="one"></div><div id="two"></div><div class="compare" id="compare"></div><div id="output"></div>
+<div id="note" aria-live="polite"><div id="phase"></div><div id="message"></div></div></section></main>
 <nav><button id="reset">↺ Reset</button><button id="prev">← Previous</button><button id="play">▶ Play</button><button id="next">Next →</button><input type="range" min="0" aria-label="Step"><span id="step"></span><select aria-label="Speed"><option value="1700">0.5×</option><option value="850" selected>1×</option><option value="425">2×</option></select></nav>
 <script>
 const $=s=>document.querySelector(s), range=$('[type=range]')
@@ -77,21 +90,41 @@ const python={
  result:'    return outList'
 }
 const source=Object.values(python).join('\n')
-$('#key').textContent='Gold marks each current index. Faded values have been copied. Mint shows the merged list.'
-function row(name,a,index,size=a.length,output=false){
- const state=output?(a.length+' / '+size):index==null?'':index===size?'Exhausted':'Index '+index
- return '<div><div class="row"><small>'+name+'</small><span class="muted">'+state+'</span></div><div class="cells">'+Array.from({length:size},(_,k)=>{
- let style=output?(k<a.length?'done':''):k===index?'hot':k<index?'dim':''
- return '<div class="cell '+style+'">'+k+'<b>'+(a[k]??'·')+'</b></div>'
- }).join('')+'</div></div>'
+function draw(f){
+ const {A,B,i,j,out,key,added}=f
+ const x=A[i],y=B[j],both=x!==undefined&&y!==undefined
+ const winner=['compare','other','take1','take2'].includes(key)?(x<=y?1:2):0
+ const done=n=>key==='result'||key==='rest2'||(n===1&&key==='rest1')
+ function list(a,k,n){
+  return '<div class="title"><span class="'+(n===1?'blue':'purple')+'">pList'+n+'</span><span>index'+n+' = '+(k??'—')+'</span></div><div class="cells">'+a.map((v,t)=>{
+   const current=t===k&&!done(n)
+   const style=done(n)||t<k?'used':current?(winner===n?'chosen':'current'):''
+   return '<div class="cell '+style+'">'+t+'<b>'+v+'</b><div class="pointer">'+(current?'▲':'')+'</div></div>'
+  }).join('')+'</div>'
+ }
+ $('#one').innerHTML=list(A,i,1)
+ $('#two').innerHTML=list(B,j,2)
+ function candidate(n,v,k){
+  return '<div class="candidate '+(winner===n?'winner':'')+'"><code class="'+(n===1?'blue':'purple')+'">'+(v===undefined||done(n)?'pList'+n:'pList'+n+'['+k+']')+'</code><strong>'+(done(n)||v===undefined?'—':v)+'</strong></div>'
+ }
+ let decision=both?'Which value should be appended next?':i===undefined||j===undefined?'Initialise both indices':'One array is exhausted'
+ if(winner)decision='↓ Choose '+(winner===1?x:y)+' from pList'+winner
+ if(key.startsWith('take'))decision='✓ '+out.at(-1)+' appended to outList'
+ if(key.startsWith('rest'))decision='Copy remaining values in order'
+ if(key==='result')decision='✓ Merge complete'
+ const op=both?(winner?(x===y?'=':x<y?'&lt;':'&gt;'):'?'):'·'
+ $('#compare').innerHTML=candidate(1,x,i)+'<div class="operator">'+op+'</div>'+candidate(2,y,j)+'<div class="decision">'+decision+'</div>'
+ const size=A.length+B.length
+ $('#output').innerHTML='<div class="title"><span style="color:var(--mint)">outList</span><span>'+out.length+' / '+size+'</span></div><div class="cells">'+Array.from({length:size},(_,n)=>'<div class="cell '+(n>=out.length?'empty':n>=out.length-added?'new':'filled')+'">'+n+'<b>'+(out[n]??'·')+'</b></div>').join('')+'</div>'
 }
 function trace(A,B){
  let i,j,out,comparisons=0
  function step(key,phase,msg){
   const line=Object.keys(python).indexOf(key)+1
   if(!line)throw Error(key)
-  frames.push({line,phase,msg,comparisons,src:source,vars:{index1:i,index2:j,'len(outList)':out?.length},
-    html:row('pList1',A,i)+row('pList2',B,j)+row('outList',out??[],null,A.length+B.length,true)})
+  const values=out??[]
+  const added=values.length-(frames.at(-1)?.out.length??0)
+  frames.push({line,phase,msg,comparisons,src:source,key,A,B,i,j,out:[...values],added})
  }
  step('call','Two sorted lists','Both lists are already in ascending order. Which value should go into outList first?')
  out=[];step('init','Create outList','Start with an empty list. Each append adds one value at the end.')
@@ -125,10 +158,8 @@ function show(i){
 pos=Math.max(0,Math.min(i,frames.length-1))
 let f=frames[pos]
 $('#code').innerHTML=f.src.split('\n').map((x,j)=>'<div class="src '+(j+1===f.line?'on':'')+'"><b>'+(j+1)+'</b>'+x.replaceAll('<','&lt;').replace(/\b(def|while|and|not|if|else|elif|return|True|False|len|print)\b/g,'<i>$1</i>').replace(/\b(\d+)\b/g,'<em>$1</em>')+'</div>').join('')
-$('.vars').innerHTML=Object.entries(f.vars).map(([k,v])=>'<div class="'+(frames[pos-1]?.vars[k]!==v?'change':'')+'">'+k+'<strong>'+(v??'—')+'</strong></div>').join('')
-$('#diagram').innerHTML=f.html
+draw(f)
 $('#label').textContent='Line '+f.line
-$('#heading').textContent='Final merge'
 $('#count').textContent='Comparisons · '+f.comparisons
 $('#phase').textContent=f.phase
 $('#message').textContent=f.msg
@@ -146,11 +177,17 @@ function build(){
  let error=''
  for(const [k,list] of lists.entries()){
   if(list.length>5||!list.every(x=>/^-?\d{1,2}$/.test(x))){error='Enter 1 to 5 comma-separated integers from −99 to 99 in each list.';break}
-  if(list.some((v,i)=>i>0&&+v<+list[i-1])){error='Put pList'+(k+1)+' in ascending order before merging.';break}
+  const bad=list.findIndex((v,i)=>i>0&&+v<+list[i-1])
+  if(bad!==-1){error='pList'+(k+1)+' must be in ascending order. '+list[bad]+' cannot follow '+list[bad-1]+'.';break}
  }
  $('#problem').textContent=error
  if(error)return
  frames=[];trace(...lists.map(list=>list.map(Number)));go(0)
+}
+$('form').oninput=()=>{stop();$('#problem').textContent='Select Load arrays to apply your changes.'}
+$('#random').onclick=()=>{
+ for(const id of ['#a','#b'])$(id).value=Array.from({length:4},()=>Math.floor(Math.random()*49)+1).sort((a,b)=>a-b).join(', ')
+ build()
 }
 $('form').onsubmit=e=>{e.preventDefault();build()}
 $('#example').onclick=()=>{$('#a').value='2, 7, 12, 19';$('#b').value='3, 7, 9';build()}
