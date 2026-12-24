@@ -77,23 +77,24 @@ function trace(a,t){
 let comparisons=0
 function add(line,phase,msg,vars,html,src=source){frames.push({line,phase,msg,vars,html,src,comparisons})}
 
-let l,h,m,found='False',out=[]
+let l,h,m,found='False'
+// n is the displayed Python line number, starting at 1.
+// When adding or removing a Python line, update the corresponding steps below.
 function step(n,p,msg){
 let tags={}
 for(let [i,s] of [[l,'S'],[m,'M'],[h,'E']])if(i!=null)tags[i]=(tags[i]||'')+s
-add(n,p,msg,{target:t,startIndex:l,endIndex:h,median:m,found},cells('numbers · S start / M median / E end',a,m,l,h,found==='True',tags)+'<div class="muted">Print output (start, end, median)<br><code>'+ (out.join('　|　')||'—')+'</code></div>')}
+add(n,p,msg,{target:t,startIndex:l,endIndex:h,median:m,found},cells('numbers · S start / M median / E end',a,m,l,h,found==='True',tags))}
 step(1,'Initialise','Binary search requires a sorted array.')
 l=0;step(2,'Start','The first index is 0.')
 h=a.length-1;step(3,'End','The last valid index is '+h+'.')
 while(l<=h){
 step(4,'Check the loop',l+' ≤ '+h+'. At least one item remains.')
 m=Math.floor((l+h)/2);step(5,'Calculate median','('+l+' + '+h+') // 2 = '+m+'. This is an index. The value there is '+a[m]+'.')
-out.push([l,h,m].join(' '));step(6,'Print indices',out.at(-1))
-comparisons++;step(7,'Test equality',a[m]+' == '+t+' is '+(a[m]===t?'True':'False')+'.')
-if(t===a[m]){found='True';step(8,'Match','Set found to True.');break}
-step(9,'Choose a half',t+' < '+a[m]+' is '+(t<a[m]?'True':'False')+'.')
-if(t<a[m]){h=m-1;step(10,'Discard the right side','Exclude index '+m+' and everything above it. endIndex becomes '+h+'.')}
-else{step(11,'Target is larger','Keep the right side.');l=m+1;step(12,'Discard the left side','startIndex becomes '+l+'. The median is recalculated on the next pass.')}
+comparisons++;step(6,'Test equality',a[m]+' == '+t+' is '+(a[m]===t?'True':'False')+'.')
+if(t===a[m]){found='True';step(7,'Match','Set found to True.');break}
+step(8,'Choose a half',t+' < '+a[m]+' is '+(t<a[m]?'True':'False')+'.')
+if(t<a[m]){h=m-1;step(9,'Discard the right side','Exclude index '+m+' and everything above it. endIndex becomes '+h+'.')}
+else{step(10,'Target is larger','Keep the right side.');l=m+1;step(11,'Discard the left side','startIndex becomes '+l+'. The median is recalculated on the next pass.')}
 }
 step(4,l>h?'Not found':'Found at index '+m,l>h?l+' > '+h+'. The search interval is empty.':'found is True, so the loop stops.')
 
