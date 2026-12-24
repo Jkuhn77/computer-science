@@ -205,7 +205,29 @@ const lessons=[
  ['binary_search.html','Binary search','Find 23 in a sorted array. Use the middle value to decide which half to discard.','algorithm median index python','#ffb478',
  textAt(160,42,'TARGET  23')+tiles([2,4,7,9,13,18,23,34],76,[3])+line('M162 101 v8 h128 v-8')+textAt(226,130,'Keep this half',12),3],
  ['merge_sort.html','Merge sort','Merge two sorted lists into one. What happens when one list runs out of values first?','algorithm sorting final merge python','#c3a2ff',
- tiles([4,9,18,34],57,[0],31,88)+tiles([2,7,13,23],57,[0],31,232)+line('M88 77 V88 L160 103 L232 88 V77')+tiles([2,4,7,9,13,18,23,34],127,[0,1]),3]
+ tiles([4,9,18,34],57,[0],31,88)+tiles([2,7,13,23],57,[0],31,232)+line('M88 77 V88 L160 103 L232 88 V77')+tiles([2,4,7,9,13,18,23,34],127,[0,1]),3],
+   [
+   'algorithm_comparison.html',
+   'Algorithm comparison',
+   'Compare searching and sorting algorithms side by side. Which algorithm is more efficient?',
+   'algorithm comparison efficiency searching sorting bubble merge linear binary best worst case',
+   '#63efcf',
+
+   textAt(160,28,'ELEMENTS EXAMINED',12)+
+
+   textAt(75,63,'Linear',13,'#77baff')+
+   '<rect x="115" y="52" width="160" height="22" rx="5" fill="#77baff"/>'+
+   textAt(293,63,'32',13,'#77baff')+
+
+   textAt(75,103,'Binary',13,'#c3a2ff')+
+   '<rect x="115" y="92" width="30" height="22" rx="5" fill="#c3a2ff"/>'+
+   textAt(160,103,'6',13,'#c3a2ff')+
+
+   textAt(160,145,'32 elements · Target 32',12),
+
+   3
+ ]
+
 ]
 let bookmarks=[]
 try{bookmarks=JSON.parse(localStorage.getItem('jk-gcse-lessons')||'[]')}catch{}
