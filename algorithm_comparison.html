@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algorithm comparison · GCSE Computer Science</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#293e57;--mint:#63efcf;--gold:#ffcf69;--blue:#77baff;--purple:#c3a2ff;--dim:#a6bad1}
+body{margin:0;padding:16px;background:var(--bg);color:#eff6ff;font:14px/1.45 system-ui,sans-serif}
+main{max-width:1450px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1.3px}
+h2{font-size:21px;letter-spacing:-.6px}
+small{font:bold 11px monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint)}
+header,.row,.tools,nav,.legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{margin-bottom:15px}
+button,input,select{font:600 13px system-ui;color:white;border:1px solid #38516d;background:#172a42;border-radius:8px;padding:9px 13px;min-width:0}
+button,select{cursor:pointer;transition:.18s}
+button:hover{border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.primary,.tabs button[aria-pressed=true]{background:var(--mint);color:#08241f;border-color:var(--mint)}
+.tabs{display:flex;gap:4px;padding:4px;background:#0d192a;border:1px solid var(--line);border-radius:11px}
+.tabs button{background:transparent;border-color:transparent;padding:9px 17px}
+.panel,section,nav{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
+.tools{margin-bottom:12px}
+.tools label{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:13px}
+#target{width:80px;background:#081422;font-family:monospace}
+#problem{color:#ff929d}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.algorithm{border-top:3px solid var(--accent)}
+.algorithm h2{color:var(--accent)}
+.badge{font:600 12px monospace;background:#1a2c43;color:var(--dim);padding:6px 10px;border-radius:7px}
+.complete{background:#163e37;color:var(--mint)}
+.missing{background:#482a35;color:#ffb5bc}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.metric{background:#0a1728;border:1px solid #253a52;border-radius:10px;padding:9px 11px;min-width:0}
+.metric span{display:block;color:var(--dim);font-size:12px}
+.metric strong{display:block;font:700 23px monospace;margin-top:3px}
+.metric:first-child strong{color:var(--accent)}
+.stage{background:radial-gradient(#91c5ff16 1px,transparent 1px) center/18px 18px,#0a1627;border:1px solid #253a52;border-radius:11px;padding:12px;min-height:188px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.array{display:grid;gap:5px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.cell{min-width:0;text-align:center;font:11px monospace;color:#93a9c5}
+.cell b{display:block;border-radius:7px;background:#193451;border:1px solid #3b5c7d;padding:8px 0;color:#eaf4ff;font:bold 17px monospace;margin-top:3px}
+.dim b{opacity:.22}
+.active b{background:var(--gold);border-color:var(--gold);color:#172130}
+.success b{background:var(--mint);color:#08241f;border-color:var(--mint)}
+.sorted b{background:#16433e;color:var(--mint);border-color:#2a7467}
+.leftgroup b{border-color:var(--blue)}.rightgroup b{border-color:var(--purple)}
+.blank b{background:#101d30;border-style:dashed;color:#4c627c}
+.compact .cell b{font-size:13px;padding:5px 0}
+.compact .cell{font-size:10px}
+.large{gap:3px;grid-template-columns:repeat(16,minmax(0,1fr))}
+.large .cell b{font-size:12px;padding:4px 0;border-radius:4px}
+.large .cell{font-size:9px}
+.stageLabel{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--dim);font:11px monospace}
+.note{background:#0a1728;border-left:3px solid var(--accent);border-radius:9px;padding:11px 12px;margin-top:11px;min-height:86px}
+.note strong{display:block;color:var(--accent);margin-bottom:4px}
+.note p{font-size:13px;color:#d4e2f2}
+.track{height:13px;border-radius:5px;background:#081422;overflow:hidden}
+.bar{height:100%;background:var(--accent);border-radius:5px;transition:width .15s}
+.chart{margin-top:12px}
+.barRow{display:grid;grid-template-columns:120px 1fr 54px;gap:12px;align-items:center;margin-top:9px}
+.barRow strong{font:700 15px monospace;color:var(--accent);text-align:right}
+.barRow label{font-size:13px}
+.legend{color:var(--dim);font-size:12px;margin:10px 0;justify-content:center;gap:18px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+nav{margin-top:12px;gap:8px;padding:11px}
+nav input{flex:1;min-width:80px;accent-color:var(--mint);padding:0}
+#step{font:13px monospace;color:var(--dim)}
+#play{min-width:85px}
+#insight{color:var(--mint);font-size:13px;font-weight:600}
+#scenario{font-size:12px;color:var(--dim);margin-bottom:10px}
+.lesson{margin-top:12px;color:var(--dim);font-size:13px}
+.lesson summary{cursor:pointer;color:var(--mint);font-weight:600}
+.lesson p{margin:8px 0}
+.lesson strong,#dataLine strong{color:#eff6ff}
+#dataLine{margin-bottom:12px;font:13px monospace;overflow-wrap:anywhere;color:var(--dim)}
+[hidden]{display:none!important}
+@media(max-width:1000px){.large{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:850px){
+body{padding:10px}.grid{gap:8px}.algorithm{padding:10px}h2{font-size:17px}
+.metric{padding:7px}.metric strong{font-size:19px}.metric span{font-size:11px}
+.cell b{font-size:14px}.stage{padding:8px}.array{gap:3px}
+nav{position:sticky;bottom:0;z-index:5}}
+@media(max-width:650px){
+.grid{grid-template-columns:1fr}
+header{gap:10px}.tabs{width:100%}.tabs button{flex:1}
+.stage{min-height:120px}.note{min-height:68px}
+.tools{padding:10px;gap:7px}.tools button,nav button{padding:8px}
+.barRow{grid-template-columns:95px 1fr 36px;gap:7px}
+.legend{gap:9px}.metrics{margin:8px 0}}
+@media(max-height:780px) and (min-width:851px){
+body{padding:10px 16px}header{margin-bottom:9px}
+section,.panel{padding:11px}
+.stage{min-height:140px;padding:10px}
+.metrics{margin:8px 0}.metric{padding:6px 10px}.metric strong{font-size:20px}
+.note{min-height:70px;padding:8px 11px;margin-top:8px}
+.chart{margin-top:8px}.legend{margin:7px 0}nav{margin-top:8px}
+h1{font-size:27px}.tools{margin-bottom:8px}}
+</style></head>
+<body><main>
+<header><div><small>GCSE · Pearson Edexcel · 1.2.6 / 1.2.7</small>
+<h1>Algorithm comparison<span style="color:var(--mint)">.</span></h1></div>
+<div class="tabs"><button id="searchTab">Searching</button><button id="sortTab">Sorting</button></div></header>
+<div class="panel tools">
+<label>Array size <select id="size"><option>8</option><option selected>16</option><option>32</option><option>64</option></select></label>
+<label id="targetLabel">Target <input type="number" id="target" min="-999" max="999" value="15"></label>
+<button class="primary" id="apply">Apply</button><button id="random">⤨ Randomise</button>
+<button id="best">Linear best</button><button id="special">Binary best</button><button id="worst">Worst case</button><button id="missing">Not found</button>
+<span id="problem" role="alert"></span></div>
+<div id="scenario"></div><div id="dataLine"></div>
+<div class="grid"><section class="algorithm" id="left" style="--accent:#77baff"></section>
+<section class="algorithm" id="right" style="--accent:#c3a2ff"></section></div>
+<div class="legend" id="legend"></div>
+<section class="chart"><div class="row"><h3 id="chartTitle"></h3><span id="insight" aria-live="polite"></span></div>
+<div class="barRow" style="--accent:#77baff"><label id="leftName"></label><div class="track"><div class="bar" id="barA"></div></div><strong id="countA"></strong></div>
+<div class="barRow" style="--accent:#c3a2ff"><label id="rightName"></label><div class="track"><div class="bar" id="barB"></div></div><strong id="countB"></strong></div></section>
+<nav><button id="reset">↺ Reset</button><button id="previous">← Previous</button><button class="primary" id="play">▶ Play</button><button id="next">Next →</button>
+<input type="range" id="progress" min="0" value="0" aria-label="Comparison step"><span id="step"></span>
+<select id="speed" aria-label="Playback speed"><option value="1600">0.5×</option><option value="800" selected>1×</option><option value="400">2×</option><option value="160">5×</option><option value="80">10×</option><option value="20">40×</option></select></nav>
+<details class="panel lesson"><summary>Teaching notes · How is efficiency measured?</summary><div id="teaching"></div></details>
+</main><script>
+const $=id=>document.getElementById(id)
+let search=true,data=[],target=15,L=[],R=[],position=0,timer=null
+const range=n=>Array.from({length:n},(_,i)=>i+1)
+function shuffle(a){
+ a=[...a]
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+// Each snapshot represents one array item examined, regardless of the number of relational tests.
+function searching(a,t,binary){
+ let lo=0,hi=a.length-1
+ const frames=[{a,hot:[],count:0,index:'—',remaining:a.length,lo,hi,title:'Ready to search',msg:binary?'The array is sorted. Calculate the middle index using integer division.':'Start at index 0 and examine each element in order.'}]
+ while(lo<=hi){
+  const i=binary?Math.floor((lo+hi)/2):lo,v=a[i],found=v===t
+  let title=binary?'median = ('+lo+' + '+hi+') // 2 = '+i:'Examine index '+i
+  let msg
+  if(found){
+   title='Target found at index '+i
+   msg=v+' = '+t+'. The search stops here.'
+  }else if(!binary){
+   lo++
+   msg=v+' ≠ '+t+'. '+(lo<=hi?'Move to index '+lo+'.':'Every element has been examined.')
+  }else if(t<v){
+   hi=i-1;msg=t+' < '+v+'. Set endIndex to '+hi+'.'
+  }else{
+   lo=i+1;msg=t+' > '+v+'. Set startIndex to '+lo+'.'
+  }
+  if(lo>hi){title='Target not found';if(binary)msg+=' The search interval is empty.'}
+  frames.push({a,hot:[i],count:frames.length,index:i,remaining:found?0:Math.max(0,hi-lo+1),lo,hi,title,msg,found,done:found||lo>hi})
+  if(found)break
+ }
+ return frames
+}
+function bubble(input){
+ const a=[...input],n=a.length
+ let swaps=0,pass=0
+ const frames=[{a:[...a],count:0,swaps,pass,hot:[],boundary:n,title:'Ready to sort',msg:'Compare adjacent values. Swap them if the left value is larger.'}]
+ for(let end=n-1;end>0;end--){
+  pass++
+  let changed=false
+  for(let i=0;i<end;i++){
+   const x=a[i],y=a[i+1],swap=x>y
+   if(swap){a[i]=y;a[i+1]=x;swaps++;changed=true}
+   const last=i===end-1,done=last&&(!changed||end===1)
+   let msg=swap?x+' > '+y+'. Swap the two values.':x+' ≤ '+y+'. Leave both values in place.'
+   if(last&&!changed)msg+=' No swaps in this pass, so sorting stops.'
+   else if(last)msg+=' The largest remaining value is in position.'
+   frames.push({a:[...a],count:frames.length,swaps,pass,hot:[i,i+1],boundary:last?end:end+1,done,title:done?'Sorting complete':'Pass '+pass+' · Compare '+x+' and '+y,msg})
+   if(done)return frames
+  }
+ }
+ return frames
+}
+// Bottom-up merge sort. Copies of leftover items require no extra element comparisons.
+function merge(input){
+ const a=[...input],n=a.length
+ let copies=0,level=0
+ const frames=[{a:[...a],count:0,copies,level,hot:[],title:'Ready to sort',msg:'Start with single elements. Merge neighbouring sorted groups into larger groups.'}]
+ for(let width=1;width<n;width*=2){
+  level++
+  for(let start=0;start<n;start+=2*width){
+   const mid=Math.min(start+width,n),end=Math.min(start+2*width,n),output=[]
+   let i=start,j=mid
+   while(i<mid&&j<end){
+    const x=a[i],y=a[j],hot=[i,j],left=x<=y
+    output.push(left?a[i++]:a[j++]);copies++
+    const exhausted=i===mid||j===end
+    let msg=x+(left?' ≤ ':' > ')+y+'. Copy '+(left?x:y)+' into the temporary list.'
+    const before=[...a]
+    if(exhausted){
+     const tail=[...a.slice(i,mid),...a.slice(j,end)]
+     output.push(...tail);copies+=tail.length
+     msg+=' Copy the remaining '+tail.length+' value'+(tail.length===1?'':'s')+' without further comparisons.'
+     for(let k=0;k<output.length;k++)a[start+k]=output[k]
+    }
+    const done=exhausted&&start===0&&end===n
+    frames.push({a:done?[...a]:before,count:frames.length,copies,level,hot:done?[]:hot,start,mid,end,output:[...output],done,title:done?'Sorting complete':'Level '+level+' · Merge groups of '+width,msg})
+   }
+  }
+ }
+ return frames
+}
+function mergeWorst(a){
+ if(a.length<2)return a
+ return [...mergeWorst(a.filter((_,i)=>i%2===0)),...mergeWorst(a.filter((_,i)=>i%2===1))]
+}
+function cells(a,f,left,output=false){
+ let html='<div class="array '+(a.length>16?'large':a.length>8?'compact':'')+'" style="--cols:'+Math.min(8,a.length)+'">'
+ a.forEach((v,i)=>{
+  let state=''
+  if(output)state=v===null?'blank':'sorted'
+  else if(search){
+   if(f.found&&f.hot.includes(i))state='success'
+   else if(f.done&&!f.found)state='dim'
+   else if(f.hot.includes(i))state='active'
+   else if(i<f.lo||i>f.hi)state='dim'
+  }else if(f.done)state='sorted'
+  else if(f.hot.includes(i))state='active'
+  else if(left&&i>=f.boundary)state='sorted'
+  else if(!left&&f.start!==undefined){
+   if(i<f.start)state='sorted'
+   else if(i<f.mid)state='leftgroup'
+   else if(i<f.end)state='rightgroup'
+   else state='dim'
+  }
+  html+='<div class="cell '+state+'">'+i+'<b>'+(v??'·')+'</b></div>'
+ })
+ return html+'</div>'
+}
+function metric(label,value){
+ return '<div class="metric"><span>'+label+'</span><strong>'+value+'</strong></div>'
+}
+function panel(f,left,name){
+ const status=f.done?(search?(f.found?'Found':'Not found'):'Sorted'):f.count?'Running':'Ready'
+ const badge=f.done?(search&&!f.found?'missing':'complete'):''
+ const metrics=search?
+ metric('Items examined',f.count)+metric(left?'index':'median',f.index)+metric('Still to check',f.remaining):
+ left?metric('Comparisons',f.count)+metric('Swaps',f.swaps)+metric('Passes',f.pass):
+ metric('Comparisons',f.count)+metric('Copies to buffer',f.copies)+metric('Merge level',f.level)
+ let stage=search?
+ '<div class="stageLabel"><span>Target = '+target+'</span><span>'+(left?'Sequential search':'startIndex = '+f.lo+' · endIndex = '+f.hi)+'</span></div>':
+ '<div class="stageLabel"><span>'+(left?'In-place sorting':'Additional temporary storage')+'</span><span>'+data.length+' elements</span></div>'
+ stage+=cells(f.a,f,left)
+ if(f.output&&!f.done){
+  const tmp=[...f.output]
+  while(tmp.length<f.end-f.start)tmp.push(null)
+  stage+='<div class="stageLabel"><span>Temporary merged list</span><span>'+f.output.length+' / '+(f.end-f.start)+'</span></div>'+cells(tmp,f,left,true)
+ }
+ return '<div class="row"><h2>'+name+'</h2><span class="badge '+badge+'">'+status+'</span></div><div class="metrics">'+metrics+'</div><div class="stage">'+stage+'</div><div class="note"><strong>'+f.title+'</strong><p>'+f.msg+'</p></div>'
+}
+function show(k){
+ const max=Math.max(L.length,R.length)-1
+ position=Math.min(max,Math.max(0,k))
+ const a=L[Math.min(position,L.length-1)],b=R[Math.min(position,R.length-1)]
+ const ln=search?'Linear search':'Bubble sort',rn=search?'Binary search':'Merge sort'
+ $('left').innerHTML=panel(a,true,ln)
+ $('right').innerHTML=panel(b,false,rn)
+ $('leftName').textContent=ln
+ $('rightName').textContent=rn
+ $('chartTitle').textContent=search?'Elements examined':'Element comparisons'
+ $('countA').textContent=a.count
+ $('countB').textContent=b.count
+ $('barA').style.width=100*a.count/max+'%'
+ $('barB').style.width=100*b.count/max+'%'
+ $('step').textContent=position+' / '+max
+ $('progress').max=max
+ $('progress').value=position
+ $('previous').disabled=position===0
+ $('next').disabled=position===max
+ let insight
+ if(a.done&&b.done){
+  if(a.count===b.count)insight='Both used the same number of '+(search?'checks.':'comparisons.')
+  else{
+   const winner=a.count<b.count?ln:rn,difference=Math.abs(a.count-b.count)
+   const percent=Math.round(100*difference/Math.max(a.count,b.count))
+   insight=winner+' used '+difference+' fewer '+(search?'check':'comparison')+(difference===1?'':'s')+' ('+percent+'% fewer).'
+  }
+ }else if(a.done)insight=ln+' has finished.'
+ else if(b.done)insight=rn+' has finished.'
+ else insight='One '+(search?'element check':'comparison')+' per active algorithm per step.'
+ $('insight').textContent=insight
+ if(position===max)stop()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(k){stop();show(k)}
+function start(){
+ stop()
+ if(position===Math.max(L.length,R.length)-1)show(0)
+ $('play').textContent='Ⅱ Pause'
+ timer=setInterval(()=>show(position+1),+$('speed').value)
+}
+function build(scenario){
+ stop()
+ $('problem').textContent=''
+ if(search){
+  const value=$('target').value
+  if(value===''||!Number.isInteger(+value)||Math.abs(+value)>999){
+   $('problem').textContent='Enter an integer from −999 to 999.'
+   return
+  }
+  target=+value
+  L=searching(data,target,false);R=searching(data,target,true)
+ }else{L=bubble(data);R=merge(data)}
+ $('scenario').textContent=scenario
+ $('dataLine').innerHTML='<strong>Identical input:</strong> ['+data.join(', ')+']'
+ const key=search?[['#ffcf69','Current element'],['#63efcf','Target found'],['#273c55','Eliminated']]:[['#ffcf69','Being compared'],['#338a76','Sorted group'],['#77baff','Left group'],['#c3a2ff','Right group']]
+ $('legend').innerHTML=key.map(([colour,label])=>'<span><i class="dot" style="background:'+colour+'"></i>'+label+'</span>').join('')
+ $('teaching').innerHTML=search?
+ '<p><strong>Linear search</strong> examines consecutive items. It can search an unsorted array, although both algorithms receive the same sorted array here.</p><p><strong>Binary search</strong> requires ordered data. It discards approximately half the remaining search interval after each unsuccessful check.</p><p><strong>Measurement</strong> Each examination of an array element counts once, even if a Python implementation performs more than one relational test.</p><p>The first element is the best case for linear search. The initial middle element is the best case for binary search. Try both targets.</p>':
+ '<p><strong>Bubble sort</strong> compares adjacent elements and performs swaps in place. This version stops early after a pass with no swaps.</p><p><strong>Merge sort</strong> combines sorted groups using temporary storage. This demonstration uses bottom-up merging to make the levels visible.</p><p><strong>Measurement</strong> Each step counts one comparison between data values. The merge copy counter includes writes into temporary lists, including leftover elements, and excludes copying back. Swaps and copies are different operations.</p><p>Comparison counts do not directly measure elapsed execution time. Merge sort also needs additional memory for its temporary lists.</p>'
+ show(0)
+}
+function preset(kind){
+ const n=+$('size').value,base=range(n)
+ let scenario
+ if(search){
+  data=base
+  let value=n-1
+  if(kind==='random'){
+   data=shuffle(range(99)).slice(0,n).sort((a,b)=>a-b)
+   value=data[Math.floor(Math.random()*n)]
+   scenario='Random sorted array · Both searches receive identical data.'
+  }else if(kind==='best'){
+   value=1;scenario='Linear search best case · The target is the first element.'
+  }else if(kind==='special'){
+   value=base[Math.floor((n-1)/2)];scenario='Binary search best case · The target is the initial middle element.'
+  }else if(kind==='worst'){
+   value=n;scenario='Worst-case successful search for both algorithms · The target is the last element.'
+  }else if(kind==='missing'){
+   value=n+1;scenario='Unsuccessful search · The target is greater than every element.'
+  }else scenario='Searching · Both algorithms use the same ordered array and target.'
+  $('target').value=String(value)
+ }else if(kind==='best'){
+  data=base;scenario='Already sorted · Both algorithms use their minimum number of comparisons.'
+ }else if(kind==='worst'){
+  data=base.reverse();scenario='Bubble sort worst case · Reverse order maximises swaps. Merge sort behaves differently.'
+ }else if(kind==='special'){
+  data=mergeWorst(base);scenario='Merge sort worst case · Interleaved groups maximise element comparisons.'
+ }else{
+  data=shuffle(base);scenario='Sorting · Both algorithms receive the same shuffled array.'
+ }
+ build(scenario)
+}
+function setMode(isSearch){
+ search=isSearch
+ $('searchTab').setAttribute('aria-pressed',search)
+ $('sortTab').setAttribute('aria-pressed',!search)
+ for(const id of ['targetLabel','missing','apply'])$(id).hidden=!search
+ $('best').textContent=search?'Linear best':'Best case'
+ $('worst').textContent=search?'Worst case':'Bubble worst'
+ $('special').textContent=search?'Binary best':'Merge worst'
+ preset('default')
+}
+$('searchTab').onclick=()=>setMode(true)
+$('sortTab').onclick=()=>setMode(false)
+$('size').onchange=()=>preset('default')
+for(const id of ['random','best','special','worst','missing'])$(id).onclick=()=>preset(id)
+$('apply').onclick=()=>build('Custom target · Both searches use identical input.')
+$('target').oninput=()=>{stop();$('problem').textContent='Select Apply to use this target.'}
+$('target').onkeydown=e=>{if(e.key==='Enter')$('apply').click()}
+$('reset').onclick=()=>go(0)
+$('previous').onclick=()=>go(position-1)
+$('next').onclick=()=>go(position+1)
+$('progress').oninput=()=>go(+$('progress').value)
+$('play').onclick=()=>timer?stop():start()
+$('speed').onchange=()=>{if(timer)start()}
+document.onkeydown=e=>{
+ if(e.target.matches('input,select,button'))return
+ if(e.key==='ArrowRight')go(position+1)
+ if(e.key==='ArrowLeft')go(position-1)
+ if(e.code==='Space'){e.preventDefault();$('play').click()}
+}
+setMode(true)
+</script></body></html>
