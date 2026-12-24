@@ -367,7 +367,13 @@ $('size').onchange=()=>preset('default')
 for(const id of ['random','best','special','worst','missing'])$(id).onclick=()=>preset(id)
 $('apply').onclick=()=>build('Custom target · Both searches use identical input.')
 $('target').oninput=()=>{stop();$('problem').textContent='Select Apply to use this target.'}
-$('target').onkeydown=e=>{if(e.key==='Enter')$('apply').click()}
+$('target').onkeydown=e=>{
+ if(e.key==='Enter'){
+  e.preventDefault()
+  $('apply').click()
+  if(!$('problem').textContent)$('next').focus({preventScroll:true})
+ }
+}
 $('reset').onclick=()=>go(0)
 $('previous').onclick=()=>go(position-1)
 $('next').onclick=()=>go(position+1)
@@ -375,10 +381,19 @@ $('progress').oninput=()=>go(+$('progress').value)
 $('play').onclick=()=>timer?stop():start()
 $('speed').onchange=()=>{if(timer)start()}
 document.onkeydown=e=>{
- if(e.target.matches('input,select,button'))return
- if(e.key==='ArrowRight')go(position+1)
- if(e.key==='ArrowLeft')go(position-1)
- if(e.code==='Space'){e.preventDefault();$('play').click()}
+ if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ const el=e.target
+ if(el.isContentEditable||el.matches('select,textarea')||(el.matches('input')&&el!==$('progress')))return
+ // Buttons retain focus after clicks. Keep arrow stepping active there.
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault() // suppress a second native step on the progress slider
+  go(position+(e.key==='ArrowRight'?1:-1))
+  return
+ }
+ if(e.code==='Space'&&!el.matches('button,summary,input,a')){
+  e.preventDefault()
+  $('play').click()
+ }
 }
 setMode(true)
 function updateFullscreen(){
