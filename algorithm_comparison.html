@@ -97,11 +97,16 @@ section,.panel{padding:11px}
 .note{min-height:70px;padding:8px 11px;margin-top:8px}
 .chart{margin-top:8px}.legend{margin:7px 0}nav{margin-top:8px}
 h1{font-size:27px}.tools{margin-bottom:8px}}
+header .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.actions a{font:600 13px system-ui;color:white;border:1px solid #38516d;background:#172a42;border-radius:8px;padding:9px 13px;text-decoration:none}
+.actions a:hover{color:var(--mint);border-color:var(--mint)}
+:fullscreen{background:var(--bg);overflow:auto}
+@media(max-width:650px){.actions{width:100%}.actions a,#full{flex:1;text-align:center;white-space:nowrap}}
 </style></head>
 <body><main>
 <header><div><small>GCSE · Pearson Edexcel · 1.2.6 / 1.2.7</small>
 <h1>Algorithm comparison<span style="color:var(--mint)">.</span></h1></div>
-<div class="tabs"><button id="searchTab">Searching</button><button id="sortTab">Sorting</button></div></header>
+<div class="actions"><div class="tabs"><button id="searchTab">Searching</button><button id="sortTab">Sorting</button></div><a href="index.html">⌂ Home</a><button type="button" id="full">⛶ Full screen</button></div></header>
 <div class="panel tools">
 <label>Array size <select id="size"><option>8</option><option selected>16</option><option>32</option><option>64</option></select></label>
 <label id="targetLabel">Target <input type="number" id="target" min="-999" max="999" value="15"></label>
@@ -376,4 +381,25 @@ document.onkeydown=e=>{
  if(e.code==='Space'){e.preventDefault();$('play').click()}
 }
 setMode(true)
+function updateFullscreen(){
+ const active=!!(document.fullscreenElement||document.webkitFullscreenElement)
+ $('full').textContent=active?'⛶ Exit full screen':'⛶ Full screen'
+}
+$('full').onclick=async()=>{
+ const root=document.documentElement
+ try{
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+   await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
+  }else{
+   await (root.requestFullscreen||root.webkitRequestFullscreen).call(root)
+  }
+  updateFullscreen()
+ }catch{
+  $('problem').textContent='Full screen is unavailable here. Open the lesson in a browser tab and try again.'
+ }
+}
+if(document.addEventListener){
+ document.addEventListener('fullscreenchange',updateFullscreen)
+ document.addEventListener('webkitfullscreenchange',updateFullscreen)
+}
 </script></body></html>
