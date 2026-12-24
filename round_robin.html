@@ -100,7 +100,7 @@ section,aside{padding:13px 16px}aside td,aside th{padding:3px}aside input[type=n
 <div class="stage"><div class="lane"><h3>Ready queue</h3><div class="ends"><span>BACK</span><span>FRONT</span></div><div id="ready" class="queue"></div></div><div class="cpu" id="cpu"></div><div class="lane"><h3>Completed</h3><div class="queue" id="done"></div></div><svg id="track" aria-hidden="true"><path id="loopLine"/><path id="arrow" fill="#60efd0"/></svg><span id="routeLabel">← Return if unfinished</span></div>
 <p class="muted" id="future"></p><div id="note" aria-live="polite"></div>
 <input type="range" min="0" value="0" id="scrub" aria-label="Simulation time">
-<nav><button id="reset">↺ Reset</button><button id="prev">−1 ms</button><button id="play">▶ Play</button><button id="next">+1 ms</button><button id="back">← Previous turn</button><button id="slice">Next turn →</button><select id="speed" aria-label="Playback speed"><option value="1800">0.5×</option><option selected value="900">1×</option><option value="450">2×</option><option value="180">5×</option></select></nav></section>
+<nav><button id="reset">↺ Reset</button><button id="prev" aria-keyshortcuts="ArrowLeft" title="ArrowLeft">−1 ms</button><button id="play">▶ Play</button><button id="next" aria-keyshortcuts="ArrowRight" title="ArrowRight">+1 ms</button><button id="back" aria-keyshortcuts="Shift+ArrowLeft" title="Shift+ArrowLeft">← Previous turn</button><button id="slice" aria-keyshortcuts="Shift+ArrowRight" title="Shift+ArrowRight">Next turn →</button><select id="speed" aria-label="Playback speed"><option value="1800">0.5×</option><option selected value="900">1×</option><option value="450">2×</option><option value="180">5×</option></select></nav></section>
 <section class="wide"><div class="row"><h2>Gantt chart</h2><span class="muted">Each block is one CPU turn or an idle interval · ms</span></div><div class="scroll" id="strip"><div id="chart"></div></div></section>
 <section class="wide"><div class="row"><h2>Results</h2><button id="finish">Show final results →</button></div><div class="metrics" id="stats"></div><div class="scroll"><table id="results"></table></div><details><summary>How are the results calculated?</summary><p>Turnaround = completion − arrival. Waiting = turnaround − burst. Response = first CPU start − arrival. CPU utilisation = busy time ÷ elapsed time × 100. Averages appear when all processes finish. Times are in ms.</p></details></section></main>
 <script>
@@ -253,6 +253,19 @@ $('example').onclick=()=>setup([[0,10],[2,4],[4,3],[7,5]],3)
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('full').hidden=!document.fullscreenEnabled
 document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+// Use the same controls for mouse and keyboard navigation.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+  if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || !valid) return
+  const el = e.target
+  if (el.isContentEditable || el.matches('select,textarea,input:not(#scrub)')) return
+
+  // Prevent a second step from the slider's built-in arrow behaviour.
+  e.preventDefault()
+  const forward = e.key === 'ArrowRight'
+  const id = e.shiftKey ? (forward ? 'slice' : 'back') : (forward ? 'next' : 'prev')
+  if (!$(id).disabled) $(id).click()
+})
 $('example').click()
 </script>
 
