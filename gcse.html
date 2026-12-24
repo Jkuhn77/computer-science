@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GCSE Computer Science · Jaco Kuhn</title>
 <style>
+*{box-sizing:border-box}body{margin:0;background:#08111f;color:#f4f8ff;font:16px/1.5 system-ui,sans-serif;--mint:#63efcf;--line:#24364b;--muted:#a8bbd1}button,input{font:inherit;color:inherit;background:none;border:0}button,a{cursor:pointer}button{padding:0}a{text-decoration:none;color:inherit}button:hover,a:hover{color:var(--mint)}:focus-visible{outline:3px solid #67e8ff;outline-offset:3px}main,nav,footer{width:min(1140px,91%);margin:auto}header{border-bottom:1px solid var(--line)}nav,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{height:74px;font-size:15px;font-weight:600}nav strong{margin-right:auto;letter-spacing:-.4px;font-size:18px}nav b{background:var(--mint);color:#082132;padding:7px;border-radius:10px;font:900 19px monospace}nav button{height:100%;margin-left:14px;border-bottom:2px solid transparent;color:var(--muted)}nav [aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;margin:32px 0 42px;border:1px solid #264359;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 82% 45%,#10434c,transparent 55%),linear-gradient(115deg,#11233b,#0d192e)}
+.intro{padding:38px 0 38px 7%}small,.tag{font:700 12px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--mint)}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.6vw,65px);line-height:1.13;letter-spacing:-.06em;margin:12px 0}p{color:var(--muted)}.intro p{max-width:440px;font-size:17px}.demo{background:radial-gradient(#93e9ff22 1px,transparent 1.4px) center/18px 18px;text-align:center;padding:18px 0}.demo svg{height:178px;max-width:100%;display:block;margin:auto}.demo button,#reset{background:var(--mint);color:#07252b;padding:9px 18px;border-radius:30px;font-weight:bold;font-size:14px}.demo button:hover{background:white}svg text{text-anchor:middle;dominant-baseline:central;font:600 16px monospace;fill:#edf7ff}circle{fill:#11273a;stroke:var(--c);stroke-width:1.6}.lit circle{fill:var(--c);filter:drop-shadow(0 0 7px #54ffce66)}.lit text{fill:#082033}
+h2{font-size:29px;letter-spacing:-1px}label{border:1px solid #31445a;background:#0e1b2c;display:flex;align-items:center;padding:10px 14px;border-radius:12px;gap:10px;color:var(--muted)}input{width:230px;min-width:0;font-size:15px}input::placeholder{color:#a7bad1}.tabs{justify-content:start;gap:8px;margin:18px 0 22px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-radius:24px;padding:7px 15px;font-size:14px;color:#b9c9dd}.tabs button:hover,.tabs [aria-pressed=true]{color:var(--mint);border-color:#338376;background:#113334}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}article{position:relative;background:#101d30;border-radius:19px;border:1px solid var(--line);overflow:hidden;transition:.2s}article:hover{transform:translateY(-3px);border-color:var(--c)}article a{display:block;height:100%}.art{background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--c) 16%,transparent),transparent 80%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),#0b1728;background-size:auto,25px 25px,25px 25px,auto;border-bottom:1px solid var(--line)}.art svg{display:block;width:100%;height:166px}.copy{padding:21px}.tag,.go{color:var(--c)}h3{font-size:22px;letter-spacing:-.65px;margin:6px 0}.copy p{font-size:15px;min-height:4.5em}.go{display:block;font-weight:600;font-size:14px;margin-top:12px}.save{position:absolute;right:12px;top:12px;background:#0b1528;border:1px solid #33455b;border-radius:11px;width:37px;height:37px;display:grid;place-items:center}.save[aria-pressed=true]{color:var(--mint)}.save[aria-pressed=true] svg{fill:currentColor}footer{margin-top:42px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}#empty{text-align:center;padding:30px}#reset{margin-top:15px}
+@media(max-width:900px){#grid{grid-template-columns:repeat(2,1fr)}.intro p{font-size:15px}.demo svg{width:95%}}
+@media(max-width:680px){nav{gap:7px;height:62px}nav strong{font-size:15px}nav button{font-size:13px;margin-left:5px}.hero,#grid{grid-template-columns:1fr}.intro{padding:24px 20px 4px}.hero{margin:20px 0 26px}.demo{padding:6px 0 18px}.demo svg{height:144px}.row{display:block}label{margin-top:12px}.tabs button{padding:6px 10px;font-size:13px}.copy p{min-height:0}input{width:100%}footer{font-size:12px}}
+
 *{box-sizing:border-box}
 :root{color-scheme:dark;--mint:#63efcf;--violet:#b8a5ff;--c:var(--mint);--line:#283b53;--muted:#aec1d6}
 body{margin:0;color:#f4f8ff;background:radial-gradient(ellipse at 10% 12%,#10304566,transparent 46%),#08111f;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
@@ -66,6 +74,30 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var
 @media(max-width:850px){.pair{grid-template-columns:1fr}.stage{min-height:210px}.pad,.lab{padding:20px}.lab .stage{margin:18px -20px -20px}}
 @media(max-width:600px){.brand{font-size:15px;gap:6px}.brand b{font-size:15px;padding:6px}.links{gap:1px}.links a{padding:7px;font-size:13px}.lead{padding:28px 0 22px}.lead p{font-size:16px}.examples{gap:5px}.examples a{font-size:12px;padding:9px 6px}.examples b{font-size:13px}.bits div{font-size:12px}.stage p{font-size:14px;text-align:center}output{font-size:15px}.lab .row{gap:7px}.lab input{width:68px}.lab #word{width:132px}nav{height:62px}}
 @media(max-width:375px){.brand{font-size:0}.lab .row{flex-wrap:wrap}}
+
+#query{background:none;border:0;padding:0}
+.links button[aria-pressed=true]{color:var(--mint);background:#123539;border-color:#358572}
+.save{padding:0}
+#run{color:#081423}
+@media(min-width:851px){.pad p{min-height:48px}}
+@media(max-width:680px){.row label{margin-top:12px}.links{gap:4px}nav .links a{padding:6px}nav{gap:2px}}
+
+dialog{padding:0;border:1px solid var(--line);border-radius:22px;background:#101d30;color:inherit;width:min(620px,94vw);max-height:92dvh}
+dialog::backdrop{background:#030b19ce;backdrop-filter:blur(4px)}
+dialog .lab{margin:0;border:0}
+dialog form{display:flex;justify-content:end;padding:12px 16px 0}
+dialog label{border:none;background:none;padding:0}
+dialog select{width:auto}dialog .row{display:flex}
+dialog button{padding:8px 14px}
+dialog .bits button{display:block}
+dialog .stage{margin-bottom:0}
+dialog[open] .lab{padding-bottom:0}
+article a:focus-visible{outline-offset:-4px}
+.copy{display:flex;flex-direction:column;flex:1}
+article a{display:flex;flex-direction:column}
+.copy p{flex:1}
+#query{max-width:100%}
+@media(max-width:680px){main>.row{display:block}main>.row label{display:flex}#query{width:100%}dialog .bits div{font-size:11px}}
 </style>
 </head>
 <body id="top">
@@ -76,63 +108,26 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var
 <main>
 
 <div class="lead"><small>Pearson Edexcel · 1CP2</small><h1>GCSE Computer Science<span>.</span></h1>
-<p>Try a prediction before changing a value.</p></div>
-<section class="lab" id="binary"><small>01 / Data representation</small>
-<h2>Binary and hexadecimal</h2><p>Each column shows its place value. Add the values above the 1s to find the denary number.</p>
+<p>Explore binary numbers, practise Python and trace searching and sorting algorithms.</p></div><div class="row"><div class="links"><button aria-pressed="true" id="all">Lessons</button><button aria-pressed="false" id="saved">Saved (0)</button></div><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input type="search" placeholder="Search lessons…" aria-label="Search lessons" id="query"></label></div>
+<div class="tabs"><button aria-pressed="true">All topics</button><button aria-pressed="false">Data representation</button><button aria-pressed="false">Python programming</button><button aria-pressed="false">Algorithms</button></div>
+<h2 id="heading" style="font-size:23px;margin-bottom:16px">Interactive lessons</h2><div id="grid"></div><div hidden id="empty"><p id="msg"></p><button id="reset">Show all lessons</button></div>
+
+<dialog aria-labelledby="binaryTitle" id="modal-binary"><form method="dialog"><button autofocus>Close ×</button></form><section class="lab" id="binary"><small>01 / Data representation</small>
+<h2 id="binaryTitle">Binary and hexadecimal</h2><p>Each column shows its place value. Add the values above the 1s to find the denary number.</p>
 <div class="stage"><p>Toggle the bits to make <strong>42</strong> in binary.</p>
-<div id="bits" class="bits"></div><output id="result"></output><button id="resetBits">Reset bits</button></div></section>
-<section class="lab" id="shift" style="--c:#ffb478"><small>02 / Data representation</small><h2>Logical shifts</h2>
+<div id="bits" class="bits"></div><output id="result"></output><button id="resetBits">Reset bits</button></div></section></dialog>
+<dialog aria-labelledby="shiftTitle" id="modal-shift"><form method="dialog"><button autofocus>Close ×</button></form><section class="lab" id="shift" style="--c:#ffb478"><small>02 / Data representation</small><h2 id="shiftTitle">Logical shifts</h2>
 <p>Try shifting 130 left by one place. Which bit falls outside the eight available positions?</p>
 <div class="stage"><div class="row"><label>Denary<input id="num" type="number" min="0" max="255" value="13" required></label>
 <label>Direction<select id="dir"><option>Left</option><option>Right</option></select></label>
 <label>Places<input type="number" id="places" min="1" max="7" value="1" required></label></div>
-<output id="shiftResult"></output><p id="lost"></p></div></section>
-<section class="lab" id="slice" style="--c:var(--violet)"><small>03 / Python programming</small><h2>String slicing</h2>
+<output id="shiftResult"></output><p id="lost"></p></div></section></dialog>
+<dialog aria-labelledby="sliceTitle" id="modal-slice"><form method="dialog"><button autofocus>Close ×</button></form><section class="lab" id="slice" style="--c:var(--violet)"><small>03 / Python programming</small><h2 id="sliceTitle">String slicing</h2>
 <p>Start at index 0. Python includes the start position and stops before the end position. Can you extract PUT from COMPUTER?</p>
 <div class="stage"><div class="row"><label>Text<input id="word" maxlength="24" value="COMPUTER"></label>
 <label>Start<input id="start" type="number" value="1" required></label>
 <label>Stop<input id="stop" type="number" value="4" required></label></div>
-<code id="expr"></code><output id="answer"></output></div></section>
-<section class="lab" id="bubble" style="--c:#78bcff">
-  <small>04 / Algorithms</small>
-  <h2>Bubble sort</h2>
-  <p>Trace the Python code one line at a time.
-     Why does the algorithm need a pass with no swaps?</p>
-
-  <div class="stage">
-    <code>[9, 3, 5, 4, 6, 1]</code>
-    <a class="cta" href="bubble_sort.html">
-      Open Bubble Sort <span>→</span>
-    </a>
-  </div>
-</section>
-<section class="lab" id="linear_search" style="--c:#63efcf">
-  <small>05 / Algorithms</small>
-  <h2>Linear search</h2>
-  <p>Search for 23 from left to right. How many items do you check before finding it?</p>
-  <div class="stage">
-    <code style="max-width:100%;text-align:center;white-space:normal">[18, 4, 34, 9, 23, 2, 13, 7]</code>
-    <a class="cta" href="linear_search.html">Open Linear Search <span>→</span></a>
-  </div>
-</section>
-<section class="lab" id="binary_search" style="--c:#ffb478">
-  <small>06 / Algorithms</small>
-  <h2>Binary search</h2>
-  <p>Search for 23 in a sorted array. Which indices can you rule out after the first comparison?</p>
-  <div class="stage">
-    <code style="max-width:100%;text-align:center;white-space:normal">[2, 4, 7, 9, 13, 18, 23, 34]</code>
-    <a class="cta" href="binary_search.html">Open Binary Search <span>→</span></a>
-  </div>
-</section>
-<section class="lab" id="merge_sort" style="--c:#c3a2ff">
-  <small>07 / Algorithms</small>
-  <h2>Merge sort</h2>
-  <p>Merge two sorted lists into one. What happens when one list runs out of items first?</p>
-  <div class="stage">
-    <code style="max-width:100%;text-align:center;white-space:normal">[4, 9, 18, 34] + [2, 7, 13, 23]</code>
-    <a class="cta" href="merge_sort.html">Trace the Final Merge <span>→</span></a>
-  </div>
-</section>
+<code id="expr"></code><output id="answer"></output></div></section></dialog>
 </main>
 <footer><span>Jaco Kuhn · Computer Science</span><a href="#top">Back to top ↑</a></footer>
 <script>
@@ -187,6 +182,80 @@ $('slice').oninput=slice
 shift()
 slice()
 
-</script>
-</body>
-</html>
+function textAt(x,y,v,size=13,color='var(--c)'){
+ return '<text x="'+x+'" y="'+y+'" style="font-size:'+size+'px;fill:'+color+'">'+v+'</text>'
+}
+function tiles(values,y,hot=[],w=33,cx=160){
+ return values.map((v,i)=>{
+ const x=cx+(i-(values.length-1)/2)*w,on=hot.includes(i)
+ return '<rect x="'+(x-w/2+2)+'" y="'+(y-16)+'" width="'+(w-4)+'" height="32" rx="6" stroke="'+(on?'var(--c)':'#405777')+'" fill="'+(on?'var(--c)':'#152941')+'"/>'+textAt(x,y,v,15,on?'#081423':'#e5f0ff')
+ }).join('')
+}
+const lessons=[
+ ['#binary','Binary and hexadecimal','Toggle individual bits to make 42. Watch the denary and hexadecimal values change.','bits conversion base 2 16','var(--mint)',
+ [128,64,32,16,8,4,2,1].map((v,i)=>textAt(44.5+i*33,52,v,11)).join('')+tiles([0,0,1,0,1,0,1,0],81,[2,4,6])+textAt(160,127,'42 denary = 2A hex',15),1],
+ ['#shift','Logical shifts','Shift an eight-bit number left or right. Which bits are lost, and where do the zeros appear?','binary overflow denary','#ffb478',
+ tiles([1,0,0,0,0,0,1,0],56,[0,6])+textAt(160,92,'←  LEFT SHIFT BY 1')+tiles([0,0,0,0,0,1,0,0],126,[5,7]),1],
+ ['#slice','String slicing','Choose the start and stop indices to extract PUT from COMPUTER. Is the stop index included?','python substring text','var(--violet)',
+ Array.from({length:8},(_,i)=>textAt(44.5+i*33,52,i,12)).join('')+tiles([...'COMPUTER'],81,[3,4,5])+textAt(160,127,'word[3:6]  →  PUT',16),2],
+ ['bubble_sort.html','Bubble sort','Compare neighbouring values and swap them when needed. When can the sort stop?','algorithm sorting passes python','#78bcff',
+ [9,3,5,4,6,1].map((n,i)=>'<rect x="'+(43+i*40)+'" y="'+(135-10*n)+'" width="31" height="'+10*n+'" rx="5" fill="'+(i<2?'var(--c)':'#294563')+'"/>'+textAt(58+i*40,148,n)).join('')+textAt(79,30,'↔',23),3],
+ ['linear_search.html','Linear search','Search an unsorted array for 23. Count how many items you check before finding a match.','algorithm sequential python','var(--mint)',
+ textAt(160,46,'TARGET  23')+tiles([18,4,34,9,23,2,13,7],83,[4])+line('M44 114 H176 l-7 -5 M176 114 l-7 5')+textAt(176,137,'index 4'),3],
+ ['binary_search.html','Binary search','Find 23 in a sorted array. Use the middle value to decide which half to discard.','algorithm median index python','#ffb478',
+ textAt(160,42,'TARGET  23')+tiles([2,4,7,9,13,18,23,34],76,[3])+line('M162 101 v8 h128 v-8')+textAt(226,130,'Keep this half',12),3],
+ ['merge_sort.html','Merge sort','Merge two sorted lists into one. What happens when one list runs out of values first?','algorithm sorting final merge python','#c3a2ff',
+ tiles([4,9,18,34],57,[0],31,88)+tiles([2,7,13,23],57,[0],31,232)+line('M88 77 V88 L160 103 L232 88 V77')+tiles([2,4,7,9,13,18,23,34],127,[0,1]),3]
+]
+let bookmarks=[]
+try{bookmarks=JSON.parse(localStorage.getItem('jk-gcse-lessons')||'[]')}catch{}
+let topic=0,onlySaved=false
+const tabs=[...document.querySelectorAll('.tabs button')]
+lessons.forEach(([file,title,desc,keys,color,art],i)=>{
+ const card=document.createElement('article')
+ card.style.setProperty('--c',color)
+card.innerHTML=`<a href="${file}"><div class="art">${diagram(320,170,art)}</div><div class="copy"><div class="tag">${tabs[lessons[i][6]].textContent}</div><h3>${title}</h3><p>${desc}</p><span class="go">Open lesson　→</span></div></a><button class="save" aria-label="Save ${title}"><svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2H15V20L9 16L3 20Z"/></svg></button>`
+ card.querySelector('button').onclick=()=>{
+ bookmarks=bookmarks.includes(file)?bookmarks.filter(f=>f!==file):[...bookmarks,file]
+ try{localStorage.setItem('jk-gcse-lessons',JSON.stringify(bookmarks))}catch{}
+ render()
+ }
+ $('grid').append(card)
+})
+function render(){
+ $('saved').textContent='Saved ('+bookmarks.length+')'
+ $('saved').setAttribute('aria-pressed',onlySaved)
+ $('all').setAttribute('aria-pressed',!onlySaved)
+ $('heading').textContent=onlySaved?'Saved lessons':'Interactive lessons'
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',topic===i))
+ let count=0
+ Array.from($('grid').children).forEach((card,i)=>{
+ const saved=bookmarks.includes(lessons[i][0])
+ card.querySelector('button').setAttribute('aria-pressed',saved)
+ const words=(card.textContent+' '+lessons[i][3]).toLowerCase()
+ card.hidden=(onlySaved&&!saved)||(topic!==0&&topic!==(lessons[i][6]))||!$('query').value.toLowerCase().trim().split(/\s+/).every(w=>words.includes(w))
+ if(!card.hidden)count++
+ })
+ $('empty').hidden=count>0
+ $('msg').textContent=onlySaved&&!bookmarks.length?'Select the bookmark on a lesson to save it in this browser.':'No lessons match your search and topic.'
+}
+function show(saved){onlySaved=saved;topic=0;$('query').value='';render();$('heading').scrollIntoView({block:'nearest'})}
+$('all').onclick=$('reset').onclick=()=>show(false)
+$('saved').onclick=()=>show(true)
+tabs.forEach((b,i)=>b.onclick=()=>{topic=i;render()})
+$('query').oninput=render
+render()
+
+
+function openExercise(hash){
+ if(!['#binary','#shift','#slice'].includes(hash))return
+ const dialog=$('modal-'+hash.slice(1))
+ if(!dialog.open)dialog.showModal()
+}
+document.querySelectorAll('#grid a[href^="#"]').forEach(link=>{
+ link.setAttribute('aria-haspopup','dialog')
+ link.onclick=event=>{event.preventDefault();openExercise(link.hash)}
+})
+window.addEventListener('hashchange',()=>openExercise(location.hash))
+openExercise(location.hash)
+</script></body></html>
