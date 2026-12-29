@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear search · 9618 pseudocode</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;background:#08111f;color:#eef6ff;font:15px/1.4 system-ui;padding:14px 2.4%;--dim:#a9bdd5;--line:#293e57;--gold:#ffcf72;--mint:#63efcf;color-scheme:dark}
+header,.row,nav,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row{justify-content:space-between}
+small{font:700 12px monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--mint)}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.18;letter-spacing:-1px}h2{font-size:17px}
+main{display:grid;grid-template-columns: minmax(415px,42fr) minmax(0,58fr);gap:12px;margin:12px 0}
+section,nav{background:#101d30;border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+section:first-child{display:flex;flex-direction:column}
+#code{background:#091423;border-radius:10px;overflow:auto;flex:1;min-height:0;height:0;margin-top:12px;padding:8px 0;scrollbar-color:#39516a transparent}
+.line{white-space:pre;width:max-content;min-width:100%;padding-right:7px;border-left:3px solid transparent;font:clamp(13px,1.04vw,16px)/1.62 monospace}
+.line span{display:inline-block;width:39px;color:#7790af;text-align:right;padding-right:12px;font-size:12px}
+.line b{color:#86c9ff}.line em{color:var(--mint);font-style:normal}.line.on{background:#3a3123;border-color:var(--gold);color:white}.on span,.on b{color:var(--gold)}
+button,select,input{font:600 14px system-ui;color:inherit;background:#182a42;border:1px solid #38516e;border-radius:8px;padding:8px 10px;cursor:pointer}button:enabled:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}
+input[type=number]{background:#071423;width:90px;cursor:text}#play,#next{background:var(--mint);color:#082338;min-width:83px}#play{background:#c9e8ff}
+#visual{display:grid;gap:12px;align-content:start}
+.dim,label,#step{color:var(--dim);font-size:13px}#cells{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:7px 0 0;text-align:center}
+.cell{color:var(--dim);font:14px monospace}.cell strong{display:block;color:white;background:#1a304a;border:2px solid #344d6a;border-radius:9px;font:bold clamp(16px,1.65vw,24px)/2 monospace;margin:5px 0}
+.cell.used strong{background:#0b1727;color:#9eb2c9}.cell.active strong{border-color:var(--gold);color:var(--gold)}.cell.hit strong{background:var(--mint);color:#092334;border-color:var(--mint)}
+.cell i{display:block;height:18px;color:var(--gold);font:700 13px monospace}
+#vars{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#vars div{background:#081524;border-radius:9px;text-align:center;padding:8px 0;font:clamp(11px,.98vw,14px) monospace;color:var(--dim)}
+#vars b{display:block;margin-top:5px;font-size:18px;color:#eff7ff}#vars .changed b{color:var(--gold)}
+#note{background:#142e40;border-radius:7px;border-left:3px solid var(--mint);padding:9px 13px;min-height:82px}
+#action{color:var(--mint)}#desc{margin-top:3px;font-size:14px}
+#history{height:124px;overflow:auto;scrollbar-color:#38516e transparent}
+table{width:100%;text-align:center;border-collapse:collapse;font:14px monospace}th,td{border-bottom:1px solid var(--line);padding:6px 3px}th{position:sticky;top:0;background:#14253b;font:500 13px system-ui;color:var(--dim)}tbody tr:last-child{color:var(--mint)}
+#out{background:#061322;padding:8px 12px;white-space:pre-wrap;min-height:55px;font:14px/1.4 monospace;color:#bcf5dc;border-radius:8px}
+nav{padding:10px 12px;position:sticky;bottom:4px;box-shadow:0 6px 20px #0005}#seek{flex:1;min-width:90px;accent-color:var(--mint);padding:0}#error{color:#ffb19b}
+@media(max-width:940px){main{grid-template-columns:1fr}#code{flex:auto;height:185px}nav{bottom:0}#visual{gap:8px}}
+@media(max-width:560px){body{padding:8px}section,nav{padding:9px}#vars{grid-template-columns:repeat(3,1fr)}.tools,nav{gap:4px}button,select{font-size:12px;padding:7px}#play,#next{min-width:62px}#cells{gap:2px}.cell strong{font-size:14px}.line{font-size:12px}.line span{width:27px;padding-right:6px}th{font-size:11px}#seek{flex-basis:45%}}
+@media(min-width:941px){main{grid-template-rows:minmax(0,1fr)}section:first-child{min-height:0;contain:size}#visual{gap:7px}body{padding-block:8px}main{margin:8px 0}#note{min-height:76px}#history{height:118px}section{padding:10px}nav{padding:7px 10px}}@media(min-width:941px) and (max-height:750px){#history{height:95px}#visual{gap:5px}#note{min-height:69px;padding:6px 10px}.cell strong{margin:3px 0}}
+</style></head>
+<body>
+<header><div><small>Cambridge 9618 · 9.2 Algorithms</small><h1>Linear search<span style="color:var(--mint)">.</span></h1></div></header>
+<main>
+<section><div class="row"><h2>9618 pseudocode</h2><span class="dim" id="lineNo"></span></div><div id="code" tabindex="0" aria-label="Pseudocode"></div></section>
+<section id="visual">
+<div class="row"><div class="tools"><label for="target">Search item</label><input id="target" type="number" value="42" required step="1"></div>
+<div class="tools"><button data-v="27">First</button><button data-v="100">Last</button><button data-v="50">Missing</button><button id="skip">Skip setup →</button></div></div>
+<p id="error" role="alert" hidden>Enter a whole number within the safe integer range.</p>
+<div><div class="row"><h2>myList <span class="dim" id="status"></span></h2><small id="count"></small></div><div id="cells"></div></div>
+<div id="vars"></div>
+<div id="note" aria-live="polite"><strong id="action"></strong><p id="desc"></p></div>
+<div><div class="row"><h2>Trace table</h2><span class="dim">One row per comparison</span></div>
+<div id="history"><table><thead><tr><th>Index tested</th><th>Value</th><th>Equal?</th><th>found</th><th>Next index</th><th>UNTIL</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div><small>Program output</small><div id="out"></div></div>
+</section></main>
+<nav aria-label="Trace controls"><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="seek" type="range" min="0" value="0" aria-label="Step"><output id="step"></output><select id="speed" aria-label="Playback speed"><option value="1800">0.5×</option><option selected value="900">1×</option><option value="450">2×</option><option value="225">4×</option></select><button id="end">Finish</button></nav>
+<script>
+const values=[27,19,36,42,16,89,21,17,100]
+const names=['upperBound','lowerBound','index','item','found']
+const code=[
+'DECLARE myList : ARRAY[0:8] OF INTEGER',
+...names.map(n=>'DECLARE '+n+' : '+(n==='found'?'BOOLEAN':'INTEGER')),
+...values.map((v,i)=>'myList['+i+'] ← '+v),
+'upperBound ← 8','lowerBound ← 0',
+'OUTPUT "Please enter item to be found"','INPUT item','found ← FALSE','index ← lowerBound',
+'REPEAT','    IF item = myList[index]','    THEN','        found ← TRUE','    ENDIF','    index ← index + 1',
+'UNTIL (found = TRUE) OR (index > upperBound)','IF found','THEN','    OUTPUT "Item found"','ELSE','    OUTPUT "Item not found"','ENDIF']
+const bool=v=>v?'TRUE':'FALSE'
+function trace(target){
+ const frames=[],vars={},rows=[],out=[]
+ let filled=0,hit=-1
+ function snap(line,title,desc,change=''){
+  frames.push({line,title,desc,change,vars:{...vars},rows:rows.map(r=>r.slice()),out:out.join('\n'),filled,hit})
+ }
+ snap(0,'Predict the result','Where will the search stop for '+target+'? Use Next or → to trace each line. Skip setup takes you to the first REPEAT.')
+ snap(1,'Declare myList','Indices 0 to 8 give nine integer positions. No values have been assigned yet.')
+ names.forEach((name,i)=>{vars[name]='–';snap(i+2,'Declare '+name,name==='found'?'A Boolean stores TRUE or FALSE.':'This variable will store an integer.',name)})
+ values.forEach((v,i)=>{filled++;snap(7+i,'Assign '+v+' to myList['+i+']','The arrow copies the value on the right into the array position on the left.')})
+ vars.upperBound=8;snap(16,'Set the upper bound','8 is the last valid index. The array has nine elements.','upperBound')
+ vars.lowerBound=0;snap(17,'Set the lower bound','The first element is at position 0.','lowerBound')
+ out.push('Please enter item to be found');snap(18,'Display the prompt','OUTPUT writes the message to the screen.')
+ vars.item=target;snap(19,'Read the input','INPUT stores '+target+' in item. Change Search item above to restart with a different value.','item')
+ vars.found='FALSE';snap(20,'Initialise the flag','No matching value has been seen yet.','found')
+ vars.index=vars.lowerBound;snap(21,'Start at the lower bound','The index points to myList[0].','index')
+ do{
+ const i=vars.index,v=values[i],equal=v===target
+ snap(22,'Begin pass '+(i+1),'REPEAT runs the body before checking the stopping condition. The next comparison uses index '+i+'.')
+ const row=[i,v,bool(equal),vars.found,'–','–'];rows.push(row)
+ snap(23,target+' = '+v+'  →  '+bool(equal),equal?'The comparison is TRUE. The flag changes on the assignment line.':'The comparison is FALSE. Skip the THEN branch and keep found as FALSE.')
+ if(equal){
+ snap(24,'Take the THEN branch','The item matches myList['+i+'].')
+ vars.found='TRUE';hit=i;row[3]='TRUE';snap(25,'Set found to TRUE','The match is at index '+i+'. The index still advances because the increment is outside the IF.','found')
+ }
+ snap(26,'End the IF statement','The next line runs whether or not the comparison succeeded.')
+ vars.index++;row[4]=vars.index
+ snap(27,'Advance index from '+i+' to '+vars.index,(equal?'The match remains at index '+i+'. ':'')+(vars.index>8?'9 is beyond the array. The program will test the bound before reading again.':'The arrow now points to the next position.'),'index')
+ const past=vars.index>vars.upperBound,stop=equal||past;row[5]=bool(stop)
+ snap(28,vars.found+' OR '+bool(past)+'  →  '+bool(stop),'found = '+vars.found+' and '+vars.index+' > 8 is '+bool(past)+'. '+(stop?'Stop the loop.':'Both tests are FALSE, so repeat.'))
+ if(stop)break
+ }while(true)
+ snap(29,'Test found','The flag is '+vars.found+'. '+(hit>=0?'Take the THEN branch.':'Take the ELSE branch.'))
+ if(hit>=0){snap(30,'Take the THEN branch','The program will report a match.');out.push('Item found');snap(31,'Output the result','The matching value is at myList['+hit+'].')}
+ else{snap(32,'Take the ELSE branch','All nine comparisons failed.');out.push('Item not found');snap(33,'Output the result','The search item does not occur in myList.')}
+ snap(34,'Search complete',hit>=0?'Match at index '+hit+'. The final index is '+vars.index+' because line 27 runs even after a match.':'The final index is 9. The loop stopped before any attempt to read myList[9].')
+ return frames
+}
+const $=id=>document.getElementById(id)
+code.forEach((line,i)=>{
+ const el=document.createElement('div');el.className='line'
+ el.innerHTML='<span>'+(i+1)+'</span>'+line.replace(/"[^"]*"|\b[A-Z]+\b/g,x=>x.startsWith('"')?'<em>'+x+'</em>':'<b>'+x+'</b>')
+ $('code').append(el)
+})
+let frames,pos=0,timer=null,valid=true
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function draw(){
+ const f=frames[pos],last=pos===frames.length-1,idx=f.vars.index
+ if(last)stop()
+ $('lineNo').textContent=f.line?'Line '+f.line+' / 34':'Preview'
+ const box=$('code')
+ Array.from(box.children).forEach((el,i)=>el.classList.toggle('on',i+1===f.line))
+ const focus=box.children[Math.max(0,f.line-1)]
+ box.scrollTop=focus.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-box.clientHeight*.38
+ $('status').textContent=!pos?'· preview':idx===9?'· index 9 is outside the array':f.hit>=0?'· match at '+f.hit:''
+ $('cells').innerHTML=values.map((v,i)=>'<div class="cell '+(f.hit===i?'hit':idx===i||f.line===7+i?'active':i<f.rows.length?'used':'')+'">'+i+'<strong>'+(!pos||i<f.filled?v:'–')+'</strong><i>'+(idx===i?'▲':f.hit===i?'✓':'')+'</i></div>').join('')
+ $('count').textContent=f.rows.length+(f.rows.length===1?' comparison':' comparisons')
+ $('vars').innerHTML=names.map(n=>'<div class="'+(f.change===n?'changed':'')+'">'+n+'<b>'+(f.vars[n]??'·')+'</b></div>').join('')
+ $('action').textContent=f.title;$('desc').textContent=f.desc
+ $('rows').innerHTML=f.rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+ $('history').scrollTop=$('history').scrollHeight
+ $('out').textContent=f.out||'—'
+ $('seek').value=pos;$('step').textContent=pos+' / '+(frames.length-1)
+ $('back').disabled=!pos;$('next').disabled=$('end').disabled=last
+ $('play').textContent=last?'↻ Replay':timer?'Ⅱ Pause':'▶ Play'
+}
+function jump(i){if(!valid)return;stop();pos=Math.min(frames.length-1,Math.max(0,i));draw()}
+function play(){if(timer)return stop();if(pos===frames.length-1)pos=0;timer=setInterval(()=>{pos++;draw()},+$('speed').value);draw()}
+function setup(){
+ stop();const n=$('target').valueAsNumber
+ valid=Number.isSafeInteger(n);$('error').hidden=valid
+ document.querySelectorAll('nav button,#seek,#skip').forEach(el=>el.disabled=!valid)
+ if(!valid)return
+ frames=trace(n);$('seek').max=frames.length-1;jump(0)
+}
+$('target').oninput=setup
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$('target').value=b.dataset.v;setup()})
+$('reset').onclick=()=>jump(0);$('skip').onclick=()=>jump(22);$('end').onclick=()=>jump(frames.length-1)
+$('next').onclick=()=>jump(pos+1);$('back').onclick=()=>jump(pos-1);$('play').onclick=play
+$('seek').oninput=e=>jump(+e.target.value);$('speed').onchange=()=>{if(timer){stop();play()}}
+document.addEventListener('keydown',e=>{
+ if(!valid||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea'))return
+ if(e.target===$('target')){if(e.key==='Enter'){$('target').blur();jump(22)}return}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&!e.target.matches('button,input,a')){e.preventDefault();if(!e.repeat)play()}
+})
+setup()
+</script>
+<script src="navigation.js" data-course="alevel"></script>
+</body></html>
