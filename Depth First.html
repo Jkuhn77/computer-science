@@ -1,617 +1,131 @@
 <!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-    <title>Depth-First Traversal</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
-
-    <!-- Theme used for syntax highlighting of code -->
-    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
-    <!-- <link rel="stylesheet" href="index.css"> -->
-  </head>
-
-  <body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depth-first traversal · Kuhn Computing</title>
 <style>
-body .reveal {height:calc(100% - var(--bar, 0px) - 56px)!important}
-header.kc-slides{background:#0b1120;color:#edf5ff;font:bold 16px system-ui;height:56px;padding:0 10px;position:relative;z-index:50}
-@media(max-width:600px){.kc-slides span{display:none}}
-@media(max-width:340px){header.kc-slides .kc-navigation>*{padding:5px;font-size:11px}}
-</style>
-<header class="kc-slides"><span>Depth-first traversal</span></header>
-    <div class="reveal">
-      <div class="slides">
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/367dc918be8b2a4b.mp4"
-          data-background-video-muted
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/445b58ff9a9d4a3b.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/8b3ab39a9a36e666.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/598bcfbbcb822af8.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/757c083ecf14dbcc.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/6b189533f33798ca.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/a4c73b1fbf03d363.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/e18ccb682b296766.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/a3b9978d9f647bb6.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/86cc9729297b8a8c.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/cc08f32ba8f0013d.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/ed7861baeee20c47.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/5042b12486b33776.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/aff0a194850f94a1.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/6e2f1947133832d5.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/5592fba59618ff90.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/19437439154df6e7.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/14df8aacb0b38eb2.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/56ae02d273c77ab5.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/33a3a3ffcb178596.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/806ad92a723748c3.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/04e2cfc4f5cfb3cb.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/71d20362df145918.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/7cf48ddf937e464d.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/47331009bd8553fd.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/a935990f1a6bd223.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/7a4221d7cda0e43c.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/90622e6700c58d35.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/cb76a73e87578c55.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/23c1ee0ee01630d1.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/a5a34df6523039af.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/d7ae2ce50b75507e.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/b3868fd252bb5a1b.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/57558b13eb0d1f34.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/48e636f81eb8c082.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/3b3f3e8099a6273c.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/016de8e51b099b49.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/12e48d1c202658e4.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/3d69d7455ca32c28.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/ccee639e339b99c2.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/78e8469534bd18cb.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/82c9ce717231c651.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/e1bd75b5100fff6c.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/0616b5c2bc60f93a.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/866480d922603873.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/8cbf95b49547e880.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/f1efd0df6e64709f.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/ab17b4b5c558348c.mp4"
-          >
-        </section>
-        <section
-          data-background-size='contain'
-          data-background-color="#0b1120"
-          data-background-video="dfs_bst_15_nodes_assets/4d0238a055d3384a.mp4"
-          >
-        </section>
-      </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
-
-    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
-
-    <!-- <script src="index.js"></script> -->
-    <script>
-      Reveal.initialize({
-        // The "normal" size of the presentation, aspect ratio will
-        // be preserved when the presentation is scaled to fit different
-        // resolutions. Can be specified using percentage units.
-        width: '100%',
-        height: '100%',
-        // Factor of the display size that should remain empty around
-        // the content
-        margin: 0.04,
-        // Bounds for smallest/largest possible scale to apply to content
-        minScale: 0.2,
-        maxScale: 2.0,
-        // Display presentation control arrows
-        controls: false,
-        scrollActivationWidth: 0,
-        // Help the user learn the controls by providing hints, for example by
-        // bouncing the down arrow when they first encounter a vertical slide
-        controlsTutorial: true,
-        // Determines where controls appear, "edges" or "bottom-right"
-        controlsLayout: 'bottom-right',
-        // Visibility rule for backwards navigation arrows; "faded", "hidden"
-        // or "visible"
-        controlsBackArrows: 'faded',
-        // Display a presentation progress bar
-        progress: false,
-        // Display the page number of the current slide
-        // - true:    Show slide number
-        // - false:   Hide slide number
-        //
-        // Can optionally be set as a string that specifies the number formatting:
-        // - "h.v":   Horizontal . vertical slide number (default)
-        // - "h/v":   Horizontal / vertical slide number
-        // - "c":   Flattened slide number
-        // - "c/t":   Flattened slide number / total slides
-        //
-        // Alternatively, you can provide a function that returns the slide
-        // number for the current slide. The function should take in a slide
-        // object and return an array with one string [slideNumber] or
-        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
-        slideNumber: false,
-        // Can be used to limit the contexts in which the slide number appears
-        // - "all":      Always show the slide number
-        // - "print":    Only when printing to PDF
-        // - "speaker":  Only in the speaker view
-        showSlideNumber: 'all',
-        // Use 1 based indexing for # links to match slide number (default is zero
-        // based)
-        hashOneBasedIndex: false,
-        // Add the current slide number to the URL hash so that reloading the
-        // page/copying the URL will return you to the same slide
-        hash: false,
-        // Flags if we should monitor the hash and change slides accordingly
-        respondToHashChanges: false,
-        // Enable support for jump-to-slide navigation shortcuts
-        jumpToSlide: true,
-        // Push each slide change to the browser history.  Implies `hash: true`
-        history: false,
-        // Enable keyboard shortcuts for navigation
-        keyboard: true,
-        // Optional function that blocks keyboard events when retuning false
-        //
-        // If you set this to 'focused', we will only capture keyboard events
-        // for embedded decks when they are in focus
-        keyboardCondition: null,
-        // Disables the default reveal.js slide layout (scaling and centering)
-        // so that you can use custom CSS layout
-        disableLayout: false,
-        // Enable the slide overview mode
-        overview: true,
-        // Vertical centering of slides
-        center: true,
-        // Enables touch navigation on devices with touch input
-        touch: true,
-        // Loop the presentation
-        loop: false,
-        // Change the presentation direction to be RTL
-        rtl: false,
-        // Changes the behavior of our navigation directions.
-        //
-        // "default"
-        // Left/right arrow keys step between horizontal slides, up/down
-        // arrow keys step between vertical slides. Space key steps through
-        // all slides (both horizontal and vertical).
-        //
-        // "linear"
-        // Removes the up/down arrows. Left/right arrows step through all
-        // slides (both horizontal and vertical).
-        //
-        // "grid"
-        // When this is enabled, stepping left/right from a vertical stack
-        // to an adjacent vertical stack will land you at the same vertical
-        // index.
-        //
-        // Consider a deck with six slides ordered in two vertical stacks:
-        // 1.1    2.1
-        // 1.2    2.2
-        // 1.3    2.3
-        //
-        // If you're on slide 1.3 and navigate right, you will normally move
-        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
-        // from 1.3 -> 2.3.
-        navigationMode: 'default',
-        // Randomizes the order of slides each time the presentation loads
-        shuffle: false,
-        // Turns fragments on and off globally
-        fragments: true,
-        // Flags whether to include the current fragment in the URL,
-        // so that reloading brings you to the same fragment position
-        fragmentInURL: true,
-        // Flags if the presentation is running in an embedded mode,
-        // i.e. contained within a limited portion of the screen
-        embedded: false,
-        // Flags if we should show a help overlay when the question-mark
-        // key is pressed
-        help: true,
-        // Flags if it should be possible to pause the presentation (blackout)
-        pause: true,
-        // Flags if speaker notes should be visible to all viewers
-        showNotes: false,
-        // Global override for autolaying embedded media (video/audio/iframe)
-        // - null:   Media will only autoplay if data-autoplay is present
-        // - true:   All media will autoplay, regardless of individual setting
-        // - false:  No media will autoplay, regardless of individual setting
-        autoPlayMedia: null,
-        // Global override for preloading lazy-loaded iframes
-        // - null:   Iframes with data-src AND data-preload will be loaded when within
-        //           the viewDistance, iframes with only data-src will be loaded when visible
-        // - true:   All iframes with data-src will be loaded when within the viewDistance
-        // - false:  All iframes with data-src will be loaded only when visible
-        preloadIframes: null,
-        // Can be used to globally disable auto-animation
-        autoAnimate: true,
-        // Optionally provide a custom element matcher that will be
-        // used to dictate which elements we can animate between.
-        autoAnimateMatcher: null,
-        // Default settings for our auto-animate transitions, can be
-        // overridden per-slide or per-element via data arguments
-        autoAnimateEasing: 'ease',
-        autoAnimateDuration: 1.0,
-        autoAnimateUnmatched: true,
-        // CSS properties that can be auto-animated. Position & scale
-        // is matched separately so there's no need to include styles
-        // like top/right/bottom/left, width/height or margin.
-        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
-        // Controls automatic progression to the next slide
-        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
-        //           is present on the current slide or fragment
-        // - 1+:     All slides will progress automatically at the given interval
-        // - false:  No auto-sliding, even if data-autoslide is present
-        autoSlide: 0,
-        // Stop auto-sliding after user input
-        autoSlideStoppable: true,
-        // Use this method for navigation when auto-sliding (defaults to navigateNext)
-        autoSlideMethod: null,
-        // Specify the average time in seconds that you think you will spend
-        // presenting each slide. This is used to show a pacing timer in the
-        // speaker view
-        defaultTiming: null,
-        // Enable slide navigation via mouse wheel
-        mouseWheel: false,
-        // Opens links in an iframe preview overlay
-        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
-        // individually
-        previewLinks: false,
-        // Exposes the reveal.js API through window.postMessage
-        postMessage: true,
-        // Dispatches all reveal.js events to the parent window through postMessage
-        postMessageEvents: false,
-        // Focuses body when page changes visibility to ensure keyboard shortcuts work
-        focusBodyOnPageVisibilityChange: true,
-        // Transition style
-        transition: 'none', // none/fade/slide/convex/concave/zoom
-        // Transition speed
-        transitionSpeed: 'default', // default/fast/slow
-        // Transition style for full page slide backgrounds
-        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
-        // The maximum number of pages a single slide can expand onto when printing
-        // to PDF, unlimited by default
-        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
-        // Prints each fragment on a separate slide
-        pdfSeparateFragments: true,
-        // Offset used to reduce the height of content within exported PDF pages.
-        // This exists to account for environment differences based on how you
-        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
-        // on precisely the total height of the document whereas in-browser
-        // printing has to end one pixel before.
-        pdfPageHeightOffset: -1,
-        // Number of slides away from the current that are visible
-        viewDistance: 3,
-        // Number of slides away from the current that are visible on mobile
-        // devices. It is advisable to set this to a lower number than
-        // viewDistance in order to save resources.
-        mobileViewDistance: 2,
-        // The display mode that will be used to show slides
-        display: 'block',
-        // Hide cursor if inactive
-        hideInactiveCursor: true,
-        // Time before the cursor is hidden (in ms)
-        hideCursorTime: 5000
-      });
-      // Override SPACE to play / pause the video
-      Reveal.addKeyBinding(
-        {
-          keyCode: 32,
-          key: 'SPACE',
-          description: 'Play / pause video'
-        },
-        () => {
-          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
-          if (currentVideos.length > 0) {
-            if (currentVideos[0].paused == true) currentVideos[0].play();
-            else currentVideos[0].pause();
-          } else {
-            Reveal.next();
-          }
-        }
-      );
-    </script>
-    <!-- Breadth-first traversal navigation -->
-<style>
-  body { --bar: 66px; background:#0b1120 }
-  body .reveal { height:calc(100% - var(--bar) - 56px) !important }
-  #steps {
-    position:fixed; bottom:0; left:0; right:0; height:var(--bar);
-    display:flex; align-items:center; justify-content:center;
-    gap:14px; background:#101c2d; border-top:1px solid #29415b;
-    color:#e7f2ff; font:15px system-ui; z-index:100; cursor:auto;
-  }
-  #steps button {
-    background:#182d42; color:#e7f2ff; border:1px solid #426078;
-    border-radius:10px; padding:10px 18px; font:600 15px system-ui;
-    cursor:pointer;
-  }
-  #steps #forward {background:#60efd0;color:#08111f}
-  #steps button:disabled {opacity:.45;cursor:default}
-  #steps button:focus-visible {outline:3px solid white;outline-offset:3px}
-  #steps output {color:#b4cbe0;font-variant-numeric:tabular-nums}
-  @media(max-width:800px){
-    #steps {gap:8px;flex-wrap:wrap;align-content:center}
-    #steps button {padding:8px 12px}
-    #hint {width:100%;text-align:center;font-size:13px}
-    body {--bar:88px}
-  }
-  @media(max-height:500px){
-    #hint {display:none}
-    body {--bar:50px}
-  }
-
-  #steps * {box-sizing:border-box}
-</style>
-<nav id="steps" aria-label="Traversal controls">
-  <span id="hint">Click Next or press → to step through the tree.</span>
-  
-  <button id="previous" disabled>← Back</button>
-  <output id="position" aria-live="polite"></output>
-  <button id="forward">Next →</button>
-  
-</nav>
+*{box-sizing:border-box}body{margin:auto;max-width:1340px;padding:18px 3%;background:#08111f;color:#edf5ff;font:15px/1.45 system-ui;--mint:#63efcf;--blue:#79caff;--gold:#ffcf69;--dim:#afc2d9;--line:#283c56;color-scheme:dark}
+header,.row,nav,.legend,.items{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1.3px}h2{font-size:17px}
+small,.tag{font:bold 12px monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--mint)}
+.row{justify-content:space-between}main{display:grid;grid-template-columns: minmax(350px,38%) 1fr;gap:12px;margin:14px 0}
+section,nav{background:#101d30;border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}
+a{color:var(--blue)}.sub,.legend,#count{color:var(--dim);font-size:13px}.sub{margin-top:5px}
+#code{background:#091423;border-radius:10px;padding:9px 0;margin:13px 0;overflow:auto;counter-reset:line}
+.code{white-space:pre;font:clamp(12px,1.08vw,15px)/1.95 monospace;border-left:3px solid transparent;color:#dae7f8}
+.code:before{display:inline-block;width:25px;margin-right:12px;text-align:right;color:#7991ad;counter-increment:line;content:counter(line)}
+.active{border-color:var(--gold);background:#372f23;color:var(--gold)}
+#note{padding:10px 12px;border-left:3px solid var(--mint);background:#132d3d;border-radius:5px;min-height:84px}
+#action{color:var(--mint)}#desc{margin-top:3px;font-size:14px}
+svg{display:block;width:100%;max-height:300px;margin:4px auto}
+line{stroke:#425773;stroke-width:3}.edge{stroke:var(--blue)}
+circle{stroke:#637692;stroke-width:2;fill:#24344a}text{fill:#fff;text-anchor:middle;font:bold 19px monospace}
+.visited circle,.visited i{fill:var(--mint);background:var(--mint);stroke:var(--mint)}
+.wait circle,.wait i{fill:var(--blue);background:var(--blue);stroke:var(--blue)}
+.current circle,.current i{fill:var(--gold);background:var(--gold);stroke:var(--gold)}
+.visited text,.wait text,.current text{fill:#08111f}
+.legend{justify-content:center;gap:6px 14px}.legend i{display:inline-block;width:10px;height:10px;background:#637692;border-radius:50%;margin-right:5px}
+.items{min-height:43px;gap:5px;margin-top:5px;background:#091423;border-radius:9px;padding:6px;color:var(--dim);font-size:13px}
+.items b,#current{background:var(--blue);color:#071524;padding:5px 8px;border-radius:6px;font:bold 15px monospace}
+#current{background:var(--gold)}#order b{background:var(--mint)}.tray{margin-top:12px}
+#data b.next{outline:2px solid white;outline-offset:1px}
+button,select{background:#182940;border:1px solid #38506b;border-radius:9px;padding:8px 12px;font:600 14px system-ui;color:inherit;cursor:pointer}
+button:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}#play{background:var(--mint);color:#08111f;min-width:86px}
+nav{padding:10px 14px}input{flex:1;min-width:100px;accent-color:var(--mint)}output{font:14px monospace}footer{text-align:center;color:var(--dim);font-size:13px;margin:10px}
+@media(prefers-reduced-motion:no-preference){.current circle,.items b.next{animation:pop .25s ease-out;transform-origin:center;transform-box:fill-box}@keyframes pop{from{transform:scale(.82)}}}
+@media(max-width:850px){main{grid-template-columns:1fr}#visual{grid-row:1}nav{position:sticky;bottom:0;gap:6px}nav button,select{padding:7px;font-size:12px}nav input{flex-basis:50%}section{padding:11px}.code{font-size:12px}#play{min-width:65px}}
+</style></head><body>
+<header><div><small>Cambridge 9618 · 19.1 · Binary trees</small><h1>Depth-first traversal<span style="color:var(--mint)">.</span></h1></div></header>
+<main><section><div class="row"><h2>Python</h2><span class="tag">Pre-order</span></div>
+<p class="sub">Each node stores data and links to its left and right children. A missing child is None.</p>
+<div id="code"></div>
+<div id="note" aria-live="polite"><strong id="action"></strong><p id="desc"></p></div>
+</section>
+<section id="visual"><div class="row"><h2>Binary search tree</h2><div>Current <b id="current"></b></div></div>
+<svg viewBox="0 0 640 271" role="img" aria-label="Binary search tree with four levels"></svg>
+<div class="legend"><span><i></i>Unvisited</span><span class="wait"><i></i>In stack</span><span class="current"><i></i>Current</span><span class="visited"><i></i>Visited</span></div>
+<div class="row tray"><h2>Stack · LIFO</h2><span class="sub">Bottom → Top</span></div><div class="items" id="data"></div>
+<div class="row tray"><h2>Visit order</h2><span id="count"></span></div><div class="items" id="order"></div>
+</section></main>
+<nav aria-label="Traversal controls"><button id="reset">↺ Reset</button><button id="prev">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button>
+<input type="range" min="0" value="0" id="seek" aria-label="Traversal step"><output id="step"></output>
+<select aria-label="Playback speed" id="speed"><option value="2400">0.5×</option><option selected value="1200">1×</option><option value="600">2×</option><option value="300">4×</option></select></nav>
+<footer>Use ← and → to step through the code or Space to play and pause. &nbsp; <a href="Breadth First.html">Compare with Breadth-first traversal →</a></footer>
 <script>
-(() => {
-  const back = document.getElementById('previous')
-  const next = document.getElementById('forward')
-  const count = document.getElementById('position')
-  function refresh() {
-    const current = Reveal.getIndices().h + 1
-    const total = Reveal.getTotalSlides()
-    back.disabled = current === 1
-    count.textContent = current + ' / ' + total
-    next.textContent = current === total ? 'Restart ↻' : 'Next →'
-    document.getElementById('hint').textContent = current === total
-      ? 'Traversal complete. Select Restart to try again.'
-      : 'Click Next or press → to step through the tree.'
+const dfs=true;
+const values=[50,30,70,20,40,60,80,10,25,35,45,55,65,75,90];
+const store='stack',first=dfs?'right':'left',second=dfs?'left':'right';
+const lines=['def '+(dfs?'depthFirst':'breadthFirst')+'(root):','    if root is None:','        return',
+ '    '+store+' = [root]','    while '+store+':','        node = '+store+(dfs?'.pop()':'.pop(0)'), '        print(node.data)'];
+for(const side of [first,second])lines.push('        if node.'+side+' is not None:', '            '+store+'.append(node.'+side+')');
+function trace(){
+ const pending=[],out=[],frames=[];
+ let current=null;
+ function save(line,title,desc){frames.push({line,title,desc,current,pending:[...pending],out:[...out]})}
+ save(0,'Start at the root',dfs?'Visit the node, then its left subtree, then its right subtree. A stack takes the last item added.':'Visit one level at a time, left to right. A queue takes the first item added.');
+ save(1,'Check the root','The root holds 50, so skip the early return.');
+ pending.push(0);
+ save(3,'Initialise the '+store,'Add 50. The white outline marks the next node to remove.');
+ while(pending.length){
+  save(4,'Continue the loop','The '+store+' contains '+pending.length+' node'+(pending.length===1?'':'s')+'. Which one comes next?');
+  current=dfs?pending.pop():pending.shift();
+  const v=values[current];
+  save(5,(dfs?'Pop ':'Dequeue ')+v,'Remove '+v+' from the '+(dfs?'top of the stack.':'front of the queue.')+' It is now the current node.');
+  out.push(current);
+  save(6,'Visit '+v,'Print '+v+'. It stays yellow while we check its children.');
+  for(const [side,line] of [[first,7],[second,9]]){
+   const child=2*current+(side==='left'?1:2),value=values[child];
+   save(line,'Check the '+side+' child',value===undefined?v+' has no '+side+' child. Skip the append.':v+' has a '+side+' child, '+value+'. Run the append.');
+   if(value===undefined)continue;
+   pending.push(child);
+   save(line+1,(dfs?'Push ':'Enqueue ')+value,dfs?(side==='right'?'Push the right child first so the left child can sit above it.':'The left child is now on top and will be visited next.'):'Add '+value+' at the back. Nodes already waiting keep their place ahead of it.');
   }
-  back.onclick = () => Reveal.prev()
-  next.onclick = () => Reveal.isLastSlide() ? Reveal.slide(0) : Reveal.next()
-  Reveal.on('slidechanged', refresh)
-  function ready() { Reveal.layout(); refresh() }
-  if (Reveal.isReady()) ready()
-  else Reveal.on('ready', ready)
-})()
+ }
+ current=null;
+ save(4,'Traversal complete','The '+store+' is empty. The loop ends after visiting all 15 nodes exactly once.');
+ return frames;
+}
+const frames=trace();
+const $=id=>document.getElementById(id);
+let pos=0,timer=null;
+for(const line of lines){const row=document.createElement('div');row.className='code';row.textContent=line;$('code').append(row)}
+$('seek').max=frames.length-1;
+function xy(i){const depth=Math.floor(Math.log2(i+1)),width=640/2**depth;return [(i+1-2**depth+.5)*width,28+depth*71]}
+function draw(){
+ const f=frames[pos],end=pos===frames.length-1;
+ if(end)stop();
+ Array.from($('code').children).forEach((el,i)=>el.classList.toggle('active',i===f.line));
+ $('action').textContent=f.title;$('desc').textContent=f.desc;
+ $('current').textContent=values[f.current]??'–';
+ let edges='',nodes='';
+ values.forEach((v,i)=>{
+  const [x,y]=xy(i);
+  if(i){const [a,b]=xy(Math.floor((i-1)/2));edges+='<line class="'+(i===f.current?'edge':'')+'" x1="'+a+'" y1="'+b+'" x2="'+x+'" y2="'+y+'"/>'}
+  const state=f.current===i?'current':f.out.includes(i)?'visited':f.pending.includes(i)?'wait':'';
+  nodes+='<g class="'+state+'"><circle cx="'+x+'" cy="'+y+'" r="23"/><text x="'+x+'" y="'+(y+6)+'">'+v+'</text></g>';
+ });
+ document.querySelector('svg').innerHTML=edges+nodes;
+ $('data').innerHTML=f.pending.map((i,k)=>'<b class="'+(k===(dfs?f.pending.length-1:0)?'next':'')+'">'+values[i]+'</b>').join('')||'Empty';
+ $('order').innerHTML=f.out.map(i=>'<b>'+values[i]+'</b>').join('')||'No nodes visited yet';
+ $('count').textContent=f.out.length+' / '+values.length;
+ $('seek').value=pos;$('step').textContent=(pos+1)+' / '+frames.length;
+ $('prev').disabled=pos===0;$('next').disabled=end;
+ $('play').textContent=end?'↻ Replay':timer?'Ⅱ Pause':'▶ Play';
+}
+function stop(){clearInterval(timer);timer=null}
+function jump(i){stop();pos=Math.min(frames.length-1,Math.max(0,i));draw()}
+function play(){
+ if(timer)return jump(pos);
+ if(pos===frames.length-1)pos=0;
+ timer=setInterval(()=>{pos++;draw()},Number($('speed').value));draw()
+}
+$('next').onclick=()=>jump(pos+1);$('prev').onclick=()=>jump(pos-1);$('reset').onclick=()=>jump(0);
+$('seek').oninput=e=>jump(Number(e.target.value));$('speed').onchange=()=>{if(timer){stop();play()}};
+$('play').onclick=play;
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,textarea,input:not(#seek)'))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&!e.target.matches('button,a,input')){e.preventDefault();if(!e.repeat)play()}
+});
+draw();
 </script>
-  
 <script src="navigation.js" data-course="alevel"></script>
-</body>
-</html>
+</body></html>
