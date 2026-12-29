@@ -47,7 +47,7 @@ nav{margin:10px 0}input[type=range]{flex:1;accent-color:var(--mint)}form{margin:
 </style></head><body>
 <header>
 <div><small>GCSE · Pearson Edexcel · Version 1</small><h1>Linear search<span style="color:var(--mint)">.</span></h1></div>
-<div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">GCSE</a><button id="full">⛶ Full screen</button></div>
+
 </header>
 <form class="tools"><label>Array <input id="values" required></label><label id="goal">Target <input id="target" value="23"></label><button>Apply</button><button type="button" id="example"></button><span id="problem" role="alert"></span></form>
 <main class="grid"><section><div class="row"><h2>Python</h2><small id="label"></small></div><div id="code"></div></section>
@@ -130,7 +130,8 @@ $('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1);$('#reset').on
 range.oninput=()=>go(+range.value)
 $('#play').onclick=()=>{if(timer)return stop();if($('#next').disabled)show(0);$('#play').textContent='Ⅱ Pause';timer=setInterval(()=>show(pos+1),+$('select').value)}
 $('select').onchange=()=>{if(timer){stop();$('#play').click()}}
-$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 document.onkeydown=e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)}
 build()
-</script></body></html>
+</script>
+<script src="navigation.js" data-course="gcse"></script>
+</body></html>

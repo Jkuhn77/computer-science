@@ -1,3 +1,5 @@
+;(() => {
+if (document.querySelector(".kc-navigation")) return;
 // ============================================
 // KUHN COMPUTING - SHARED NAVIGATION
 // ============================================
@@ -19,6 +21,7 @@ const navigationStyle = document.createElement("style");
 
 navigationStyle.textContent = `
 
+header.kc-header {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .kc-navigation {
     display: flex;
     align-items: center;
@@ -30,7 +33,7 @@ navigationStyle.textContent = `
 
 .kc-navigation a,
 .kc-navigation button {
-    display: inline-flex;
+    box-sizing:border-box; line-height:1.2; letter-spacing:normal; white-space:nowrap; display: inline-flex;
     align-items: center;
     justify-content: center;
 
@@ -113,6 +116,7 @@ navigationBar.innerHTML = `
 const lessonHeader = document.querySelector("header");
 
 if (lessonHeader) {
+    lessonHeader.classList.add("kc-header");
     lessonHeader.appendChild(navigationBar);
 } else {
     document.body.prepend(navigationBar);
@@ -120,43 +124,29 @@ if (lessonHeader) {
 
 
 // ============================================
-// Full screen functionality
-// ============================================
 
-const fullscreenButton =
-    document.getElementById("kc-fullscreen");
-
-fullscreenButton.onclick = async function () {
-
+navigationBar.setAttribute("role","navigation");
+navigationBar.setAttribute("aria-label","Lesson navigation");
+const button = document.getElementById("kc-fullscreen");
+const root = document.documentElement;
+const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+const leave = document.exitFullscreen || document.webkitExitFullscreen;
+const active = () => document.fullscreenElement || document.webkitFullscreenElement;
+button.hidden = !enter || !leave || (document.fullscreenEnabled ?? document.webkitFullscreenEnabled) === false;
+function sync() {
+    button.textContent = active() ? "⛶ Exit full screen" : "⛶ Full screen";
+    window.Reveal?.layout?.();
+}
+button.onclick = async () => {
     try {
-
-        if (!document.fullscreenElement) {
-            await document.documentElement.requestFullscreen();
-        } else {
-            await document.exitFullscreen();
-        }
-
+        if (active()) await leave.call(document);
+        else await enter.call(root);
+        sync();
     } catch (error) {
-        console.error("Full screen unavailable", error);
+        console.warn("Full screen unavailable", error);
     }
-
 };
-
-
-// Update button text when entering or exiting
-// full screen, including when pressing Escape.
-
-document.addEventListener("fullscreenchange", function () {
-
-    if (document.fullscreenElement) {
-        fullscreenButton.textContent = "⛶ Exit full screen";
-    } else {
-        fullscreenButton.textContent = "⛶ Full screen";
-    }
-
-});
-
-
-// Hide the button if full screen is unavailable.
-
-fullscreenButton.hidden = !document.fullscreenEnabled;
+document.addEventListener("fullscreenchange", sync);
+document.addEventListener("webkitfullscreenchange", sync);
+sync();
+})();

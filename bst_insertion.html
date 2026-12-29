@@ -74,8 +74,8 @@ tr.current td{background:#403725;color:var(--gold)}tr.new td{background:#173f3c;
 @media(max-width:850px){#canvas{height:210px}}
 </style></head><body>
 <header><div><small>Cambridge 9618 · 19.1 Algorithms</small><h1>Binary search tree insertion<span>.</span></h1></div>
-<div class="tools" id="fallback"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
-<script src="navigation.js" data-course="alevel"></script>
+</header>
+
 <form class="tools"><label>Insert <input id="values" value="50, 30, 70, 40, 60" autocomplete="off"></label>
 <button>Apply</button><button type="button" id="example">Example</button><button type="button" id="random">Randomise</button>
 <label>Chapter <select id="chapter"></select></label><span id="problem" role="status"></span></form>
@@ -312,9 +312,7 @@ document.onkeydown=e=>{
  if(Object.hasOwn(keys,e.key)){e.preventDefault();go(keys[e.key])}
  if(e.code==='Space'&&!e.target.matches('button,a,input')){e.preventDefault();play()}
 }
-if(document.querySelector('.kc-navigation'))$('fallback').style.display='none'
-$('full').hidden=!document.fullscreenEnabled
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
 load()
-</script></body></html>
+</script>
+<script src="navigation.js" data-course="alevel"></script>
+</body></html>

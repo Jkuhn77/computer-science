@@ -69,7 +69,7 @@ tr:last-child{color:var(--mint)}
 <body>
 <header>
 <div><small>GCSE · Pearson Edexcel · Version 1</small><h1>Bubble sort<span style="color:var(--mint)">.</span></h1></div>
-<div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">GCSE</a><button id="full">⛶ Full screen</button></div>
+
 </header>
 <form id="settings" class="tools">
 <label for="values">numbers</label><input id="values" value="9, 3, 5, 4, 6, 1" aria-describedby="hint">
@@ -265,11 +265,9 @@ $('download').onclick=()=>{
  link.href=URL.createObjectURL(new Blob(['# Version 1\n'+source.join('\n')+'\n'],{type:'text/plain'}))
  link.download='bubble_sort.py';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
-$('full').hidden=!document.fullscreenEnabled
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
 load(example)
 </script>
+
 <script src="navigation.js" data-course="gcse"></script>
 </body>
 </html>

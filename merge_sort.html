@@ -57,7 +57,7 @@ nav input{flex:1;min-width:70px;accent-color:var(--mint);padding:0}#step{font:13
 @media(max-height:780px) and (min-width:851px){section{padding:11px}.src{line-height:1.5}#scene{gap:7px}.cell b{padding:7px 0}.compare{padding:8px}.candidate{padding:5px}.candidate strong{font-size:25px}header{margin-bottom:9px}body{padding:10px}}
 </style></head><body>
 <header><div><small>GCSE · Pearson Edexcel · Algorithms</small><h1>Merge sort<span style="color:var(--mint)">.</span></h1></div>
-<div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">GCSE</a><button id="full">⛶ Full screen</button><span class="badge">FINAL MERGE</span></div></header>
+<div class="tools"><span class="badge">FINAL MERGE</span></div></header>
 <main class="grid"><div class="left"><section class="inputs">
 <div class="row"><h2>Input arrays</h2><small>Ascending order</small></div>
 <form><label class="blue">pList1<input id="a" value="4, 9, 18, 34"></label>
@@ -195,7 +195,8 @@ $('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1);$('#reset').on
 range.oninput=()=>go(+range.value)
 $('#play').onclick=()=>{if(timer)return stop();if($('#next').disabled)show(0);$('#play').textContent='Ⅱ Pause';timer=setInterval(()=>show(pos+1),+$('select').value)}
 $('select').onchange=()=>{if(timer){stop();$('#play').click()}}
-$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 document.onkeydown=e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)}
 build()
-</script></body></html>
+</script>
+<script src="navigation.js" data-course="gcse"></script>
+</body></html>

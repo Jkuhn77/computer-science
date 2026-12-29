@@ -28,7 +28,7 @@ code,pre{color:#ffda90}pre{overflow:auto;background:#081422;padding:12px;border-
 @media(max-width:780px){.grid,.cards{grid-template-columns:1fr}section,article{padding:12px}header{gap:6px}.controls{position:sticky;bottom:0}button{padding:7px 9px}.frame{font-size:12px}}
 @media(max-height:760px){.hero{margin:10px 0}h1{font-size:34px}.line{line-height:1.65}section{padding:12px}#stack{min-height:260px}}
 </style></head>
-<body><header><a href="alevel.html#topic-19.2">← A Level · Scheme of work</a><nav><a href="index.html">Home</a><button id="full">⛶ Full screen</button></nav></header>
+<body><header><a href="alevel.html#topic-19.2">19.2 · Scheme of work</a></header>
 <main><div class="hero"><small>Cambridge 9618 · 19.2</small><h1>Recursion<span style="color:var(--mint)">.</span></h1>
 <p>A function calls itself with a smaller problem. What does each call still have to do when the answer comes back?</p></div>
 <div class="grid">
@@ -105,8 +105,7 @@ document.onkeydown=e=>{
  if(e.target.matches('select,textarea')||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(pos+(e.key==='ArrowRight'?1:-1))}
 }
-$('full').hidden=!document.fullscreenEnabled
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
 build()
-</script></body></html>
+</script>
+<script src="navigation.js" data-course="alevel"></script>
+</body></html>

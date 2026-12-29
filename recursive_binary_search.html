@@ -66,7 +66,7 @@ legend{font-size:13px}#legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12p
 @media(max-width:600px){.cell b{font-size:13px}.cell{font-size:9px}#array{gap:2px}.frame{font-size:10px}}
 </style></head><body>
 <header><div><small>Cambridge 9618 · 19.2 Recursion</small><h1>Recursive binary search<span>.</span></h1></div>
-<div class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+</header>
 <form class="tools"><label>Sorted array <input id="values" value="2, 4, 7, 9, 13, 18, 23, 34" autocomplete="off"></label>
 <label>Target <input id="target" value="34" autocomplete="off"></label>
 <button>Apply</button><button type="button" id="missing">Try a missing value</button><button type="button" id="random">Randomise</button><button type="button" id="example">Example</button>
@@ -236,8 +236,7 @@ document.onkeydown=e=>{
   e.preventDefault();go(pos+(e.key==='ArrowRight'?1:-1))
  }
 }
-$('full').hidden=!document.fullscreenEnabled
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
 load()
-</script></body></html>
+</script>
+<script src="navigation.js" data-course="alevel"></script>
+</body></html>

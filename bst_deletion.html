@@ -24,7 +24,7 @@ button,select{background:#1b3652;color:white;border:0;border-radius:.48em;paddin
 <hr><div class="row"><b>CALL STACK</b>self.item (itemDelete) &nbsp; → &nbsp; current</div><div id="stack"></div>
 <hr><div class="row"><b>IN-ORDER</b><label id="status"></label></div><div id="order"></div></div></article>
 <footer id="note"></footer>
-<nav><button id="back">← Back</button><button id="next">Next →</button><select id="chapter" aria-label="Deletion case"></select><button id="play">▶ Play</button><select id="speed" aria-label="Speed"><option value="4200">Slow</option><option value="2600" selected>Normal</option><option value="1250">Fast</option></select><input id="seek" type="range" min="0" aria-label="Step"><button id="full">Full screen</button></nav>
+<nav><button id="back">← Back</button><button id="next">Next →</button><select id="chapter" aria-label="Deletion case"></select><button id="play">▶ Play</button><select id="speed" aria-label="Speed"><option value="4200">Slow</option><option value="2600" selected>Normal</option><option value="1250">Fast</option></select><input id="seek" type="range" min="0" aria-label="Step"></nav>
 </main>
 <script>
 const $=id=>document.getElementById(id)
@@ -133,7 +133,8 @@ $('speed').onchange=()=>{if(timer){stopPlay();$('play').click()}}
 $('seek').max=steps.length-1;$('seek').oninput=e=>go(e.target.value)
 $('chapter').onchange=e=>go(e.target.value)
 $('back').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1)
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 document.onkeydown=e=>{if(e.target.tagName=='SELECT')return;let fn={ArrowRight:()=>go(index+1),ArrowLeft:()=>go(index-1),' ':()=>$('play').click(),Home:()=>go(0),End:()=>go(steps.length-1)}[e.key];if(fn){e.preventDefault();fn()}}
 show(0)
 </script>
+
+<script src="navigation.js" data-course="alevel"></script>

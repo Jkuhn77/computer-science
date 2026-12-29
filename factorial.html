@@ -74,8 +74,8 @@ legend{font-size:13px}#legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12p
 @media(prefers-reduced-motion:no-preference){.frame:last-child{animation:appear .2s ease-out}@keyframes appear{from{transform:translateY(-4px)}}}
 </style></head><body>
 <header><div><small>Cambridge 9618 · 19.2 Recursion</small><h1>Recursive factorial<span>.</span></h1></div>
-<div id="fallback" class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
-<script src="navigation.js" data-course="alevel"></script>
+</header>
+
 <div class="row"><label>Starting number <select id="start"><option >0</option><option >1</option><option >2</option><option >3</option><option >4</option><option selected>5</option><option >6</option><option >7</option><option >8</option></select></label>
 <div class="tools"><button id="base">Base case</button><button id="unwind">Unwind</button><button id="end">Show result</button></div></div>
 <div id="track"><span>1 · Calls</span><span>2 · Base case</span><span>3 · Unwinding</span><span>4 · Output</span></div>
@@ -191,12 +191,10 @@ document.onkeydown=e=>{
  if(Object.hasOwn(keys,e.key)){e.preventDefault();go(keys[e.key])}
  if(e.code==='Space'&&!e.target.matches('button,a,input')){e.preventDefault();play()}
 }
-if(document.querySelector('.kc-navigation'))$('fallback').style.display='none'
-$('full').hidden=!document.fullscreenEnabled
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen')
 load()
 </script>
+
+
 <script src="navigation.js" data-course="alevel"></script>
 </body>
 </html>
