@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive binary tree traversal · A Level Computer Science</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#273c55;--dim:#afc2d9;--mint:#63efcf;--gold:#ffcf69;--pink:#ff8b98;--purple:#c3a2ff}
+body{margin:auto;max-width:1380px;padding:15px 3%;background:var(--bg);color:#eff6ff;font:15px/1.45 system-ui,sans-serif}
+header,.row,.tools,nav,.legend,.vars,.foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row,.foot{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:35px;line-height:1.2;letter-spacing:-1.6px}h2{font-size:18px;letter-spacing:-.4px}
+small,.eyebrow{font:bold 12px monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint)}
+button,select,input,a{background:#15263c;border:1px solid #334964;border-radius:9px;color:inherit;padding:8px 12px;font:600 14px system-ui;min-width:0}
+button,select,a,summary{cursor:pointer;text-decoration:none}
+button:hover,a:hover{border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid #72caff;outline-offset:3px}
+#play{background:var(--mint);color:#08212a;min-width:90px}
+form{margin:14px 0}
+#values{width:218px;background:#081423;font:15px monospace}
+#problem{color:var(--pink)}
+.grid{display:grid;grid-template-columns:45fr 55fr;gap:13px}
+section,details{min-width:0;border-radius:17px;border:1px solid var(--line);background:var(--panel);padding:16px}
+#code{background:#081422;border-radius:12px;padding:8px 0;margin:13px 0;overflow:auto;tab-size:4}
+.src{white-space:pre;font:clamp(12px,1.08vw,16px)/1.78 ui-monospace,Menlo,monospace;padding-right:10px;width:max-content;min-width:100%;border-left:3px solid transparent}
+.src b{display:inline-block;text-align:right;width:2.6em;margin-right:1em;font-size:.86em;color:#8098b6;user-select:none}
+.src.on{border-left-color:var(--mint);background:#143d43}
+.src.on b{color:var(--mint)}
+.src i{font-style:normal;color:var(--purple)}.src em{font-style:normal;color:#ffca87}
+.muted,.foot,.legend{color:var(--dim);font-size:13px}
+.vars{display:grid;grid-template-columns:1.4fr 1fr 1fr}
+.vars div,#memory{background:#0b1728;border:1px solid var(--line);padding:8px 12px;border-radius:10px;color:var(--dim);font:14px monospace}
+.vars strong,#memory strong{font:700 19px monospace;display:block;margin-top:3px;color:white}
+.vars .change,#memory.change{border-color:var(--purple);background:#262443}
+body{padding:12px 2%}h1 span,#phase{color:var(--mint)}small{color:var(--purple)}
+.vars{grid-template-columns:repeat(3,1fr)}
+#scene{display:flex;flex-direction:column;gap:10px}
+#stack{display:flex;flex-direction:column-reverse;gap:4px;flex:1;min-height:188px;background:#091525;padding:8px;border-radius:11px}
+.frame{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.4fr;align-items:center;font:13px monospace;color:var(--dim);background:#192c45;border-radius:6px;padding:6px 9px;border-left:3px solid transparent}
+.frame:last-child{background:#31294e;color:white;border-color:var(--purple)}
+.frame.returning:last-child{background:#15433e;border-color:var(--mint)}
+.frame span{text-align:right}
+#explain{padding:10px 13px;border-left:3px solid var(--mint);background:#091525;border-radius:8px;min-height:94px}
+#phase{font-weight:bold}#message{font-size:14px;color:#d9e7fa}
+nav{margin:12px 0}#slider{flex:1;min-width:75px;accent-color:var(--mint);padding:0}
+#stats{font:13px monospace;color:var(--dim)}
+#empty{margin:auto;color:var(--dim);text-align:center}
+legend{font-size:13px}#legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+#legend span:before{content:'● ';color:var(--c)}
+#steps{font:13px monospace}
+@media(max-height:780px){.src{line-height:1.55}section{padding:12px}#scene{gap:7px}.frame{padding:4px 8px}#stack{min-height:166px}form{margin:9px 0}h1{font-size:28px}.cell b{padding:6px 0}nav{margin:9px 0}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#scene{grid-row:1}nav{position:sticky;bottom:0;background:var(--bg);padding:7px 0}nav button{padding:7px}section{padding:10px}#array{gap:3px}.frame{font-size:11px;padding:5px 3px}.cell{font-size:10px}h1{font-size:28px}#values{width:180px}.vars div{padding:6px}}
+@media(prefers-reduced-motion:no-preference){.written b{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(-6px)}}}
+.grid{grid-template-columns:43fr 57fr}#tree{width:100%;height:clamp(194px,31vh,300px);display:block;background:radial-gradient(#91c5ff16 1px,transparent 1px) center/18px 18px,#091525;border-radius:12px}
+#tree text{text-anchor:middle;dominant-baseline:central;font:700 18px monospace}
+#tree .side{font:12px monospace;fill:#bacce0}
+#stack{min-height:145px}.frame{grid-template-columns:36px 1fr 1.4fr;gap:6px}
+#sequence{display:flex;gap:5px;margin:9px 0 0}
+#sequence b{flex:1;background:#173f3b;border:1px solid #347869;color:var(--mint);padding:8px 0;text-align:center;border-radius:7px;font:700 18px monospace}
+#sequence .empty{color:#536885;background:#0a1728;border:1px dashed #38516d}
+#sequence .latest{color:#072326;background:var(--mint)}
+#listing{display:flex;flex-direction:column;gap:11px}#code{margin:0}.src{line-height:1.75;font-size:clamp(12px,1.22vw,17px)}
+#outputBox{margin-top:auto}#rule{color:var(--purple);font-weight:600}
+#legend{gap:10px}#scene{gap:7px}#explain{min-height:100px}
+#tree .current{animation:pulse .25s ease-out;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{from{transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){#tree .current{animation:none}}
+@media(max-height:780px){#tree{height:200px}#stack{min-height:126px}.src{line-height:1.48}#listing{gap:8px}#explain{min-height:84px}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#scene{grid-row:1}#tree{height:auto;max-height:250px}#stack{min-height:132px}#listing{gap:7px}.src{line-height:1.5}#legend{gap:8px}nav button{padding:7px 8px}form{margin:9px 0}}
+</style></head><body>
+<header><div><small>Cambridge 9618 · 19.2 Recursion</small><h1>Recursive binary tree traversal<span>.</span></h1></div>
+<div class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+<form class="tools" onsubmit="return false">
+<label>Traversal <select id="mode"><option value="inOrder">In-order</option><option value="preOrder">Pre-order</option><option value="postOrder">Post-order</option></select></label>
+<label>Tree <select id="shape"><option value="balanced">Balanced · 7 nodes</option><option value="uneven">Uneven · 5 nodes</option><option value="small">Starter · 3 nodes</option><option value="leaf">Single node</option><option value="empty">Empty tree</option></select></label>
+<span id="rule"></span></form>
+<main class="grid">
+<section id="listing"><div class="row"><h2>Python</h2><small id="line"></small></div>
+<div id="code"></div>
+<div id="explain" aria-live="polite"><div id="phase"></div><p id="message"></p></div>
+<div id="outputBox"><div class="row"><h2>Printed values</h2><small id="count"></small></div><div id="sequence"></div></div>
+</section>
+<section id="scene">
+<div class="row"><h2>Binary search tree</h2><span id="stats"></span></div>
+<svg id="tree" viewBox="0 0 560 244" role="img" aria-label="Traversal of a binary search tree"></svg>
+<div id="legend"><span style="--c:var(--gold)">Current call</span><span style="--c:var(--purple)">Waiting</span><span style="--c:var(--mint)">Printed</span><span style="--c:#66829e">Not yet called</span></div>
+<div class="row"><h2>Call stack</h2><small id="depth"></small></div>
+<div id="stack"></div>
+</section></main>
+<nav><button id="reset">↺ Reset</button><button id="prev" aria-keyshortcuts="ArrowLeft">← Previous</button><button id="play">▶ Play</button><button id="next" aria-keyshortcuts="ArrowRight">Next →</button>
+<input id="slider" type="range" min="0" value="0" aria-label="Trace step"><span id="steps"></span>
+<select id="speed" aria-label="Playback speed"><option value="2000">0.5×</option><option selected value="1000">1×</option><option value="500">2×</option><option value="200">5×</option></select></nav>
+<div class="foot"><span>← / → Step through the code</span><div class="tools"><button id="visit">Next print</button><button id="base">Next base case</button><button id="resume">Resume parent</button><button id="end">Show result</button></div></div>
+<script>
+const $=id=>document.getElementById(id)
+const trees={balanced:[40,20,60,10,30,50,70],uneven:[40,20,60,null,30,50],small:[40,20,60],leaf:[40],empty:[]}
+const orders={inOrder:['left','visit','right'],preOrder:['visit','left','right'],postOrder:['left','right','visit']}
+let frames=[],pos=0,timer=null,lines,tree,fn
+const value=k=>tree[k]??'None'
+function load(){
+ stop()
+ tree=trees[$('shape').value];fn=$('mode').value
+ const order=orders[fn],action={left:'    '+fn+'(node.left)',right:'    '+fn+'(node.right)',visit:'    print(node.data)'}
+ $('rule').textContent=order.map(x=>({left:'Left',right:'Right',visit:'Root'})[x]).join(' → ')
+ lines={define:'def '+fn+'(node):',check:'    if node is None:',base:'        return',gap:''}
+ for(const key of order)lines[key]=action[key]
+ lines.exit='    return';lines.space='';lines.start=fn+'(root)'
+ frames=[]
+ const stack=[],out=[]
+ let calls=0
+ function snap(key,title,msg,event=key){
+  frames.push({key,title,msg,event,calls,stack:stack.map(x=>({...x})),out:out.slice()})
+ }
+ function walk(k){
+  const node=value(k),frame={k,num:++calls,status:'Running'}
+  stack.push(frame)
+  snap('define','Call '+calls+' · '+fn+'('+node+')','Push a new frame onto the stack. '+(node==='None'?'This reference is empty.':'This call has its own node reference.'))
+  snap('check','Test the base case',node==='None'?'node is None is True. There is no node to print.':'Node '+node+' exists. Follow the three instructions in order.')
+  if(node==='None'){
+   frame.status='Returning'
+   snap('base','Base case · return',k===0?'The tree is empty. No values are printed.':'The '+(k%2?'left':'right')+' child is empty. Pop this frame and resume at node '+value(Math.floor((k-1)/2))+'.')
+  }else{
+   for(let i=0;i<order.length;i++){
+    const key=order[i]
+    if(key==='visit'){
+     out.push(node)
+     snap(key,'Print '+node,'Append '+node+' to the output. '+(i===0?'Pre-order prints before either subtree.':i===1?'In-order prints between the two subtrees.':'Post-order prints after both subtrees.'))
+    }else{
+     const child=2*k+(key==='left'?1:2)
+     const next=order[i+1]||'exit',line=Object.keys(lines).indexOf(next)+1
+     const task={exit:'return to the caller',visit:'print '+node,left:'call the left subtree',right:'call the right subtree'}[next]
+     frame.status='Call '+key
+     snap(key,'Follow the '+key+' child',node+' → '+value(child)+'. Pause call '+frame.num+' until this recursive call returns.')
+     frame.status='Wait · next line '+line
+     walk(child)
+     frame.status='Resumed'
+     snap(key,'Resume node '+node,'The '+key+' call has returned. This line is finished. Next, '+task+' on line '+line+'.','resume')
+     frame.status='Running'
+    }
+   }
+   frame.status='Returning'
+   snap('exit','Return from node '+node,'Both subtrees have been traversed and '+node+' has been printed. '+(stack.length===1?'Return to the main program.':'Resume node '+value(stack.at(-2).k)+'.'))
+  }
+  stack.pop()
+ }
+ snap('define','Define the traversal','The two calls use the same function. The position of print determines the traversal order.')
+ snap('start','Start at the root',tree.length?'Predict the first value that will be printed. The root is '+tree[0]+'.':'The root is None. What should the program print?')
+ walk(0)
+ snap('start','Traversal complete',out.length?'Each node was printed once. '+(fn==='inOrder'?'In-order produces ascending values for this binary search tree.':'Change the traversal order to compare the same tree.'):'The root was empty, so the output is empty.','done')
+ show(0)
+}
+function point(k){
+ const d=Math.floor(Math.log2(k+1)),width=560/2**d
+ return [(k+1-2**d+.5)*width,tree.length<=1?55+115*d:tree.length<=3?45+84*d:28+63*d]
+}
+function diagram(f){
+ const top=f.stack.at(-1),waiting=f.stack.slice(0,-1).map(c=>c.k),path=f.stack.map(c=>c.k)
+ const indices=tree.flatMap((v,i)=>v==null?[]:[i])
+ if(top&&tree[top.k]==null)indices.push(top.k)
+ if(!indices.length)return '<text x="280" y="120" fill="#afc2d9">root = None</text>'
+ let edges='',nodes=''
+ for(const k of indices){
+  const [x,y]=point(k),current=top?.k===k,printed=f.out.includes(tree[k]),nil=tree[k]==null
+  if(k){
+   const [px,py]=point(Math.floor((k-1)/2))
+   edges+='<path d="M'+px+' '+py+' L'+x+' '+y+'" stroke="'+(current?'#ffcf69':path.includes(k)?'#c3a2ff':'#405877')+'" stroke-width="2.6" '+(nil?'stroke-dasharray="4 4"':'')+'/><text class="side" x="'+((x+px)/2+(k%2?-11:11))+'" y="'+((y+py)/2-8)+'">'+(k%2?'L':'R')+'</text>'
+  }
+  const fill=printed?'#63efcf':current?'#ffcf69':waiting.includes(k)?'#493b70':'#1c344d'
+  const stroke=current?'#ffcf69':waiting.includes(k)?'#c3a2ff':printed?'#63efcf':'#66829e'
+  nodes+='<g transform="translate('+x+' '+y+')">'
+  if(!nil&&(current||waiting.includes(k)))nodes+='<circle r="25" fill="none" stroke="'+stroke+'" stroke-width="2"/>'
+  nodes+=nil?'<rect x="-28" y="-13" width="56" height="26" rx="8" fill="#ffcf69"/>':'<circle r="20" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'
+  nodes+='<text fill="'+(current||printed?'#081423':'#eff6ff')+'" style="font-size:'+(nil?14:18)+'px">'+value(k)+'</text></g>'
+ }
+ return edges+nodes
+}
+function nextEvent(id){return frames.findIndex((f,i)=>i>pos&&f.event===id)}
+function show(k){
+ pos=Math.max(0,Math.min(frames.length-1,k))
+ const f=frames[pos],last=pos===frames.length-1
+ $('code').innerHTML=Object.entries(lines).map(([key,line],i)=>{
+  if(key===f.key)$('line').textContent='Line '+(i+1)
+  return '<div class="src '+(key===f.key?'on':'')+'"><b>'+(i+1)+'</b>'+line.replace(/\b(def|if|is|None|print|return)\b/g,'<i>$1</i>')+'</div>'
+ }).join('')
+ $('tree').innerHTML=diagram(f)
+ $('tree').setAttribute('aria-label','Tree in level order: '+tree.map(v=>v??'None').join(', ')+'. '+f.title)
+ $('stats').textContent='Calls including None · '+f.calls
+ const n=tree.filter(v=>v!=null).length
+ $('count').textContent=f.out.length+' / '+n
+ $('sequence').innerHTML=n?Array.from({length:n},(_,i)=>'<b class="'+(i>=f.out.length?'empty':i===f.out.length-1?'latest':'')+'">'+(f.out[i]??'·')+'</b>').join(''):'No nodes'
+ $('stack').innerHTML=f.stack.map(c=>'<div class="frame '+(c.status==='Returning'?'returning':'')+'"><b>#'+c.num+'</b><span>'+fn+'('+value(c.k)+')</span><span>'+c.status+'</span></div>').join('')||'<div id="empty">'+(last?'All calls returned':'No active calls')+'</div>'
+ $('depth').textContent='Depth '+f.stack.length+' · Top ↑'
+ $('phase').textContent=f.title;$('message').textContent=f.msg
+ $('steps').textContent=(pos+1)+' / '+frames.length
+ $('slider').max=frames.length-1;$('slider').value=pos
+ $('prev').disabled=!pos;$('next').disabled=$('end').disabled=last
+ for(const id of ['base','resume','visit'])$(id).disabled=nextEvent(id)<0
+ if(last)stop()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(k){stop();show(k)}
+function play(){
+ if(timer)return stop()
+ if($('next').disabled)show(0)
+ $('play').textContent='Ⅱ Pause'
+ timer=setInterval(()=>show(pos+1),+$('speed').value)
+}
+$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);$('reset').onclick=()=>go(0)
+$('slider').oninput=e=>go(+e.target.value)
+$('play').onclick=play;$('speed').onchange=()=>{if(timer){stop();play()}}
+for(const id of ['base','resume','visit'])$(id).onclick=()=>{const k=nextEvent(id);if(k>=0)go(k)}
+$('end').onclick=()=>go(frames.length-1)
+$('mode').onchange=$('shape').onchange=load
+document.onkeydown=e=>{
+ if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ if(e.target.isContentEditable||e.target.matches('select,textarea,input:not(#slider)'))return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();go(pos+(e.key==='ArrowRight'?1:-1))
+ }
+}
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+load()
+</script></body></html>

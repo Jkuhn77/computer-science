@@ -339,6 +339,14 @@ lessons.push(
   recursionStrip([2,4,7,9,13,18,23,34],117,[5],4)+
   recursionCaption(228,150,'low = 4 · high = 7'),2]
 )
+lessons.push([
+ 'recursive_tree_traversal.html','Recursive binary tree traversal',
+ 'Follow two recursive calls per node. Compare pre-order, in-order and post-order as the stack unwinds.',
+ '19.2 recursion BST traversal Python left right subtree base case call stack','#63efcf',
+ line('M160 26 L88 78 L46 130 M88 78 L130 130 M160 26 L232 78 L190 130 M232 78 L274 130')+
+ node(160,26,40)+node(88,78,20,true)+node(232,78,60)+
+ node(46,130,10,true)+node(130,130,30,true)+node(190,130,50)+node(274,130,70),2
+])
 let bookmarks=[]
 try{bookmarks=JSON.parse(localStorage.getItem('jk-lessons')||'[]')}catch{}
 let topic=0,onlySaved=false
@@ -462,7 +470,8 @@ const resources={
    ['Recursion','recursion.html'],
    ['Recursive factorial','factorial.html'],
    ['Recursive bubble sort','recursive_bubble_sort.html'],
-   ['Recursive binary search','recursive_binary_search.html']
+   ['Recursive binary search','recursive_binary_search.html'],
+   ['Recursive binary tree traversal','recursive_tree_traversal.html']
  ]
 }
 const style=document.createElement('style')
