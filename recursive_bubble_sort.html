@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive bubble sort · A Level Computer Science</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#273c55;--dim:#afc2d9;--mint:#63efcf;--gold:#ffcf69;--pink:#ff8b98;--purple:#c3a2ff}
+body{margin:auto;max-width:1380px;padding:15px 3%;background:var(--bg);color:#eff6ff;font:15px/1.45 system-ui,sans-serif}
+header,.row,.tools,nav,.legend,.vars,.foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row,.foot{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:35px;line-height:1.2;letter-spacing:-1.6px}h2{font-size:18px;letter-spacing:-.4px}
+small,.eyebrow{font:bold 12px monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint)}
+button,select,input,a{background:#15263c;border:1px solid #334964;border-radius:9px;color:inherit;padding:8px 12px;font:600 14px system-ui;min-width:0}
+button,select,a,summary{cursor:pointer;text-decoration:none}
+button:hover,a:hover{border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid #72caff;outline-offset:3px}
+#play{background:var(--mint);color:#08212a;min-width:90px}
+form{margin:14px 0}
+#values{width:218px;background:#081423;font:15px monospace}
+#problem{color:var(--pink)}
+.grid{display:grid;grid-template-columns:45fr 55fr;gap:13px}
+section,details{min-width:0;border-radius:17px;border:1px solid var(--line);background:var(--panel);padding:16px}
+#code{background:#081422;border-radius:12px;padding:8px 0;margin:13px 0;overflow:auto;tab-size:4}
+.src{white-space:pre;font:clamp(12px,1.08vw,16px)/1.78 ui-monospace,Menlo,monospace;padding-right:10px;width:max-content;min-width:100%;border-left:3px solid transparent}
+.src b{display:inline-block;text-align:right;width:2.6em;margin-right:1em;font-size:.86em;color:#8098b6;user-select:none}
+.src.on{border-left-color:var(--mint);background:#143d43}
+.src.on b{color:var(--mint)}
+.src i{font-style:normal;color:var(--purple)}.src em{font-style:normal;color:#ffca87}
+.muted,.foot,.legend{color:var(--dim);font-size:13px}
+.vars{display:grid;grid-template-columns:1.4fr 1fr 1fr}
+.vars div,#memory{background:#0b1728;border:1px solid var(--line);padding:8px 12px;border-radius:10px;color:var(--dim);font:14px monospace}
+.vars strong,#memory strong{font:700 19px monospace;display:block;margin-top:3px;color:white}
+.vars .change,#memory.change{border-color:var(--purple);background:#262443}
+body{padding:12px 2%}h1 span,#phase{color:var(--mint)}small{color:var(--purple)}
+.vars{grid-template-columns:repeat(3,1fr)}
+#scene{display:flex;flex-direction:column;gap:10px}
+#array{display:flex;gap:6px}
+.cell{flex:1;text-align:center;min-width:0;font:13px monospace;color:var(--dim)}
+.cell b{display:block;color:white;background:#193451;border:1px solid #406384;padding:10px 0;border-radius:9px;font-size:clamp(17px,2vw,27px);margin:5px 0}
+.pair b{color:#102239;background:var(--gold);border-color:var(--gold)}
+.fixed b{background:#15433e;color:var(--mint);border-color:#33796b}
+.written b{background:var(--purple);color:#101c30}
+#stack{display:flex;flex-direction:column-reverse;gap:4px;flex:1;min-height:188px;background:#091525;padding:8px;border-radius:11px}
+.frame{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.4fr;align-items:center;font:13px monospace;color:var(--dim);background:#192c45;border-radius:6px;padding:6px 9px;border-left:3px solid transparent}
+.frame:last-child{background:#31294e;color:white;border-color:var(--purple)}
+.frame.returning:last-child{background:#15433e;border-color:var(--mint)}
+.frame span{text-align:right}
+#explain{padding:10px 13px;border-left:3px solid var(--mint);background:#091525;border-radius:8px;min-height:94px}
+#phase{font-weight:bold}#message{font-size:14px;color:#d9e7fa}
+nav{margin:12px 0}#slider{flex:1;min-width:75px;accent-color:var(--mint);padding:0}
+#stats{font:13px monospace;color:var(--dim)}
+#empty{margin:auto;color:var(--dim);text-align:center}
+legend{font-size:13px}#legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+#legend span:before{content:'● ';color:var(--c)}
+#steps{font:13px monospace}
+@media(max-height:780px){.src{line-height:1.55}section{padding:12px}#scene{gap:7px}.frame{padding:4px 8px}#stack{min-height:166px}form{margin:9px 0}h1{font-size:28px}.cell b{padding:6px 0}nav{margin:9px 0}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#scene{grid-row:1}nav{position:sticky;bottom:0;background:var(--bg);padding:7px 0}nav button{padding:7px}section{padding:10px}#array{gap:3px}.frame{font-size:11px;padding:5px 3px}.cell{font-size:10px}h1{font-size:28px}#values{width:180px}.vars div{padding:6px}}
+@media(prefers-reduced-motion:no-preference){.written b{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(-6px)}}}
+</style></head><body>
+<header><div><small>Cambridge 9618 · 19.2 Recursion</small><h1>Recursive bubble sort<span>.</span></h1></div>
+<div class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+<form class="tools"><label>Array <input id="values" value="5, 3, 8, 2, 1" autocomplete="off"></label>
+<button>Load array</button><button type="button" id="random">Randomise</button><button type="button" id="example">Example</button>
+<span class="muted" id="problem" role="status"></span></form>
+<main class="grid">
+<section><div class="row"><h2>Python</h2><small id="line"></small></div>
+<div id="code"></div>
+<div id="explain" aria-live="polite"><div id="phase"></div><p id="message"></p></div>
+</section>
+<section id="scene">
+<div class="row"><h2>Shared array</h2><span id="stats"></span></div>
+<div id="array"></div>
+<div id="legend"><span style="--c:var(--gold)">Current pair</span><span style="--c:var(--purple)">Just written</span><span style="--c:var(--mint)">Final position</span></div>
+<div class="vars" id="vars"></div>
+<div class="row"><h2>Call stack</h2><small id="depth"></small></div>
+<div id="stack"></div>
+</section></main>
+<nav><button id="reset">↺ Reset</button><button id="prev" aria-keyshortcuts="ArrowLeft">← Previous</button><button id="play">▶ Play</button><button id="next" aria-keyshortcuts="ArrowRight">Next →</button>
+<input id="slider" type="range" min="0" value="0" aria-label="Trace step"><span id="steps"></span>
+<select id="speed" aria-label="Playback speed"><option value="2000">0.5×</option><option selected value="1000">1×</option><option value="500">2×</option><option value="200">5×</option></select></nav>
+<div class="foot"><span>← / → Step through the code</span><div class="tools"><button id="pass">Next call ↓</button><button id="base">Jump to base case</button><button id="end">Show result</button></div></div>
+<script>
+const $=id=>document.getElementById(id)
+let frames=[],pos=0,timer=null,source
+// Each key identifies the Python instruction highlighted by step().
+function trace(input){
+ const a=input.slice(),stack=[]
+ let comparisons=0,swaps=0,fixed=a.length
+ frames=[]
+ source={
+  enter:'def bubbleSort(numbers, n):',
+  check:'    if n <= 1:',
+  base:'        return',
+  gap:'',
+  loop:'    for i in range(n - 1):',
+  compare:'        if numbers[i] > numbers[i + 1]:',
+  save:'            temp = numbers[i]',
+  left:'            numbers[i] = numbers[i + 1]',
+  right:'            numbers[i + 1] = temp',
+  gap2:'',
+  recurse:'    bubbleSort(numbers, n - 1)',
+  unwind:'    return',
+  gap3:'',
+  init:'numbers = ['+a.join(', ')+']',
+  call:'bubbleSort(numbers, len(numbers))',
+  print:'print(numbers)'
+ }
+ function step(key,title,msg,pair=-1,write=-1){
+  frames.push({key,title,msg,pair,write,comparisons,swaps,fixed,a:a.slice(),stack:stack.map(x=>({...x}))})
+ }
+ function sort(n){
+  const f={n,i:null,temp:null,status:'Running'}
+  stack.push(f)
+  step('enter','Call '+stack.length+' · n = '+n,'This call has its own n, i and temp. All calls refer to the same list.')
+  step('check','Test the base case',n+' ≤ 1 is '+(n<=1?'True. A single item is already sorted.':'False. Compare adjacent values in the first '+n+' positions.'))
+  if(n<=1){
+   fixed=0;f.status='Returning'
+   step('base','Base case · stop calling','The remaining item is in place. Return to the caller without making another pass.')
+   stack.pop();return
+  }
+  for(let i=0;i<n-1;i++){
+   f.i=i
+   const x=a[i],y=a[i+1]
+   step('loop','Pass '+stack.length+' · i = '+i,'The loop selects indices '+i+' and '+(i+1)+'. Which value should go on the right?',i)
+   comparisons++
+   step('compare','Compare '+x+' and '+y,x+' > '+y+' is '+(x>y?'True. Swap these values.':x===y?'False. Equal values stay in their original order.':'False. Keep the pair in this order.'),i)
+   if(x>y){
+    f.temp=x
+    step('save','Save '+x+' in temp','Keep a copy of numbers['+i+'] before overwriting it.',i)
+    a[i]=y
+    step('left','Write '+y+' on the left','Both cells now hold '+y+'. The original left value, '+x+', is safe in temp.',i,i)
+    a[i+1]=f.temp;swaps++
+    step('right','Complete the swap','Copy temp into numbers['+(i+1)+']. The pair is now '+y+', '+x+'.',i,i+1)
+   }
+  }
+  fixed=n-1
+  step('loop','End of pass '+stack.length,'The loop has no more pairs. '+a[n-1]+' is now in its final position at index '+(n-1)+'.')
+  f.status='Calling'
+  step('recurse','Reduce the problem','Pass '+n+' − 1 = '+(n-1)+' to the next call. This frame keeps n = '+n+'.')
+  f.status='Waiting'
+  sort(n-1)
+  f.status='Returning'
+  step('unwind','Unwind · call '+stack.length,'Resume with n = '+n+'. The shared list is sorted. There is no more work in this call, so return '+(stack.length===1?'to the main program.':'to call '+(stack.length-1)+'.'))
+  stack.pop()
+ }
+ step('enter','Define bubbleSort','Python defines the function. Its body runs when the main program calls it.')
+ step('init','Initialise the array','Each pass moves the largest remaining value to the right. Recursion replaces the outer loop.')
+ step('call','Start the first call','len(numbers) is '+a.length+'. Pass the whole list and its length into bubbleSort.')
+ sort(a.length)
+ step('print','Output · ['+a.join(', ')+']','The stack is empty. The function changed numbers in place, so the main program prints the sorted list.')
+}
+function show(k){
+ pos=Math.max(0,Math.min(frames.length-1,k))
+ const f=frames[pos],top=f.stack.at(-1),last=pos===frames.length-1
+ $('code').innerHTML=Object.entries(source).map(([id,line],index)=>{
+  const active=id===f.key
+  if(active)$('line').textContent='Line '+(index+1)
+  const code=line.replaceAll('<','&lt;').replace(/\b(def|if|return|for|in|range|len|print)\b/g,'<i>$1</i>').replace(/\b(\d+)\b/g,'<em>$1</em>')
+  return '<div class="src '+(active?'on':'')+'"><b>'+(index+1)+'</b>'+code+'</div>'
+ }).join('')
+ $('array').innerHTML=f.a.map((v,i)=>{
+  const marker=f.pair<0?'':i===f.pair?'i':i===f.pair+1?'i+1':''
+  const state=i>=f.fixed?'fixed':i===f.write?'written':marker?'pair':''
+  return '<div class="cell '+state+'">'+i+'<b>'+v+'</b>'+(marker||'&nbsp;')+'</div>'
+ }).join('')
+ $('stats').textContent='Comparisons '+f.comparisons+' · Swaps '+f.swaps
+ $('vars').innerHTML=['n','i','temp'].map(key=>'<div class="'+(top?.[key]!==frames[pos-1]?.stack.at(-1)?.[key]?'change':'')+'">'+key+'<strong>'+(top?.[key]??'—')+'</strong></div>').join('')
+ $('stack').innerHTML=f.stack.map((c,i)=>'<div class="frame '+(c.status==='Returning'?'returning':'')+'"><b>#'+(i+1)+'</b><span>n='+c.n+'</span><span>i='+(c.i??'—')+'</span><span>temp='+(c.temp??'—')+'</span><span>'+c.status+'</span></div>').join('')||'<div id="empty">'+(last?'All calls returned':'No active calls')+'</div>'
+ $('depth').textContent='Depth '+f.stack.length+' · Top ↑'
+ $('phase').textContent=f.title;$('message').textContent=f.msg
+ $('steps').textContent=(pos+1)+' / '+frames.length
+ $('slider').max=frames.length-1;$('slider').value=pos
+ $('prev').disabled=!pos;$('next').disabled=$('end').disabled=last
+ $('pass').disabled=!frames.some((x,i)=>i>pos&&x.key==='enter')
+ if(last)stop()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(k){stop();show(k)}
+function play(){
+ if(timer)return stop()
+ if($('next').disabled)show(0)
+ $('play').textContent='Ⅱ Pause'
+ timer=setInterval(()=>show(pos+1),+$('speed').value)
+}
+function load(){
+ stop()
+ const values=$('values').value.split(',').map(x=>x.trim())
+ if(values.length>8||values.some(v=>! /^-?\d{1,2}$/.test(v))){
+  $('problem').textContent='Enter 1–8 integers from −99 to 99, separated by commas.'
+  return
+ }
+ $('problem').textContent=''
+ trace(values.map(Number));go(0)
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();load();if(!$('problem').textContent)$('values').blur()}
+$('values').oninput=()=>{stop();$('problem').textContent='Select Load array to apply changes.'}
+$('random').onclick=()=>{$('values').value=Array.from({length:6},()=>1+Math.floor(Math.random()*49)).join(', ');load()}
+$('example').onclick=()=>{$('values').value='5, 3, 8, 2, 1';load()}
+$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);$('reset').onclick=()=>go(0)
+$('slider').oninput=e=>go(+e.target.value)
+$('play').onclick=play;$('speed').onchange=()=>{if(timer){stop();play()}}
+$('pass').onclick=()=>go(frames.findIndex((f,i)=>i>pos&&f.key==='enter'))
+$('base').onclick=()=>go(frames.findIndex(f=>f.key==='base'))
+$('end').onclick=()=>go(frames.length-1)
+document.onkeydown=e=>{
+ if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ if(e.target.isContentEditable||e.target.matches('select,textarea,input:not(#slider)'))return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();go(pos+(e.key==='ArrowRight'?1:-1))
+ }
+}
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+load()
+</script></body></html>
