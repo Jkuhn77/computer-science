@@ -359,6 +359,9 @@ const pseudoIndex=document.querySelectorAll('.tabs button').length-1
 lessons.push(['linear_search_9618.html','Linear search · Pseudocode','Step through REPEAT … UNTIL and trace how index and found change after each comparison.','9618 9.2 19.1 arrays flag trace table','#ffcf72',
  [27,19,36,42,16].map((v,i)=>'<rect x="'+(22+i*56)+'" y="58" width="50" height="48" rx="8" fill="'+(i===3?'#ffcf72':'#243b55')+'"/><text x="'+(47+i*56)+'" y="82" style="fill:'+(i===3?'#08111f':'#eef6ff')+';font:bold 18px monospace;text-anchor:middle;dominant-baseline:middle">'+v+'</text>').join('')+
  '<path d="M215 115l-7 9h14Z" fill="#ffcf72"/><text x="215" y="143" style="fill:#ffcf72;font:14px monospace;text-anchor:middle">index = 3</text>',pseudoIndex])
+lessons.push(['bubble_sort_9618.html','Bubble sort · Pseudocode','Compare neighbours, follow each swap through temp and see why top moves left after every pass.','9618 9.2 19.1 arrays flag trace table sorting','#ffcf72',
+ [9,4,7,2,8,1,6,3,5].map((v,i)=>'<rect x="'+(22+i*31)+'" y="'+(139-v*12)+'" width="23" height="'+v*12+'" rx="4" fill="'+(i<2?'#ffcf72':'#79caff')+'"/>').join('')+
+ '<path d="M33 24 Q49 5 65 24 M56 22 L65 24 L64 15" fill="none" stroke="#ffcf72" stroke-width="3"/>',pseudoIndex])
 const notesTab=document.createElement('button')
 notesTab.textContent='Lesson Notes'
 document.querySelector('.tabs').append(notesTab)
@@ -487,10 +490,10 @@ const topics = {
 // ADD LESSONS HERE. Use a topic number followed by pairs of lesson titles and filenames.
 // Example: '1.1': [['Binary conversions','binary.html']],
 const resources={
- '9.2':[['Linear search · 9618 pseudocode','linear_search_9618.html']],
+ '9.2':[['Linear search · 9618 pseudocode','linear_search_9618.html'],['Bubble sort · 9618 pseudocode','bubble_sort_9618.html']],
  '16.1':[['Round Robin','round_robin.html'],['Shortest Remaining Time First','srtf.html'],['First Come, First Served','fcfs.html'],['Shortest Job First','sjf.html']],
  '18.1':[['Dijkstra’s algorithm','dijkstra.html']],
- '19.1':[['Insert a node','bst_insertion.html'],['Delete a node','bst_deletion.html'],['Depth-first traversal','Depth First.html'],['Breadth-first traversal','Breadth First.html'],['Linear search · Python','linear_search.html'],['Linear search · 9618 pseudocode','linear_search_9618.html'],['Binary search','binary_search.html'],['Bubble sort','bubble_sort.html'],['Algorithm comparison','algorithm_comparison.html']],
+ '19.1':[['Insert a node','bst_insertion.html'],['Delete a node','bst_deletion.html'],['Depth-first traversal','Depth First.html'],['Breadth-first traversal','Breadth First.html'],['Linear search · Python','linear_search.html'],['Linear search · 9618 pseudocode','linear_search_9618.html'],['Bubble sort · 9618 pseudocode','bubble_sort_9618.html'],['Binary search','binary_search.html'],['Bubble sort','bubble_sort.html'],['Algorithm comparison','algorithm_comparison.html']],
  '19.2':[
    ['Recursion','recursion.html'],
    ['Recursive factorial','factorial.html'],
