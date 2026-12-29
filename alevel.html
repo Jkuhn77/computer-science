@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var
 <div class="links"><a href="index.html">Home</a><a href="gcse.html">GCSE</a><a href="alevel.html" aria-current="page">A Level</a></div>
 </nav></header>
 <main>
-<div class="lead" style="--c:var(--violet)"><small>Cambridge International · 9618</small><h1>A Level Computer Science<span>.</span></h1><p>Trace tree algorithms, explore recursion and compare CPU scheduling policies.</p></div><div class="row"><div class="links"><button aria-pressed="true" id="all">Lessons</button><button aria-pressed="false" id="saved">Saved (0)</button></div><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input type="search" placeholder="Search lessons…" aria-label="Search lessons" id="query"></label></div>
+<div class="lead" style="--c:var(--violet)"><small>Cambridge International · 9618</small><h1>A Level Computer Science<span>.</span></h1><p>Browse the Cambridge 9618 scheme of work or choose an interactive lesson.</p></div><div class="row"><div class="links"><button aria-pressed="true" id="all">Lessons</button><button aria-pressed="false" id="saved">Saved (0)</button></div><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input type="search" placeholder="Search lessons…" aria-label="Search lessons" id="query"></label></div>
 <div class="tabs"><button aria-pressed="true">All topics</button><button aria-pressed="false">Binary search trees</button><button aria-pressed="false">Recursion</button></div>
 <h2 id="heading" style="font-size:23px;margin-bottom:16px">Interactive lessons</h2><div id="grid"></div><div hidden id="empty"><p id="msg"></p><button id="reset">Show all lessons</button></div>
 
@@ -299,53 +299,16 @@ lessons.push([
   cpuTimeline([1, 3, 2, 4], [0, 10, 13, 17, 22]),
   3
 ])
-// ========================================================
-// Graph Algorithms Category
-// ========================================================
 
-const graphTab = document.createElement('button')
-graphTab.textContent = 'Graph algorithms'
-graphTab.setAttribute('aria-pressed', 'false')
+const graphTab=document.createElement('button')
+graphTab.textContent='Graph algorithms'
 document.querySelector('.tabs').append(graphTab)
-
-
-// ========================================================
-// Dijkstra's Algorithm
-// ========================================================
-
-lessons.push([
-  'dijkstra.html',
-  'Dijkstra’s Algorithm',
-  'Find the shortest path through a weighted graph. Trace each calculation, update the distance table and reconstruct the shortest route.',
-  'dijkstra shortest path graph weighted nodes edges infinity distance greedy algorithm',
-  '#69baff',
-
-  // Graph edges
-  line('M55 85L145 32') +
-  line('M55 85L145 138') +
-  line('M145 32L145 138') +
-  line('M145 32L255 85') +
-  line('M145 138L255 85') +
-
-  // Edge weights
-  `<g font-size="15" font-weight="bold"
-      text-anchor="middle" fill="#ffffff">
-      <text x="88" y="46">7</text>
-      <text x="88" y="132">2</text>
-      <text x="130" y="90">2</text>
-      <text x="211" y="46">3</text>
-      <text x="211" y="132">6</text>
-  </g>` +
-
-  // Graph nodes
-  node(55,85,'A',true) +
-  node(145,32,'B') +
-  node(145,138,'C',true) +
-  node(255,85,'D'),
-
-  // Category index
-  4
-])
+lessons.push(['dijkstra.html','Dijkstra’s algorithm','Track tentative distances and find the shortest path through a weighted graph.','18.1 AI graphs shortest path','#77caff',
+ line('M56 88 L145 38 L244 89 L145 137 Z M145 38 V137')+
+ node(56,88,'A',true)+node(145,38,'B')+node(244,89,'D')+node(145,137,'C')+
+ '<text x="88" y="49">4</text><text x="204" y="48">5</text><text x="90" y="131">2</text><text x="204" y="132">8</text><text x="162" y="89">1</text>',4])
+lessons.splice(2,0,['recursion.html','Recursion','Choose a base case, trace the call stack and follow each return as the stack unwinds.','19.2 recursion recursive sum python compiler','#bfabff',
+ [3,2,1,0].map((n,i)=>'<rect x="83" y="'+(118-i*31)+'" rx="6" width="148" height="26" fill="'+(i===3?'#bfabff':'#202641')+'" stroke="#bfabff"/><text x="157" y="'+(131-i*31)+'" style="fill:'+(i===3?'#101c30':'white')+'">total('+n+')</text>').join('')+line('M65 135 V35 l-6 7 M65 35 l6 7 M249 35 V135 l-6 -7 M249 135 l6 -7'),2])
 let bookmarks=[]
 try{bookmarks=JSON.parse(localStorage.getItem('jk-lessons')||'[]')}catch{}
 let topic=0,onlySaved=false
@@ -353,7 +316,7 @@ const tabs=[...document.querySelectorAll('.tabs button')]
 lessons.forEach(([file,title,desc,keys,color,art],i)=>{
  const card=document.createElement('article')
  card.style.setProperty('--c',color)
-card.innerHTML=`<a href="${file}"><div class="art">${diagram(320,170,art)}</div><div class="copy"><div class="tag">${tabs[lessons[i][6] ?? (i===2?2:1)].textContent}</div><h3>${title}</h3><p>${desc}</p><span class="go">Open lesson　→</span></div></a><button class="save" aria-label="Save ${title}"><svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2H15V20L9 16L3 20Z"/></svg></button>`
+card.innerHTML=`<a href="${file}"><div class="art">${diagram(320,170,art)}</div><div class="copy"><div class="tag">${tabs[lessons[i][6] ?? (i===3?2:1)].textContent}</div><h3>${title}</h3><p>${desc}</p><span class="go">Open lesson　→</span></div></a><button class="save" aria-label="Save ${title}"><svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2H15V20L9 16L3 20Z"/></svg></button>`
  card.querySelector('button').onclick=()=>{
  bookmarks=bookmarks.includes(file)?bookmarks.filter(f=>f!==file):[...bookmarks,file]
  try{localStorage.setItem('jk-lessons',JSON.stringify(bookmarks))}catch{}
@@ -372,7 +335,7 @@ function render(){
  const saved=bookmarks.includes(lessons[i][0])
  card.querySelector('button').setAttribute('aria-pressed',saved)
  const words=(card.textContent+' '+lessons[i][3]).toLowerCase()
- card.hidden=(onlySaved&&!saved)||(topic!==0&&topic!==(lessons[i][6] ?? (i===2?2:1)))||!$('query').value.toLowerCase().trim().split(/\s+/).every(w=>words.includes(w))
+ card.hidden=(onlySaved&&!saved)||(topic!==0&&topic!==(lessons[i][6] ?? (i===3?2:1)))||!$('query').value.toLowerCase().trim().split(/\s+/).every(w=>words.includes(w))
  if(!card.hidden)count++
  })
  $('empty').hidden=count>0
@@ -385,6 +348,206 @@ tabs.forEach((b,i)=>b.onclick=()=>{topic=i;render()})
 $('query').oninput=render
 render()
 
+</script>
+<script>
+// Kuhn Computing • Cambridge 9618 (2026)
+;(()=>{
+const tabs=document.querySelector('.tabs')
+if(!tabs||document.getElementById('scheme'))return
+const titles = [
+  "Information representation",
+  "Communication",
+  "Hardware",
+  "Processor Fundamentals",
+  "System Software",
+  "Security, privacy and data integrity",
+  "Ethics and Ownership",
+  "Databases",
+  "Algorithm Design and Problem-solving",
+  "Data Types and Structures",
+  "Programming",
+  "Software Development",
+  "Data Representation",
+  "Communication and internet technologies",
+  "Hardware and Virtual Machines",
+  "System Software",
+  "Security",
+  "Artificial Intelligence (AI)",
+  "Computational thinking and Problem-solving",
+  "Further Programming"
+]
+const topics = {
+  "1.1": "Data Representation",
+  "1.2": "Multimedia – Graphics, Sound",
+  "1.3": "Compression",
+  "2.1": "Networks including the internet",
+  "3.1": "Computers and their components",
+  "3.2": "Logic Gates and Logic Circuits",
+  "4.1": "Central Processing Unit (CPU) Architecture",
+  "4.2": "Assembly Language",
+  "4.3": "Bit manipulation",
+  "5.1": "Operating Systems",
+  "5.2": "Language Translators",
+  "6.1": "Data Security",
+  "6.2": "Data Integrity",
+  "7.1": "Ethics and Ownership",
+  "8.1": "Database Concepts",
+  "8.2": "Database Management Systems (DBMS)",
+  "8.3": "Data Definition Language (DDL) and Data Manipulation Language (DML)",
+  "9.1": "Computational Thinking Skills",
+  "9.2": "Algorithms",
+  "10.1": "Data Types and Records",
+  "10.2": "Arrays",
+  "10.3": "Files",
+  "10.4": "Introduction to Abstract Data Types (ADT)",
+  "11.1": "Programming Basics",
+  "11.2": "Constructs",
+  "11.3": "Structured Programming",
+  "12.1": "Program Development Life cycle",
+  "12.2": "Program Design",
+  "12.3": "Program Testing and Maintenance",
+  "13.1": "User-defined data types",
+  "13.2": "File organisation and access",
+  "13.3": "Floating-point numbers, representation and manipulation",
+  "14.1": "Protocols",
+  "14.2": "Circuit switching, packet switching",
+  "15.1": "Processors, Parallel Processing and Virtual Machines",
+  "15.2": "Boolean Algebra and Logic Circuits",
+  "16.1": "Purposes of an Operating System (OS)",
+  "16.2": "Translation Software",
+  "17.1": "Encryption, Encryption Protocols and Digital Certificates",
+  "18.1": "Artificial Intelligence (AI)",
+  "19.1": "Algorithms",
+  "19.2": "Recursion",
+  "20.1": "Programming Paradigms",
+  "20.2": "File Processing and Exception Handling"
+}
+// ADD LESSONS HERE. Use a topic number followed by pairs of lesson titles and filenames.
+// Example: '1.1': [['Binary conversions','binary.html']],
+const resources={
+ '16.1':[['Round Robin','round_robin.html'],['Shortest Remaining Time First','srtf.html'],['First Come, First Served','fcfs.html'],['Shortest Job First','sjf.html']],
+ '18.1':[['Dijkstra’s algorithm','dijkstra.html']],
+ '19.1':[['Insert a node','bst_insertion.html'],['Delete a node','bst_deletion.html'],['Depth-first traversal','Depth First.html'],['Breadth-first traversal','Breadth First.html'],['Linear search','linear_search.html'],['Binary search','binary_search.html'],['Bubble sort','bubble_sort.html'],['Algorithm comparison','algorithm_comparison.html']],
+ '19.2':[['Recursion','recursion.html']]
+}
+const style=document.createElement('style')
+style.textContent=`
+#scheme{--lav:#bfabff;margin:0 0 25px;background:#0e1c30;border:1px solid #354969;border-radius:16px;overflow:hidden}
+#scheme summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:15px 19px;font-weight:650}
+#scheme summary::-webkit-details-marker{display:none}
+#scheme summary:after{content:'⌄';margin-left:auto;color:var(--mint);font-size:20px;line-height:1}
+#scheme[open]>summary:after,#scheme details[open]>summary:after{transform:rotate(180deg)}
+#scheme summary:hover{background:#192d46}
+#scheme .book{color:var(--lav);display:flex}
+#scheme .count{font:12px monospace;color:#acbfd9}
+#scheme .options{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:13px 16px;border-top:1px solid var(--line)}
+#scheme button,#scheme input{font-size:14px;padding:8px 12px}
+#scheme input{flex:1;min-width:145px;background:#081423}
+#scheme button[aria-pressed=true]{color:var(--mint);border-color:#408679;background:#123539}
+#scheme .units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px 16px;align-items:start}
+#scheme .unit{border-radius:11px;background:#091627;border:1px solid var(--line)}
+#scheme .unit summary{font-size:15px;padding:12px;line-height:1.35}
+#scheme .unit b{color:var(--tone);font:600 14px monospace;min-width:24px}
+#scheme .topic{border-top:1px solid #243952}
+#scheme .topic>a{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#deebfb;font-size:14px}
+#scheme .topic b{min-width:38px;font-size:13px}
+#scheme .topic span{margin-left:auto;font-size:12px;color:var(--mint);white-space:nowrap}
+#scheme .topic a:hover,#scheme .topic:target>a{background:#183147;color:var(--mint)}
+#scheme .resources{padding:0 12px 12px 16px;display:grid;gap:5px;font-size:14px}
+#scheme .resources a{padding:6px 9px;border-radius:6px;background:#162942;color:var(--mint)}
+#scheme .resources p{font-size:13px}
+#scheme .level{grid-column:1/-1;font:700 12px monospace;color:var(--tone);letter-spacing:1px;text-transform:uppercase;margin:8px 0 2px}
+#scheme [hidden]{display:none!important}
+#scheme :focus-visible{outline-offset:-3px}
+#scheme .topic{scroll-margin:20px}
+@media(max-width:740px){#scheme .units{grid-template-columns:1fr;padding:0 8px 10px}#scheme .count{display:none}#scheme .options{padding:10px}#scheme input{flex-basis:100%}#scheme summary{padding:13px}}
+`
+document.head.append(style)
+const scheme=document.createElement('details')
+scheme.id='scheme'
+scheme.innerHTML=`<summary><span class="book"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg></span>Scheme of work <span class="count">9618 · 20 topics · 44 subtopics</span></summary>
+<div class="options"><input type="search" aria-label="Find a syllabus topic" placeholder="Find a topic, e.g. 19.2 or recursion"><button data-level="0">All</button><button data-level="1">AS</button><button data-level="2">A Level</button><button id="expandUnits">Expand all</button></div><div class="units"></div>`
+tabs.after(scheme)
+const units=scheme.querySelector('.units'),search=scheme.querySelector('input'),expand=scheme.querySelector('#expandUnits')
+const groups=[],heads=[],rows={}
+let level=0
+for(let n=1;n<=20;n++){
+ const stage=n<=12?1:2,tone=stage===1?'#63efcf':'#bfabff'
+ if(n===1||n===13){
+  const h=document.createElement('div')
+  h.className='level';h.style.setProperty('--tone',tone)
+  h.textContent=stage===1?'AS Level · 1–12':'A Level · 13–20'
+  units.append(h);heads[stage]=h
+ }
+ const group=document.createElement('details')
+ group.className='unit';group.style.setProperty('--tone',tone)
+ group.innerHTML='<summary><b>'+n+'</b>'+titles[n-1]+'</summary>'
+ units.append(group);groups.push(group)
+ for(const [id,title] of Object.entries(topics)){
+  if(!id.startsWith(n+'.'))continue
+  const links=resources[id]||[],row=document.createElement('div')
+  row.className='topic';row.id='topic-'+id
+  const link=document.createElement('a')
+  link.href=links.length===1?links[0][1]:'#'+row.id
+  link.innerHTML='<b>'+id+'</b>'+title+'<span>'+(links.length===1?'Open →':links.length?links.length+' lessons ▾':'＋')+'</span>'
+  row.append(link)
+  const panel=document.createElement('div')
+  panel.className='resources';panel.hidden=true
+  if(!links.length)panel.innerHTML='<p>No lesson linked yet.</p>'
+  for(const [name,file] of links){
+   const a=document.createElement('a');a.textContent=name+' →';a.href=file;panel.append(a)
+  }
+  if(links.length!==1){
+   link.setAttribute('aria-expanded','false')
+   link.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return
+    e.preventDefault()
+    panel.hidden=!panel.hidden
+    link.setAttribute('aria-expanded',!panel.hidden)
+    history.replaceState(null,'',panel.hidden?'#scheme':'#'+row.id)
+   }
+  }
+  row.append(panel);group.append(row);rows[id]={group,row,panel,link}
+ }
+ group.ontoggle=updateExpand
+}
+const empty=document.createElement('p');empty.textContent='No matching topics. Try another number or title.';units.append(empty)
+function updateExpand(){
+ expand.textContent=groups.every(g=>g.hidden||g.open)?'Collapse all':'Expand all'
+}
+function filter(){
+ const q=search.value.toLowerCase().trim()
+ scheme.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.level===level))
+ groups.forEach((g,i)=>{
+  const match=((i+1)+' '+titles[i]).toLowerCase().includes(q)
+  const children=[...g.querySelectorAll('.topic')]
+  children.forEach(r=>r.hidden=!match&&!r.textContent.toLowerCase().includes(q))
+  g.hidden=!!(level&&level!==(i<12?1:2))||children.every(r=>r.hidden)
+  g.open=!!q&&!g.hidden
+ })
+ heads[1].hidden=groups.slice(0,12).every(g=>g.hidden)
+ heads[2].hidden=groups.slice(12).every(g=>g.hidden)
+ empty.hidden=!(heads[1].hidden&&heads[2].hidden)
+ expand.disabled=!empty.hidden;updateExpand()
+}
+scheme.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=+b.dataset.level;filter()})
+search.oninput=filter
+expand.onclick=()=>{
+ const open=groups.some(g=>!g.hidden&&!g.open)
+ groups.forEach(g=>{if(!g.hidden)g.open=open});updateExpand()
+}
+function restore(){
+ const item=rows[location.hash.slice(7)]
+ if(location.hash!=='#scheme'&&!item)return
+ level=0;search.value='';filter();scheme.open=true
+ if(item){
+  item.group.open=true
+  if(item.link.hasAttribute('aria-expanded')){item.panel.hidden=false;item.link.setAttribute('aria-expanded','true')}
+ }
+ requestAnimationFrame(()=> (item?.row||scheme).scrollIntoView({block:'center'}))
+}
+filter();restore();window.addEventListener('hashchange',restore)
+})()
 </script>
 </body>
 </html>
