@@ -24,8 +24,24 @@ footer{justify-content:space-between}#next{background:var(--mint);color:#082338}
 <div id="note" hidden></div></section></main>
 <footer><div class="group"><button id="thumbs" aria-controls="rail">Slides</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit to screen">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
 <div id="title" aria-live="polite"></div><div class="group"><button id="prev">← Back</button><output id="count"></output><button id="next">Next →</button></div></footer>
-<script src="resources.js"></script>
+<div id="startup" role="alert" style="position:fixed;top:45%;left:10%;right:10%;text-align:center;background:#15263c;padding:16px;border-radius:12px;z-index:10">Loading lesson notes…</div>
 <script>
+(function(){
+ const box=document.getElementById('startup')
+ function failed(){
+  box.textContent='The lesson catalogue could not start. Check resources.js or reload this page. '
+  const retry=document.createElement('button')
+  retry.textContent='Retry'
+  retry.onclick=()=>location.reload()
+  box.append(retry)
+ }
+ window.addEventListener('error',failed,{once:true})
+ window.setTimeout(()=>{if(!box.hidden)failed()},10000)
+})()
+</script>
+<script src="resources.js?v=shared-2"></script>
+<script>
+;(() => {
 document.documentElement.dataset.noteCourse=noteCourse
 if(!decks.length){
  document.querySelector('header').textContent='Lesson notes'
@@ -56,7 +72,7 @@ function show(i){
  $('prev').disabled=!index;$('next').disabled=index===deck.slides.length-1
  $('count').textContent=(index+1)+' / '+deck.slides.length
  Array.from(rail.children).forEach((el,k)=>el.setAttribute('aria-current',k===index))
- rail.children[index].scrollIntoView({block:'nearest',inline:'nearest'})
+ rail.children[index].scrollIntoView?.({block:'nearest',inline:'nearest'})
  try{history.replaceState(null,'',deckLink(deck,index))}catch{}
 }
 function toggle(open){rail.hidden=!open;$('thumbs').setAttribute('aria-expanded',open)}
@@ -70,7 +86,7 @@ function load(i){
  })
  toggle(innerWidth>850&&deck.slides.length>1);show(i)
 }
-page.onerror=()=>{page.style.display='none';$('error').hidden=false}
+page.onerror=()=>{$('error').textContent='Slide unavailable. Check '+slidePath(deck,index);page.style.display='none';$('error').hidden=false}
 $('topic').onchange=e=>{deck=decks.find(d=>d.id===e.target.value);load(0);$('topic').blur()}
 $('thumbs').onclick=()=>toggle(rail.hidden)
 $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1)
@@ -90,6 +106,8 @@ stage.ontouchend=e=>{
 }
 load(Number(params.get('slide'))-1)
 }
+document.getElementById('startup').hidden=true
+})()
 </script>
 <script src="navigation.js" ></script>
 </body></html>
