@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19.2 Recursion · Jaco Kuhn</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--mint:#63efcf;--purple:#bfabff;--muted:#b3c5db;--line:#2b405b}
+body{background:radial-gradient(ellipse at 12% 0%,#152444,transparent 55%),#08111f;color:#f2f7ff;margin:0;font:16px/1.5 system-ui,sans-serif}
+main,header{width:min(1140px,94%);margin:auto}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding:14px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+button,select{background:#15263e;border:1px solid #39526d;color:inherit;padding:8px 13px;border-radius:9px;font:600 14px system-ui;cursor:pointer}
+button:hover{border-color:var(--mint)}button:disabled{opacity:.45}#play{background:var(--mint);color:#08241f;min-width:84px}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,4vw,54px);line-height:1.15;letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.03em}
+p{color:var(--muted)}small{font:bold 12px monospace;letter-spacing:1.3px;color:var(--purple);text-transform:uppercase}
+.hero{margin:18px 0}.hero p{margin-top:5px}.grid,.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+section,article,.controls{background:#101d30;border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}
+#code{background:#081422;padding:12px 0;border-radius:11px;margin:12px 0;overflow:auto}
+.line{white-space:pre;font:clamp(13px,1.3vw,17px)/1.9 monospace;border-left:3px solid transparent;width:max-content;min-width:100%;padding-right:10px}
+.line span{color:#7b96b5;display:inline-block;width:3em;text-align:center}.active{border-color:var(--mint);background:#143c43}.line i{font-style:normal;color:var(--purple)}
+#note{border-left:3px solid var(--mint);padding:8px 12px;background:#0b1728;border-radius:7px;min-height:100px}
+#note b{color:var(--mint)}#note p{font-size:15px}
+#stack{display:flex;flex-direction:column-reverse;gap:6px;margin-top:12px;min-height:277px;background:repeating-linear-gradient(0deg,#0b1728 0 44px,#172940 44px 46px);padding:8px;border-radius:12px}
+.frame{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 12px;background:#1a2c46;border:1px solid #374d6e;border-radius:8px;font:14px monospace;color:#cbd9ed}
+.frame:last-child{background:#302853;border-color:var(--purple);color:white}.frame b{color:var(--purple)}.frame.return:last-child{background:#133d39;border-color:var(--mint)}
+#answer{margin:auto;color:var(--mint);font:bold 25px monospace}
+.controls{margin:12px 0 24px;padding:12px}input{flex:1;min-width:80px;accent-color:var(--mint)}
+.cards{margin:12px 0 30px}.cards h2{margin:5px 0}.cards p{font-size:15px;margin-bottom:10px}
+code,pre{color:#ffda90}pre{overflow:auto;background:#081422;padding:12px;border-radius:8px}summary{cursor:pointer;color:var(--mint);font-weight:600}details{margin-top:10px}
+@media(max-width:780px){.grid,.cards{grid-template-columns:1fr}section,article{padding:12px}header{gap:6px}.controls{position:sticky;bottom:0}button{padding:7px 9px}.frame{font-size:12px}}
+@media(max-height:760px){.hero{margin:10px 0}h1{font-size:34px}.line{line-height:1.65}section{padding:12px}#stack{min-height:260px}}
+</style></head>
+<body><header><a href="alevel.html#topic-19.2">← A Level · Scheme of work</a><nav><a href="index.html">Home</a><button id="full">⛶ Full screen</button></nav></header>
+<main><div class="hero"><small>Cambridge 9618 · 19.2</small><h1>Recursion<span style="color:var(--mint)">.</span></h1>
+<p>A function calls itself with a smaller problem. What does each call still have to do when the answer comes back?</p></div>
+<div class="grid">
+<section><div class="row"><h2>Trace a recursive sum</h2><label>Start with <select id="start"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label></div>
+<div id="code"></div><div id="note" aria-live="polite"><b id="phase"></b><p id="message"></p></div></section>
+<section><div class="row"><h2>Call stack</h2><small id="depth"></small></div><div id="stack"></div></section></div>
+<nav class="controls"><button id="reset">↺ Reset</button><button id="prev">← Previous</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="slider" type="range" min="0" aria-label="Trace step"><span id="counter"></span><select id="speed" aria-label="Playback speed"><option value="2400">0.5×</option><option selected value="1200">1×</option><option value="600">2×</option></select></nav>
+<h2>Explore the rest of 19.2</h2>
+<div class="cards">
+<article><small>01 · Base case</small><h2>Where should recursion stop?</h2><p>Choose an input you can answer immediately. For the sum of the integers from 1 to n, the sum of no terms is 0. For a factorial, the empty product is 1.</p>
+<details><summary>Why does factorial(1) return 1?</summary><p>The caller keeps n = 1. The expression n − 1 passes 0 into a new call. That call returns 1, so the caller calculates 1 × 1.</p></details>
+<a href="factorial.html">Trace recursive factorial →</a></article>
+<article><small>02 · Stack frames</small><h2>What does the compiler arrange?</h2><p>For a typical recursive call, the compiler generates instructions to save a return address and keep each call’s parameters and local values separate. The running program uses a stack frame for each active call.</p><p>On return, the most recent frame is removed and the caller resumes with the returned value. This last-in, first-out process is called unwinding.</p></article>
+<article><small>03 · Choosing an approach</small><h2>When is recursion useful?</h2><p>A binary tree contains smaller trees. The same procedure can visit a node, then visit its left and right subtrees. An empty subtree is the base case.</p><p>A loop is usually simpler for a running total. Deep recursion can exhaust the call stack.</p><a href="Depth First.html">Compare with an explicit stack →</a></article>
+<article><small>04 · Write and trace</small><h2>Try a new problem</h2><p>Write a recursive Python function that adds the digits of a non-negative integer. Use <code>n % 10</code> for the final digit and <code>n // 10</code> for the remaining digits. Trace <code>digits(372)</code>.</p>
+<details><summary>Hint</summary><p>What can you return immediately when n has just one digit?</p></details>
+<details><summary>Check your solution</summary><pre>def digits(n):
+    if n &lt; 10:
+        return n
+    return n % 10 + digits(n // 10)</pre><p>digits(3) returns 3. Then digits(37) returns 7 + 3 = 10. Finally digits(372) returns 2 + 10 = 12.</p></details></article>
+</div></main>
+<script>
+const $=id=>document.getElementById(id)
+let frames=[],pos=0,timer=null
+function build(){
+ const start=+$('start').value,stack=[]
+ frames=[]
+ function step(line,title,msg,result){
+  frames.push({line,title,msg,result,stack:stack.map(x=>({...x}))})
+ }
+ function total(n){
+  const f={n,state:'Active'}
+  stack.push(f)
+  step(1,'Call '+stack.length,'This call has its own local value of n = '+n+'.')
+  step(2,'Test the base case',n+' == 0 is '+(n===0?'True. Return the known answer.':'False. Reduce the problem by one.'))
+  if(n===0){
+   f.state='Return 0';step(3,'Base case','Return 0 without making another call.');stack.pop();return 0
+  }
+  f.state='Wait for total('+(n-1)+')'
+  step(4,'Recursive case','Pass '+(n-1)+' into the next call. The current call keeps n = '+n+'.')
+  const smaller=total(n-1)
+  f.state='smaller = '+smaller
+  step(4,'Resume call '+stack.length,'The child returned '+smaller+'. Store it in smaller. This call still has n = '+n+'.')
+  f.state='Return '+(n+smaller)
+  step(5,'Unwind the stack',n+' + '+smaller+' = '+(n+smaller)+'. Return this value to the caller.')
+  stack.pop();return n+smaller
+ }
+ step(6,'Start the program','Predict the sum of the integers from 1 to '+start+'. The stack is empty before the first call.')
+ const value=total(start)
+ step(6,'Printed output','Every call has returned. The program prints '+value+'.',value)
+ go(0)
+}
+function show(k){
+ pos=Math.max(0,Math.min(frames.length-1,k))
+ const f=frames[pos]
+ const source=['def total(n):','    if n == 0:','        return 0','    smaller = total(n - 1)','    return n + smaller','print(total('+$('start').value+'))']
+ $('code').innerHTML=source.map((s,i)=>'<div class="line '+(i+1===f.line?'active':'')+'"><span>'+(i+1)+'</span>'+s.replace(/def|if|return|print/g,'<i>$&</i>')+'</div>').join('')
+ $('phase').textContent=f.title;$('message').textContent=f.msg
+ $('depth').textContent=f.stack.length+' active call'+(f.stack.length===1?'':'s')
+ $('stack').innerHTML=f.stack.map((x,i)=>'<div class="frame '+(x.state.startsWith('Return')?'return':'')+'"><b>#'+(i+1)+'</b> total('+x.n+')<span>'+x.state+'</span></div>').join('')||'<div id="answer">'+(f.result===undefined?'Empty stack':'Output · '+f.result)+'</div>'
+ $('counter').textContent=(pos+1)+' / '+frames.length
+ $('slider').max=frames.length-1;$('slider').value=pos
+ $('prev').disabled=!pos;$('next').disabled=pos===frames.length-1
+ if($('next').disabled)stop()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(k){stop();show(k)}
+function play(){if(timer)return stop();if($('next').disabled)show(0);$('play').textContent='Ⅱ Pause';timer=setInterval(()=>show(pos+1),+$('speed').value)}
+$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);$('play').onclick=play
+$('slider').oninput=e=>go(+e.target.value);$('reset').onclick=()=>go(0)
+$('speed').onchange=()=>{if(timer){stop();play()}}
+$('start').onchange=build
+document.onkeydown=e=>{
+ if(e.target.matches('select,textarea')||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(pos+(e.key==='ArrowRight'?1:-1))}
+}
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+build()
+</script></body></html>
