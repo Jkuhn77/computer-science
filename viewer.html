@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson notes · Kuhn Computing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08111f;color:#f0f6ff;font:15px/1.4 system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh;padding:10px 2%;gap:8px;--mint:#63efcf;color-scheme:dark}
+header,footer,.group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}a{color:var(--mint);text-decoration:none;font:600 12px monospace;letter-spacing:1px}
+select,button{background:#15263c;color:inherit;font:600 14px system-ui;border:1px solid #334964;border-radius:9px;padding:8px 12px;cursor:pointer}
+select{max-width:90vw}button:disabled{opacity:.42;cursor:default}button:hover:enabled,select:hover{border-color:var(--mint)}
+main{display:flex;flex:1;min-height:200px;gap:10px}aside{width:180px;overflow:auto;scrollbar-width:thin}aside button{display:block;width:100%;text-align:left;padding:7px;margin-bottom:8px;font-size:13px;color:#c0d0e4}aside img{display:block;width:100%;aspect-ratio:1.75;object-fit:contain;background:#fff;border-radius:4px;margin-bottom:6px}
+[aria-current=true]{border-color:var(--mint);color:var(--mint);background:#123339}
+section{min-width:0;flex:1;display:flex;flex-direction:column;gap:7px}
+#stage{flex:1;min-height:120px;overflow:auto;background:#040b15;border-radius:10px}
+#page{display:block;object-fit:contain;width:100%;height:100%;cursor:zoom-in}
+#note{background:#32291d;border-left:3px solid #ffcc70;color:#ffe5b7;padding:7px 12px;font-size:14px}
+footer{justify-content:space-between}#next{background:var(--mint);color:#082338}output{color:#c6d6ef;font:14px monospace}#title{font-weight:600;flex:1;text-align:center}
+@media(max-width:850px){#title{display:none}aside{width:120px}footer{justify-content:center}header{justify-content:center}header .kc-navigation{margin:auto}button,select{font-size:12px;padding:7px}}
+@media(max-width:620px){main{flex-direction:column-reverse}aside{display:flex;width:100%;height:75px;gap:6px}aside button{min-width:98px;height:70px;font-size:0}aside[hidden]{display:none}#note{font-size:12px}body{padding:6px}header a#scheme{display:none}}
+@media(max-height:500px){#scheme,#title{display:none}body{gap:4px;padding:4px}#note{font-size:12px;padding:4px}main{min-height:130px}}
+</style></head>
+<body>
+<header><a id="scheme"></a><select id="topic" aria-label="Lesson"></select></header>
+<main><aside id="rail" aria-label="Slide thumbnails"></aside><section>
+<div id="stage" tabindex="0"><img id="page" draggable="false"><p id="error" hidden>Slide unavailable. Check the resources folder.</p></div>
+<div id="note" hidden></div></section></main>
+<footer><div class="group"><button id="thumbs" aria-controls="rail">Slides</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit to screen">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
+<div id="title" aria-live="polite"></div><div class="group"><button id="prev">← Back</button><output id="count"></output><button id="next">Next →</button></div></footer>
+<script src="resources.js"></script>
+<script>
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search)
+let deck=decks.find(d=>d.id===params.get('topic'))||decks[0],index=0,scale=1,start=null
+const page=$('page'),stage=$('stage'),rail=$('rail')
+for(const d of decks)$('topic').add(new Option(d.title,d.id))
+function zoom(k){
+ const old=scale
+ scale=Math.min(5,Math.max(1,k))
+ page.style.width=page.style.height=scale*100+'%'
+ page.style.cursor=scale===1?'zoom-in':'zoom-out'
+ for(const [prop,size] of [['scrollLeft','clientWidth'],['scrollTop','clientHeight']])
+ stage[prop]=(stage[prop]+stage[size]/2)*scale/old-stage[size]/2
+ $('fit').textContent=scale===1?'Fit':Math.round(scale*100)+'%'
+ $('minus').disabled=scale===1;$('plus').disabled=scale===5
+}
+function show(i){
+ index=Math.max(0,Math.min(deck.slides.length-1,Number.isInteger(i)?i:0))
+ const [label,fix]=deck.slides[index]
+ zoom(1);$('error').hidden=true;page.style.display='block';page.alt=label;page.src=slidePath(deck,index)
+ $('title').textContent=label;document.title=label+' · Kuhn Computing'
+ $('note').hidden=!fix;$('note').textContent=fix?'Correction · '+fix:''
+ $('prev').disabled=!index;$('next').disabled=index===deck.slides.length-1
+ $('count').textContent=(index+1)+' / '+deck.slides.length
+ Array.from(rail.children).forEach((el,k)=>el.setAttribute('aria-current',k===index))
+ rail.children[index].scrollIntoView({block:'nearest',inline:'nearest'})
+ try{history.replaceState(null,'',deckLink(deck,index))}catch{}
+}
+function toggle(open){rail.hidden=!open;$('thumbs').setAttribute('aria-expanded',open)}
+function load(i){
+ $('topic').value=deck.id;$('scheme').href='alevel.html#topic-'+deck.topic;$('scheme').textContent='← '+deck.topic+' · LESSON NOTES'
+ rail.replaceChildren()
+ deck.slides.forEach(([label,fix],k)=>{
+ const b=document.createElement('button'),img=new Image()
+ img.src=slidePath(deck,k);img.alt='';img.loading='lazy'
+ b.append(img,(k+1)+' · '+label+(fix?' *':''));b.onclick=()=>show(k);rail.append(b)
+ })
+ toggle(innerWidth>850&&deck.slides.length>1);show(i)
+}
+page.onerror=()=>{page.style.display='none';$('error').hidden=false}
+$('topic').onchange=e=>{deck=decks.find(d=>d.id===e.target.value);load(0)}
+$('thumbs').onclick=()=>toggle(rail.hidden)
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1)
+$('minus').onclick=()=>zoom(scale-.5);$('plus').onclick=()=>zoom(scale+.5);$('fit').onclick=()=>zoom(1)
+page.onclick=()=>zoom(scale===1?2:1)
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return
+ const fn={ArrowLeft:()=>show(index-1),ArrowRight:()=>show(index+1),Home:()=>show(0),End:()=>show(deck.slides.length-1),'+':()=>zoom(scale+.5),'-':()=>zoom(scale-.5),'0':()=>zoom(1)}[e.key]
+ if(fn){e.preventDefault();fn()}
+})
+stage.ontouchstart=e=>start=e.touches.length===1&&scale===1?e.touches[0]:null
+stage.ontouchend=e=>{
+ if(!start)return
+ const t=e.changedTouches[0],dx=t.clientX-start.clientX,dy=t.clientY-start.clientY
+ if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.5))show(index+(dx<0?1:-1))
+ start=null
+}
+load(Number(params.get('slide'))-1)
+</script>
+<script src="navigation.js" data-course="alevel"></script>
+</body></html>

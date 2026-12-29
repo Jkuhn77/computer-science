@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Level Computer Science · Mr Kuhn</title>
+<title>A Level Computer Science · Jaco Kuhn</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08111f;color:#f4f8ff;font:16px/1.5 system-ui,sans-serif;--mint:#63efcf;--line:#24364b;--muted:#a8bbd1}button,input{font:inherit;color:inherit;background:none;border:0}button,a{cursor:pointer}button{padding:0}a{text-decoration:none;color:inherit}button:hover,a:hover{color:var(--mint)}:focus-visible{outline:3px solid #67e8ff;outline-offset:3px}main,nav,footer{width:min(1140px,91%);margin:auto}header{border-bottom:1px solid var(--line)}nav,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{height:74px;font-size:15px;font-weight:600}nav strong{margin-right:auto;letter-spacing:-.4px;font-size:18px}nav b{background:var(--mint);color:#082132;padding:7px;border-radius:10px;font:900 19px monospace}nav button{height:100%;margin-left:14px;border-bottom:2px solid transparent;color:var(--muted)}nav [aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
 .hero{display:grid;grid-template-columns:55% 45%;align-items:center;margin:32px 0 42px;border:1px solid #264359;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 82% 45%,#10434c,transparent 55%),linear-gradient(115deg,#11233b,#0d192e)}
@@ -85,7 +85,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var
 </head>
 <body id="top">
 <header><nav aria-label="Courses">
-<a class="brand" href="index.html"><b>&lt;/&gt;</b> Mr Kuhn</a>
+<a class="brand" href="index.html"><b>&lt;/&gt;</b> Jaco Kuhn</a>
 <div class="links"><a href="index.html">Home</a><a href="gcse.html">GCSE</a><a href="alevel.html" aria-current="page">A Level</a></div>
 </nav></header>
 <main>
@@ -94,7 +94,8 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var
 <h2 id="heading" style="font-size:23px;margin-bottom:16px">Interactive lessons</h2><div id="grid"></div><div hidden id="empty"><p id="msg"></p><button id="reset">Show all lessons</button></div>
 
 </main>
-<footer><span>Mr Kuhn · Computer Science</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>Jaco Kuhn · Computer Science</span><a href="#top">Back to top ↑</a></footer>
+<script src="resources.js"></script>
 <script>
 const $=id=>document.getElementById(id)
 function node(x,y,n,active=false,r=18){return `<g class="${active?'lit':''}"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}">${n}</text></g>`}
@@ -350,11 +351,26 @@ lessons.push([
 let bookmarks=[]
 try{bookmarks=JSON.parse(localStorage.getItem('jk-lessons')||'[]')}catch{}
 let topic=0,onlySaved=false
+const notesTab=document.createElement('button')
+notesTab.textContent='Lesson Notes'
+document.querySelector('.tabs').append(notesTab)
+const notesIndex=document.querySelectorAll('.tabs button').length-1
+for(const d of decks)lessons.push([deckLink(d),d.title,d.description,d.topic+' '+d.slides.map(s=>s[0]).join(' '),'#63efcf','',notesIndex])
 const tabs=[...document.querySelectorAll('.tabs button')]
 lessons.forEach(([file,title,desc,keys,color,art],i)=>{
  const card=document.createElement('article')
  card.style.setProperty('--c',color)
 card.innerHTML=`<a href="${file}"><div class="art">${diagram(320,170,art)}</div><div class="copy"><div class="tag">${tabs[lessons[i][6] ?? (i===3?2:1)].textContent}</div><h3>${title}</h3><p>${desc}</p><span class="go">Open lesson　→</span></div></a><button class="save" aria-label="Save ${title}"><svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2H15V20L9 16L3 20Z"/></svg></button>`
+ if(lessons[i][6]===notesIndex){
+  const d=decks.find(d=>deckLink(d)===file)
+  const cover=new Image()
+  cover.src=slidePath(d,0);cover.loading='lazy';cover.alt=''
+  cover.style.cssText='width:100%;height:100%;object-fit:contain;position:absolute;inset:0'
+  const art=card.querySelector('.art')
+  art.style.position='relative';art.style.aspectRatio='320 / 170'
+  art.replaceChildren(cover)
+  card.querySelector('.go').textContent='View notes · '+d.slides.length+(d.slides.length===1?' slide':' slides')+' →'
+ }
  card.querySelector('button').onclick=()=>{
  bookmarks=bookmarks.includes(file)?bookmarks.filter(f=>f!==file):[...bookmarks,file]
  try{localStorage.setItem('jk-lessons',JSON.stringify(bookmarks))}catch{}
@@ -366,7 +382,7 @@ function render(){
  $('saved').textContent='Saved ('+bookmarks.length+')'
  $('saved').setAttribute('aria-pressed',onlySaved)
  $('all').setAttribute('aria-pressed',!onlySaved)
- $('heading').textContent=onlySaved?'Saved lessons':'Interactive lessons'
+ $('heading').textContent=onlySaved?'Saved lessons':topic===notesIndex?'Lesson Notes':topic===0?'All lessons':'Interactive lessons'
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',topic===i))
  let count=0
  Array.from($('grid').children).forEach((card,i)=>{
@@ -473,6 +489,11 @@ const resources={
    ['Recursive binary search','recursive_binary_search.html'],
    ['Recursive binary tree traversal','recursive_tree_traversal.html']
  ]
+}
+for(const d of decks){
+ const links=resources[d.topic]??=[]
+ links.push(['Notes · '+d.title,deckLink(d)])
+ if(d.id==='memory-allocation')for(const [label,i] of [['Paging',1],['Segmentation',2],['Fragmentation',3]])links.push(['Notes · '+label,deckLink(d,i)])
 }
 const style=document.createElement('style')
 style.textContent=`
