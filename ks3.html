@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KS3 · Kuhn Computing</title>
+<style>
+body{background:#08111f;color:#f4f8ff;font:16px/1.5 system-ui;max-width:1150px;margin:auto;padding:3%}header{display:flex;justify-content:space-between;align-items:center}a,small{color:#63efcf;text-decoration:none;font-weight:650}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px}main a{max-width:420px;overflow:hidden;border:1px solid #334964;border-radius:16px;background:#101d30;display:block}main a:hover{border-color:#63efcf}img{width:100%;aspect-ratio:1.75;object-fit:contain}h2,p,main small{margin:12px 18px}h2{color:white}p{color:#afc2d9;font-weight:400}</style></head>
+<body><header><small>KUHN COMPUTING / KS3</small><a href="index.html">⌂ Home</a></header>
+<h1>KS3 lesson notes</h1><main id="notes"></main>
+<script src="resources.js" data-course="ks3"></script>
+<script>
+const grid=document.getElementById('notes')
+if(!decks.length)grid.textContent='Lesson notes will appear here when the first topic is added.'
+for(const d of decks){
+ const a=document.createElement('a'),img=new Image()
+ a.href=deckLink(d);img.src=slidePath(d,0);img.alt='';a.append(img)
+ for(const [tag,text] of [['small',d.topic.toUpperCase()],['h2',d.title],['p',d.description]]){
+ const el=document.createElement(tag);el.textContent=text;a.append(el)
+ }
+ grid.append(a)
+}
+</script></body></html>

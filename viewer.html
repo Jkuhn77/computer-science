@@ -26,6 +26,13 @@ footer{justify-content:space-between}#next{background:var(--mint);color:#082338}
 <div id="title" aria-live="polite"></div><div class="group"><button id="prev">← Back</button><output id="count"></output><button id="next">Next →</button></div></footer>
 <script src="resources.js"></script>
 <script>
+document.documentElement.dataset.noteCourse=noteCourse
+if(!decks.length){
+ document.querySelector('header').textContent='Lesson notes'
+ document.querySelector('main').textContent='No slides have been added to this course yet.'
+ document.querySelector('footer').hidden=true
+ document.querySelector('footer').style.display='none'
+}else{
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search)
 let deck=decks.find(d=>d.id===params.get('topic'))||decks[0],index=0,scale=1,start=null
 const page=$('page'),stage=$('stage'),rail=$('rail')
@@ -54,7 +61,7 @@ function show(i){
 }
 function toggle(open){rail.hidden=!open;$('thumbs').setAttribute('aria-expanded',open)}
 function load(i){
- $('topic').value=deck.id;$('scheme').href='alevel.html#topic-'+deck.topic;$('scheme').textContent='← '+deck.topic+' · LESSON NOTES'
+ $('topic').value=deck.id;$('scheme').href=noteCourse+'.html'+(noteCourse==='alevel'?'#topic-'+deck.topic:'#notes');$('scheme').textContent='← '+deck.topic+' · LESSON NOTES'
  rail.replaceChildren()
  deck.slides.forEach(([label,fix],k)=>{
  const b=document.createElement('button'),img=new Image()
@@ -64,7 +71,7 @@ function load(i){
  toggle(innerWidth>850&&deck.slides.length>1);show(i)
 }
 page.onerror=()=>{page.style.display='none';$('error').hidden=false}
-$('topic').onchange=e=>{deck=decks.find(d=>d.id===e.target.value);load(0)}
+$('topic').onchange=e=>{deck=decks.find(d=>d.id===e.target.value);load(0);$('topic').blur()}
 $('thumbs').onclick=()=>toggle(rail.hidden)
 $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1)
 $('minus').onclick=()=>zoom(scale-.5);$('plus').onclick=()=>zoom(scale+.5);$('fit').onclick=()=>zoom(1)
@@ -82,6 +89,7 @@ stage.ontouchend=e=>{
  start=null
 }
 load(Number(params.get('slide'))-1)
+}
 </script>
-<script src="navigation.js" data-course="alevel"></script>
+<script src="navigation.js" ></script>
 </body></html>

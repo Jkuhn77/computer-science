@@ -7,10 +7,10 @@ if (document.querySelector(".kc-navigation")) return;
 // Identify the course
 const navigationScript = document.currentScript;
 
-const course = navigationScript.dataset.course || "alevel";
+const course = navigationScript.dataset.course || document.documentElement.dataset.noteCourse || "alevel";
 
-const courseName = course === "gcse" ? "GCSE" : "A Level";
-const courseLink = course === "gcse" ? "gcse.html" : "alevel.html";
+const courseName = course === "gcse" ? "GCSE" : course === "ks3" ? "KS3" : "A Level";
+const courseLink = course === "gcse" ? "gcse.html" : course === "ks3" ? "ks3.html" : "alevel.html";
 
 
 // ============================================
