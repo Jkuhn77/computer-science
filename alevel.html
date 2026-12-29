@@ -309,6 +309,36 @@ lessons.push(['dijkstra.html','Dijkstra’s algorithm','Track tentative distance
  '<text x="88" y="49">4</text><text x="204" y="48">5</text><text x="90" y="131">2</text><text x="204" y="132">8</text><text x="162" y="89">1</text>',4])
 lessons.splice(2,0,['recursion.html','Recursion','Choose a base case, trace the call stack and follow each return as the stack unwinds.','19.2 recursion recursive sum python compiler','#bfabff',
  [3,2,1,0].map((n,i)=>'<rect x="83" y="'+(118-i*31)+'" rx="6" width="148" height="26" fill="'+(i===3?'#bfabff':'#202641')+'" stroke="#bfabff"/><text x="157" y="'+(131-i*31)+'" style="fill:'+(i===3?'#101c30':'white')+'">total('+n+')</text>').join('')+line('M65 135 V35 l-6 7 M65 35 l6 7 M249 35 V135 l-6 -7 M249 135 l6 -7'),2])
+// 19.2 · Recursive algorithms
+function recursionStrip(values,y,selected,muted=0){
+ const pitch=values.length===5?44:34
+ return values.map((value,i)=>{
+  const x=160+(i-(values.length-1)/2)*pitch
+  const on=selected.includes(i)
+  return `<g opacity="${i<muted?0.34:1}"><rect x="${x-pitch/2+2}" y="${y-15}" width="${pitch-4}" height="30" rx="6" fill="${on?'var(--c)':'#192e48'}" stroke="${on?'var(--c)':'#405779'}"/><text x="${x}" y="${y}" style="font-size:14px;fill:${on?'#081423':'#e5f1ff'}">${value}</text></g>`
+ }).join('')
+}
+function recursionCaption(x,y,label){
+ return `<text x="${x}" y="${y}" style="font-size:12px;fill:var(--c)">${label}</text>`
+}
+lessons.push(
+ ['recursive_bubble_sort.html','Recursive bubble sort',
+  'Follow one pass at a time. Watch the largest value settle into place as each call sorts a shorter list.',
+  '19.2 recursion swap pass stack Python n - 1','#63efcf',
+  recursionCaption(160,21,'First pass · n = 5')+
+  recursionStrip([5,3,8,2,1],51,[2])+
+  '<path d="M160 71 C160 91 248 78 248 98 l-5 -6 m5 6 l5 -6" fill="none" stroke="var(--c)" stroke-width="2"/>'+
+  recursionStrip([3,5,2,1,8],119,[4])+
+  line('M52 139 v6 h172 v-6')+recursionCaption(138,157,'Next call · n = 4'),2],
+ ['recursive_binary_search.html','Recursive binary search',
+  'Narrow the search interval, then follow the returned index back through the call stack.',
+  '19.2 recursion midpoint low mid high target stack Python unwind','#bfabff',
+  recursionCaption(160,21,'Find 34')+
+  recursionStrip([2,4,7,9,13,18,23,34],55,[3])+
+  line('M162 76 v7 h132 v-7 M228 83 v13 l-4 -5 m4 5 l4 -5')+
+  recursionStrip([2,4,7,9,13,18,23,34],117,[5],4)+
+  recursionCaption(228,150,'low = 4 · high = 7'),2]
+)
 let bookmarks=[]
 try{bookmarks=JSON.parse(localStorage.getItem('jk-lessons')||'[]')}catch{}
 let topic=0,onlySaved=false
@@ -428,10 +458,12 @@ const resources={
  '16.1':[['Round Robin','round_robin.html'],['Shortest Remaining Time First','srtf.html'],['First Come, First Served','fcfs.html'],['Shortest Job First','sjf.html']],
  '18.1':[['Dijkstra’s algorithm','dijkstra.html']],
  '19.1':[['Insert a node','bst_insertion.html'],['Delete a node','bst_deletion.html'],['Depth-first traversal','Depth First.html'],['Breadth-first traversal','Breadth First.html'],['Linear search','linear_search.html'],['Binary search','binary_search.html'],['Bubble sort','bubble_sort.html'],['Algorithm comparison','algorithm_comparison.html']],
- '19.2':[['Recursion','recursion.html'],
-        ['Recursive factorial', 'factorial.html'],
-        ['Recursive bubble sort', 'recursive_bubble_sort.html'],
-        ['Recursive binary search', 'recursive_binary_search.html']]
+ '19.2':[
+   ['Recursion','recursion.html'],
+   ['Recursive factorial','factorial.html'],
+   ['Recursive bubble sort','recursive_bubble_sort.html'],
+   ['Recursive binary search','recursive_binary_search.html']
+ ]
 }
 const style=document.createElement('style')
 style.textContent=`
