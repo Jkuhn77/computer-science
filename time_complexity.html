@@ -22,8 +22,9 @@ body{padding-block:4px}main{gap:6px}section{padding:8px 11px}#math{padding:7px 1
 body>p{font-size:12px}
 }
 @media(max-width:930px){#math{gap:8px 12px}#reason{flex-basis:100%}}
-@media(min-width:931px) and (max-width:1150px){#plot{height:clamp(125px,calc(100vh - 638px),245px)}#code{max-height:clamp(140px,calc(100vh - 590px),330px)}}@media(min-width:931px) and (min-height:961px){#plot{height:min(32vh,345px)}#code{max-height:min(39vh,450px)}}</style>
-<header><div><small>Cambridge 9618　/　19.1 Algorithms　/　Big O • 01</small><h1>Time complexity</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+@media(min-width:931px) and (max-width:1150px){#plot{height:clamp(125px,calc(100vh - 638px),245px)}#code{max-height:clamp(140px,calc(100vh - 590px),330px)}}@media(min-width:931px) and (min-height:961px){#plot{height:min(32vh,345px)}#code{max-height:min(39vh,450px)}}#guide{margin:18px 0;padding:clamp(14px,2vw,28px)}#guide h2{font-size:clamp(21px,2vw,30px);margin:5px 0}#guide p{margin:8px 0;line-height:1.55;font-size:15px}#guide strong,#sum{color:var(--m)}.tables{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0}#guide table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}#guide td,#guide th{padding:5px;border-bottom:1px solid #293d57}#guide thead{background:#091526;color:#b8d1ec}#guide button{padding:2px 8px;min-width:52px}#sizes tr:has([aria-pressed=true]),#passes tr:last-child{background:#164040;color:var(--m);font-weight:bold}#guide [aria-pressed=true]{color:#082135;background:var(--m)}#equation{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:15px;background:#081525;padding:14px;border-radius:10px;font-size:23px;color:var(--y);margin-top:16px}#equation small{color:#c6daee;letter-spacing:.6px}#equation b{text-align:center}@media(max-width:850px){.tables{grid-template-columns:1fr}#guide table{font-size:12px}#equation small{display:block;font-size:10px}#equation{gap:6px;font-size:17px}#equation b{flex:1}}
+</style>
+<article><header><div><small>Cambridge 9618　/　19.1 Algorithms　/　Big O • 01</small><h1>Time complexity</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
 <div class="tools"><select id="algo" aria-label="Algorithm"></select><select id="case" aria-label="Search case"><option>Worst · absent</option><option>Best · first probe</option><option>Average · successful</option></select><label for="n">Input size n</label><input id="n" type="range" min="1" value="8" max="256"><input id="num" aria-label="Exact input size" type="number" min="1" max="256" value="8"><button id="half" title="Halve, rounding down to at least 1">÷2</button><button id="double" title="Double, up to 256">×2</button><span id="range">1–256</span></div>
 <main><section><div class="row"><h2>Python</h2><button id="save">↓ Download .py</button></div><div id="code"></div><h3 id="unit"></h3><p id="why"></p><div id="note" aria-live="polite"></div></section>
 <section><div class="row"><h2 id="title"></h2><b id="order"></b></div><div id="cells"></div><div id="aux"></div><div id="live"></div>
@@ -32,6 +33,25 @@ body>p{font-size:12px}
 <p id="question"></p><p id="hint"></p></section><div id="math"><h3>Work it out</h3><div id="expr"></div><div id="work"></div><p id="reason"></p></div></main>
 <nav><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="seek" aria-label="Trace step" type="range" min="0"><span id="step"></span><select id="speed" aria-label="Playback speed"><option value="1400">0.5×</option><option selected value="700">1×</option><option value="350">2×</option><option value="70">10×</option></select><button id="finish">Finish ⇥</button></nav>
 <p>Big O describes an upper bound on growth as n increases. The labels here give tight growth rates for the chosen cases. Each example counts one kind of operation. Use ← and → to step through the code.</p>
+</article>
+<section id="guide" hidden>
+<small>Merge sort　/　A closer look</small>
+<h2>Why does merge sort take O(n log n) time?</h2>
+<p>Start with groups of one element. Each pass merges neighbouring groups, doubling the maximum group size until one sorted group covers the array.</p>
+<div id="equation"></div>
+<div class="tables">
+<div><h3>1　Count the passes</h3>
+<p id="rounding"></p>
+<table><thead><tr><th>Pass</th><th>Sorted groups after the pass</th><th>Writes</th></tr></thead><tbody id="passes"></tbody></table>
+<p id="sum"></p></div>
+<div><h3>2　Compare input sizes</h3>
+<p>Choose an array size to update both tables and restart the trace above. Try 8, then 10. Why does adding just two elements require another pass?</p>
+<table><thead><tr><th>Size n</th><th>log₂ n</th><th>Passes ⌈log₂ n⌉</th><th>Total writes</th></tr></thead><tbody id="sizes"></tbody></table>
+</div></div>
+<h3>3　From exact writes to Big O</h3>
+<p>In this version, each pass writes all n elements to the output, including any unpaired group. That gives exactly <strong>n × ⌈log₂ n⌉</strong> output writes. Comparisons, slicing and loop control also take time, so the write count measures only part of the work.</p>
+<p>Rounding up adds less than one pass to log₂ n, so it adds fewer than n writes. Changing the logarithm’s base multiplies it by a constant. Neither changes the growth rate. With linear work per pass and a logarithmic number of passes, the running time grows as <strong>O(n log n)</strong>.</p>
+</section>
 <script>
 const $=id=>document.getElementById(id)
 const examples=[
@@ -197,7 +217,30 @@ function build(){
  $('seek').max=frames.length-1
  maths();graph();show(0)
 }
-function maths(){
+function guide(){
+ $('guide').hidden=a!==3
+ if(a!==3)return
+ const d=m=>Math.ceil(Math.log2(m)),log=m=>fmt(Math.log2(m)),r=d(n)
+ $('equation').innerHTML='<b>'+n+' <small>elements per pass</small></b> × <b>'+r+' <small>passes</small></b> = <b>'+fmt(n*r)+' <small>output writes</small></b>'
+ $('rounding').textContent='The ceiling brackets ⌈ ⌉ round up to a whole number and leave integers unchanged. '+(n===1?'One element is already sorted. No passes are needed.':(2**r===n?'log₂ '+n+' = '+r+' exactly.':'log₂ '+n+' ≈ '+log(n)+', so we need '+r+' passes.')+' After '+(r-1)+' passes, groups hold at most '+2**(r-1)+' elements. The next pass can handle up to '+2**r+'.')
+ function groups(i){
+ const width=2**i,q=Math.floor(n/width),rest=n%width
+ if(!q)return n+' elements'
+ if(q<=6)return [...Array(q).fill(width),...(rest?[rest]:[])].join(' + ')
+ return q+' groups of '+width+(rest?' + '+rest:'')
+ }
+ $('passes').innerHTML=Array.from({length:r+1},(_,i)=>'<tr><th>'+(i||'Start')+'</th><td>'+groups(i)+'</td><td>'+(i?n:0)+'</td></tr>').join('')
+ $('sum').textContent=r?Array(r).fill(n).join(' + ')+' = '+fmt(n*r)+' output writes.':'0 passes × 1 element = 0 output writes.'
+ $('sizes').innerHTML=[...new Set([4,8,10,16,20,32,64,100,256,n])].sort((a,b)=>a-b).map(m=>'<tr><td><button aria-pressed="'+(m===n)+'">'+m+'</button></td><td>'+log(m)+'</td><td>'+d(m)+'</td><td>'+fmt(m*d(m))+'</td></tr>').join('')
+}
+$('sizes').onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return
+ const m=+e.target.textContent,top=e.target.getBoundingClientRect().top
+ resize(m)
+ const btn=$('sizes').querySelector('[aria-pressed=true]')
+ btn.focus({preventScroll:true});window.scrollBy(0,btn.getBoundingClientRect().top-top)
+}
+function maths(){guide()
  let log=Math.log2(n),levels=Math.ceil(log),depth=Math.floor(log)+1,chain=[],formula='',why=''
  if(!a){formula='T('+n+') = 1';chain=['n = '+n,'2n = '+2*n,'1 read each'];why='The last position has index '+(n-1)+'. Python can go straight there.'}
  if(a===1){
