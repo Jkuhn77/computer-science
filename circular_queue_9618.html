@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular queue · 9618 pseudocode</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;background:#08111f;color:#eef6ff;font:15px/1.4 system-ui;padding:14px 2.4%;--dim:#a9bdd5;--line:#293e57;--gold:#ffcf72;--mint:#63efcf;color-scheme:dark}
+header,.row,nav,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row{justify-content:space-between}
+small{font:700 12px monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--mint)}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.18;letter-spacing:-1px}h2{font-size:17px}
+main{display:grid;grid-template-columns: minmax(415px,42fr) minmax(0,58fr);gap:12px;margin:12px 0}
+section,nav{background:#101d30;border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+section:first-child{display:flex;flex-direction:column}
+#code{background:#091423;border-radius:10px;overflow:auto;flex:1;min-height:0;height:0;margin-top:12px;padding:8px 0;scrollbar-color:#39516a transparent}
+.line{white-space:pre;width:max-content;min-width:100%;padding-right:7px;border-left:3px solid transparent;font:clamp(13px,1.04vw,16px)/1.62 monospace}
+.line span{display:inline-block;width:39px;color:#7790af;text-align:right;padding-right:12px;font-size:12px}
+.line b{color:#86c9ff}.line em{color:var(--mint);font-style:normal}.line.on{background:#3a3123;border-color:var(--gold);color:white}.on span,.on b{color:var(--gold)}
+button,select,input{font:600 14px system-ui;color:inherit;background:#182a42;border:1px solid #38516e;border-radius:8px;padding:8px 10px;cursor:pointer}button:enabled:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}
+input[type=number]{background:#071423;width:90px;cursor:text}#play,#next{background:var(--mint);color:#082338;min-width:83px}#play{background:#c9e8ff}
+nav{padding:8px 12px;position:sticky;bottom:0}#seek{flex:1;min-width:90px;accent-color:var(--mint);padding:0}#error{color:#ffb19b}
+#visual{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.dim,label,#step{color:var(--dim);font-size:13px}
+#display{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#slots,.values,#history,#out{background:#081525;border-radius:10px;padding:8px}
+#side{display:flex;flex-direction:column;gap:6px;min-width:0}
+.values{display:grid;grid-template-columns:auto 1fr;gap:5px;font:14px/1.35 monospace;color:var(--dim)}
+.values b{text-align:right;color:white;overflow-wrap:anywhere}
+.values .changed{color:var(--gold)}
+#history{height:112px;overflow:auto;padding:0 6px}
+table{width:100%;border-collapse:collapse;font:13px monospace;text-align:center}
+th,td{padding:5px 2px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#081525;color:var(--dim);font:12px system-ui}
+tbody tr:last-child{color:var(--mint)}
+#out{color:#ffcca7;font:14px monospace;min-height:36px}
+#note{background:#142f40;border-left:3px solid var(--mint);padding:9px 12px;min-height:76px;border-radius:7px}
+#action{color:var(--mint)}#desc{font-size:14px;margin-top:3px}
+#push{border-color:var(--mint);color:var(--mint)}#pop{border-color:var(--gold);color:var(--gold)}
+.line:nth-child(9),.line:nth-child(17){margin-top:7px}
+@media(min-width:941px){section:first-child{contain:size}body{padding-block:8px}main{margin:8px 0}section{padding:10px}#visual{gap:7px}nav{padding:7px 10px}}
+@media(max-width:940px){main{grid-template-columns:1fr}#code{height:165px;flex:auto}}
+@media(max-width:620px){body{padding:6px}section,nav{padding:8px}#display{grid-template-columns:1fr}.line{font-size:11px}.line span{width:26px;padding-right:6px}button,select{font-size:12px;padding:7px}#seek{flex-basis:50%}#play,#next{min-width:60px}.tools,nav{gap:4px}#visual{gap:7px}.slot{min-height:26px}}
+@media(prefers-reduced-motion:no-preference){.touched b{animation:appear .24s ease-out}@keyframes appear{from{transform:translateY(-6px);opacity:.5}}}
+#out{white-space:pre-line;max-height:58px;overflow:auto}@media(min-width:941px){.slot{min-height:26px}.slot b{line-height:23px}#visual{gap:6px}#side{gap:5px}#history{height:103px}.line{line-height:1.47}#desc{font-size:13px}}
+#plan{min-width:0}
+#sequence{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:0;margin:4px 0 0;list-style:none}
+#sequence li{flex:1 0 49px;text-align:center;border-radius:7px;border:1px solid #354760;color:#b5c5da;background:#142239;padding:3px 1px;font:12px/1.3 system-ui}
+#sequence b{display:block;font:700 14px/1.3 monospace}
+#sequence .done{background:#113839;color:#76efd5;border-color:#2a736b}
+#sequence .now{background:var(--gold);color:#152136;border-color:var(--gold)}
+#sequence .problem{border-color:#f8ac99;color:#ffc4b6;background:#402633}
+#sequence.short li{font-size:11px}#sequence .wide{flex-basis:76px}
+#progress{color:var(--dim);font-size:12px}
+@media(min-width:941px) and (max-height:790px){
+.slot{min-height:22px}.slot b{line-height:19px}
+#history{height:82px}.values{gap:3px}.emptyMarker{padding-top:4px;margin-top:3px}
+#visual{gap:4px}#side{gap:4px}#note{min-height:64px;padding:6px 10px}
+#visual button,#visual input,#visual select{padding-block:5px}
+.line{line-height:1.42}
+}
+@media(max-width:620px){#sequence.short{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#sequence.short b{font-size:12px;overflow-wrap:anywhere}}
+#ring{width:100%;max-height:286px;display:block;font:bold 15px monospace;text-anchor:middle;background:#081525;border-radius:12px;margin:6px 0}
+#ring text{font-family:monospace;font-weight:bold}
+.legend{text-align:center;color:var(--dim);font-size:12px}.legend b{color:var(--mint)}.legend strong{color:var(--gold)}
+#display{grid-template-columns: minmax(0,1.08fr) minmax(0,1fr)}
+#sequence li{flex-basis:81px;font-size:11px}#sequence.short li{font-size:11px}
+#sequence .wide{flex-basis:100px}
+#history{height:88px}#out{max-height:49px;line-height:16px}
+.line:nth-child(9),.line:nth-child(17){margin:0}.line:nth-child(6),.line:nth-child(11),.line:nth-child(25){margin-top:7px}
+.line{font-size:clamp(12px,1vw,15px)}
+#assume{font-size:12px;color:#b8cce4;margin-top:8px}
+@media(min-width:941px){#display{gap:7px}.values{gap:2px;font-size:13px}#history{height:78px}table{font-size:12px}#side{gap:4px}#note{min-height:64px}#sequence{scrollbar-width:thin}#sequence.short{display:grid;grid-template-columns:repeat(8,1fr)}#sequence.short li{font-size:10px}#sequence.short b{font-size:12px;overflow-wrap:anywhere}}
+@media(max-width:680px){#display{grid-template-columns:1fr}#sequence.short{display:grid;grid-template-columns:repeat(4,1fr)}#sequence.short li{font-size:10px}#sequence.short b{overflow-wrap:anywhere}#code{height:170px}.line{font-size:11px}}
+@media(min-width:941px) and (max-height:750px){
+#ring{max-height:268px}#out{min-height:32px;max-height:44px;padding:5px 8px;line-height:16px}
+#side{gap:3px}#visual{gap:4px}#history{height:74px}
+#visual button,#visual select{padding:5px 7px;font-size:13px}
+#note{padding:5px 9px}
+}
+</style></head>
+<body><header><div><small>Cambridge 9618 · 10.4 Abstract data types</small><h1>Circular queue<span style="color:var(--mint)">.</span> </h1></div></header>
+<main><section><div class="row"><h2>9618 pseudocode</h2><span class="dim" id="lineNo"></span></div><div id="code" tabindex="0" aria-label="Pseudocode"></div><p id="assume">The simulation treats queueLength as an INTEGER and uses upperBound = 10, the last array index. The excerpt omits these declarations.</p></section>
+<section id="visual">
+<div class="row"><div class="tools"><label for="preset">Example</label><select id="preset"><option>First in, first out</option><option>Wrap-around</option><option>Empty queue</option><option>Full queue</option><option>Build your own</option></select></div><div class="tools"><button id="skip">Skip setup</button><button id="finishCall">End call →</button></div></div>
+<div class="row"><div class="tools"><label for="entry">Integer</label><input id="entry" type="number" step="1" value="42" required><button id="push">Enqueue</button><button id="pop">Dequeue</button></div><span class="dim" id="upcoming"></span></div>
+<p id="error" role="alert" hidden>Enter a whole number between −999999 and 999999.</p>
+<div id="plan"><div class="row"><small>Operation sequence</small><span id="progress"></span></div>
+<ol id="sequence" aria-label="Operations in order"></ol></div>
+<div id="display"><div><div class="row"><h2>queue[1:10]</h2><small id="size"></small></div>
+<svg id="ring" viewBox="0 -12 360 354" role="img" aria-label="Queue positions 1 to 10 clockwise"></svg>
+<div class="legend"><b>F · Front</b>　<strong>R · Rear</strong>　Dashed · old</div></div>
+<div id="side"><h2>Variables</h2><div class="values" id="vars"></div>
+<div class="row"><h2>Trace table</h2><span class="dim">Completed calls</span></div>
+<div id="history"><table><thead><tr><th>Call</th><th>F</th><th>R</th><th>Len</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>Program output</small><div id="out"></div></div></div>
+<div id="note" aria-live="polite"><strong id="action"></strong><p id="desc"></p></div>
+</section></main>
+<nav aria-label="Trace controls"><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="seek" type="range" min="0" value="0" aria-label="Step"><output id="step"></output><select id="speed" aria-label="Playback speed"><option value="1800">0.5×</option><option selected value="900">1×</option><option value="450">2×</option><option value="225">4×</option></select><button id="end">Finish</button></nav>
+<script>
+const $=id=>document.getElementById(id)
+const code=`DECLARE queue : ARRAY[1:10] OF INTEGER
+DECLARE rearPointer : INTEGER
+DECLARE frontPointer : INTEGER
+DECLARE queueful : INTEGER
+DECLARE item : INTEGER
+// Initialise the queue
+frontPointer ← 1
+rearPointer ← 0
+queueful ← 10
+queueLength ← 0
+// Add an item to the queue
+PROCEDURE Enqueue(item : INTEGER)
+    IF queueLength < queueful THEN
+        IF rearPointer < queueful THEN
+            rearPointer ← rearPointer + 1
+        ELSE
+            rearPointer ← 1
+        ENDIF
+        queueLength ← queueLength + 1
+        queue[rearPointer] ← item
+    ELSE
+        OUTPUT "Queue is full, cannot enqueue"
+    ENDIF
+ENDPROCEDURE
+// Remove an item from the queue
+PROCEDURE Dequeue()
+    IF queueLength = 0 THEN
+        OUTPUT "Queue is empty, cannot dequeue"
+    ELSE
+        item ← queue[frontPointer]
+        IF frontPointer = upperBound THEN
+            frontPointer ← 1
+        ELSE
+            frontPointer ← frontPointer + 1
+        ENDIF
+        queueLength ← queueLength - 1
+        OUTPUT "Removed: ", item
+    ENDIF
+ENDPROCEDURE`.split('\n')
+code.forEach((v,i)=>{
+ const el=document.createElement('div');el.className='line'
+ el.innerHTML='<span>'+(i+1)+'</span>'+v.replace(/</g,'&lt;').replace(/\/\/.*|"[^"]*"|\b[A-Z]+\b/g,x=>/^[A-Z]/.test(x)?'<b>'+x+'</b>':'<em>'+x+'</em>')
+ $('code').append(el)
+})
+const names=['rearPointer','frontPointer','queueful','item','queueLength','upperBound']
+const ten=[12,27,42,65,19,31,76,80,54,93]
+const demos=[[12,27,42,null,null,65,null,null],[...ten,...Array(9).fill(null),14,null,38,null],[null],[...ten,110],[]]
+const label=x=>x===null?'Dequeue()':'Enqueue('+x+')'
+let frames=[],pos=0,timer=null
+function initial(){
+ frames=[]
+ const vars={upperBound:10},a=Array(11).fill(null)
+ function add(line,title,desc){frames.push({line,title,desc,vars:{...vars},a,log:[],out:[],ready:line===10})}
+ add(0,'First in, first out','Follow the example with Next. Predict each removal before line 30. Choose Wrap-around to see both pointers move from 10 to 1.')
+ add(1,'Declare ten queue positions','The array runs from 1 to 10. Zero is never used as an array index.')
+ names.slice(0,4).forEach((name,i)=>{vars[name]='–';add(i+2,'Declare '+name,['Tracks the most recent insertion.','Points to the next item to remove when the queue contains data.','Stores the capacity of this queue.','Dequeue stores the removed value here. Enqueue has a local parameter of the same name.'][i])})
+ vars.frontPointer=1;add(7,'Start at position 1','The first removal will read the first slot.')
+ vars.rearPointer=0;add(8,'Start the rear at 0','The first Enqueue advances the rear to 1 before writing.')
+ vars.queueful=10;add(9,'Set the capacity','The array can hold ten integers.')
+ vars.queueLength=0;add(10,'The queue is empty','queueLength counts the active items. It distinguishes a full queue from an empty one even after the pointers wrap.')
+}
+function append(x){
+ const prev=frames.at(-1),v={...prev.vars},a=prev.a.slice(),log=prev.log.slice(),out=prev.out.slice()
+ const en=x!==null,call=label(x),blocked=en?v.queueLength===v.queueful:v.queueLength===0
+ function snap(line,title,desc,change='',touch=0){
+  const ready=line===24||line===39
+  frames.push({line,title,desc,change,touch,ready,call,vars:{...v},param:en&&!ready?x:null,a:a.slice(),log:log.slice(),out:out.slice()})
+ }
+ if(en){
+  snap(12,call,'The local parameter item receives '+x+'. Check the length before moving the rear.','param')
+  snap(13,v.queueLength+' < '+v.queueful+' → '+(blocked?'FALSE':'TRUE'),blocked?'All ten positions are in use. Take the ELSE branch.':'There is space. Check whether rearPointer is at the final index.')
+  if(blocked){
+   snap(21,'Take the ELSE branch','Leave both pointers and the length unchanged.')
+   out.push('Queue is full, cannot enqueue');snap(22,'Queue overflow','The program prints the error. No value is overwritten.')
+  }else{
+   const wrap=v.rearPointer===v.queueful
+   snap(14,v.rearPointer+' < 10 → '+(wrap?'FALSE':'TRUE'),wrap?'The rear must wrap to position 1.':'The next position is one index higher.')
+   if(wrap){snap(16,'Take the ELSE branch','Position 11 does not exist.');v.rearPointer=1;snap(17,'Rear wraps from 10 to 1','Reuse the first position without moving any other items.','rearPointer')}
+   else{v.rearPointer++;snap(15,'Advance rearPointer to '+v.rearPointer,'The pointer moves first. No value has been written yet.','rearPointer')}
+   snap(18,'Rear position selected','The destination is queue['+v.rearPointer+'].')
+   v.queueLength++;snap(19,'Increase queueLength to '+v.queueLength,'Count the new position. The next line stores the incoming integer.','queueLength')
+   a[v.rearPointer]=x;snap(20,'Store '+x+' at position '+v.rearPointer,'The new item is at the rear. Older items will be removed first.','',v.rearPointer)
+  }
+  snap(23,'End the capacity check',blocked?'The queue remains full.':'The insertion is complete.')
+ }else{
+  snap(26,call,'The front identifies the oldest item. Check that the queue contains data first.')
+  snap(27,v.queueLength+' = 0 → '+(blocked?'TRUE':'FALSE'),blocked?'There is no active item to remove.':'The queue contains data. Take the ELSE branch.')
+  if(blocked){out.push('Queue is empty, cannot dequeue');snap(28,'Queue underflow','Print the message without reading the array.')}
+  else{
+   snap(29,'Take the ELSE branch','Predict the value in queue['+v.frontPointer+'] before continuing.')
+   v.item=a[v.frontPointer];snap(30,'Read '+v.item+' from the front','Copy the value into item before moving frontPointer.','item',v.frontPointer)
+   const wrap=v.frontPointer===v.upperBound
+   snap(31,v.frontPointer+' = 10 → '+(wrap?'TRUE':'FALSE'),wrap?'The front is at the upper bound. Wrap to 1.':'The next position is one index higher.')
+   if(wrap){v.frontPointer=1;snap(32,'Front wraps from 10 to 1','The previous front is now outside the queue. The length changes on line 36.','frontPointer')}
+   else{snap(33,'Take the ELSE branch','There is no need to wrap.');v.frontPointer++;snap(34,'Advance frontPointer to '+v.frontPointer,'The old item is outside the queue. The length changes on line 36.','frontPointer')}
+   snap(35,'Front position updated','No array values were shifted or erased.')
+   v.queueLength--;snap(36,'Decrease queueLength to '+v.queueLength,v.queueLength?'The remaining items retain their order.':'The queue is empty. The pointer positions are retained.','queueLength')
+   out.push('Removed: '+v.item);snap(37,'Output the removed value',out.at(-1))
+  }
+  snap(38,'End the empty check',blocked?'The queue remains empty.':'The oldest item has been removed.')
+ }
+ log.push([call,v.frontPointer,blocked?(en?'Full':'Empty'):en?'Added':v.item,v.rearPointer,v.queueLength])
+ snap(en?24:39,call+' complete',blocked?'The failed call has left the queue unchanged.':v.queueLength?'Next to leave is the item at index '+v.frontPointer+'.':'No active items remain. Dashed slots show old values in memory.')
+}
+function pause(){clearInterval(timer);timer=null}
+function ring(f){
+ const v=f.vars,L=v.queueLength,F=v.frontPointer,R=v.rearPointer
+ const count=(L||0)-([19,32,34,35].includes(f.line)?1:0)
+ const point=(i,r)=>{const a=(i-1.5)*Math.PI/5;return [180+r*Math.sin(a),165-r*Math.cos(a)]}
+ let svg='<circle cx="180" cy="165" r="115" fill="none" stroke="#304a68" stroke-width="2"/>'
+ for(let i=1;i<=10;i++){
+  const [x,y]=point(i,115),[u,w]=point(i,166),live=(i-F+10)%10<count
+  const old=!live&&f.a[i]!=null,front=i===F,rear=i===R
+  const colour=front?'#63efcf':rear?'#ffcf72':live?'#76bfff':'#415777'
+  svg+='<g transform="translate('+x+' '+y+')"><rect x="-28" y="-20" width="56" height="40" rx="9" stroke="'+colour+'" stroke-width="2" fill="'+(f.touch===i?'#286450':live?'#214366':'#101e31')+'" '+(old?'stroke-dasharray="4 3"':'')+'/><text y="11" font-size="'+(String(f.a[i]).length>4?11:17)+'" fill="'+(live?'white':'#91a7c2')+'">'+(f.a[i]??'–')+'</text>'
+  if(front||rear)svg+='<text y="-8" font-size="11"><tspan fill="#63efcf">'+(front?'F':'')+'</tspan><tspan fill="#ffcf72">'+(rear?' R':'')+'</tspan></text>'
+  svg+='</g><text x="'+u+'" y="'+(w+5)+'" fill="#c1d4e9" font-size="15">'+i+'</text>'
+ }
+ const moving=[17,32].includes(f.line)
+ svg+='<text x="180" y="146" font-size="15" fill="#bcd1ec">'+(moving?'Wrap-around':'queueLength')+'</text><text x="180" y="181" font-size="28" fill="#fff">'+(moving?'10 → 1':(L??'–')+' / 10')+'</text><text x="180" y="204" font-size="15" fill="#87caff">↻ Clockwise</text>'
+ $('ring').innerHTML=svg
+ $('size').textContent=R===0?'Rear at 0':L===0?'Empty':L===10?'Full':''
+ $('vars').innerHTML=[...names,'param'].map(key=>'<span>'+(key==='param'?'item (Enqueue)':key==='item'?'item (global)':key)+'</span><b class="'+(f.change===key?'changed':'')+'">'+(key==='param'?f.param??'–':v[key]??'·')+'</b>').join('')
+ $('rows').innerHTML=f.log.map(row=>'<tr>'+[0,1,3,4,2].map(j=>'<td>'+row[j]+'</td>').join('')+'</tr>').join('')
+}
+function sequence(f){
+ const calls=frames.filter(x=>x.line===12||x.line===26)
+ const finished=f.log.length, active=f.call&&!f.ready
+ const rail=$('sequence')
+ rail.classList.toggle('short',calls.length<=8)
+ $('progress').textContent=active?'Operation '+(finished+1)+' of '+calls.length:finished+' of '+calls.length+' complete'
+ rail.innerHTML=calls.map((start,i)=>{
+  const done=i<finished, now=active&&i===finished, pop=start.line===26
+  const result=done?f.log[i][2]:null
+  const failed=result==='Full'||result==='Empty'
+  let value=pop?'?':start.param
+  if(pop&&done)value=result
+  if(pop&&now&&f.line>=28&&start.vars.queueLength===0)value='Empty'
+  else if(pop&&now&&f.line>=30)value=f.vars.item
+  const state=now?'now':failed?'problem':done?'done':''
+  const prefix=''
+  return '<li class="'+state+(String(value).length>5?' wide':'')+'"'+(now?' aria-current="step"':'')+'>'+prefix+(i+1)+' · '+(pop?'Dequeue':'Enqueue')+'<b>'+(pop&&typeof value==='number'?'→ ':'')+value+'</b></li>'
+ }).join('')
+ if(!calls.length)rail.textContent='Choose Enqueue or Dequeue to start your sequence.'
+ const focus=rail.children[Math.min(finished,calls.length-1)]
+ if(focus&&rail.scrollWidth>rail.clientWidth){
+  const shift=focus.getBoundingClientRect().left-rail.getBoundingClientRect().left
+  rail.scrollLeft+=shift-(rail.clientWidth-focus.offsetWidth)/2
+ }
+}
+function draw(){
+ const f=frames[pos],v=f.vars,last=pos===frames.length-1
+ if(last)pause()
+ const panel=$('code')
+ Array.from(panel.children).forEach((el,i)=>el.classList.toggle('on',i+1===f.line))
+ const active=panel.children[Math.max(0,f.line-1)]
+ panel.scrollTop+=active.getBoundingClientRect().top-panel.getBoundingClientRect().top-panel.clientHeight*.38
+ $('lineNo').textContent=f.line?'Line '+f.line+' / 39':'Preview'
+ ring(f)
+ $('history').scrollTop=$('history').scrollHeight
+ $('out').textContent=f.out.join('\n')||'—'
+ $('out').scrollTop=$('out').scrollHeight
+ $('action').textContent=f.title;$('desc').textContent=f.desc
+ sequence(f)
+ $('upcoming').textContent=f.ready?(last?'Choose a call':'Next · '+frames[pos+1].call):f.call||'Setup'
+ $('back').disabled=pos===0;$('next').disabled=$('end').disabled=$('finishCall').disabled=last
+ $('pop').disabled=$('push').disabled=!f.ready&&pos>9
+ $('play').textContent=last?'↻ Replay':timer?'Ⅱ Pause':'▶ Play'
+ $('seek').max=frames.length-1;$('seek').value=pos;$('step').textContent=pos+' / '+(frames.length-1)
+}
+function jump(i){pause();pos=Math.min(frames.length-1,Math.max(0,i));draw()}
+function play(){if(timer)return jump(pos);if(pos===frames.length-1)pos=0;timer=setInterval(()=>{pos++;draw()},+$('speed').value);draw()}
+function setup(rewind=false){
+ initial();demos[$('preset').selectedIndex].forEach(append);$('error').hidden=true
+ $('sequence').scrollLeft=0
+ jump(rewind?0:[0,frames.findIndex(f=>f.ready&&f.log.length===19),9,frames.findIndex(f=>f.ready&&f.log.length===10),9][$('preset').selectedIndex])
+}
+function custom(x){
+ if(x!==null&&(!Number.isInteger(x)||Math.abs(x)>999999)){ $('error').hidden=false;return }
+ $('error').hidden=true
+ const at=Math.max(pos,9)
+ frames.length=at+1;append(x);$('preset').selectedIndex=4;jump(at+1)
+}
+$('push').onclick=()=>custom($('entry').valueAsNumber);$('pop').onclick=()=>custom(null)
+$('entry').oninput=()=>$('error').hidden=true
+$('preset').onchange=()=>{setup();$('preset').blur()}
+$('reset').onclick=()=>{pause();setup(true)};$('skip').onclick=()=>jump(9)
+$('finishCall').onclick=()=>jump(frames.findIndex((f,i)=>i>pos&&f.ready&&(f.call||frames.length===10)))
+$('end').onclick=()=>jump(frames.length-1)
+$('next').onclick=()=>jump(pos+1);$('back').onclick=()=>jump(pos-1);$('play').onclick=play
+$('seek').oninput=e=>jump(+e.target.value);$('speed').onchange=()=>{if(timer){pause();play()}}
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea'))return
+ if(e.target===$('entry')){if(e.key==='Enter'){$('push').click();e.target.blur()}return}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&!e.target.matches('button,input,a')){e.preventDefault();if(!e.repeat)play()}
+})
+setup()
+</script>
+<script src="navigation.js" data-course="alevel"></script>
+</body></html>

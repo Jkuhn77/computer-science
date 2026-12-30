@@ -365,6 +365,8 @@ lessons.push(['bubble_sort_9618.html','Bubble sort · Pseudocode','Compare neigh
 lessons.push(['stack_9618.html','Stack · Push and Pop','Trace the top pointer, push integers and pop them in reverse order. Test a full or empty stack.','10.4 9618 pseudocode ADT LIFO stack overflow underflow','#63efcf',
  [12,27,42].map((v,i)=>'<rect x="95" y="'+(116-39*i)+'" width="130" height="33" rx="6" fill="'+(i===2?'#63efcf':'#284767')+'"/><text x="160" y="'+(133-39*i)+'" style="fill:'+(i===2?'#08111f':'white')+';font:bold 18px monospace;text-anchor:middle;dominant-baseline:middle">'+v+'</text>').join('')+
  '<path d="M265 55H234L245 45M234 55L245 65" stroke="#ffcf72" stroke-width="3" fill="none"/>',pseudoIndex])
+lessons.push(['circular_queue_9618.html','Circular queue · Pseudocode','Follow Enqueue and Dequeue as the front and rear pointers wrap from 10 to 1.','10.4 ADT FIFO queueLength queueful 9618 pseudocode','#63efcf',
+ Array.from({length:10},(_,i)=>node(160+65*Math.sin(i*Math.PI/5),85-65*Math.cos(i*Math.PI/5),i+1,i===0||i===9,15)).join('')+'<text x="160" y="87" style="fill:#ffcf72;font:bold 22px monospace;text-anchor:middle;dominant-baseline:middle">10 → 1</text>',pseudoIndex])
 const notesTab=document.createElement('button')
 notesTab.textContent='Lesson Notes'
 document.querySelector('.tabs').append(notesTab)
@@ -493,7 +495,7 @@ const topics = {
 // ADD LESSONS HERE. Use a topic number followed by pairs of lesson titles and filenames.
 // Example: '1.1': [['Binary conversions','binary.html']],
 const resources={
- '10.4':[['Stack · Push and Pop (9618 pseudocode)','stack_9618.html']],
+ '10.4':[['Stack · Push and Pop (9618 pseudocode)','stack_9618.html'],['Circular queue · 9618 pseudocode','circular_queue_9618.html']],
  '9.2':[['Linear search · 9618 pseudocode','linear_search_9618.html'],['Bubble sort · 9618 pseudocode','bubble_sort_9618.html']],
  '16.1':[['Round Robin','round_robin.html'],['Shortest Remaining Time First','srtf.html'],['First Come, First Served','fcfs.html'],['Shortest Job First','sjf.html']],
  '18.1':[['Dijkstra’s algorithm','dijkstra.html']],
