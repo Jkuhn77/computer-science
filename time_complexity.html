@@ -23,11 +23,24 @@ body>p{font-size:12px}
 }
 @media(max-width:930px){#math{gap:8px 12px}#reason{flex-basis:100%}}
 @media(min-width:931px) and (max-width:1150px){#plot{height:clamp(125px,calc(100vh - 638px),245px)}#code{max-height:clamp(140px,calc(100vh - 590px),330px)}}@media(min-width:931px) and (min-height:961px){#plot{height:min(32vh,345px)}#code{max-height:min(39vh,450px)}}#guide{margin:18px 0;padding:clamp(14px,2vw,28px)}#guide h2{font-size:clamp(21px,2vw,30px);margin:5px 0}#guide p{margin:8px 0;line-height:1.55;font-size:15px}#guide strong,#sum{color:var(--m)}.tables{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0}#guide table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}#guide td,#guide th{padding:5px;border-bottom:1px solid #293d57}#guide thead{background:#091526;color:#b8d1ec}#guide button{padding:2px 8px;min-width:52px}#sizes tr:has([aria-pressed=true]),#passes tr:last-child{background:#164040;color:var(--m);font-weight:bold}#guide [aria-pressed=true]{color:#082135;background:var(--m)}#equation{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:15px;background:#081525;padding:14px;border-radius:10px;font-size:23px;color:var(--y);margin-top:16px}#equation small{color:#c6daee;letter-spacing:.6px}#equation b{text-align:center}@media(max-width:850px){.tables{grid-template-columns:1fr}#guide table{font-size:12px}#equation small{display:block;font-size:10px}#equation{gap:6px;font-size:17px}#equation b{flex:1}}
-#guide .tables>div{min-width:0;overflow-x:auto}#sum{overflow-wrap:anywhere}#guide td{font-variant-numeric:tabular-nums}@media(max-width:500px){#guide th,#guide td{padding:4px 2px;font-size:11px}#guide table{table-layout:fixed;overflow-wrap:anywhere}#guide button{min-width:40px}} </style>
+#guide .tables>div{min-width:0;overflow-x:auto}#sum{overflow-wrap:anywhere}#guide td{font-variant-numeric:tabular-nums}@media(max-width:500px){#guide th,#guide td{padding:4px 2px;font-size:11px}#guide table{table-layout:fixed;overflow-wrap:anywhere}#guide button{min-width:40px}} #bag,#choices,#guess,#bagControls{display:none}.pack #cells,.pack #metrics,.pack #live,.pack #aux,.pack #question,.pack #hint,.pack #work,.pack #range{display:none}
+.pack #bag,.pack #guess{display:block}.pack #bagControls,.pack #choices{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pack #choices button{flex:1;min-width:89px;font-size:12px;padding:5px}.pack #choices [aria-pressed=true]{color:#081525;background:var(--m)}
+#guess,#tally{font:600 14px/1.8 monospace}.valid{color:var(--m)}.invalid{color:#ff9797}
+#bag{margin:12px 0 6px;border:2px solid #536e8c;border-radius:12px;padding:9px 13px;background:#0a1626;position:relative}
+#bag:before{content:'';position:absolute;top:-11px;left:40%;width:20%;height:8px;border:2px solid #536e8c;border-bottom:0;border-radius:6px 6px 0 0}
+#bits{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:5px;margin:6px 0}
+#bits span{background:#1b2b42;padding:5px 2px;border-radius:6px;font-size:12px;text-align:center;color:#bfcee1}
+#bits b{display:block;font:bold 20px monospace}#bits .packed{background:#18524e;color:#a6fff0}#bits .inspect{outline:2px solid var(--y)}
+#bar{height:6px;background:#304057;border-radius:5px;overflow:hidden}#fill{height:100%}#winner{color:var(--y);font-size:14px;margin-top:5px}#mask{font:bold 17px monospace}
+#history{position:relative;max-height:420px;overflow:auto}#history thead{position:sticky;top:0}#history .current{background:#284260}#history button{font-family:monospace}
+.pack #code{max-height:clamp(155px,28vh,330px)}.pack #why{margin:4px 0}.pack #note{min-height:42px;font-size:14px}.pack #plot{height:clamp(126px,19vh,230px)}
+@media(max-width:600px){#bits{grid-template-columns:repeat(4,1fr)}#history button{font-size:10px;padding:4px 1px}.pack #code{max-height:175px}}
+</style>
 <article><header><div><small>Cambridge 9618　/　19.1 Algorithms　/　Big O • 01</small><h1>Time complexity</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
-<div class="tools"><select id="algo" aria-label="Algorithm"></select><select id="case" aria-label="Search case"><option>Worst · absent</option><option>Best · first probe</option><option>Average · successful</option></select><label for="n">Input size n</label><input id="n" type="range" min="1" value="8" max="256"><input id="num" aria-label="Exact input size" type="number" min="1" max="256" value="8"><button id="half" title="Halve, rounding down to at least 1">÷2</button><button id="double" title="Double, up to 256">×2</button><span id="range">1–256</span></div>
-<main><section><div class="row"><h2>Python</h2><button id="save">↓ Download .py</button></div><div id="code"></div><h3 id="unit"></h3><p id="why"></p><div id="note" aria-live="polite"></div></section>
-<section><div class="row"><h2 id="title"></h2><b id="order"></b></div><div id="cells"></div><div id="aux"></div><div id="live"></div>
+<div class="tools"><select id="algo" aria-label="Algorithm"></select><select id="case" aria-label="Search case"><option>Worst · absent</option><option>Best · first probe</option><option>Average · successful</option></select><div id="bagControls"><label for="limit">Limit</label><select id="limit"><option value="1" >1 kg</option><option value="2" >2 kg</option><option value="3" >3 kg</option><option value="4" >4 kg</option><option value="5" >5 kg</option><option value="6" >6 kg</option><option value="7" selected>7 kg</option><option value="8" >8 kg</option><option value="9" >9 kg</option><option value="10" >10 kg</option><option value="11" >11 kg</option><option value="12" >12 kg</option><option value="13" >13 kg</option><option value="14" >14 kg</option><option value="15" >15 kg</option><option value="16" >16 kg</option><option value="17" >17 kg</option><option value="18" >18 kg</option><option value="19" >19 kg</option><option value="20" >20 kg</option></select><select id="mode" aria-label="Trace mode"><option>By mask</option><option>Line by line</option></select></div><label for="n">Input size n</label><input id="n" type="range" min="1" value="8" max="256"><input id="num" aria-label="Exact input size" type="number" min="1" max="256" value="8"><button id="half" title="Halve, rounding down to at least 1">÷2</button><button id="double" title="Double, up to 256">×2</button><span id="range">1–256</span></div>
+<main><section><div class="row"><h2>Python</h2><button id="save">↓ Download .py</button></div><div id="code"></div><h3 id="unit"></h3><p id="why"></p><div id="choices"></div><div id="guess"></div><div id="note" aria-live="polite"></div></section>
+<section><div class="row"><h2 id="title"></h2><b id="order"></b></div><div id="bag"><div class="row"><b id="mask"></b><strong id="capacity"></strong></div><div id="bits"></div><div id="bar"><div id="fill"></div></div><div id="winner"></div><div id="tally"></div></div><div id="cells"></div><div id="aux"></div><div id="live"></div>
 <div id="metrics"><div>Count so far<b id="count"></b></div><div id="total"></div><div id="twice"></div></div>
 <div class="row"><h2>Work vs input size</h2><span id="detail"></span></div><svg id="plot" viewBox="0 0 580 178" role="img"></svg>
 <p id="question"></p><p id="hint"></p></section><div id="math"><h3>Work it out</h3><div id="expr"></div><div id="work"></div><p id="reason"></p></div></main>
@@ -107,7 +120,124 @@ const examples=[
 examples.forEach(([name,o],i)=>$('algo').add(new Option(name+' · O('+o+')',i)))
 $('algo').value=2
 let a,n,k,frames,pos,timer,data,target,search,avg,metric
+const items=[['Laptop',3,800],['Camera',2,500],['Clothes',4,200],['Shoes',1,100],['Tablet',2,350],['Book',1,40],['Tripod',3,120],['Speaker',2,160]]
+const packCode=`def pack(items, limit):
+    best = 0
+    best_value = 0
+    for mask in range(2 ** len(items)):
+        weight = value = 0
+        for i in range(len(items)):
+            bit = 1 << (len(items) - 1 - i)
+            if mask & bit:
+                weight += items[i][1]
+                value += items[i][2]
+        if weight <= limit and value > best_value:
+            best = mask
+            best_value = value
+    return best, best_value`
+$('algo').add(new Option('Knapsack · 2ⁿ masks',6))
+$('algo').value=6
+let packSize=4,normalSize=8,guess=0,rows=[],ends=[]
+const bits=m=>m.toString(2).padStart(n,'0')
+const names=m=>items.slice(0,n).filter((_,j)=>bits(m)[j]==='1').map(t=>t[0]).join(' + ')||'Empty'
+const cash=x=>'£'+x.toLocaleString('en-GB')
+function packSource(){return packCode+'\n\nitems = '+JSON.stringify(items.slice(0,n))+'\nlimit = '+$('limit').value+'\nmask, value = pack(items, limit)\nprint(format(mask, "0"+str(len(items))+"b"), value)\n'}
+function packing(){
+ const limit=+$('limit').value
+ const single=$('mode').selectedIndex===1
+ const list=items.slice(0,n)
+ guess&=(1<<n)-1
+ metric=2**n
+ rows=[];ends=[];frames=[]
+ $('code').innerHTML=packCode.split('\n').map((l,i)=>'<div class="line"><i>'+(i+1)+'</i>'+l.replaceAll('<','&lt;').replace(/\b(def|return|for|in|if|and|range|len)\b/g,'<b>$1</b>')+'</div>').join('')
+ $('title').textContent='The suitcase challenge'
+ $('order').textContent=metric+' masks'
+ $('unit').textContent='Your packing choice'
+ $('why').textContent='Choose items below to maximise value within '+limit+' kg. Then press Play to compare your choice with the search.'
+ $('choices').innerHTML=list.map(([name,w,v],j)=>'<button data-j="'+j+'">'+name+'<br>'+w+' kg · '+cash(v)+'</button>').join('')
+ $('bits').innerHTML=list.map(([name])=>'<span>'+name+'<b>0</b></span>').join('')
+ let best=0,bv=0,m=0,w=0,v=0,i=-1,checks=0
+ function snap(line,text,done=false){
+ if(single||done||line===1)frames.push({line,text,m,w,v,i,best,bv,checks,count:line<=3?0:m+(done?1:0),done})
+ }
+ snap(1,'Each bit represents one item. A 1 packs it and a 0 leaves it out.')
+ snap(2,'Start with the empty suitcase.');snap(3,'The best value starts at £0.')
+ for(m=0;m<metric;m++){
+ i=-1
+ snap(4,'Select mask '+bits(m)+'. The previous totals will be cleared next.')
+ w=v=0;snap(5,'Reset weight and value for this mask.')
+ for(i=0;i<n;i++){
+ let [name,kg,price]=list[i],bit=1<<(n-1-i)
+ snap(6,'Inspect '+name+' at index '+i+'.')
+ snap(7,'Shift 1 left by '+(n-1-i)+' places to make '+bits(bit)+'.')
+ checks++
+ snap(8,bits(m)+' AND '+bits(bit)+' = '+bits(m&bit)+'. '+(m&bit?'Include ':'Skip ')+name+'.')
+ if(m&bit){w+=kg;snap(9,'Add '+kg+' kg for '+name+'.');v+=price;snap(10,'Add '+cash(price)+' for '+name+'.')}
+ }
+ i=-1
+ const improve=w<=limit&&v>bv
+ const text=w>limit?'Over by '+(w-limit)+' kg. Reject this combination.':improve?'New best! '+names(m)+' fits at '+w+' kg and is worth '+cash(v)+'.':'Within the limit. Keep the existing best value.'
+ snap(11,text)
+ if(improve){best=m;snap(12,'Save mask '+bits(best)+'. Update its value next.');bv=v}
+ rows.push({w,v,improve})
+ snap(improve?13:11,text,true)
+ if(single&&!improve)frames.splice(frames.length-2,1)
+ ends.push(frames.length-1)
+ }
+ m--
+ snap(14,'All '+metric+' masks checked. '+names(best)+' gives the maximum value of '+cash(bv)+'.',true)
+ $('expr').innerHTML='2<sup>'+n+'</sup> × '+n+' = '+(metric*n)+' bit tests'
+ $('work').textContent=''
+ $('reason').textContent='Each of the '+metric+' masks checks all '+n+' items. The graph counts masks. The full loop takes O(n × 2ⁿ) time under fixed-cost arithmetic.'
+ $('seek').max=frames.length-1
+ $('guide').innerHTML='<small>0/1 Knapsack　/　A closer look</small><h2>Which combination fits and is worth the most?</h2><p>Each item can go in once or stay out. Read the mask from left to right in the same order as the items. The search keeps the first combination when values tie.</p><div class="tables"><div><h3>1　Combinations checked</h3><p>Follow the search or select a mask to jump to its result.</p><div id="history"><table><thead><tr><th>Mask</th><th>kg</th><th>Value</th><th>Decision</th></tr></thead><tbody>'+rows.map(({w,v,improve},i)=>'<tr><td><button data-mask="'+i+'">'+bits(i)+'</button></td><td colspan="3">Pending</td></tr>').join('')+'</tbody></table></div></div><div><h3>2　Why the work grows so quickly</h3><p>Adding one item doubles the number of combinations. Every existing packing choice now has two versions, one with the new item and one without.</p><table><thead><tr><th>Items</th><th>Masks</th><th>Bit tests</th></tr></thead><tbody>'+items.map((_,j)=>'<tr><td><button data-size="'+(j+1)+'" aria-pressed="'+(j+1===n)+'">'+(j+1)+'</button></td><td>'+2**(j+1)+'</td><td>'+(j+1)*2**(j+1)+'</td></tr>').join('')+'</tbody></table><p>Try 4 items, then 8. Masks increase from 16 to 256, while bit tests increase from 64 to 2,048. The separate Subset masks example counts one visit per mask.</p></div></div>'
+ graph();$('plot').querySelector('text').textContent='Masks'
+ $('detail').innerHTML='● Total masks　<span style="color:var(--y)">● Checked</span>'
+ $('guess').textContent=''
+ show(0)
+}
+function updateGuess(f){
+ const g=rows[guess],ok=g.w<=+$('limit').value
+ Array.from($('choices').children).forEach((el,j)=>el.setAttribute('aria-pressed',bits(guess)[j]==='1'))
+ $('guess').className=ok?'valid':'invalid'
+ $('guess').textContent=bits(guess)+' · '+g.w+' kg · '+cash(g.v)+(ok?(f.line===14?(g.v===f.bv?' · Optimal!':' · '+cash(f.bv-g.v)+' below best'):' · Fits'):' · Overweight')
+}
+function drawPack(f){
+ const limit=+$('limit').value,ok=f.w<=limit
+ const pending=f.line===4
+ $('mask').textContent='Mask '+bits(f.m)
+ $('capacity').textContent=pending?'Resetting totals':f.w+' / '+limit+' kg · '+cash(f.v)+' · '+(ok?'Fits':'Overweight')+(f.done?'':' (running)')
+ $('capacity').className=ok?'valid':'invalid'
+ Array.from($('bits').children).forEach((el,j)=>{
+ const bit=bits(f.m)[j]
+ el.lastChild.textContent=bit;el.className=(bit==='1'?'packed ':'')+(f.i===j?'inspect':'')
+ })
+ $('fill').style.width=(pending?0:Math.min(100,100*f.w/limit))+'%'
+ $('fill').style.background=ok?'var(--m)':'#ff9191'
+ const b=rows[f.best]
+ $('winner').textContent=(f.line===14?'Optimal':'Best so far')+' · '+bits(f.best)+' · '+names(f.best)+' · '+b.w+' kg · '+(f.line===12?'updating':cash(f.bv))
+ $('tally').textContent=f.count+' / '+metric+' checked　·　'+f.checks+' bit tests'
+ $('note').textContent=f.text;$('dot').setAttribute('cy',y(f.count))
+ updateGuess(f)
+ const history=$('history'),trs=history.querySelectorAll('tbody tr')
+ trs.forEach((tr,j)=>{
+ const r=rows[j],seen=j<f.count
+ tr.className=j===f.m?'current':''
+ if(tr.dataset.seen===String(seen))return
+ tr.dataset.seen=seen
+ while(tr.cells.length>1)tr.deleteCell(1)
+ if(!seen){let c=tr.insertCell();c.colSpan=3;c.textContent='Pending';return}
+ tr.insertCell().textContent=r.w;tr.insertCell().textContent=cash(r.v)
+ const c=tr.insertCell();c.className=r.w>limit?'invalid':'valid';c.textContent=r.w>limit?'Overweight':r.improve?'New best':'Fits'
+ })
+ history.scrollTop=trs[f.m].offsetTop-history.clientHeight/2
+}
+$('choices').onclick=e=>{const btn=e.target.closest('button');if(btn){guess^=1<<(n-1-Number(btn.dataset.j));updateGuess(frames[pos])}}
+$('limit').onchange=()=>{build();$('limit').blur()}
+$('mode').onchange=()=>{build();$('mode').blur()}
+
 function cost(m){
+ if(a===6)return 2**m
  if(!a)return 1
  if(a===3)return m*Math.ceil(Math.log2(m))
  if(a===4)return m*m
@@ -121,11 +251,27 @@ function cost(m){
 }
 const fmt=x=>x>=1e7?'≈'+x.toExponential(2):x.toLocaleString('en-GB',{maximumFractionDigits:2})
 function build(){
- stop();a=+$('algo').value;search=a===1||a===2;k=$('case').selectedIndex;avg=search&&k===2
+ stop()
+ const selected=+$('algo').value
+ if(selected!==a){
+ if(a===6)packSize=n
+ else if(a!=null)normalSize=n
+ $('n').max=$('num').max=selected===6?8:256
+ $('n').value=selected===6?packSize:normalSize
+ }
+ document.body.classList.toggle('pack',selected===6)
+ a=selected;search=a===1||a===2;k=$('case').selectedIndex;avg=search&&k===2
  $('case').hidden=!search
  n=+$('n').value
  $('num').value=n;$('double').disabled=n===256;$('half').disabled=n===1
  $('range').textContent=n===256?'Max 256':n>128?'×2 capped at 256':n===1?'Min 1':n%2?'÷2 rounds down':'1–256'
+ if(a===6){
+ if(packSize!==n)guess=0
+ packSize=n;$('double').disabled=n===8
+ $('double').title='Double up to 8 items'
+ packing();return
+ }
+ $('double').title='Double, up to 256'
  data=Array.from({length:n},(_,i)=>a===3?(i%2?(i+1)/2:n-i/2):2*i+2)
  target=k===0?2*n+1:data[k===1?(a===1?(n-1)>>1:0):Math.floor(n*.7)]
  let [name,o,u,w,code]=examples[a]
@@ -329,6 +475,11 @@ function guide(){
  $('sizes').innerHTML=[...new Set([4,8,10,16,20,32,64,100,256,n])].sort((a,b)=>a-b).map(m=>'<tr><td><button aria-pressed="'+(m===n)+'">'+m+'</button></td><td>'+log(m)+'</td><td>'+d(m)+'</td><td>'+fmt(m*d(m))+'</td></tr>').join('')
 }
 $('guide').onclick=e=>{
+ if(a===6){
+ if(e.target.dataset.mask!=null)jump(ends[+e.target.dataset.mask])
+ if(e.target.dataset.size!=null)resize(+e.target.dataset.size)
+ return
+ }
  if(e.target.tagName!=='BUTTON')return
  const m=+e.target.textContent,top=e.target.getBoundingClientRect().top
  resize(m)
@@ -365,7 +516,7 @@ function maths(){guide()
 }
 let y
 function graph(){
- const limit=a===5?Math.max(n,6):Math.max(8,2*n),peak=Math.max(cost(limit),frames.at(-1).count,1)
+ const limit=a===6?Math.max(4,n):a===5?Math.max(n,6):Math.max(8,2*n),peak=Math.max(cost(limit),frames.at(-1).count,1)
  const x=i=>84+i*467/limit
  y=v=>145-113*v/peak
  const label=(u,v,t,anchor='middle',color='#c6d9ee')=>'<text x="'+u+'" y="'+v+'" fill="'+color+'" font-size="13" text-anchor="'+anchor+'">'+t+'</text>'
@@ -388,6 +539,7 @@ function show(i){
  $('code').querySelector('.on')?.classList.remove('on')
  const line=$('code').children[f.line-1];line.classList.add('on')
  $('code').scrollTop=line.offsetTop-$('code').children[0].offsetTop-$('code').clientHeight*.4
+ if(a===6)drawPack(f);else{
  $('aux').textContent=''
  if(f.merge){
  const m=f.merge
@@ -401,19 +553,20 @@ function show(i){
  else if(focus)$('cells').scrollLeft+=focus.getBoundingClientRect().left-$('cells').getBoundingClientRect().left-$('cells').clientWidth*.45
  $('live').textContent=(search?'target = '+target+'   ':'')+f.live
  $('count').textContent=fmt(f.count);$('dot').setAttribute('cy',y(f.count))
- $('note').textContent=f.text;$('step').textContent=pos+' / '+(frames.length-1)
+ $('note').textContent=f.text;}
+ $('step').textContent=pos+' / '+(frames.length-1)
  $('seek').value=pos;$('next').disabled=$('finish').disabled=last;$('back').disabled=!pos
  $('play').textContent=timer?'Ⅱ Pause':last?'↻ Replay':'▶ Play'
 }
 function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
 function jump(i){stop();show(i)}
 function play(){if(timer)return stop();if(pos===frames.length-1)show(0);timer=setInterval(()=>show(pos+1),+$('speed').value);$('play').textContent='Ⅱ Pause'}
-$('play').onclick=play;$('next').onclick=()=>jump(pos+1);$('back').onclick=()=>jump(pos-1);$('finish').onclick=()=>jump(frames.length-1);$('reset').onclick=()=>jump(0)
+$('play').onclick=play;$('next').onclick=()=>jump(pos+1);$('back').onclick=()=>jump(pos-1);$('finish').onclick=()=>jump(frames.length-1);$('reset').onclick=()=>{if(a===6)guess=0;jump(0)}
 $('seek').oninput=e=>jump(+e.target.value)
 $('speed').onchange=()=>{if(timer){stop();play()}}
 $('n').oninput=build
 for(let id of ['case','algo'])$(id).onchange=()=>{build();$(id).blur()}
-function resize(v){$('n').value=Math.min(256,Math.max(1,Math.floor(v)));build()}
+function resize(v){$('n').value=Math.min(a===6?8:256,Math.max(1,Math.floor(v)));build()}
 $('double').onclick=()=>resize(n*2)
 $('half').onclick=()=>resize(n/2)
 $('num').onchange=()=>resize($('num').valueAsNumber||n)
@@ -422,8 +575,8 @@ $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():docum
 document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
 $('full').hidden=!document.fullscreenEnabled
 $('save').onclick=()=>{
- const code=examples[a][4],fn=code.split('(')[0].slice(4)
- const src=(a===5&&n>20?'# Warning: this visits 2 ** '+n+' masks. Try a small input first.\n':'')+code+'\n\ndata = ['+data.join(', ')+']\nprint('+fn+'(data'+(search?', '+target:'')+'))\n'
+ const code=a===6?packCode:examples[a][4],fn=code.split('(')[0].slice(4)
+ const src=a===6?packSource():(a===5&&n>20?'# Warning: this visits 2 ** '+n+' masks. Try a small input first.\n':'')+code+'\n\ndata = ['+data.join(', ')+']\nprint('+fn+'(data'+(search?', '+target:'')+'))\n'
  let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([src],{type:'text/plain'}));link.download=fn+'.py';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
 document.addEventListener('keydown',e=>{
