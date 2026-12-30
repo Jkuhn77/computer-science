@@ -79,7 +79,7 @@ presets['Build your own']=[]
 for(const name of Object.keys(presets))$('preset').add(new Option(name,name))
 let oop=false;let frames=[],calls=[],pos=0,timer=null,target=36,src,lines,setupEnd
 const py=x=>x===undefined?'–':x===null?'None':Array.isArray(x)?'['+x.map(py).join(', ')+']':typeof x==='boolean'?x?'True':'False':String(x)
-const classSource="# Linked list using parallel arrays\nclass ArrayLinkedList:\n    def __init__(self, data_array, pointer_array, start_pointer,\n                 heap_start_pointer, null_pointer=-1):\n        self.data = data_array\n        self.pointers = pointer_array\n        self.start_pointer = start_pointer\n        self.heap_start_pointer = heap_start_pointer\n        self.null_pointer = null_pointer\n\n    def find(self, item_search: int) -> int:\n        found = False\n        item_pointer = self.start_pointer\n\n        while item_pointer != self.null_pointer and not found:\n            if self.data[item_pointer] == item_search:\n                found = True\n            else:\n                item_pointer = self.pointers[item_pointer]\n\n        return item_pointer if found else -1\n\n    # Insert at the front\n    def insert(self, item_add: int):\n        if self.heap_start_pointer == self.null_pointer:\n            print(\"Linked List full, cannot insert\")\n            return\n        else:\n            new_index = self.heap_start_pointer\n            print(f\"New index: {new_index}\")\n            self.heap_start_pointer = self.pointers[new_index]\n            self.data[new_index] = item_add\n            self.pointers[new_index] = self.start_pointer\n            self.start_pointer = new_index\n\n            print(f\"Inserted {item_add} into the linked list.\")\n            self.print_linked_list()\n\n    # Delete the first occurrence\n    def delete(self, item_delete: int) -> None:\n        if self.start_pointer == self.null_pointer:\n            print(\"Linked List empty, nothing to delete.\")\n            return\n\n        index = self.start_pointer\n        old_index = self.null_pointer\n        while index != self.null_pointer and self.data[index] != item_delete:\n            old_index = index\n            index = self.pointers[index]\n\n        if index == self.null_pointer:\n            print(f\"Item {item_delete} not found.\")\n        else:\n            print(f\"Deleting {item_delete} from the list.\")\n\n            # Unlink from the in-use chain\n            next_after = self.pointers[index]\n            if old_index == self.null_pointer:\n                self.start_pointer = next_after\n            else:\n                self.pointers[old_index] = next_after\n\n            # Return the node to the free list\n            self.data[index] = None\n            self.pointers[index] = self.heap_start_pointer\n            self.heap_start_pointer = index\n\n            self.print_linked_list()\n\n    def print_linked_list(self) -> None:\n        current_pointer = self.start_pointer\n        print(\"Linked list values:\", end=\" \")\n        while current_pointer != self.null_pointer:\n            print(self.data[current_pointer], end=\" -> \")\n            current_pointer = self.pointers[current_pointer]\n        print(\"None\")\n\n        # Show physical storage\n        n = len(self.data)\n        indices = list(range(n))\n        print(\"Indices       :\", indices)\n        print(\"Data array    :\", self.data)\n        print(\"Pointer array :\", self.pointers)\n        print()\n\n\n# Initial arrays and pointers\nmyLinkedList = [27, 19, 36, 42, 16, None, None, None, None, None, None, None]\nmyLinkedListPointers = [1, 2, 3, 4, -1, 6, 7, 8, 9, 10, 11, -1]\nstartPointer = 0\nnullPointer = -1\nheapStartPointer = 5\n\nlinked_list = ArrayLinkedList(\n    data_array=myLinkedList,\n    pointer_array=myLinkedListPointers,\n    start_pointer=startPointer,\n    heap_start_pointer=heapStartPointer,\n    null_pointer=nullPointer)\n\n# Example usage\nitem = int(input(\"Please enter the item to be found: \"))\nresult = linked_list.find(item)\nif result != -1:\n    print(f\"Item {item} found at index {result}\")\nelse:\n    print(\"Item not found\")\nlinked_list.print_linked_list()\n\nlinked_list.insert(55)\nlinked_list.insert(78)\nlinked_list.insert(90)\n\nlinked_list.delete(36)\nlinked_list.delete(55)\nlinked_list.delete(100)\n";
+const classSource="# Linked list using parallel arrays\nclass ArrayLinkedList:\n    def __init__(self, data, pointer, start_pointer, heap_start_pointer, null_pointer=-1):\n        self.data = data\n        self.pointers = pointer\n        self.start_pointer = start_pointer\n        self.heap_start_pointer = heap_start_pointer\n        self.null_pointer = null_pointer\n\n    def find(self, item_search: int) -> int:\n        found = False\n        item_pointer = self.start_pointer\n\n        while item_pointer != self.null_pointer and not found:\n            if self.data[item_pointer] == item_search:\n                found = True\n            else:\n                item_pointer = self.pointers[item_pointer]\n\n        return item_pointer if found else -1\n\n    # Insert at the front\n    def insert(self, item_add: int):\n        if self.heap_start_pointer == self.null_pointer:\n            print(\"Linked List full, cannot insert\")\n            return\n        else:\n            new_index = self.heap_start_pointer\n            print(f\"New index: {new_index}\")\n            self.heap_start_pointer = self.pointers[new_index]\n            self.data[new_index] = item_add\n            self.pointers[new_index] = self.start_pointer\n            self.start_pointer = new_index\n\n            print(f\"Inserted {item_add} into the linked list.\")\n            self.print_linked_list()\n\n    # Delete the first occurrence\n    def delete(self, item_delete: int) -> None:\n        if self.start_pointer == self.null_pointer:\n            print(\"Linked List empty, nothing to delete.\")\n            return\n\n        index = self.start_pointer\n        old_index = self.null_pointer\n        while index != self.null_pointer and self.data[index] != item_delete:\n            old_index = index\n            index = self.pointers[index]\n\n        if index == self.null_pointer:\n            print(f\"Item {item_delete} not found.\")\n        else:\n            print(f\"Deleting {item_delete} from the list.\")\n\n            # Unlink from the in-use chain\n            next_after = self.pointers[index]\n            if old_index == self.null_pointer:\n                self.start_pointer = next_after\n            else:\n                self.pointers[old_index] = next_after\n\n            # Return the node to the free list\n            self.data[index] = None\n            self.pointers[index] = self.heap_start_pointer\n            self.heap_start_pointer = index\n\n            self.print_linked_list()\n\n    def print_linked_list(self) -> None:\n        current_pointer = self.start_pointer\n        print(\"Linked list values:\", end=\" \")\n        while current_pointer != self.null_pointer:\n            print(self.data[current_pointer], end=\" -> \")\n            current_pointer = self.pointers[current_pointer]\n        print(\"None\")\n\n        # Show physical storage\n        n = len(self.data)\n        indices = list(range(n))\n        print(\"Indices       :\", indices)\n        print(\"Data array    :\", self.data)\n        print(\"Pointer array :\", self.pointers)\n        print()\n\n\n# Initial arrays and pointers\nmyLinkedList = [27, 19, 36, 42, 16, None, None, None, None, None, None, None]\nmyLinkedListPointers = [1, 2, 3, 4, -1, 6, 7, 8, 9, 10, 11, -1]\nstartPointer = 0\nnullPointer = -1\nheapStartPointer = 5\n\nlinked_list = ArrayLinkedList(\n    data=myLinkedList,\n    pointer=myLinkedListPointers,\n    start_pointer=startPointer,\n    heap_start_pointer=heapStartPointer,\n    null_pointer=nullPointer)\n\n# Example usage\nitem = int(input(\"Please enter the item to be found: \"))\nresult = linked_list.find(item)\nif result != -1:\n    print(f\"Item {item} found at index {result}\")\nelse:\n    print(\"Item not found\")\nlinked_list.print_linked_list()\n\nlinked_list.insert(55)\nlinked_list.insert(78)\nlinked_list.insert(90)\n\nlinked_list.delete(36)\nlinked_list.delete(55)\nlinked_list.delete(100)\n";
 function compileClass(plan){
  frames=[];calls=[]
  let g={},l=g,output='',current=-1
@@ -90,10 +90,10 @@ function compileClass(plan){
  }
  function snap(line,locals,event,value=null,key=''){
  const f={line,event,key,value,vars:{...g,...locals},output,op:current}
- if(oop&&line>=3&&line<=9){
- if(line<7)delete f.vars.startPointer
- if(line<8)delete f.vars.heapStartPointer
- if(line<9)delete f.vars.nullPointer
+ if(oop&&line>=3&&line<=8){
+ if(line<6)delete f.vars.startPointer
+ if(line<7)delete f.vars.heapStartPointer
+ if(line<8)delete f.vars.nullPointer
  }
  for(const k of Object.keys(f.vars))if(Array.isArray(f.vars[k]))f.vars[k]=f.vars[k].slice()
  if(event==='call'&&locals===g)f.op=calls.length
@@ -104,182 +104,182 @@ function compileClass(plan){
  frames.push(f)
  }
  function check(line,locals,value){snap(line,locals,'test',value);return value}
- function __init__(data_array,pointer_array,start_pointer,heap_start_pointer,null_pointer){const l={data_array,pointer_array,start_pointer,heap_start_pointer,null_pointer};snap(3,l,"enter",null,"__init__");
-g.myLinkedList=l.data_array;
-snap(5,l,"set",g.myLinkedList,"myLinkedList");
-g.myLinkedListPointers=l.pointer_array;
-snap(6,l,"set",g.myLinkedListPointers,"myLinkedListPointers");
+ function __init__(data,pointer,start_pointer,heap_start_pointer,null_pointer){const l={data,pointer,start_pointer,heap_start_pointer,null_pointer};snap(3,l,"enter",null,"__init__");
+g.myLinkedList=l.data;
+snap(4,l,"set",g.myLinkedList,"myLinkedList");
+g.myLinkedListPointers=l.pointer;
+snap(5,l,"set",g.myLinkedListPointers,"myLinkedListPointers");
 g.startPointer=l.start_pointer;
-snap(7,l,"set",g.startPointer,"startPointer");
+snap(6,l,"set",g.startPointer,"startPointer");
 g.heapStartPointer=l.heap_start_pointer;
-snap(8,l,"set",g.heapStartPointer,"heapStartPointer");
+snap(7,l,"set",g.heapStartPointer,"heapStartPointer");
 g.nullPointer=l.null_pointer;
-snap(9,l,"set",g.nullPointer,"nullPointer");
+snap(8,l,"set",g.nullPointer,"nullPointer");
 }
-function find(itemSearch){const l={itemSearch};begin("find", [itemSearch]);snap(11,l,"enter",null,"find");
+function find(itemSearch){const l={itemSearch};begin("find", [itemSearch]);snap(10,l,"enter",null,"find");
 l.found=false;
-snap(12,l,"set",l.found,"found");
+snap(11,l,"set",l.found,"found");
 l.itemPointer=g.startPointer;
-snap(13,l,"set",l.itemPointer,"itemPointer");
-while(check(15,l,(l.itemPointer!==g.nullPointer && !l.found))){
-if(check(16,l,g.myLinkedList[l.itemPointer]===l.itemSearch)){
+snap(12,l,"set",l.itemPointer,"itemPointer");
+while(check(14,l,(l.itemPointer!==g.nullPointer && !l.found))){
+if(check(15,l,g.myLinkedList[l.itemPointer]===l.itemSearch)){
 l.found=true;
-snap(17,l,"set",l.found,"found");
+snap(16,l,"set",l.found,"found");
 }
 else{
-snap(18,l,"else");
+snap(17,l,"else");
 l.itemPointer=g.myLinkedListPointers[l.itemPointer];
-snap(19,l,"set",l.itemPointer,"itemPointer");
+snap(18,l,"set",l.itemPointer,"itemPointer");
 }
 }
-snap(21,l,"return",(l.found?l.itemPointer:-1),"");
+snap(20,l,"return",(l.found?l.itemPointer:-1),"");
 return (l.found?l.itemPointer:-1);
 }
-function insert(itemAdd){const l={itemAdd};begin("insert", [itemAdd]);snap(24,l,"enter",null,"insert");
-if(check(25,l,g.heapStartPointer===g.nullPointer)){
+function insert(itemAdd){const l={itemAdd};begin("insert", [itemAdd]);snap(23,l,"enter",null,"insert");
+if(check(24,l,g.heapStartPointer===g.nullPointer)){
 write(["Linked List full, cannot insert"],"\n");
-snap(26,l,"print",null,"");
-snap(27,l,"return",null,"");
+snap(25,l,"print",null,"");
+snap(26,l,"return",null,"");
 return null;
 }
 else{
-snap(28,l,"else");
+snap(27,l,"else");
 l.new_index=g.heapStartPointer;
-snap(29,l,"set",l.new_index,"new_index");
+snap(28,l,"set",l.new_index,"new_index");
 write([("New index: "+py(l.new_index))],"\n");
-snap(30,l,"print",null,"");
+snap(29,l,"print",null,"");
 g.heapStartPointer=g.myLinkedListPointers[l.new_index];
-snap(31,l,"set",g.heapStartPointer,"heapStartPointer");
+snap(30,l,"set",g.heapStartPointer,"heapStartPointer");
 g.myLinkedList[l.new_index]=l.itemAdd;
-snap(32,l,"store",l.new_index,"myLinkedList");
+snap(31,l,"store",l.new_index,"myLinkedList");
 g.myLinkedListPointers[l.new_index]=g.startPointer;
-snap(33,l,"store",l.new_index,"myLinkedListPointers");
+snap(32,l,"store",l.new_index,"myLinkedListPointers");
 g.startPointer=l.new_index;
-snap(34,l,"set",g.startPointer,"startPointer");
+snap(33,l,"set",g.startPointer,"startPointer");
 write([("Inserted "+py(l.itemAdd)+" into the linked list.")],"\n");
-snap(36,l,"print",null,"");
-snap(37,l,"call",null,"");
+snap(35,l,"print",null,"");
+snap(36,l,"call",null,"");
 print_linked_list();
 }
 }
-function delNode(itemDelete){const l={itemDelete};begin("delete", [itemDelete]);snap(40,l,"enter",null,"delete");
-if(check(41,l,g.startPointer===g.nullPointer)){
+function delNode(itemDelete){const l={itemDelete};begin("delete", [itemDelete]);snap(39,l,"enter",null,"delete");
+if(check(40,l,g.startPointer===g.nullPointer)){
 write(["Linked List empty, nothing to delete."],"\n");
-snap(42,l,"print",null,"");
-snap(43,l,"return",null,"");
+snap(41,l,"print",null,"");
+snap(42,l,"return",null,"");
 return null;
 }
 l.index=g.startPointer;
-snap(45,l,"set",l.index,"index");
+snap(44,l,"set",l.index,"index");
 l.oldindex=g.nullPointer;
-snap(46,l,"set",l.oldindex,"oldindex");
-while(check(47,l,(l.index!==g.nullPointer && g.myLinkedList[l.index]!==l.itemDelete))){
+snap(45,l,"set",l.oldindex,"oldindex");
+while(check(46,l,(l.index!==g.nullPointer && g.myLinkedList[l.index]!==l.itemDelete))){
 l.oldindex=l.index;
-snap(48,l,"set",l.oldindex,"oldindex");
+snap(47,l,"set",l.oldindex,"oldindex");
 l.index=g.myLinkedListPointers[l.index];
-snap(49,l,"set",l.index,"index");
+snap(48,l,"set",l.index,"index");
 }
-if(check(51,l,l.index===g.nullPointer)){
+if(check(50,l,l.index===g.nullPointer)){
 write([("Item "+py(l.itemDelete)+" not found.")],"\n");
-snap(52,l,"print",null,"");
+snap(51,l,"print",null,"");
 }
 else{
-snap(53,l,"else");
+snap(52,l,"else");
 write([("Deleting "+py(l.itemDelete)+" from the list.")],"\n");
-snap(54,l,"print",null,"");
+snap(53,l,"print",null,"");
 l.next_after=g.myLinkedListPointers[l.index];
-snap(57,l,"set",l.next_after,"next_after");
-if(check(58,l,l.oldindex===g.nullPointer)){
+snap(56,l,"set",l.next_after,"next_after");
+if(check(57,l,l.oldindex===g.nullPointer)){
 g.startPointer=l.next_after;
-snap(59,l,"set",g.startPointer,"startPointer");
+snap(58,l,"set",g.startPointer,"startPointer");
 }
 else{
-snap(60,l,"else");
+snap(59,l,"else");
 g.myLinkedListPointers[l.oldindex]=l.next_after;
-snap(61,l,"store",l.oldindex,"myLinkedListPointers");
+snap(60,l,"store",l.oldindex,"myLinkedListPointers");
 }
 g.myLinkedList[l.index]=null;
-snap(64,l,"store",l.index,"myLinkedList");
+snap(63,l,"store",l.index,"myLinkedList");
 g.myLinkedListPointers[l.index]=g.heapStartPointer;
-snap(65,l,"store",l.index,"myLinkedListPointers");
+snap(64,l,"store",l.index,"myLinkedListPointers");
 g.heapStartPointer=l.index;
-snap(66,l,"set",g.heapStartPointer,"heapStartPointer");
-snap(68,l,"call",null,"");
+snap(65,l,"set",g.heapStartPointer,"heapStartPointer");
+snap(67,l,"call",null,"");
 print_linked_list();
 }
 }
-function print_linked_list(){const l={};snap(70,l,"enter",null,"print_linked_list");
+function print_linked_list(){const l={};snap(69,l,"enter",null,"print_linked_list");
 l.currentPointer=g.startPointer;
-snap(71,l,"set",l.currentPointer,"currentPointer");
+snap(70,l,"set",l.currentPointer,"currentPointer");
 write(["Linked list values:"]," ");
-snap(72,l,"print",null,"");
-while(check(73,l,l.currentPointer!==g.nullPointer)){
+snap(71,l,"print",null,"");
+while(check(72,l,l.currentPointer!==g.nullPointer)){
 write([g.myLinkedList[l.currentPointer]]," -> ");
-snap(74,l,"print",null,"");
+snap(73,l,"print",null,"");
 l.currentPointer=g.myLinkedListPointers[l.currentPointer];
-snap(75,l,"set",l.currentPointer,"currentPointer");
+snap(74,l,"set",l.currentPointer,"currentPointer");
 }
 write(["None"],"\n");
-snap(76,l,"print",null,"");
+snap(75,l,"print",null,"");
 l.n=g.myLinkedList.length;
-snap(79,l,"set",l.n,"n");
+snap(78,l,"set",l.n,"n");
 l.indices=Array.from({length:l.n},(_,i)=>i);
-snap(80,l,"set",l.indices,"indices");
+snap(79,l,"set",l.indices,"indices");
 write(["Indices       :",l.indices],"\n");
-snap(81,l,"print",null,"");
+snap(80,l,"print",null,"");
 write(["Data array    :",g.myLinkedList],"\n");
-snap(82,l,"print",null,"");
+snap(81,l,"print",null,"");
 write(["Pointer array :",g.myLinkedListPointers],"\n");
-snap(83,l,"print",null,"");
+snap(82,l,"print",null,"");
 write([],"\n");
-snap(84,l,"print",null,"");
+snap(83,l,"print",null,"");
 }
 
  snap(0,g,'preview')
  g.myLinkedList=[27, 19, 36, 42, 16, null, null, null, null, null, null, null];
-snap(88,l,"set",g.myLinkedList,"myLinkedList");
+snap(87,l,"set",g.myLinkedList,"myLinkedList");
 g.myLinkedListPointers=[1, 2, 3, 4, -1, 6, 7, 8, 9, 10, 11, -1];
-snap(89,l,"set",g.myLinkedListPointers,"myLinkedListPointers");
+snap(88,l,"set",g.myLinkedListPointers,"myLinkedListPointers");
 g.startPointer=0;
-snap(90,l,"set",g.startPointer,"startPointer");
+snap(89,l,"set",g.startPointer,"startPointer");
 g.nullPointer=-1;
-snap(91,l,"set",g.nullPointer,"nullPointer");
+snap(90,l,"set",g.nullPointer,"nullPointer");
 g.heapStartPointer=5;
-snap(92,l,"set",g.heapStartPointer,"heapStartPointer");
-snap(94,g,"construct");__init__(g.myLinkedList,g.myLinkedListPointers,g.startPointer,g.heapStartPointer,g.nullPointer);
+snap(91,l,"set",g.heapStartPointer,"heapStartPointer");
+snap(93,g,"construct");__init__(g.myLinkedList,g.myLinkedListPointers,g.startPointer,g.heapStartPointer,g.nullPointer);
  setupEnd=frames.length-1
  const instructions={delete:delNode,find,insert}
- const prefix=classSource.split('\n').slice(0,99).join('\n')+'\n\n# Practice calls\n'
+ const prefix=classSource.split('\n').slice(0,98).join('\n')+'\n\n# Practice calls\n'
  if(plan===null){
  src=classSource
  write(["Please enter the item to be found: "],"");
 g.item=target;
-snap(102,l,"set",g.item,"item");
-snap(103,l,"call",null,"");
+snap(101,l,"set",g.item,"item");
+snap(102,l,"call",null,"");
 g.result=find(g.item);
-snap(103,l,"set",g.result,"result");
-if(check(104,l,g.result!==-1)){
+snap(102,l,"set",g.result,"result");
+if(check(103,l,g.result!==-1)){
 write([("Item "+py(g.item)+" found at index "+py(g.result))],"\n");
-snap(105,l,"print",null,"");
+snap(104,l,"print",null,"");
 }
 else{
-snap(106,l,"else");
+snap(105,l,"else");
 write(["Item not found"],"\n");
-snap(107,l,"print",null,"");
+snap(106,l,"print",null,"");
 }
-snap(108,l,"helper",null,"");
+snap(107,l,"helper",null,"");
 print_linked_list();
-snap(110,l,"call",null,"");
+snap(109,l,"call",null,"");
 insert(55);
-snap(111,l,"call",null,"");
+snap(110,l,"call",null,"");
 insert(78);
-snap(112,l,"call",null,"");
+snap(111,l,"call",null,"");
 insert(90);
-snap(114,l,"call",null,"");
+snap(113,l,"call",null,"");
 delNode(36);
-snap(115,l,"call",null,"");
+snap(114,l,"call",null,"");
 delNode(55);
-snap(116,l,"call",null,"");
+snap(115,l,"call",null,"");
 delNode(100);
 
  }else{
@@ -515,7 +515,7 @@ function renderCode(){
  })
 }
 const classNames={"myLinkedList": "self.data", "myLinkedListPointers": "self.pointers", "startPointer": "self.start_pointer", "heapStartPointer": "self.heap_start_pointer", "nullPointer": "self.null_pointer", "itemPointer": "item_pointer", "currentPointer": "current_pointer", "itemAdd": "item_add", "itemDelete": "item_delete", "itemSearch": "item_search", "oldindex": "old_index"}
-function field(k,f){return oop&&f.line>0&&(f.line<85||f.line>99)?classNames[k]||k:k}
+function field(k,f){return oop&&f.line>0&&(f.line<84||f.line>98)?classNames[k]||k:k}
 function explanation(f){
  const v=f.vars,x=py(f.value),s=lines[f.line-1]?.trim()||'',key=f.key
  if(oop){
@@ -524,10 +524,10 @@ function explanation(f){
  if(f.event==='set'&&key==='indices')return ['indices = list(range(n))','Build the physical index labels from 0 to '+(v.n-1)+'.']
  if(f.event==='helper')return ['Display both views','Follow the main chain, then print the arrays in physical index order.']
  if(key==='__init__')return ['Initialise the object','self refers to this instance. Store its arrays and three pointers.']
- if(f.event==='set'&&f.line<=9)return [s,Array.isArray(f.value)?'The attribute refers to the same array supplied by the caller.':'Store '+x+' on the object. Later assignments to this attribute leave the original integer variable unchanged.']
+ if(f.event==='set'&&f.line<=8)return [s,Array.isArray(f.value)?'The attribute refers to the same array supplied by the caller.':'Store '+x+' on the object. Later assignments to this attribute leave the original integer variable unchanged.']
  if(f.event==='set'&&key==='new_index')return ['new_index = '+x,'Reserve the first free node before advancing the heap pointer.']
  if(f.event==='set'&&key==='next_after')return ['next_after = '+x,'Save the successor so the list can bypass the node being removed.']
- if(f.event==='set'&&key==='startPointer'&&f.line<85)return ['self.start_pointer = '+x,'The main chain now begins at '+(x==='-1'?'the null marker.':'#'+x+'.')]
+ if(f.event==='set'&&key==='startPointer'&&f.line<84)return ['self.start_pointer = '+x,'The main chain now begins at '+(x==='-1'?'the null marker.':'#'+x+'.')]
  if(f.event==='store'&&key==='myLinkedList'&&v.itemDelete!=null)return ['self.data['+x+'] = None','The node has been unlinked. Clear its value before returning it to the heap.']
  if(f.event==='test'&&s.includes('self.data['))return [s.slice(0,-1)+' → '+x,v.index===-1?'Stop at the null marker before indexing the array.':'Compare '+v.myLinkedList[v.itemPointer??v.index]+' with '+(v.itemSearch??v.itemDelete)+'.']
  }
