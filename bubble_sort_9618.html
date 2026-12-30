@@ -42,6 +42,20 @@ nav{padding:10px 12px;position:sticky;bottom:4px;box-shadow:0 6px 20px #0005}#se
 #visual{grid-template-columns:minmax(0,1fr)}
 @media(max-width:600px){#vars{grid-template-columns:repeat(3,1fr)}.line{font-size:11px}#out{gap:5px;font-size:12px}.cell i{font-size:10px}}
 @media(prefers-reduced-motion:no-preference){.cell.write strong,#vars .changed b{animation:mark .27s ease-out}}@keyframes mark{from{transform:translateY(-5px) scale(1.09)}}
+#rangeKey{display:flex;gap:14px;flex-wrap:wrap;font:600 12px system-ui;margin:5px 0}
+#rangeKey:empty{display:none}
+#rangeKey span:first-child{color:#86caff}
+#rangeKey span:nth-child(2){color:var(--gold)}
+.cell .num{display:block;line-height:21px;border-radius:5px}
+.cell.range .num{background:#1b476e;color:#bce4ff}
+.cell.limit .num{background:#80caff;color:#061a2c;font-weight:bold}
+.cell.range i{color:#88cbff}
+.cell.active i{color:var(--gold)}
+.cell.hit i{color:var(--mint)}
+.cell.edge strong{border-color:#80caff;background:#173c60}
+.cell.edge i{font-weight:bold}
+.cell.neighbour i{color:var(--dim)}
+@media(max-width:600px){#rangeKey{font-size:11px;gap:6px}.cell i{font-size:9px}}
 </style></head>
 <body>
 <header><div><small>Cambridge 9618 · 9.2 Algorithms</small><h1>Bubble sort<span style="color:var(--mint)">.</span></h1></div></header>
@@ -50,7 +64,7 @@ nav{padding:10px 12px;position:sticky;bottom:4px;box-shadow:0 6px 20px #0005}#se
 <section id="visual">
 <div class="row"><div class="tools"><label for="preset">Array</label><select id="preset"><option>Original</option><option>Sorted</option><option>Reverse</option><option>Duplicates</option><option>Random</option></select></div>
 <div class="tools"><button id="skip">Skip setup →</button><button id="pass">End pass →</button></div></div>
-<div><div class="row"><h2>myList <span class="dim" id="status"></span></h2><small id="count"></small></div><div id="cells"></div></div>
+<div><div class="row"><h2>myList <span class="dim" id="status"></span></h2><small id="count"></small></div><div id="rangeKey"></div><div id="cells"></div></div>
 <div id="vars"></div>
 <div id="note" aria-live="polite"><strong id="action"></strong><p id="desc"></p></div>
 <div><div class="row"><h2>Trace table</h2><span class="dim">Original pair → current pair</span></div>
@@ -80,7 +94,7 @@ function trace(input){
  function snap(line,title,desc,change='',write=-1){
  frames.push({line,title,desc,change,write,pass,swaps,vars:{...vars},arr:[...arr],rows:rows.map(r=>[...r])})
  }
- snap(0,'Which value will reach the end first?','Use Next or → to trace each line. Skip setup starts the first pass. Gold marks the pair being compared. Green marks final positions.')
+ snap(0,'Which value will reach the end first?','Use Next or → to trace each line. Skip setup starts the first pass. Blue shows the loop range, gold the pair and green the sorted positions.')
  snap(1,'Declare myList','The nine positions are numbered from 0 to 8.')
  names.forEach((n,i)=>{vars[n]='–';snap(i+2,'Declare '+n,n==='swap'?'This Boolean records whether any pair was swapped during the pass.':'This integer has no assigned value yet.',n)})
  input.forEach((v,i)=>{arr[i]=v;snap(8+i,'Store '+v+' at index '+i,'The assignment arrow copies the value into myList['+i+'].','',i)})
@@ -90,7 +104,7 @@ function trace(input){
  snap(23,'Begin pass '+pass,'Compare neighbours from index 0 up to the pair ending at index '+vars.top+'.')
  vars.swap='FALSE';snap(24,'Reset the swap flag','Only an exchange during this pass can set swap to TRUE.','swap')
  vars.index=vars.lowerBound
- snap(25,'FOR index ← 0 TO '+(vars.top-1),'The right neighbour is at index + 1, so the final left index is top − 1.','index')
+ snap(25,'FOR index ← 0 TO '+(vars.top-1),(vars.top===1?'Only index 0 is allowed.':'index starts at 0 and ends at '+(vars.top-1)+'.')+' The last comparison will use positions '+(vars.top-1)+' and '+vars.top+'. No values are compared on this line.','index')
  while(vars.index<vars.top){
  const i=vars.index,x=arr[i],y=arr[i+1],test=x>y
  const row=[pass,i,x+' > '+y+' '+(test?'✓':'✗'),x+', '+y,vars.temp,vars.swap];rows.push(row)
@@ -133,12 +147,21 @@ function draw(){
  box.scrollTop=focus.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-box.clientHeight*.38
  $('status').textContent=!pos?'· preview':f.pass?'· pass '+f.pass:'· setup'
  $('count').textContent=f.rows.length+' comparisons · '+f.swaps+' swaps'
+ const top=f.vars.top,limit=top-1,loop=f.line>=25&&f.line<=32
+ const comparing=f.line>=26&&f.line<=31
+ const rangeText=limit===0?'index = 0 only':'index range  0 – '+limit
+ $('rangeKey').innerHTML=loop?'<span>━ '+rangeText+'</span>'+(comparing?'<span>◆ Pair  ['+idx+'] and ['+(idx+1)+']</span>':''):''
  $('cells').innerHTML=f.arr.map((v,i)=>{
- const pair=f.line>=25&&f.line<=31&&(i===idx||i===idx+1)
- const fixed=last||i>f.vars.top
- const mark=fixed?'✓':pair?(i===idx?'i':'i+1'):f.vars.top===i?'top':''
- const style=fixed?'hit':f.write===i?'active write':pair?'active':''
- return '<div class="cell '+style+'">'+i+'<strong>'+(pos?v:values[i])+'</strong><i>'+mark+'</i></div>'
+ const pair=comparing&&(i===idx||i===idx+1)
+ const fixed=last||i>top
+ const inRange=loop&&i<=limit
+ const edge=inRange&&(i===0||i===limit)
+ const mark=fixed?'✓':pair?(i===idx?'index':'index+1'):
+   f.line===25&&edge?(limit===0?'only':i===0?'start':'top−1'):
+   f.line===32&&idx===i?(i===top?'end':'index'):top===i?'top':''
+ const style=(fixed?'hit':f.write===i?'active write':pair?'active':top===i?'neighbour':'')+
+   (inRange?' range':'')+(edge?' limit':'')+(edge&&f.line===25?' edge':'')
+ return '<div class="cell '+style+'"><span class="num">'+i+'</span><strong>'+(pos?v:values[i])+'</strong><i>'+mark+'</i></div>'
  }).join('')
  $('vars').innerHTML=names.map(n=>'<div class="'+(f.change===n?'changed':'')+'">'+n+'<b>'+(f.vars[n]??'·')+'</b></div>').join('')
  $('pass').disabled=last
