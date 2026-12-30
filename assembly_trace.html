@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tracing assembly code · 9618</title>
+<style>
+*{box-sizing:border-box}body{--mint:#66efd0;--gold:#ffce73;--dim:#b3c5dc;--line:#2b405b;max-width:1450px;padding:12px 2.4%;margin:auto;background:#080f1c;color:#f1f7ff;font:15px/1.45 system-ui}header,.row,nav,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.row{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-1px}h2{font-size:17px}small{font:700 12px monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--mint)}button,a,select{font:600 14px system-ui;color:inherit;text-decoration:none;background:#172942;border:1px solid #354d6b;padding:8px 11px;border-radius:8px;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover,a:hover{border-color:var(--mint)}[aria-pressed=true],#next,#check{background:var(--mint);color:#082033}main{display:grid;grid-template-columns: minmax(205px,23%) minmax(0,1fr);gap:10px;margin:12px 0 8px}section,aside,nav,details{background:#101d30;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}aside{display:flex;flex-direction:column}#program{margin-top:7px;flex:1;display:grid;grid-template-rows:repeat(20,1fr);background:#091424;border-radius:9px;overflow:hidden}.ins{display:grid;grid-template-columns:30% 32% 1fr;align-items:center;font:15px/1.4 monospace;border-left:3px solid transparent}.ins span{text-align:center;color:#95aecb}.ins b{color:#81caff}.ins.on{background:#43351e;border-color:var(--gold);color:var(--gold)}.on b,.on span{color:inherit}.ins.dest{box-shadow:inset 0 0 0 1px var(--mint);background:#153942}.ins.dest span{color:var(--mint)}#state{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:10px 0}#state div{background:#091524;border:1px solid #263c55;border-radius:8px;text-align:center;padding:5px 0;color:var(--dim);font-size:12px}#state b{display:block;color:white;font:700 18px/1.45 monospace}#state .write{border-color:var(--gold);background:#42331d}#state .read{border-color:var(--mint);background:#153942}#note{background:#142c40;border-left:3px solid var(--mint);padding:8px 12px;min-height:75px;border-radius:6px;margin:8px 0}#action{color:var(--gold);font:700 15px/1.5 monospace}p,.muted,label,details{color:var(--dim);font-size:14px}#sheet{overflow:auto;height:clamp(244px,calc(100vh - 430px),620px);border:1px solid var(--line);border-radius:8px;margin-top:6px;background:#091423}table{border-collapse:separate;border-spacing:0;width:100%;text-align:center;table-layout:fixed;font:14px/1.5 monospace}td,th{border-right:1px solid #293d55;border-bottom:1px solid #293d55;padding:2px}thead{position:sticky;top:0;z-index:1;background:#1a304a}th{font:600 13px/1.4 system-ui;color:#d4e5f7}tr.initial{color:#a7e5ff;background:#183048}td:first-child{font-weight:bold}td:first-child{border-left:4px solid var(--group)}.current td{background:#403421;color:var(--gold)}.unchanged{color:#8ba3bf!important}#groups{display:flex;gap:5px;margin-top:7px}#groups button{flex:1;padding:5px;font-size:12px;border-left:4px solid var(--group)}#groups button.active{background:#24415d;color:white}nav{padding:9px 12px;position:sticky;bottom:4px;z-index:3;box-shadow:0 6px 24px #040915}#seek{flex:1;min-width:65px}input{accent-color:var(--mint)}#play{min-width:84px}details{margin-top:10px}summary{cursor:pointer;color:var(--mint);font-weight:600}details p{margin:8px 0}#ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:7px;margin:10px 0}#ref div{background:#091524;padding:9px;border-radius:6px}code{color:var(--gold)}[hidden]{display:none!important}td input{display:block;width:100%;background:#102238;color:white;text-align:center;border:0;font:15px monospace;padding:4px 0}td input:focus{outline:2px solid var(--gold)}td input.bad{background:#682c3b;outline:1px solid #ff918c}td input.good{color:var(--mint);background:#153c39}.practice #sheet{height:clamp(300px,calc(100vh - 370px),710px)}#feedback{flex:1}#printTable{display:none}
+@media(min-width:950px) and (max-height:780px){body{padding-top:6px}h1{font-size:27px}main{margin:7px 0}section,aside{padding:9px}#state{margin:6px 0}#note{min-height:68px;margin:6px 0}#sheet{height:calc(100vh - 395px);min-height:224px}.ins{font-size:14px}}
+@media(max-width:950px){main{grid-template-columns:1fr}#program{grid-template-rows:repeat(20,23px);max-height:152px;overflow:auto}#state{grid-template-columns:repeat(5,1fr)}#sheet{height:340px}#grid{min-width:455px}button,a,select{font-size:12px;padding:7px}#seek{order:10;flex-basis:100%}#groups{flex-wrap:wrap}#groups button{min-width:42%}#note{min-height:0}}
+@media print{body{background:white;color:black;padding:0}header,.tools,nav,details,#state,#note,#groups,section,.muted{display:none!important}main{display:grid;grid-template-columns:21% 1fr}aside,#program,thead,#printTable{display:block;background:white;color:black;overflow:visible}#printTable thead{display:table-header-group;position:static}#printTable td{height:33px}#printTable td,#printTable th{border-right:1pt solid #666!important;border-bottom:1pt solid #666!important}#printTable table{border-left:1pt solid #666;border-top:1pt solid #666}td,th,.ins b,.ins span,.initial{color:black!important;background:white!important;border-color:#aaa}#program{max-height:none}.ins{font-size:12px;line-height:2}.ins.on,.ins.dest{box-shadow:none;background:white;color:black}aside{border:0;padding:0}#printTable h2{margin-bottom:8px}}
+</style>
+<header><div><small>Cambridge 9618　/　4.2 Assembly language</small><h1>Tracing assembly code</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+<main><aside><div class="row"><h2>Program</h2><small>Q6(a)(i)</small></div><div id="program"></div><p class="muted" id="key">Gold · executed　 Mint · jump target</p></aside>
+<section><div class="row"><div class="tools"><button id="watch" aria-pressed="true">Walkthrough</button><button id="try" aria-pressed="false">Your turn</button></div><button id="print">Print blank trace</button></div>
+<div id="state"></div>
+<div id="note" aria-live="polite"><strong id="action"></strong><p id="desc"></p></div>
+<div class="row"><h2>Trace table</h2><label id="toggle"><input id="all" type="checkbox"> Show unchanged values</label><small>4 marks</small></div>
+<div id="sheet"><table id="grid" aria-label="Program trace"></table></div>
+<div id="groups"></div></section><div id="printTable"><h2>6(a)(i)　Trace the program　[4]</h2><table></table><br>ASCII codes　48 = 0　49 = 1　65 = A　66 = B　97 = a　98 = b</div></main>
+<nav id="controls"><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="seek" type="range" min="0" value="0" aria-label="Instruction step"><span id="step"></span><select id="speed" aria-label="Playback speed"><option value="3000">0.5×</option><option value="1500" selected>1×</option><option value="750">2×</option><option value="375">4×</option></select><button id="end">Finish</button></nav>
+<nav id="practice" hidden><button id="check">Check answers</button><button id="clear">Clear entries</button><span id="feedback" aria-live="polite">Complete all four groups. Each group is worth one mark.</span></nav>
+<details><summary>Instruction set and ASCII reference</summary><p>ACC is the accumulator. IX is the index register. M[100] means the contents of address 100. A # introduces a denary number, so ADD #48 adds 48 directly. ADD 100 adds M[100]. A B prefix identifies binary.</p><div id="ref"></div><p>ASCII codes　48–52 → 0–4　 •　65–68 → A–D　 •　97–100 → a–d</p></details>
+<details><summary>How to complete a trace table</summary><p>Start with the given memory values. Write the address of every executed instruction, even when it changes no data. Record only changed ACC, IX and memory values. A blank means the previous value still applies. Write an output character only when OUT runs.</p><p>After CMP, remember whether the values were equal. Use that result for the following jump. Follow the destination address when a jump is taken. Otherwise move down one line.</p><p>Use the arrow keys to step through the walkthrough. Select a coloured group to review its last row. In Your turn, use Tab or the arrow keys to move between cells.</p></details>
+<script>
+const $=id=>document.getElementById(id)
+const program=`LDR #0
+LDD 100
+CMP #2
+JPE 91
+LDX 110
+SUB #32
+CMP #65
+JPN 86
+LDM #1
+ADD 101
+STO 101
+LDM #1
+ADD 100
+STO 100
+INC IX
+JMP 76
+LDD 101
+ADD #48
+OUT
+END`.split('\n')
+const defs={'LDM #n':'Load n into ACC.','LDD address':'Load the value at the address into ACC.','LDX address':'Add IX to the address and load the value at that location into ACC.','LDR #n':'Load n into IX.','MOV IX':'Copy ACC into IX.','STO address':'Copy ACC into the given memory location.','ADD address':'Add the value at the given address to ACC.','ADD #n':'Add n directly to ACC.','SUB #n':'Subtract n from ACC.','INC register':'Increase ACC or IX by one.','JMP address':'Continue at the given address.','CMP #n':'Test whether ACC equals n.','CMI address':'Use the value at the address as a second address. Compare ACC with the value there.','JPE address':'Jump if the comparison was true.','JPN address':'Jump if the comparison was false.','OUT':'Display the ASCII character represented by ACC.','END':'Return control to the operating system.'}
+$('ref').innerHTML=Object.entries(defs).map(([op,d])=>'<div><code>'+op+'</code>　'+d+'</div>').join('')
+$('program').innerHTML=program.map((line,i)=>{const [op,arg]=line.split(' ');return '<div class="ins"><span>'+(75+i)+'</span><b>'+op+'</b>'+(arg||'')+'</div>'}).join('')
+const addresses=[100,101,110,111,112],initial=[1,0,97,98,97],groups=[4,8,19,23],colors=['#86bcff','#69e4c4','#c9a6ff','#ffd076']
+const group=i=>groups.findIndex(end=>i<=end)
+const frames=[{pc:75,vals:['','',...initial,''],msg:'Start at address 75. ACC and IX have no given starting values. Press Next or → to execute one instruction.',expr:'Before execution'}]
+let pc=75,acc='',ix='',cmp='',output='',memory=Object.fromEntries(addresses.map((x,i)=>[x,initial[i]]))
+while(pc!==null){
+ const at=pc,[op,arg='']=program[pc-75].split(' '),v=Number(arg.replace('#','')),imm=arg.startsWith('#')
+ let read=null,write=null,msg='',expr='',jump=false,out=''
+ pc++
+ switch(op){
+ case 'LDR':ix=v;expr='IX ← '+v;msg='The # means use the number directly. Initialise the index register.';break
+ case 'LDD':read=v;acc=memory[v];expr='ACC ← M['+v+'] = '+acc;msg=at===91?'Read the count stored at address 101.':'Load the loop counter from memory. The memory value stays in place.';break
+ case 'CMP':cmp=acc===v;expr=acc+' = '+v+' ?  '+(cmp?'True':'False');msg='Compare without changing ACC. Remember the result for the next jump.';break
+ case 'JPE':case 'JPN':
+ jump=op==='JPE'?cmp:!cmp
+ if(jump)pc=v
+ expr=op+' needs '+(op==='JPE'?'True':'False')+' · '+(jump?'Jump to ':'Continue at ')+pc
+ msg=jump?'The counter has reached 2. Skip addresses 79–90, so the program never reads 111 or 112.':op==='JPE'?'The counter is still 1. The comparison was false, so JPE falls through.':'The comparison was true. JPN jumps only on false, so continue to the counting instructions.'
+ break
+ case 'LDX':read=v+ix;acc=memory[read];expr='ACC ← M['+v+' + '+ix+'] = '+acc;msg='Add IX to the address first. The value 97 represents lowercase a in ASCII.';break
+ case 'SUB':expr='ACC ← '+acc+' − '+v+' = '+(acc-v);acc-=v;msg='Subtracting 32 converts the code for lowercase a to uppercase A.';break
+ case 'LDM':expr='ACC ← '+v;msg=acc===v?'ACC already holds 1. Record the address and leave ACC blank.':'Load the constant 1 into ACC.';acc=v;break
+ case 'ADD':{
+ const x=imm?v:memory[v]
+ if(!imm)read=v
+ expr='ACC ← '+acc+' + '+(imm?v:'M['+v+']')+' = '+(acc+x)
+ acc+=x
+ msg=imm?'Adding 48 converts a single digit to its ASCII code. OUT will display the character.':x===0?'Adding zero leaves ACC unchanged. Only the instruction address is recorded.':'Add the value stored at 100 to prepare the new loop counter.'
+ break}
+ case 'STO':write=v;memory[v]=acc;expr='M['+v+'] ← '+acc;msg=v===101?'Store the updated match count in memory. ACC keeps its value.':'Store 2 as the new loop counter. The next comparison will use it.';break
+ case 'INC':expr='IX ← '+ix+' + 1 = '+(ix+1);ix++;msg='Advance the index. The next indexed load would read 111 if the loop continued.';break
+ case 'JMP':jump=true;pc=v;expr='Next address ← '+v;msg='Jump unconditionally. Write 76 again on the next trace row.';break
+ case 'OUT':out=output=String.fromCharCode(acc);expr='ASCII '+acc+' → “'+out+'”';msg='Write the character 1 in Output. ACC still holds 49.';break
+ case 'END':pc=null;expr='Program finished · Output “'+output+'”';msg='The counter started at 1 and reached 2 after one pass. Only the first a was tested and counted.';break
+ }
+ const vals=[acc,ix,...addresses.map(x=>memory[x]),out]
+ const row=[at,...vals.map((x,j)=>x===frames.at(-1).vals[j]?'':x)]
+ frames.push({pc,at,vals,row,cmp,output,read,write,msg,expr,jump})
+}
+const labels=['Address','ACC','IX',...addresses,'Output']
+const head='<thead><tr><th rowspan="2" style="width:16%">Address</th><th rowspan="2">ACC</th><th rowspan="2">IX</th><th colspan="5">Memory address</th><th rowspan="2" style="width:14%">Output</th></tr><tr>'+addresses.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'
+const cells=arr=>arr.map(x=>'<td>'+x+'</td>').join('')
+const start=head+'<tr class="initial">'+cells(['','','',...initial,''])+'</tr>'
+document.querySelector('#printTable table').innerHTML=start+('<tr>'+cells(Array(9).fill('&nbsp;'))+'</tr>').repeat(23)+'</tbody>'
+const answers=frames.slice(1).map(f=>f.row.map(String))
+let pos=0,timer=null,practice=false,entries=answers.map(row=>row.map(()=>'')),graded=false
+const last=frames.length-1
+$('seek').max=last
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function render(){
+ const f=frames[practice?0:pos],rows=practice?last:pos
+ const code=$('program')
+ Array.from(code.children).forEach((el,j)=>el.className='ins'+(j+75===f.at?' on':f.jump&&j+75===f.pc?' dest':''))
+ code.scrollTop=f.at?code.children[f.at-75].offsetTop-code.children[0].offsetTop-code.clientHeight/2:0
+ $('state').innerHTML=['ACC','IX',...addresses,'Compare','Output','Next'].map((l,i)=>{
+ const v=[...f.vals.slice(0,7),typeof f.cmp==='boolean'?(f.cmp?'True':'False'):'',f.output,f.pc===null?'End':f.pc][i]
+ let cls=f.read===l?'read':(i<7&&f.row?.[i+1]!==''&&f.row)||i===7&&[77,81].includes(f.at)||i===8&&f.at===93?'write':i===9&&f.jump?'read':''
+ return '<div class="'+cls+'">'+l+'<b>'+(v===''||v==null?'–':v)+'</b></div>'
+ }).join('')
+ $('action').textContent=practice?'Your turn · Start at 75':(pos?f.at+'　'+program[f.at-75]+'　•　':'')+f.expr
+ $('desc').textContent=practice?'Enter every executed address. Fill in only changed values and any output. Leave the other cells blank. Use Tab or the arrow keys to move.':f.msg
+ $('grid').innerHTML=start+answers.slice(0,rows).map((r,i)=>{
+ const g=group(i+1)
+ return '<tr class="'+(!practice&&i===pos-1?'current':'')+'" style="--group:'+colors[g]+'">'+r.map((v,j)=>{
+ if(practice)return '<td><input inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Row '+(i+1)+' '+labels[j]+'" data-i="'+i+'" data-j="'+j+'" value="'+entries[i][j]+'"></td>'
+ return v===''&&$('all').checked&&j<8?'<td class="unchanged">'+frames[i+1].vals[j-1]+'</td>':'<td>'+v+'</td>'
+ }).join('')+'</tr>'
+ }).join('')+'</tbody>'
+ if(!rows)$('grid').insertAdjacentHTML('beforeend','<tbody><tr><td colspan="9" style="padding:22px;color:var(--dim)">Initial memory is shown above. Execute 75 to add your first row.</td></tr></tbody>')
+ $('sheet').scrollTop=practice?0:$('sheet').scrollHeight
+ $('groups').innerHTML=groups.map((end,i)=>'<button style="--group:'+colors[i]+'" class="'+(pos&&group(pos)===i&&!practice?'active':'')+'" data-g="'+i+'">Group '+(i+1)+' · 1 mark</button>').join('')
+ $('step').textContent=pos+' / '+last;$('seek').value=pos
+ $('back').disabled=!pos;$('next').disabled=$('end').disabled=pos===last
+ $('play').textContent=timer?'Ⅱ Pause':pos===last?'↻ Replay':'▶ Play'
+ if(practice&&graded)mark(false)
+}
+function jump(i){stop();pos=Math.min(last,Math.max(0,i));render()}
+function play(){if(timer)return stop();if(pos===last)pos=0;timer=setInterval(()=>{pos++;if(pos===last)stop();render()},+$('speed').value);render()}
+$('speed').onchange=()=>{if(timer){stop();play()}$('speed').blur()}
+$('play').onclick=play;$('next').onclick=()=>jump(pos+1);$('back').onclick=()=>jump(pos-1);$('end').onclick=()=>jump(last);$('reset').onclick=()=>jump(0)
+$('seek').oninput=e=>jump(+e.target.value);$('all').onchange=render
+function mode(on){
+ stop();practice=on
+ document.body.classList.toggle('practice',on)
+ for(const id of ['key','toggle','controls'])$(id).hidden=on
+ $('practice').hidden=!on
+ $('try').setAttribute('aria-pressed',on);$('watch').setAttribute('aria-pressed',!on)
+ render()
+}
+$('watch').onclick=()=>mode(false);$('try').onclick=()=>mode(true)
+function focusCell(i,j){
+ const el=$('grid').querySelector('[data-i="'+i+'"][data-j="'+j+'"]')
+ if(!el)return
+ el.focus({preventScroll:true});el.select()
+ const box=$('sheet'),r=el.getBoundingClientRect(),b=box.getBoundingClientRect()
+ if(r.top<b.top+53||r.bottom>b.bottom)box.scrollTop+=r.top-b.top-box.clientHeight/2
+ if(r.left<b.left||r.right>b.right)box.scrollLeft+=r.left-b.left-box.clientWidth/2
+}
+$('groups').onclick=e=>{if(e.target.dataset.g==null)return;const g=+e.target.dataset.g;if(practice)focusCell(groups[g-1]||0,0);else jump(groups[g])}
+function unmark(){
+ graded=false
+ $('grid').querySelectorAll('input').forEach(el=>{el.className='';el.removeAttribute('aria-invalid')})
+ $('feedback').textContent='Each complete group earns one mark.'
+ Array.from($('groups').children).forEach((b,i)=>b.textContent='Group '+(i+1)+' · 1 mark')
+}
+$('grid').oninput=e=>{
+ const el=e.target,{i,j}=el.dataset
+ el.value=el.value.replace(/\D/g,'');entries[i][j]=el.value
+ if(graded)unmark()
+}
+function mark(scroll=true){
+ graded=true
+ let marks=[1,1,1,1],first=null
+ $('grid').querySelectorAll('input').forEach(el=>{
+ const {i,j}=el.dataset,ok=answers[i][j]===el.value
+ el.className=ok?(el.value?'good':''):'bad';el.setAttribute('aria-invalid',!ok)
+ if(!ok){marks[group(+i+1)]=0;first??=[+i,+j]}
+ })
+ Array.from($('groups').children).forEach((b,i)=>b.textContent='Group '+(i+1)+' · '+marks[i]+'/1')
+ $('feedback').textContent=marks.reduce((s,x)=>s+x,0)+' / 4 · '+(first?'Check row '+(first[0]+1)+', '+labels[first[1]]+'. Red cells differ from the answer.':'Every row matches the supplied trace.')
+ if(first&&scroll)focusCell(...first)
+}
+$('check').onclick=()=>mark()
+$('clear').onclick=()=>{if(entries.some(r=>r.some(Boolean))&&!confirm('Clear all your practice entries?'))return;entries.forEach(r=>r.fill(''));unmark();render()}
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||!e.key.startsWith('Arrow'))return
+ if(practice){
+ if(e.target.dataset.i===undefined)return
+ e.preventDefault();const {i,j}=e.target.dataset
+ focusCell(+i+(e.key==='ArrowDown')-(e.key==='ArrowUp'),+j+(e.key==='ArrowRight')-(e.key==='ArrowLeft'))
+ }else if(['ArrowLeft','ArrowRight'].includes(e.key)&&!e.target.matches('select')){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}
+})
+$('print').onclick=()=>window.print()
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+render()
+</script></body></html>
