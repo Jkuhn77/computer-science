@@ -5,14 +5,31 @@
 @media(min-width:931px) and (max-height:810px){body{padding-top:6px;padding-bottom:5px}.tools,nav{margin:5px 0;padding:6px 10px}section{padding:10px}#code{min-height:180px;max-height:32vh}#note{min-height:60px}svg{height:24vh}#metrics{margin:5px 0}#live{white-space:pre-wrap}h1{font-size:26px}}#live{white-space:pre-wrap}#num{flex:none;width:70px;font:bold 16px monospace;background:#081525;color:white;border:1px solid #45617d;padding:7px;border-radius:7px}#half,#double{padding:7px 10px;color:var(--y)}#range{font-size:12px;color:var(--d)}#math{margin-top:12px;border-top:1px solid #33506a;padding-top:10px}#expr{font:600 clamp(17px,1.4vw,23px)/1.6 system-ui;color:var(--m);overflow-wrap:anywhere}#work{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;color:#9eb7d3}#work b{padding:4px 8px;border:1px solid #395777;border-radius:6px;background:#192d46;color:white;font:14px monospace}#work b.now{color:#081525;background:var(--y)}#metrics div{min-width:0}#metrics b{font-size:clamp(14px,1.4vw,20px);overflow-wrap:anywhere}#live{overflow-wrap:anywhere}#plot{height:auto;max-height:30vh}#detail{color:var(--m)}#code{min-height:0;max-height:32vh}#note{min-height:54px}#cells{scrollbar-color:#45617d #091624}#cells span{min-width:41px}#cells .written b{background:#154c50}#cells .left b{border-color:#86beff}#cells .right b{border-color:#dbabff}#aux{font:13px/1.6 monospace;color:#acf2df;overflow:auto;white-space:nowrap}#live{font-size:13px}#step{min-width:95px}#num{min-width:0}#math p{line-height:1.45}#plot text{font-family:system-ui}nav{z-index:3}
 @media(min-width:931px) and (max-height:790px){#plot{height:24vh}#code{max-height:25vh}#work{margin:4px 0}#why,#math p,#hint,#question{font-size:13px}#math{margin-top:7px;padding-top:6px}#note{padding:6px 9px}#metrics div{padding:4px 8px}}
 @media(max-width:600px){#plot{max-height:none}#detail{font-size:12px}#metrics div{font-size:11px}#metrics b{font-size:13px}#n{flex-basis:40%}}
-</style>
+main{gap:9px}
+#math{grid-column:1/-1;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;background:#101d30;border:1px solid #2e495f;border-radius:13px;margin:0;padding:10px 15px}
+#math h3{white-space:nowrap}#expr{line-height:1.25;color:#fff}#work{margin:0;gap:5px}#work:empty{display:none}#reason{flex:1 1 345px}
+@media(min-width:931px){
+body{padding-block:8px}.tools,nav{margin:6px 0;padding:6px 12px}
+#plot{height:clamp(135px,calc(100vh - 599px),345px);max-height:none}
+#code{max-height:clamp(155px,calc(100vh - 555px),450px)}
+#metrics div{padding:5px 10px}#metrics{margin:6px 0}
+#work b{padding:4px 6px}
+}
+@media(min-width:931px) and (max-height:960px){
+body{padding-block:4px}main{gap:6px}section{padding:8px 11px}#math{padding:7px 12px;gap:4px 11px}#math p{font-size:13px}#work b{font-size:13px;padding:3px 5px}
+#cells{padding:4px 0}#cells b{padding:6px 3px}#metrics{margin:4px 0}#live{min-height:18px}#detail{margin:0}#question{margin:2px 0}
+#code{margin:6px 0}#why{margin:4px 0 6px}#note{min-height:50px}
+body>p{font-size:12px}
+}
+@media(max-width:930px){#math{gap:8px 12px}#reason{flex-basis:100%}}
+@media(min-width:931px) and (max-width:1150px){#plot{height:clamp(125px,calc(100vh - 638px),245px)}#code{max-height:clamp(140px,calc(100vh - 590px),330px)}}@media(min-width:931px) and (min-height:961px){#plot{height:min(32vh,345px)}#code{max-height:min(39vh,450px)}}</style>
 <header><div><small>Cambridge 9618　/　19.1 Algorithms　/　Big O • 01</small><h1>Time complexity</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
 <div class="tools"><select id="algo" aria-label="Algorithm"></select><select id="case" aria-label="Search case"><option>Worst · absent</option><option>Best · first probe</option><option>Average · successful</option></select><label for="n">Input size n</label><input id="n" type="range" min="1" value="8" max="256"><input id="num" aria-label="Exact input size" type="number" min="1" max="256" value="8"><button id="half" title="Halve, rounding down to at least 1">÷2</button><button id="double" title="Double, up to 256">×2</button><span id="range">1–256</span></div>
-<main><section><div class="row"><h2>Python</h2><button id="save">↓ Download .py</button></div><div id="code"></div><h3 id="unit"></h3><p id="why"></p><div id="note" aria-live="polite"></div><div id="math"><h3>Work it out</h3><div id="expr"></div><div id="work"></div><p id="reason"></p></div></section>
+<main><section><div class="row"><h2>Python</h2><button id="save">↓ Download .py</button></div><div id="code"></div><h3 id="unit"></h3><p id="why"></p><div id="note" aria-live="polite"></div></section>
 <section><div class="row"><h2 id="title"></h2><b id="order"></b></div><div id="cells"></div><div id="aux"></div><div id="live"></div>
 <div id="metrics"><div>Count so far<b id="count"></b></div><div id="total"></div><div id="twice"></div></div>
 <div class="row"><h2>Work vs input size</h2><span id="detail"></span></div><svg id="plot" viewBox="0 0 580 178" role="img"></svg>
-<p id="question"></p><p id="hint"></p></section></main>
+<p id="question"></p><p id="hint"></p></section><div id="math"><h3>Work it out</h3><div id="expr"></div><div id="work"></div><p id="reason"></p></div></main>
 <nav><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="seek" aria-label="Trace step" type="range" min="0"><span id="step"></span><select id="speed" aria-label="Playback speed"><option value="1400">0.5×</option><option selected value="700">1×</option><option value="350">2×</option><option value="70">10×</option></select><button id="finish">Finish ⇥</button></nav>
 <p>Big O describes an upper bound on growth as n increases. The labels here give tight growth rates for the chosen cases. Each example counts one kind of operation. Use ← and → to step through the code.</p>
 <script>
