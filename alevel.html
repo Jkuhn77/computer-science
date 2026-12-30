@@ -369,6 +369,17 @@ lessons.push(['circular_queue_9618.html','Circular queue · Pseudocode','Follow 
  Array.from({length:10},(_,i)=>node(160+65*Math.sin(i*Math.PI/5),85-65*Math.cos(i*Math.PI/5),i+1,i===0||i===9,15)).join('')+'<text x="160" y="87" style="fill:#ffcf72;font:bold 22px monospace;text-anchor:middle;dominant-baseline:middle">10 → 1</text>',pseudoIndex])
 lessons.push(['linked_list_9618.html','Linked list · Pseudocode','Follow the main and free lists as you initialise, append, remove and search. Switch between arrays and records.','10.4 ADT 9618 parallel arrays records nodes pointers','#63efcf',
  line('M70 64H128 M176 64H236 M106 124H213')+node(47,64,12,true,22)+node(152,64,42,true,22)+node(259,64,65,true,22)+node(86,124,4)+node(233,124,5),pseudoIndex])
+const adtTab=document.createElement('button')
+adtTab.textContent='Python ADTs'
+document.querySelector('.tabs').append(adtTab)
+const pythonADTIndex=document.querySelectorAll('.tabs button').length-1
+lessons.push(['stack_adt.html','Stack · Python','Trace the top pointer, push integers and pop them in reverse order. Test a full or empty stack.','10.4 9618 Python ADT LIFO stack overflow underflow','#63efcf',
+ [5,10,15].map((v,i)=>'<rect x="95" y="'+(116-39*i)+'" width="130" height="33" rx="6" fill="'+(i===2?'#63efcf':'#284767')+'"/><text x="160" y="'+(133-39*i)+'" style="fill:'+(i===2?'#08111f':'white')+';font:bold 18px monospace;text-anchor:middle;dominant-baseline:middle">'+v+'</text>').join('')+
+ '<path d="M265 55H234L245 45M234 55L245 65" stroke="#ffcf72" stroke-width="3" fill="none"/>',pythonADTIndex])
+lessons.push(['queue_adt.html','Circular queue · Python','Follow Enqueue and Dequeue as the front and rear pointers wrap from 9 to 0.','10.4 ADT FIFO queueLength queueFull 9618 Python','#63efcf',
+ Array.from({length:10},(_,i)=>node(160+65*Math.sin(i*Math.PI/5),85-65*Math.cos(i*Math.PI/5),i,i===0||i===9,15)).join('')+'<text x="160" y="87" style="fill:#ffcf72;font:bold 22px monospace;text-anchor:middle;dominant-baseline:middle">9 → 0</text>',pythonADTIndex])
+lessons.push(['linked_list_adt.html','Linked list · Python','Follow the main and free lists as you insert at the head, delete a node and search by value.','10.4 ADT 9618 parallel arrays records nodes pointers','#63efcf',
+ line('M70 64H128 M176 64H236 M106 124H213')+node(47,64,12,true,22)+node(152,64,42,true,22)+node(259,64,65,true,22)+node(86,124,4)+node(233,124,5),pythonADTIndex])
 const notesTab=document.createElement('button')
 notesTab.textContent='Lesson Notes'
 document.querySelector('.tabs').append(notesTab)
@@ -400,7 +411,7 @@ function render(){
  $('saved').textContent='Saved ('+bookmarks.length+')'
  $('saved').setAttribute('aria-pressed',onlySaved)
  $('all').setAttribute('aria-pressed',!onlySaved)
- $('heading').textContent=onlySaved?'Saved lessons':topic===pseudoIndex?'9618 Pseudocode':topic===notesIndex?'Lesson Notes':topic===0?'All lessons':'Interactive lessons'
+ $('heading').textContent=onlySaved?'Saved lessons':topic===pythonADTIndex?'Python abstract data types':topic===pseudoIndex?'9618 Pseudocode':topic===notesIndex?'Lesson Notes':topic===0?'All lessons':'Interactive lessons'
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',topic===i))
  let count=0
  Array.from($('grid').children).forEach((card,i)=>{
@@ -497,7 +508,7 @@ const topics = {
 // ADD LESSONS HERE. Use a topic number followed by pairs of lesson titles and filenames.
 // Example: '1.1': [['Binary conversions','binary.html']],
 const resources={
- '10.4':[['Stack · Push and Pop (9618 pseudocode)','stack_9618.html'],['Circular queue · 9618 pseudocode','circular_queue_9618.html'],['Linked list · 9618 pseudocode','linked_list_9618.html']],
+ '10.4':[['Stack · Python','stack_adt.html'],['Circular queue · Python','queue_adt.html'],['Linked list · Python','linked_list_adt.html'],['Stack · Push and Pop (9618 pseudocode)','stack_9618.html'],['Circular queue · 9618 pseudocode','circular_queue_9618.html'],['Linked list · 9618 pseudocode','linked_list_9618.html']],
  '9.2':[['Linear search · 9618 pseudocode','linear_search_9618.html'],['Bubble sort · 9618 pseudocode','bubble_sort_9618.html']],
  '16.1':[['Round Robin','round_robin.html'],['Shortest Remaining Time First','srtf.html'],['First Come, First Served','fcfs.html'],['Shortest Job First','sjf.html']],
  '18.1':[['Dijkstra’s algorithm','dijkstra.html']],
