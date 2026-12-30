@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked list · 9618 pseudocode</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;background:#08111f;color:#eef6ff;font:15px/1.4 system-ui;padding:14px 2.4%;--dim:#a9bdd5;--line:#293e57;--gold:#ffcf72;--mint:#63efcf;color-scheme:dark}
+header,.row,nav,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row{justify-content:space-between}
+small{font:700 12px monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--mint)}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.18;letter-spacing:-1px}h2{font-size:17px}
+main{display:grid;grid-template-columns: minmax(415px,42fr) minmax(0,58fr);gap:12px;margin:12px 0}
+section,nav{background:#101d30;border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+section:first-child{display:flex;flex-direction:column}
+#code{background:#091423;border-radius:10px;overflow:auto;flex:1;min-height:0;height:0;margin-top:12px;padding:8px 0;scrollbar-color:#39516a transparent}
+.line{white-space:pre;width:max-content;min-width:100%;padding-right:7px;border-left:3px solid transparent;font:clamp(13px,1.04vw,16px)/1.62 monospace}
+.line span{display:inline-block;width:39px;color:#7790af;text-align:right;padding-right:12px;font-size:12px}
+.line b{color:#86c9ff}.line em{color:var(--mint);font-style:normal}.line.on{background:#3a3123;border-color:var(--gold);color:white}.on span,.on b{color:var(--gold)}
+button,select,input{font:600 14px system-ui;color:inherit;background:#182a42;border:1px solid #38516e;border-radius:8px;padding:8px 10px;cursor:pointer}button:enabled:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}
+input[type=number]{background:#071423;width:90px;cursor:text}#play,#next{background:var(--mint);color:#082338;min-width:83px}#play{background:#c9e8ff}
+nav{padding:8px 12px;position:sticky;bottom:0}#seek{flex:1;min-width:90px;accent-color:var(--mint);padding:0}#error{color:#ffb19b}
+.dim,label,output{color:var(--dim);font-size:13px}
+#visual{display:grid;grid-template-columns:100%;gap:9px;align-content:start}
+#code{height:clamp(440px,calc(100dvh - 238px),710px);flex:auto}
+.line{font-size:clamp(12px,1vw,15px);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;width:auto;padding-left:40px;position:relative}
+.line span{position:absolute;left:0;top:0}
+.line.block{margin-top:11px;border-top:1px solid #253a51;padding-top:4px}.block span{top:4px}
+#method{margin-top:7px}.tools{gap:5px}
+button,input,select{font-size:13px;padding:6px 9px}
+#add{color:var(--mint)}#remove{color:#ffa89f}#search{color:#90ccff}
+#sequence{list-style:none;padding:0;margin:4px 0 0;display:flex;gap:4px;overflow:auto;scrollbar-width:thin}
+#sequence li{background:#192d46;border:1px solid #344962;border-radius:8px;flex:1 0 68px;padding:4px 2px;color:#c1d0e4;font:12px/1.35 system-ui;text-align:center}
+#sequence li b{display:block;font:700 14px monospace}
+#sequence .done{background:#123d3a;color:var(--mint);border-color:#33635a}
+#sequence .now{background:var(--gold);color:#082338}
+#sequence .fail{background:#442735;color:#ffb5ad}
+#vars{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#vars div{background:#081525;text-align:center;border-radius:7px;padding:6px 1px;color:var(--dim);font:clamp(11px,.95vw,14px) monospace}
+#vars b{display:block;margin-top:3px;color:white;font-size:16px}
+#vars .changed b{color:var(--gold)}
+#storage{width:100%;border-spacing:4px;text-align:center;table-layout:fixed;font:15px monospace}
+td,th{height:26px;background:#1a2c43;border-radius:5px}
+th{background:#101d30;color:var(--dim);font:13px monospace}th:first-child{width:85px;text-align:left}
+.record td{background:#203651;border:1px solid #38516e}
+.record span{display:inline-block;width:50%}.record span+span{border-left:1px solid #51708e}
+#storage .focus{color:var(--gold);font-weight:bold}
+#storage .write{background:var(--gold);color:#081525;border-radius:4px}
+.track{display:flex;align-items:center;gap:5px;min-height:44px;background:#081525;padding:5px 8px;border-radius:8px;overflow:auto;scrollbar-width:thin;font:13px monospace}
+.track strong{min-width:96px;font:600 13px system-ui}
+.track b{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#133e40;color:var(--mint);padding:6px;border-radius:6px;white-space:nowrap}
+#free b{color:#99d1ff;background:#183353}
+.track i{font-style:normal;color:var(--dim);font-size:12px}
+.track b.cursor,#free b.cursor{outline:2px solid var(--gold)}
+.track em{color:var(--dim);font-style:normal;white-space:nowrap}
+#log{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#log div{background:#081525;border-radius:8px;padding:7px 10px;overflow:auto;max-height:72px;font:13px/1.4 monospace;white-space:pre-line}
+#log small{font-size:10px;display:block;margin-bottom:3px}
+#note{background:#142f40;border-left:3px solid var(--mint);padding:8px 11px;min-height:76px;border-radius:7px}
+#action{color:var(--mint)}#desc{font-size:14px;margin-top:3px}
+#progress{color:var(--dim);font-size:12px}
+#seek{min-width:95px;flex:1;accent-color:var(--mint)}nav{position:sticky;bottom:0;padding:8px 12px}
+#error{color:#ffb6a4}
+@media(min-width:941px){body{padding-block:8px}main{margin:8px 0;grid-template-columns:minmax(393px,45fr) minmax(0,55fr)}section{padding:10px}#visual{gap:6px}section:first-child{contain:size}#code{height:0;flex:1}}
+@media(max-width:940px){main{grid-template-columns:1fr}#code{height:180px;flex:none}}
+@media(max-width:620px){body{padding:7px}section,nav{padding:8px}#vars{grid-template-columns:1fr 1fr}#storage{font-size:12px;border-spacing:2px}th:first-child{width:59px}th{font-size:11px}button,select{font-size:12px;padding:6px}#seek{flex-basis:40%}#play,#next{min-width:60px}.track strong{min-width:70px}#log{grid-template-columns:1fr}.line{font-size:11px}#sequence.short{display:grid;grid-template-columns:repeat(4,1fr)}}
+#log div{overflow:visible;padding:4px 8px;max-height:none}
+#log span{display:block;max-height:37px;overflow:auto;scrollbar-width:thin}
+#log small{margin-bottom:1px}
+#log div{min-width:0}
+@media(min-width:941px){
+#visual{gap:4px}
+#vars div{padding:4px 0}
+#storage{border-spacing:3px}
+td,th{height:23px}
+.track{min-height:39px;padding:4px 7px}
+.track b{padding:4px}
+#note{min-height:65px;padding:6px 10px}
+#desc{font-size:13px}
+#sequence li{padding:3px 1px}
+#upcoming{font-size:11px}
+}
+</style></head>
+<body><header><div><small>Cambridge 9618 · 10.4 Abstract data types</small><h1>Linked list<span style="color:var(--mint)">.</span></h1></div></header>
+<main><section><div class="row"><h2>9618 pseudocode</h2><select id="mode" aria-label="Representation"><option>Array of records</option><option>Parallel arrays</option></select></div>
+<div class="row dim" id="method"><span id="source"></span><span id="lineNo"></span></div>
+<div id="code" tabindex="0" aria-label="Pseudocode"></div></section>
+<section id="visual">
+<div class="row"><div class="tools"><label for="preset">Example</label><select id="preset"><option>Reuse a node</option><option>Remove the head</option><option>Full list</option><option>Empty list</option><option>Duplicates</option><option>Build your own</option></select></div><div class="tools"><button id="skip">Skip setup</button><button id="finishCall">End call →</button></div></div>
+<div class="row"><div class="tools"><label for="entry">data</label><input id="entry" type="number" step="1" value="42" required><button id="add">Add at end</button><button id="remove">Remove</button><button id="search">Search</button></div><span class="dim" id="upcoming"></span></div>
+<p id="error" role="alert" hidden>Enter a whole number from −999 to 999.</p>
+<div><div class="row"><small>Operation sequence</small><span id="progress"></span></div><ol id="sequence"></ol></div>
+<div id="vars"></div>
+<div><div class="row"><h2 id="layout"></h2><span class="dim">– unassigned · −1 null pointer</span></div><table id="storage"></table></div>
+<div class="track" id="mainList"></div><div class="track" id="free"></div>
+<div id="log"><div><small>Program output</small><span id="out"></span></div><div><small>Call history · results</small><span id="history"></span></div></div>
+<div id="note" aria-live="polite"><strong id="action"></strong><p id="desc"></p></div>
+</section></main>
+<nav aria-label="Trace controls"><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="seek" type="range" min="0" value="0" aria-label="Step"><output id="step"></output><select id="speed" aria-label="Playback speed"><option value="1800">0.5×</option><option selected value="900">1×</option><option value="450">2×</option><option value="225">4×</option></select><button id="end">Finish</button></nav>
+<script>
+const $=id=>document.getElementById(id)
+const original=`TYPE Node
+    DECLARE data, pointer : INTEGER
+ENDTYPE
+CONSTANT LIST_SIZE = 5
+DECLARE list : ARRAY[1:LIST_SIZE] OF Node
+DECLARE freeListPointer, headPointer : INTEGER
+PROCEDURE InitialiseList()
+    DECLARE currentPointer : INTEGER
+    FOR currentPointer ← 1 TO LIST_SIZE - 1
+        list[currentPointer].data ← -1
+        list[currentPointer].pointer ← currentPointer + 1
+    NEXT currentPointer
+    list[LIST_SIZE].data ← -1
+    list[LIST_SIZE].pointer ← -1
+    headPointer ← -1
+    freeListPointer ← 1
+ENDPROCEDURE
+PROCEDURE AddNode_End(data : INTEGER)
+    IF freeListPointer <> -1 THEN
+        DECLARE newNodePointer : INTEGER
+        newNodePointer ← freeListPointer
+        freeListPointer ← list[freeListPointer].pointer
+        list[newNodePointer].data ← data
+        list[newNodePointer].pointer ← -1
+        IF headPointer = -1 THEN
+            headPointer ← newNodePointer
+        ELSE
+            DECLARE currentPointer : INTEGER
+            currentPointer ← headPointer
+            WHILE list[currentPointer].pointer <> -1 DO
+                currentPointer ← list[currentPointer].pointer
+            ENDWHILE
+            list[currentPointer].pointer ← newNodePointer
+        ENDIF
+        OUTPUT "Added (End): ", data
+    ELSE
+        OUTPUT "List full"
+    ENDIF
+ENDPROCEDURE
+PROCEDURE RemoveNode(data : INTEGER)
+    DECLARE currentPointer, previousPointer : INTEGER
+    DECLARE found : BOOLEAN
+    found ← FALSE
+    currentPointer ← headPointer
+    previousPointer ← headPointer
+    WHILE currentPointer <> -1 AND found = FALSE DO
+        IF list[currentPointer].data = data THEN
+            list[previousPointer].pointer ← list[currentPointer].pointer
+            IF currentPointer = headPointer THEN
+                headPointer ← list[currentPointer].pointer
+            ENDIF
+            list[currentPointer].pointer ← freeListPointer
+            freeListPointer ← currentPointer
+            OUTPUT "Removed: ", data
+            found ← TRUE
+        ENDIF
+        previousPointer ← currentPointer
+        currentPointer ← list[currentPointer].pointer
+    ENDWHILE
+    IF found = FALSE THEN
+        OUTPUT "Didn't remove ", data, " - it doesn't exist in list"
+    ENDIF
+ENDPROCEDURE
+FUNCTION Search(data : INTEGER) RETURNS BOOLEAN
+    DECLARE currentPointer : INTEGER
+    currentPointer ← headPointer
+    WHILE currentPointer <> -1 DO
+        IF list[currentPointer].data = data THEN
+            RETURN TRUE
+        ENDIF
+        currentPointer ← list[currentPointer].pointer
+    ENDWHILE
+    RETURN FALSE
+ENDFUNCTION
+CALL InitialiseList()`.split('\n')
+const names=['LIST_SIZE','headPointer','freeListPointer','currentPointer','newNodePointer','previousPointer','data','found']
+const demos=[['A12','A27','A42','R27','A65','S65','S27'],['A12','A27','R12','R27','S12'],['A10','A20','A30','A40','A50','A60'],['S42','R42'],['A7','A4','A7','R7','S7'],[]]
+const verbs={A:'Add',R:'Remove',S:'Search'}
+const methods={A:'AddNode_End',R:'RemoveNode',S:'Search'}
+const indices=[1,2,3,4,5]
+const parallel=()=>$('mode').selectedIndex===1
+let frames=[],pos=0,timer=null,steps=[],setupEnd=0
+function source(){
+ const lines=original.map((text,i)=>[i+1,text])
+ if(parallel()){
+  lines.splice(0,5,[4,original[3]],[5,'DECLARE Data : ARRAY[1:LIST_SIZE] OF INTEGER'],[5,'DECLARE Pointer : ARRAY[1:LIST_SIZE] OF INTEGER'])
+  for(const l of lines)l[1]=l[1].replace(/list\[(\w+)\]\.data/g,'Data[$1]').replace(/list\[(\w+)\]\.pointer/g,'Pointer[$1]')
+ }
+ $('source').textContent=parallel()?'Adapted operations · two arrays':'Node record · data and pointer'
+ $('code').replaceChildren()
+ lines.forEach(([id,text],i)=>{
+  const el=document.createElement('div')
+  el.dataset.line=id;el.className='line'+([7,18,40,64,75].includes(id)?' block':'')
+  el.innerHTML='<span>'+(i+1)+'</span>'+text.replace(/</g,'&lt;').replace(/"[^"]*"|\b[A-Z_]+\b/g,x=>x.startsWith('"')?'<em>'+x+'</em>':'<b>'+x+'</b>')
+  $('code').append(el)
+ })
+}
+function compile(){
+ frames=[]
+ const D=Array(6).fill(null),P=D.slice(),v={},out=[],log=[]
+ let op=-1
+ function snap(line,title,desc,change='',cell='',ready=false){
+ frames.push({line,title,desc,change,cell,ready,op,D:D.slice(),P:P.slice(),v:{...v},out:out.slice(),log:log.slice()})
+ }
+ function set(line,k,x,desc){v[k]=x;snap(line,k+' ← '+x,desc,k)}
+ const truth=b=>b?'TRUE':'FALSE'
+ function write(line,i,field,x,desc){
+  if(!indices.includes(i))throw Error('Invalid index')
+  const a=field==='data'?D:P;a[i]=x
+  snap(line,(parallel()?(field==='data'?'Data':'Pointer')+'['+i+']':'list['+i+'].'+field)+' ← '+x,desc,'',field+i)
+ }
+ snap(0,'Two lists share five positions','Trace the example or choose your own call. Blue indices are free. Green nodes belong to the main list. Each # identifies an array index.')
+ if(!parallel()){
+ snap(1,'Define Node','A record groups the value and the link for one position.')
+ snap(2,'Two integer fields','data holds the value. pointer holds the index of the next node.')
+ snap(3,'Type definition complete','Node can now be used as an array element type.')
+ }
+ set(4,'LIST_SIZE',5,'The array indices run from 1 to 5.')
+ snap(5,'Allocate five positions',parallel()?'Data[i] and Pointer[i] together describe one node at index i.':'Each position holds one Node record.')
+ snap(6,'Declare the two starting pointers','One identifies the first active node and the other identifies the first available node.')
+ snap(75,'CALL InitialiseList()','Execution jumps to the procedure. The later calls come from the operation sequence.')
+ snap(7,'Initialise the list','Build the links between unused nodes before setting the two starting pointers.')
+ snap(8,'Declare currentPointer','Use this local counter to work through the array.')
+ v.currentPointer=1;snap(9,'FOR currentPointer ← 1 TO 4','The last position needs a null pointer. Only positions 1 to 4 link to a subsequent position.','currentPointer')
+ for(let i=1;i<=4;i++){
+ write(10,i,'data',-1,'Mark position '+i+' as unused during initialisation.')
+ write(11,i,'pointer',i+1,'Node #'+i+' now points to #'+(i+1)+'. The link stores an index.')
+ set(12,'currentPointer',i+1,i===4?'5 is beyond the loop limit of 4. Handle the last node separately.':'Continue with node #'+(i+1)+'.')
+ }
+ write(13,5,'data',-1,'Initialise the last data field.')
+ write(14,5,'pointer',-1,'End the chain at position 5. There is no index 6.')
+ set(15,'headPointer',-1,'A null head means the main list is empty.')
+ set(16,'freeListPointer',1,'All five positions are available, starting at index 1.')
+ delete v.currentPointer
+ snap(17,'Initialisation complete','Follow the free list from #1 to #5. Choose an operation or step through the example. A custom call replaces remaining steps.','','',true)
+ setupEnd=frames.length-1
+ for(const token of steps){
+ op++
+ const kind=token[0],x=Number(token.slice(1)),call=methods[kind]+'('+x+')'
+ v.data=x
+ function finish(line,result,desc){
+ log.push({call,result})
+ for(const k of ['data','currentPointer','previousPointer','newNodePointer','found'])delete v[k]
+ snap(line,call+' → '+result,desc,'','',true)
+ }
+ function output(line,msg){out.push(msg);snap(line,'Program output',msg)}
+ if(kind==='A'){
+ snap(18,call,'Take the first available position and append it to the main list.','data')
+ const j=v.freeListPointer
+ snap(19,j+' <> -1 → '+truth(j!==-1),j===-1?'There are no free nodes.':'The first free node is #'+j+'.')
+ if(j===-1){
+ snap(36,'Take the ELSE branch','Leave both chains unchanged.');output(37,'List full')
+ }else{
+ snap(20,'Declare newNodePointer','This local variable will remember which slot to use.')
+ set(21,'newNodePointer',j,'Save #'+j+' before advancing the free list.')
+ set(22,'freeListPointer',P[j],'Node #'+j+' is reserved. The free list now starts at its former successor.')
+ write(23,j,'data',x,'Store the value in the reserved slot. Its old link has not yet been replaced.')
+ write(24,j,'pointer',-1,'The new node will be last, so its pointer is null.')
+ const empty=v.headPointer===-1
+ snap(25,'headPointer = -1 → '+truth(empty),empty?'The new node will be the head.':'Follow the main list to its final node.')
+ if(empty)set(26,'headPointer',j,'The first node is also the last node.')
+ else{
+ snap(27,'Take the ELSE branch','The main list already has a head.')
+ snap(28,'Declare currentPointer','Use a separate pointer to traverse the chain.')
+ set(29,'currentPointer',v.headPointer,'Begin at the head.')
+ while(true){
+ const next=P[v.currentPointer]
+ snap(30,next+' <> -1 → '+truth(next!==-1),next===-1?'The pointer is null. This is the last node.':'The current node links to #'+next+'.')
+ if(next===-1)break
+ set(31,'currentPointer',next,'Follow the stored index, which need not be the next array position.')
+ snap(32,'Repeat the WHILE test','Check the pointer in the node just reached.')
+ }
+ write(33,v.currentPointer,'pointer',j,'Link the old tail to #'+j+'. No data values move.')
+ }
+ snap(34,'The new node is linked','The final node points to −1.')
+ output(35,'Added (End): '+x)
+ }
+ snap(38,'End the capacity check','Return to the calling program.')
+ finish(39,j===-1?'Full':'#'+j,j===-1?'Remove a node to release a position.':'The new tail is #'+j+'. The list follows pointers, not numerical index order.')
+ }else if(kind==='R'){
+ snap(40,call,'Remove the first matching node and return its position to the free list.','data')
+ snap(41,'Declare two pointers','Track the node being examined and its predecessor.')
+ snap(42,'Declare found','The Boolean flag controls when traversal stops.')
+ set(43,'found','FALSE','No matching node has been found yet.')
+ set(44,'currentPointer',v.headPointer,'Start at the head, which may be null.')
+ set(45,'previousPointer',v.headPointer,'Both pointers start at the head.')
+ while(true){
+ const i=v.currentPointer,ok=i!==-1&&v.found==='FALSE'
+ snap(46,i+' <> -1 AND found = FALSE → '+truth(ok),ok?'Compare the current data with '+x+'.':v.found==='TRUE'?'The flag stops traversal even if currentPointer now holds a free index.':'The end of the chain has been reached.')
+ if(!ok)break
+ const match=D[i]===x
+ snap(47,D[i]+' = '+x+' → '+truth(match),match?'Bypass this node before adding it to the free list.':'Advance both pointers.')
+ if(match){
+ const head=i===v.headPointer
+ write(48,v.previousPointer,'pointer',P[i],head?'Both pointers refer to the head, so this assignment copies the link to itself.':'The previous node now points past #'+i+'. The removed node is temporarily detached.')
+ snap(49,'currentPointer = headPointer → '+truth(head),head?'Move the head to its successor.':'The head stays where it is.')
+ if(head)set(50,'headPointer',P[i],'The successor becomes the head. A null successor leaves the list empty.')
+ snap(51,'Head check complete','The removed position is no longer reachable from the head.')
+ write(52,i,'pointer',v.freeListPointer,'Point the removed node to the old first free node. Its data is unchanged.')
+ set(53,'freeListPointer',i,'Node #'+i+' is now first in the free list and will be reused next.')
+ output(54,'Removed: '+x)
+ set(55,'found','TRUE','The loop finishes this iteration before testing found again.')
+ }
+ snap(56,'End the comparison','The next two assignments run even when a match was found.')
+ set(57,'previousPointer',i,'Remember the position just examined.')
+ set(58,'currentPointer',P[i],match?'This follows the rewritten link into the free list or to −1. The next test stops the loop.':'Follow the current link to the next position.')
+ snap(59,'Return to the loop test','Check both conditions again.')
+ }
+ const missing=v.found==='FALSE'
+ snap(60,'found = FALSE → '+truth(missing),missing?'Report the unsuccessful removal.':'Skip the failure message.')
+ if(missing)output(61,"Didn't remove "+x+" - it doesn't exist in list")
+ snap(62,'End the final check','The procedure is ready to return.')
+ finish(63,missing?'Absent':'Removed',missing?'No node was changed.':'The released position is available, even though its old value is still visible.')
+ }else{
+ snap(64,call,'Search follows only the main list and returns a Boolean.','data')
+ snap(65,'Declare currentPointer','This pointer will follow the links.')
+ set(66,'currentPointer',v.headPointer,'Start at the first active node.')
+ while(true){
+ const i=v.currentPointer
+ snap(67,i+' <> -1 → '+truth(i!==-1),i===-1?'No active nodes remain.':'Examine node #'+i+'.')
+ if(i===-1){finish(73,'FALSE','The value is absent. RETURN passes FALSE to the caller without printing it.');break}
+ snap(68,D[i]+' = '+x+' → '+truth(D[i]===x),'Compare the data stored at #'+i+' with the requested value.')
+ if(D[i]===x){finish(69,'TRUE','The value was found at #'+i+'. RETURN sends TRUE to the caller immediately.');break}
+ snap(70,'No match','Continue along the main list.')
+ set(71,'currentPointer',P[i],'Follow the pointer stored at #'+i+'.')
+ snap(72,'Repeat the WHILE test','Check for the null pointer before reading another node.')
+ }
+ }
+ }
+}
+function chain(f,start){
+ const a=[]
+ while(start!=null&&start!==-1&&!a.includes(start)){a.push(start);start=f.P[start]}
+ return a
+}
+function draw(){
+ const f=frames[pos],v=f.v,last=pos===frames.length-1
+ if(last)pause()
+ const panel=$('code'),active=panel.querySelectorAll('[data-line="'+f.line+'"]')
+ panel.querySelectorAll('.on').forEach(el=>el.classList.remove('on'))
+ active.forEach(el=>el.classList.add('on'))
+ if(active.length)panel.scrollTop+=active[0].getBoundingClientRect().top-panel.getBoundingClientRect().top-panel.clientHeight*.35
+ else panel.scrollTop=0
+ $('lineNo').textContent=active.length?'Line '+Array.from(active,el=>el.firstChild.textContent).join('–'):'Preview'
+ $('vars').innerHTML=names.map(k=>'<div class="'+(f.change===k?'changed':'')+'">'+k+'<b>'+(v[k]??'–')+'</b></div>').join('')
+ const main=chain(f,v.headPointer),free=chain(f,v.freeListPointer)
+ const display=(field,i)=>'<span class="'+(f.cell===field+i?'write':'')+'">'+((field==='data'?f.D:f.P)[i]??'–')+'</span>'
+ const row=(title,fn,cls='')=>'<tr class="'+cls+'"><th>'+title+'</th>'+indices.map(i=>'<td>'+fn(i)+'</td>').join('')+'</tr>'
+ const index=row('Index',i=>'<span style="color:'+(i===v.currentPointer?'#ffcf72':main.includes(i)?'#63efcf':free.includes(i)?'#99d1ff':'#c3d1df')+'">#'+i+'</span>')
+ $('layout').textContent=parallel()?'Two parallel arrays':'list[i] · data | pointer'
+ $('storage').innerHTML=index+(parallel()?row('Data',i=>display('data',i))+row('Pointer',i=>display('pointer',i)):row('Node',i=>display('data',i)+display('pointer',i),'record'))
+ function track(id,title,arr,start,show){
+ $(id).innerHTML='<strong>'+title+'</strong>'+(start==null?'<em>Not set</em>':arr.map(i=>'<b class="'+(i===v.currentPointer?'cursor':'')+'"><i>#'+i+'</i>'+(show?f.D[i]:'')+'</b> → ').join('')+'<em>−1</em>')
+ }
+ track('mainList','Main list',main,v.headPointer,true)
+ track('free','Free list',free,v.freeListPointer,false)
+ if(f.line>=10&&f.line<=15&&v.freeListPointer==null){
+ const a=chain(f,1)
+ $('free').innerHTML='<strong>Building links</strong>'+a.map(i=>'<b>#'+i+'</b> → ').join('')+'<em>'+(f.P[a.at(-1)]===-1?'−1':'?')+'</em>'
+ }
+ $('out').textContent=f.out.join('\n')||'—'
+ $('history').textContent=f.log.map(r=>r.call+' → '+r.result).join('\n')||'—'
+ for(const k of ['out','history']){const el=$(k);el.scrollTop=el.scrollHeight}
+ $('action').textContent=f.title;$('desc').textContent=f.desc
+ const rail=$('sequence')
+ rail.classList.toggle('short',steps.length<=8)
+ rail.innerHTML=steps.map((token,i)=>{
+ const r=f.log[i],now=i===f.op&&!f.ready
+ return '<li class="'+(r?['Full','Absent','FALSE'].includes(r.result)?'fail':'done':now?'now':'')+'">'+(i+1)+' · '+verbs[token[0]]+'<b>'+token.slice(1)+'</b></li>'
+ }).join('')
+ if(!steps.length)rail.textContent='Choose Add at end, Remove or Search.'
+ const focus=rail.children[Math.max(0,f.op)]
+ if(focus&&rail.scrollWidth>rail.clientWidth)rail.scrollLeft+=focus.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-focus.offsetWidth)/2
+ $('progress').textContent=f.op<0?'InitialiseList()':f.ready?f.log.length+' of '+steps.length+' complete':'Call '+(f.op+1)+' of '+steps.length
+ $('upcoming').textContent=last?'Choose a call':f.op<0?'Setup':f.ready?'Next · '+verbs[steps[f.op+1][0]]:'Tracing'
+ for(const k of ['add','remove','search'])$(k).disabled=!f.ready&&pos>setupEnd
+ $('back').disabled=!pos;$('next').disabled=$('end').disabled=$('finishCall').disabled=last
+ $('play').textContent=last?'↻ Replay':timer?'Ⅱ Pause':'▶ Play'
+ $('seek').max=frames.length-1;$('seek').value=pos;$('step').textContent=pos+' / '+(frames.length-1)
+}
+function pause(){clearInterval(timer);timer=null}
+function jump(i){pause();pos=Math.min(frames.length-1,Math.max(0,i));draw()}
+function play(){if(timer)return jump(pos);if(pos===frames.length-1)pos=0;timer=setInterval(()=>{pos++;draw()},+$('speed').value);draw()}
+function setup(){
+ steps=[...demos[$('preset').selectedIndex]]
+ $('error').hidden=true
+ compile();jump(0)
+}
+$('mode').onchange=()=>{
+ const line=frames[pos].line,offset=pos-setupEnd
+ source();compile();jump(line===0?0:line<=3?1:setupEnd+offset);$('mode').blur()
+}
+$('preset').onchange=()=>{setup();$('preset').blur()}
+function custom(kind){
+ const x=$('entry').valueAsNumber
+ if(!Number.isInteger(x)||Math.abs(x)>999){$('error').hidden=false;return}
+ $('error').hidden=true
+ const at=Math.max(pos,setupEnd)
+ steps=steps.slice(0,frames[at].log.length);steps.push(kind+x)
+ $('preset').selectedIndex=5;compile();jump(at+1)
+}
+$('add').onclick=()=>custom('A');$('remove').onclick=()=>custom('R');$('search').onclick=()=>custom('S')
+$('reset').onclick=setup;$('skip').onclick=()=>jump(setupEnd)
+$('finishCall').onclick=()=>jump(frames.findIndex((f,i)=>i>pos&&f.ready))
+$('end').onclick=()=>jump(frames.length-1)
+$('next').onclick=()=>jump(pos+1);$('back').onclick=()=>jump(pos-1);$('play').onclick=play
+$('seek').oninput=e=>jump(+e.target.value);$('speed').onchange=()=>{if(timer){pause();play()}$('speed').blur()}
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea,input[type=number]'))return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&!e.target.matches('button,input,a')){e.preventDefault();if(!e.repeat)play()}
+})
+source();setup()
+</script>
+<script src="navigation.js" data-course="alevel"></script></body></html>
