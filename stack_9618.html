@@ -20,7 +20,7 @@ nav{padding:8px 12px;position:sticky;bottom:0}#seek{flex:1;min-width:90px;accent
 .dim,label,#step{color:var(--dim);font-size:13px}
 #display{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #slots,.values,#history,#out{background:#081525;border-radius:10px;padding:8px}
-.slot{display:grid;grid-template-columns:23px 1fr 95px;align-items:center;gap:5px;font:13px monospace;text-align:center;color:var(--dim);height:30px}
+.slot{display:grid;grid-template-columns:22px minmax(0,1fr) 107px;align-items:center;gap:5px;font:13px monospace;text-align:center;color:var(--dim);min-height:28px}
 .slot b{display:block;color:#9eb3ce;background:#14253b;border:1px solid #2b435e;border-radius:5px;line-height:24px;overflow-wrap:anywhere}
 .slot.live b{background:#244468;color:white}
 .slot.top b{border-color:var(--gold);color:var(--gold)}
@@ -28,8 +28,11 @@ nav{padding:8px 12px;position:sticky;bottom:0}#seek{flex:1;min-width:90px;accent
 .slot.base span{color:var(--mint)}
 .slot.touched b{background:var(--mint);color:#082338}
 .slot.inactive b{border-style:dashed;color:#91a5bd}
-.slot.zero b{background:none;border:none;font-size:12px}
-.slot span{font-size:12px;text-align:left}
+.emptyMarker{border-top:1px solid #354964;margin-top:6px;padding:8px 0 2px;color:var(--gold);font:700 13px/1.4 monospace;text-align:center}
+.stackKey{display:flex;align-items:center;gap:8px;margin:9px 3px 4px;line-height:1.4}
+.stackKey::before{content:"";flex:0 0 20px;height:12px;border:1px dashed #91a5bd;border-radius:4px}
+.stackKey[hidden],.emptyMarker[hidden]{display:none}
+.slot span{font-size:12px;text-align:left;white-space:nowrap}
 #side{display:flex;flex-direction:column;gap:6px;min-width:0}
 .values{display:grid;grid-template-columns:auto 1fr;gap:5px;font:14px/1.35 monospace;color:var(--dim)}
 .values b{text-align:right;color:white;overflow-wrap:anywhere}
@@ -46,9 +49,9 @@ tbody tr:last-child{color:var(--mint)}
 .line:nth-child(9),.line:nth-child(17){margin-top:7px}
 @media(min-width:941px){section:first-child{contain:size}body{padding-block:8px}main{margin:8px 0}section{padding:10px}#visual{gap:7px}nav{padding:7px 10px}}
 @media(max-width:940px){main{grid-template-columns:1fr}#code{height:165px;flex:auto}}
-@media(max-width:620px){body{padding:6px}section,nav{padding:8px}#display{grid-template-columns:1fr}.line{font-size:11px}.line span{width:26px;padding-right:6px}button,select{font-size:12px;padding:7px}#seek{flex-basis:50%}#play,#next{min-width:60px}.tools,nav{gap:4px}#visual{gap:7px}.slot{height:27px}}
+@media(max-width:620px){body{padding:6px}section,nav{padding:8px}#display{grid-template-columns:1fr}.line{font-size:11px}.line span{width:26px;padding-right:6px}button,select{font-size:12px;padding:7px}#seek{flex-basis:50%}#play,#next{min-width:60px}.tools,nav{gap:4px}#visual{gap:7px}.slot{min-height:26px}}
 @media(prefers-reduced-motion:no-preference){.touched b{animation:appear .24s ease-out}@keyframes appear{from{transform:translateY(-6px);opacity:.5}}}
-#out{white-space:pre-line;max-height:58px;overflow:auto}@media(min-width:941px){.slot{height:27px}.slot b{line-height:23px}#visual{gap:6px}#side{gap:5px}#history{height:103px}.line{line-height:1.47}#desc{font-size:13px}}
+#out{white-space:pre-line;max-height:58px;overflow:auto}@media(min-width:941px){.slot{min-height:26px}.slot b{line-height:23px}#visual{gap:6px}#side{gap:5px}#history{height:103px}.line{line-height:1.47}#desc{font-size:13px}}
 </style></head>
 <body><header><div><small>Cambridge 9618 · 10.4 Abstract data types</small><h1>Stack<span style="color:var(--mint)">.</span> Push and Pop</h1></div></header>
 <main><section><div class="row"><h2>9618 pseudocode</h2><span class="dim" id="lineNo"></span></div><div id="code" tabindex="0" aria-label="Pseudocode"></div></section>
@@ -57,7 +60,7 @@ tbody tr:last-child{color:var(--mint)}
 <div class="row"><div class="tools"><label for="entry">Integer</label><input id="entry" type="number" step="1" value="42" required><button id="push">Push</button><button id="pop">Pop</button></div><span class="dim" id="upcoming"></span></div>
 <p id="error" role="alert" hidden>Enter a whole number between −999999 and 999999.</p>
 <div id="display"><div><div class="row"><h2>stack[1:10]</h2><small id="size"></small></div>
-<div id="slots"></div><p class="dim">Dashed cells hold old values outside the stack.</p></div>
+<div id="slots"></div><p class="dim stackKey" id="key" hidden>Dashed cells show popped values still in memory.</p></div>
 <div id="side"><h2>Variables</h2><div class="values" id="vars"></div>
 <div class="row"><h2>Trace table</h2><span class="dim">Completed calls</span></div>
 <div id="history"><table><thead><tr><th>Call</th><th>Top</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -105,7 +108,7 @@ function initial(){
  const vars={},a=Array(11).fill(null)
  const add=(line,title,desc,change='')=>frames.push({line,title,desc,change,vars:{...vars},a,log:[],out:[],ready:line===8})
  add(0,'Last in, first out','Use Next to trace the example or choose Push or Pop to start your own sequence. A new call replaces any unplayed steps after the current stack state.')
- add(1,'Declare ten integer slots','The first valid array index is 1. Position 0 is only a marker for an empty stack.')
+ add(1,'Declare ten integer slots','The first valid array index is 1. A topPointer of 0 means the stack is empty.')
  names.forEach((name,i)=>{vars[name]='–';add(i+2,'Declare '+name,['Tracks the top position.','Marks the first valid slot.','Stores the highest permitted index.','Pop copies the top value here. Push has a separate parameter with the same name.'][i],name)})
  vars.basePointer=1;add(6,'Set the base to 1','The first item will be stored in stack[1].','basePointer')
  vars.topPointer=0;add(7,'Start below the base','0 = 1 − 1. This represents an empty stack. No array element is read.','topPointer')
@@ -158,11 +161,13 @@ function draw(){
  panel.scrollTop+=active.getBoundingClientRect().top-panel.getBoundingClientRect().top-panel.clientHeight*.38
  $('lineNo').textContent=f.line?'Line '+f.line+' / 24':'Preview'
  $('size').textContent=!known?'10 slots':f.line===11?'Slot reserved':top===0?'Empty':top===10?'Full · 10 / 10':top+' / 10'
- $('slots').innerHTML=Array.from({length:11},(_,k)=>{
+ $('slots').innerHTML=Array.from({length:10},(_,k)=>{
   const i=10-k,base=i===v.basePointer,current=i===top,live=i>0&&i<=top,old=!live&&f.a[i]!=null
-  const cls=[live?'live':'',current?'top':'',old?'inactive':'',i===0?'zero':'',base&&!current?'base':'',i===f.touch?'touched':''].join(' ')
-  return '<div class="slot '+cls+'">'+(i||'')+'<b>'+(!i?'0 · empty marker':current&&f.line===11?'reserved':f.a[i]??'–')+'</b><span>'+(current?(base?'← top + base':'← topPointer'):base?'← basePointer':'')+'</span></div>'
+  const cls=[live?'live':'',current?'top':'',old?'inactive':'',base&&!current?'base':'',i===f.touch?'touched':''].join(' ')
+  return '<div class="slot '+cls+'">'+i+'<b>'+(current&&f.line===11?'reserved':f.a[i]??'–')+'</b><span>'+(current?(base?'← top + base':'← topPointer'):base?'← basePointer':'')+'</span></div>'
  }).join('')
+ if(top===0)$('slots').insertAdjacentHTML('beforeend','<div class="emptyMarker">topPointer = 0 · Empty stack</div>')
+ $('key').hidden=!f.a.some((v,i)=>i>top&&v!==null)
  $('vars').innerHTML=[...names,'param'].map(key=>'<span>'+(key==='param'?'item (Push)':key==='item'?'item (global)':key)+'</span><b class="'+(f.change===key?'changed':'')+'">'+(key==='param'?f.param??'–':v[key]??'·')+'</b>').join('')
  $('rows').innerHTML=f.log.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
  $('history').scrollTop=$('history').scrollHeight
