@@ -2,11 +2,14 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1480px;background:#080f1c;color:#edf6ff;font:15px/1.45 system-ui;padding:14px 2.5%;--m:#62efd0;--y:#ffd078;--d:#aac0db}header,.row,nav,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.row{justify-content:space-between}small,h3{font:bold 12px monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:17px}button,a,select{background:#192b43;border:1px solid #354d6b;color:inherit;font:600 14px system-ui;border-radius:8px;padding:8px 11px;text-decoration:none;cursor:pointer}button:hover,a:hover{border-color:var(--m)}button:disabled{opacity:.42;cursor:default}input{accent-color:var(--m);min-width:60px;flex:1}main{display:grid;grid-template-columns:42% 1fr;gap:12px}section,.tools,nav{background:#101d30;border:1px solid #263a54;border-radius:15px;padding:13px;min-width:0}.tools,nav{margin:10px 0;padding:9px 13px}#next,#play{background:var(--m);color:#082135}#double,#count,#live{color:var(--y)}#order{font:bold 22px monospace;color:var(--m)}#code{background:#071423;border-radius:10px;padding:10px 0;margin:10px 0;min-height:235px;overflow:auto;max-height:38vh}.line{white-space:pre;font:clamp(12px,1vw,15px)/1.8 monospace;padding-right:6px;border-left:3px solid transparent;width:max-content;min-width:100%}.line i{display:inline-block;width:36px;color:#819ab7;text-align:center;font-style:normal}.line b{color:#8ac8ff}.on{background:#382f21;border-color:var(--y);color:var(--y)}#note{background:#123142;padding:10px 12px;border-left:3px solid var(--m);border-radius:6px;min-height:80px}p,label,#step,#detail{color:var(--d);font-size:14px}#why{margin:6px 0 11px}#cells{display:flex;gap:5px;overflow:auto;padding:8px 0}#cells span{flex:1;min-width:37px;text-align:center;font:12px monospace;color:var(--d)}#cells b{display:block;margin-top:4px;padding:10px 4px;background:#1a304a;border-radius:7px;color:white;font-size:17px;border:1px solid #395777}#cells .hot b{background:var(--y);color:#142037}#cells .out b{opacity:.35}#cells .inside b{border-color:var(--m)}#live{font:14px/1.5 monospace;min-height:24px}#metrics{display:flex;gap:8px;margin:9px 0}#metrics div{background:#081525;border-radius:9px;padding:8px 11px;flex:1;color:var(--d);font-size:13px}#metrics b{display:block;font:700 21px monospace;color:var(--m)}#metrics #count{color:var(--y)}svg{display:block;width:100%;height:clamp(160px,24vh,280px)}#question{color:var(--m);margin-top:5px}#step{min-width:80px;text-align:center}nav{position:sticky;bottom:4px;box-shadow:0 6px 22px #050b17}#size{font:bold 18px monospace;color:white}#detail{margin-top:6px}#case{max-width:100%}
 @media(max-width:930px){main{grid-template-columns:1fr}#code{min-height:0;max-height:220px}nav{gap:4px}button,select,a{font-size:12px;padding:7px}#seek{order:9;flex-basis:100%}.tools{flex-wrap:wrap}#metrics div{padding:7px}#metrics b{font-size:17px}#metrics{gap:4px}}
-@media(min-width:931px) and (max-height:810px){body{padding-top:6px;padding-bottom:5px}.tools,nav{margin:5px 0;padding:6px 10px}section{padding:10px}#code{min-height:180px;max-height:32vh}#note{min-height:60px}svg{height:21vh}#metrics{margin:5px 0}#live{white-space:pre-wrap}h1{font-size:26px}}#live{white-space:pre-wrap}</style>
+@media(min-width:931px) and (max-height:810px){body{padding-top:6px;padding-bottom:5px}.tools,nav{margin:5px 0;padding:6px 10px}section{padding:10px}#code{min-height:180px;max-height:32vh}#note{min-height:60px}svg{height:24vh}#metrics{margin:5px 0}#live{white-space:pre-wrap}h1{font-size:26px}}#live{white-space:pre-wrap}#num{flex:none;width:70px;font:bold 16px monospace;background:#081525;color:white;border:1px solid #45617d;padding:7px;border-radius:7px}#half,#double{padding:7px 10px;color:var(--y)}#range{font-size:12px;color:var(--d)}#math{margin-top:12px;border-top:1px solid #33506a;padding-top:10px}#expr{font:600 clamp(17px,1.4vw,23px)/1.6 system-ui;color:var(--m);overflow-wrap:anywhere}#work{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;color:#9eb7d3}#work b{padding:4px 8px;border:1px solid #395777;border-radius:6px;background:#192d46;color:white;font:14px monospace}#work b.now{color:#081525;background:var(--y)}#metrics div{min-width:0}#metrics b{font-size:clamp(14px,1.4vw,20px);overflow-wrap:anywhere}#live{overflow-wrap:anywhere}#plot{height:auto;max-height:30vh}#detail{color:var(--m)}#code{min-height:0;max-height:32vh}#note{min-height:54px}#cells{scrollbar-color:#45617d #091624}#cells span{min-width:41px}#cells .written b{background:#154c50}#cells .left b{border-color:#86beff}#cells .right b{border-color:#dbabff}#aux{font:13px/1.6 monospace;color:#acf2df;overflow:auto;white-space:nowrap}#live{font-size:13px}#step{min-width:95px}#num{min-width:0}#math p{line-height:1.45}#plot text{font-family:system-ui}nav{z-index:3}
+@media(min-width:931px) and (max-height:790px){#plot{height:24vh}#code{max-height:25vh}#work{margin:4px 0}#why,#math p,#hint,#question{font-size:13px}#math{margin-top:7px;padding-top:6px}#note{padding:6px 9px}#metrics div{padding:4px 8px}}
+@media(max-width:600px){#plot{max-height:none}#detail{font-size:12px}#metrics div{font-size:11px}#metrics b{font-size:13px}#n{flex-basis:40%}}
+</style>
 <header><div><small>Cambridge 9618　/　19.1 Algorithms　/　Big O • 01</small><h1>Time complexity</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
-<div class="tools"><select id="algo" aria-label="Algorithm"></select><select id="case" aria-label="Search case"><option>Worst · absent</option><option>Best · first probe</option><option>Average · successful</option></select><label for="n">Input size <b id="size"></b></label><input id="n" type="range" min="1" value="8" max="64"><button id="double">Double input ×2</button></div>
-<main><section><div class="row"><h2>Python</h2><button id="save">↓ Download .py</button></div><div id="code"></div><h3 id="unit"></h3><p id="why"></p><div id="note" aria-live="polite"></div></section>
-<section><div class="row"><h2 id="title"></h2><b id="order"></b></div><div id="cells"></div><div id="live"></div>
+<div class="tools"><select id="algo" aria-label="Algorithm"></select><select id="case" aria-label="Search case"><option>Worst · absent</option><option>Best · first probe</option><option>Average · successful</option></select><label for="n">Input size n</label><input id="n" type="range" min="1" value="8" max="256"><input id="num" aria-label="Exact input size" type="number" min="1" max="256" value="8"><button id="half" title="Halve, rounding down to at least 1">÷2</button><button id="double" title="Double, up to 256">×2</button><span id="range">1–256</span></div>
+<main><section><div class="row"><h2>Python</h2><button id="save">↓ Download .py</button></div><div id="code"></div><h3 id="unit"></h3><p id="why"></p><div id="note" aria-live="polite"></div><div id="math"><h3>Work it out</h3><div id="expr"></div><div id="work"></div><p id="reason"></p></div></section>
+<section><div class="row"><h2 id="title"></h2><b id="order"></b></div><div id="cells"></div><div id="aux"></div><div id="live"></div>
 <div id="metrics"><div>Count so far<b id="count"></b></div><div id="total"></div><div id="twice"></div></div>
 <div class="row"><h2>Work vs input size</h2><span id="detail"></span></div><svg id="plot" viewBox="0 0 580 178" role="img"></svg>
 <p id="question"></p><p id="hint"></p></section></main>
@@ -35,14 +38,24 @@ const examples=[
         if data[index] == target:
             return index
     return -1`],
-['Repeated halving','n log n','halving','For each of n elements, halve the width until it reaches 1. There are floor(log₂ n) halvings per element.',`def countHalvings(data):
-    count = 0
-    for item in data:
-        width = len(data)
-        while width > 1:
-            width = width // 2
-            count += 1
-    return count`],
+['Merge sort','n log n','write to the output','Blue and lilac mark the two sorted runs. Copy the smaller front value into the output. Each pass doubles the run width.',`def mergeSort(data):
+    width = 1
+    while width < len(data):
+        output = []
+        for start in range(0, len(data), 2 * width):
+            left = data[start:start + width]
+            right = data[start + width:start + 2 * width]
+            i = j = 0
+            while i < len(left) or j < len(right):
+                if j == len(right) or (i < len(left) and left[i] <= right[j]):
+                    output.append(left[i])
+                    i += 1
+                else:
+                    output.append(right[j])
+                    j += 1
+        data = output
+        width *= 2
+    return data`],
 ['All ordered pairs','n²','pair counted','Each of n choices for i has n choices for j. This includes pairs where i and j are equal.',`def countPairs(data):
     count = 0
     for i in range(len(data)):
@@ -59,7 +72,7 @@ $('algo').value=2
 let a,n,k,frames,pos,timer,data,target,search,avg,metric
 function cost(m){
  if(!a)return 1
- if(a===3)return m*Math.floor(Math.log2(m))
+ if(a===3)return m*Math.ceil(Math.log2(m))
  if(a===4)return m*m
  if(a===5)return 2**m
  if(k===1)return 1
@@ -69,22 +82,23 @@ function cost(m){
  for(let i=1;i<=m;i++)sum+=Math.floor(Math.log2(i))+1
  return sum/m
 }
-const fmt=x=>x.toLocaleString('en-GB',{maximumFractionDigits:2})
+const fmt=x=>x>=1e7?'≈'+x.toExponential(2):x.toLocaleString('en-GB',{maximumFractionDigits:2})
 function build(){
  stop();a=+$('algo').value;search=a===1||a===2;k=$('case').selectedIndex;avg=search&&k===2
  $('case').hidden=!search
- $('n').max=a===5?12:64;if(a===5&&+$('n').value>12)$('n').value=12;n=+$('n').value
- $('size').textContent='n = '+n;$('double').disabled=n*2>+$('n').max
- data=Array.from({length:n},(_,i)=>2*i+2)
+ n=+$('n').value
+ $('num').value=n;$('double').disabled=n===256;$('half').disabled=n===1
+ $('range').textContent=n===256?'Max 256':n>128?'×2 capped at 256':n===1?'Min 1':n%2?'÷2 rounds down':'1–256'
+ data=Array.from({length:n},(_,i)=>a===3?(i%2?(i+1)/2:n-i/2):2*i+2)
  target=k===0?2*n+1:data[k===1?(a===1?(n-1)>>1:0):Math.floor(n*.7)]
  let [name,o,u,w,code]=examples[a]
  $('title').textContent=name;$('order').textContent='O('+(search&&k===1?'1':o)+')'
  $('unit').textContent='1 operation = 1 '+u
- $('why').textContent=w+(avg?' The graph averages all equally likely successful targets. The trace follows one example.':search&&k===1?' The first probe succeeds, so the count stays at one.':a===5?' The trace is capped at 12 items.':'')
+ $('why').textContent=w+(avg?' The graph averages all equally likely successful targets. The trace follows one example.':search&&k===1?' The first probe succeeds, so the count stays at one.':a===5?' '+(n>12?'After 4,096 visits the trace jumps to the final count.':'')+'':'')
  $('code').innerHTML=code.split('\n').map((l,i)=>'<div class="line"><i>'+(i+1)+'</i>'+l.replaceAll('<','&lt;').replace(/\b(def|return|for|in|if|else|while|range|len)\b/g,'<b>$1</b>')+'</div>').join('')
  $('cells').innerHTML=data.map((v,i)=>'<span>'+i+'<b>'+v+'</b></span>').join('')
- frames=[];let count=0,live='',hot=[],lo=0,hi=n-1
- function step(line,text,inc=0){count+=inc;frames.push({line,text,count,live,hot,lo,hi})}
+ frames=[];let merge=null,count=0,live='',hot=[],lo=0,hi=n-1
+ function step(line,text,inc=0){count+=inc;frames.push({line,text,count,live,hot,lo,hi,merge})}
  step(1,'Start with '+n+' elements. Predict the number of operations before pressing Next.')
  if(!a){hot=[n-1];live='index −1 → position '+(n-1);step(2,'Return '+data.at(-1)+' in one read.',1)}
  if(a===2){
@@ -100,7 +114,7 @@ function build(){
  while(true){
  hot=[];bounds();step(4,lo<=hi?'The search interval still contains values.':'The interval is empty.')
  if(lo>hi){step(13,'Return −1. The target is absent.');break}
- let m=(lo+hi)>>1,v=data[m];live+='   mid = '+m;step(5,'Round the midpoint down to index '+m+'.')
+ let m=(lo+hi)>>1,v=data[m];live+='   mid = '+m;step(5,'mid = ('+lo+' + '+hi+') // 2 = '+m+'. There are '+(hi-lo+1)+' candidates.')
  hot=[m];step(6,'Read '+v+' at index '+m+'. This counts as one probe.',1)
  step(7,v+' == '+target+' → '+(v===target?'True':'False'))
  if(v===target){step(8,'Return index '+m+'.');break}
@@ -109,21 +123,54 @@ function build(){
  if(v<target){lo=m+1;bounds();step(10,'Discard the midpoint and everything to its left.')}
  else{step(11,'The target is smaller.');hi=m-1;bounds();step(12,'Discard the midpoint and everything to its right.')}
  }}
- if(a>=3){
- step(2,'Initialise the counter to zero.')
- for(let i=0;i<(a===5?2**n:n);i++){
- live=a===3?'item = '+data[i]:a===4?'i = '+i:'mask = '+i+' · '+i.toString(2).padStart(n,'0')
- hot=a===5?data.flatMap((_,j)=>i&(1<<(n-j-1))?[j]:[]):[i]
- step(3,a===5?'Each 1 selects an element. Zero selects the empty subset.':'Begin the next outer iteration.')
  if(a===3){
- let width=n;live+='   width = '+width;step(4,'Reset width to n for this item.')
- while(width>1){step(5,'Width exceeds 1.');width>>=1;live='item = '+data[i]+'   width = '+width;step(6,'Halve the width using integer division.',1);step(7,'Update the Python counter to '+count+'.')}
- step(5,'Width has reached 1. Move to the next item.')
- }else if(a===4){
+ let arr=data,width=1,pass=1
+ const state=(output=[],start=0)=>{merge={arr,width,output,start,pass};live='Run width = '+width+'   Written = '+output.length+' / '+n;hot=[]}
+ state();step(2,'Each individual element is already a sorted run.')
+ while(width<n){
+ state();step(3,'The run width is smaller than n. Begin pass '+pass+'.')
+ let out=[]
+ step(4,'Start an empty output array.')
+ for(let start=0;start<n;start+=2*width){
+ state(out,start);step(5,'Select runs starting at index '+start+'.')
+ let left=arr.slice(start,start+width),right=arr.slice(start+width,start+2*width)
+ step(6,'The left run contains '+left.length+' values.')
+ step(7,right.length?'The right run contains '+right.length+' values.':'Copy the unpaired run into this pass too.')
+ let i=0,j=0;step(8,'Start at the front of each run.')
+ while(i<left.length||j<right.length){
+ hot=[];if(i<left.length)hot.push(start+i);if(j<right.length)hot.push(start+width+j)
+ live='Pass '+pass+'   width = '+width+'   i = '+i+'   j = '+j
+ step(9,'At least one run has a value left.')
+ let take=j===right.length||(i<left.length&&left[i]<=right[j])
+ step(10,(j===right.length?'Right exhausted':i===left.length?'Left exhausted':left[i]+' ≤ '+right[j]+' → '+(take?'True':'False'))+'. Take the '+(take?'left':'right')+' value.')
+ if(!take)step(13,'Use the right run.')
+ let val=take?left[i]:right[j]
+ out=out.concat(val);merge={...merge,output:out};hot=[take?start+i:start+width+j]
+ step(take?11:14,'Append '+val+'. This is write '+out.length+' of '+n+' in this pass.',1)
+ if(take)i++;else j++
+ live='Pass '+pass+'   width = '+width+'   i = '+i+'   j = '+j
+ step(take?12:15,'Advance the pointer in the selected run.')
+ }
+ hot=[];step(9,'Both runs have been copied.')
+ }
+ arr=out;state();step(16,'Pass '+pass+' complete. The output becomes the next input.')
+ width*=2;pass++;state();step(17,'Double the run width to '+width+'.')
+ }
+ step(3,'One sorted run covers the array.');step(18,'Return the sorted array after '+count+' writes.')
+ }
+ if(a===4||a===5){
+ step(2,'Initialise the counter to zero.')
+ for(let i=0;i<(a===5?Math.min(4096,2**n):n);i++){
+ live=a===4?'i = '+i:'mask = '+i+' · '+(n>16?'…':'')+i.toString(2).padStart(Math.min(n,16),'0')
+ hot=a===5?Array.from({length:Math.min(12,n)},(_,j)=>n-1-j).filter(j=>i&(1<<(n-j-1))):[i]
+ step(3,a===5?'Each 1 selects an element. Zero selects the empty subset.':'Begin the next outer iteration.')
+ if(a===4){
  for(let j=0;j<n;j++){hot=[i,j];live='i = '+i+'   j = '+j;step(4,'Select the second position.');step(5,'Count the pair ('+data[i]+', '+data[j]+').',1)}
  }else step(4,'Count this mask once.',1)
  }
- step(a===3?8:a===4?6:5,'Return '+count+'. All iterations are complete.')
+ hot=[];live=''
+ if(a===5&&n>12){count=2**n;step(5,'Fast-forward to the end. Exactly 2^'+n+' masks have been visited.')}
+ else step(a===4?6:5,'Return '+count+'. All iterations are complete.')
  }
  metric=cost(n)
  $('total').innerHTML=(avg?'Mean':'Full run')+' · n = '+n+'<b>'+fmt(metric)+'</b>'
@@ -131,23 +178,53 @@ function build(){
  $('question').textContent='Double the input from '+n+' to '+2*n+' → '+fmt(metric)+' to '+fmt(cost(2*n))+' operations.'
  $('hint').textContent=avg?'The gold point shows one search. The curve shows the mean.':a===5?'One extra bit doubles the work. Doubling n squares it.':a===4?'Both loops double in length, so the work quadruples.':a===1&&k===0?'Doubling n adds one probe in this worst case.':'The curve shows completed runs. The gold point tracks this run.'
  $('seek').max=frames.length-1
- graph();show(0)
+ maths();graph();show(0)
+}
+function maths(){
+ let log=Math.log2(n),levels=Math.ceil(log),depth=Math.floor(log)+1,chain=[],formula='',why=''
+ if(!a){formula='T('+n+') = 1';chain=['n = '+n,'2n = '+2*n,'1 read each'];why='The last position has index '+(n-1)+'. Python can go straight there.'}
+ if(a===1){
+ if(k===0){
+ formula='⌊log₂ '+n+'⌋ + 1 = '+Math.floor(log)+' + 1 = '+depth
+ for(let m=n;m;m=Math.floor(m/2))chain.push(m)
+ chain.push(0)
+ why='Remaining candidates after each probe. Round log₂ '+n+' ('+fmt(log)+') down, then add one for the final single candidate. Doubling adds one probe.'
+ }else if(k===1){formula='T('+n+') = 1 probe';why='The midpoint matches immediately, even when n doubles.'}
+ else{formula='Mean = '+Math.round(metric*n)+' ÷ '+n+' ≈ '+fmt(metric);why='Add the probes needed to find each possible target and divide by n. Each chip shows targets × probes at one depth.'
+ for(let i=0;i<depth;i++)chain.push(Math.min(2**i,n-2**i+1)+' × '+(i+1))}
+ }
+ if(a===2){
+ formula=k===0?'T(n) = n = '+n:k===1?'T(n) = 1':'(n + 1) ÷ 2 = '+(n+1)+' ÷ 2 = '+metric
+ why=k===0?'The target is absent. Check all n values once.':k===1?'The first value matches. No other values are inspected.':'Each position is equally likely. The mean of 1 through '+n+' is halfway between 1 and '+n+'.'
+ }
+ if(a===3){
+ formula='n × ⌈log₂ n⌉ = '+n+' × '+levels+' = '+fmt(metric)
+ for(let i=1;i<=levels;i++)chain.push('Pass '+i+' · '+Math.min(n,2**i))
+ why='Run sizes after each pass. Round log₂ '+n+' ('+fmt(log)+') up to get '+levels+' passes. Each pass writes all '+n+' values, including any unpaired run.'
+ }
+ if(a===4){formula='n² = '+n+' × '+n+' = '+fmt(metric);why='Each of the '+n+' rows contains '+n+' ordered pairs. Doubling both dimensions makes four times as many pairs.'}
+ if(a===5){formula='2<sup>'+n+'</sup> '+(metric<1e7?'= ':'')+fmt(metric);why='There are two choices per element. Doubling n squares the number of masks. The graph uses a linear scale, so small values appear close to zero.'}
+ $('expr').innerHTML=formula
+ $('work').innerHTML=chain.map(x=>'<b>'+x+'</b>').join(a===1&&k===2?' + ':' → ')
+ $('reason').textContent=why
 }
 let y
 function graph(){
  const limit=a===5?Math.max(n,6):Math.max(8,2*n),peak=Math.max(cost(limit),frames.at(-1).count,1)
- const x=i=>54+i*504/limit
- y=v=>145-121*v/peak
- const label=(u,v,t,anchor='middle')=>'<text x="'+u+'" y="'+v+'" fill="#b8cee5" font-size="13" text-anchor="'+anchor+'">'+t+'</text>'
- let html=label(54,13,avg?'Mean probes':'Operations','start')+label(558,13,'Input size (n)','end')
- for(let i=0;i<=4;i++){
- let h=y(i*peak/4),j=Math.round(limit*i/4)
- html+='<path d="M54 '+h+'H558" stroke="#30455d"/>'+label(47,h+4,fmt(i*peak/4),'end')+label(x(j),166,j)
+ const x=i=>84+i*467/limit
+ y=v=>145-113*v/peak
+ const label=(u,v,t,anchor='middle',color='#c6d9ee')=>'<text x="'+u+'" y="'+v+'" fill="'+color+'" font-size="13" text-anchor="'+anchor+'">'+t+'</text>'
+ let html=label(84,14,avg?'Mean probes':'Operations','start')+label(551,14,'Input size (n)','end')+label(308,14,'n = '+n+'   •   '+fmt(metric),'middle','#62efd0')
+ const ticks=peak<=6&&Number.isInteger(peak)?peak:4
+ for(let i=0;i<=ticks;i++){
+ let v=i*peak/ticks;if(!avg&&peak>6)v=Math.round(v);let h=y(v)
+ html+='<path d="M84 '+h+'H551" stroke="#30455d"/>'+label(76,h+4,fmt(v),'end')
  }
+ for(let i=0;i<=4;i++){let j=Math.round(limit*i/4);html+=label(x(j),166,j)}
  let points=Array.from({length:limit},(_,i)=>x(i+1)+','+y(cost(i+1))).join(' ')
- $('plot').innerHTML=html+'<polyline fill="none" stroke="#62efd0" stroke-width="3" points="'+points+'"/><path d="M'+x(n)+' 20V145" stroke="#ffd078" stroke-dasharray="4 4"/><circle cx="'+x(n)+'" cy="'+y(metric)+'" r="6" stroke="#62efd0" stroke-width="2" fill="#101d30"/><circle id="dot" cx="'+x(n)+'" r="4" fill="#ffd078"/>'
+ $('plot').innerHTML=html+'<polyline fill="none" stroke="#62efd0" stroke-width="3" points="'+points+'"/><path d="M'+x(n)+' 24V145M84 '+y(metric)+'H'+x(n)+'" stroke="#ffd078" stroke-dasharray="4 4"/><circle cx="'+x(n)+'" cy="'+y(metric)+'" r="6" stroke="#62efd0" stroke-width="2" fill="#101d30"/><circle id="dot" cx="'+x(n)+'" r="4" fill="#ffd078"/>'
  $('plot').setAttribute('aria-label','Work at input size '+n+' is '+fmt(metric)+' and at twice the size is '+fmt(cost(2*n)))
- $('detail').textContent='● '+(avg?'Mean':'Full runs')+'　│ n = '+n
+ $('detail').innerHTML='● '+(avg?'Mean':'Full run')+'　<span style="color:var(--y)">● Current count</span>'
 }
 function show(i){
  pos=Math.max(0,Math.min(frames.length-1,i))
@@ -156,9 +233,16 @@ function show(i){
  $('code').querySelector('.on')?.classList.remove('on')
  const line=$('code').children[f.line-1];line.classList.add('on')
  $('code').scrollTop=line.offsetTop-$('code').children[0].offsetTop-$('code').clientHeight*.4
- Array.from($('cells').children).forEach((el,j)=>el.className=f.hot.includes(j)?'hot':j<f.lo||j>f.hi?'out':search?'inside':'')
- let focus=$('cells').querySelector('.hot')||$('cells').querySelector('.inside')
- if(!pos)$('cells').scrollLeft=0
+ $('aux').textContent=''
+ if(f.merge){
+ const m=f.merge
+ $('aux').textContent='Output ['+m.output.join(', ')+']'
+ $('aux').scrollLeft=$('aux').scrollWidth
+ }
+ Array.from($('work').children).forEach((el,j)=>el.classList.toggle('now',a===3?j===Math.min(Math.ceil(Math.log2(n)),f.merge?.pass)-1:a===1?j===f.count:false))
+ Array.from($('cells').children).forEach((el,j)=>{if(a===3)el.lastChild.textContent=(f.merge?.arr||data)[j];el.className=f.hot.includes(j)?'hot':f.merge&&f.line>=5&&f.line<=15&&j>=f.merge.start&&j<f.merge.start+2*f.merge.width?(j<f.merge.start+f.merge.width?'left':'right'):j<f.lo||j>f.hi?'out':search?'inside':''})
+ let focus=(a===4?$('cells').children[f.hot.at(-1)]:null)||$('cells').querySelector('.hot,.left')||$('cells').querySelector('.inside')
+ if(!pos||last&&a===3)$('cells').scrollLeft=0
  else if(focus)$('cells').scrollLeft+=focus.getBoundingClientRect().left-$('cells').getBoundingClientRect().left-$('cells').clientWidth*.45
  $('live').textContent=(search?'target = '+target+'   ':'')+f.live
  $('count').textContent=fmt(f.count);$('dot').setAttribute('cy',y(f.count))
@@ -174,17 +258,21 @@ $('seek').oninput=e=>jump(+e.target.value)
 $('speed').onchange=()=>{if(timer){stop();play()}}
 $('n').oninput=build
 for(let id of ['case','algo'])$(id).onchange=()=>{build();$(id).blur()}
-$('double').onclick=()=>{$('n').value=n*2;build()}
+function resize(v){$('n').value=Math.min(256,Math.max(1,Math.floor(v)));build()}
+$('double').onclick=()=>resize(n*2)
+$('half').onclick=()=>resize(n/2)
+$('num').onchange=()=>resize($('num').valueAsNumber||n)
+$('num').onkeydown=e=>{if(e.key==='Enter')$('num').blur()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
 $('full').hidden=!document.fullscreenEnabled
 $('save').onclick=()=>{
  const code=examples[a][4],fn=code.split('(')[0].slice(4)
- const src=code+'\n\ndata = ['+data.join(', ')+']\nprint('+fn+'(data'+(search?', '+target:'')+'))\n'
+ const src=(a===5&&n>20?'# Warning: this visits 2 ** '+n+' masks. Try a small input first.\n':'')+code+'\n\ndata = ['+data.join(', ')+']\nprint('+fn+'(data'+(search?', '+target:'')+'))\n'
  let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([src],{type:'text/plain'}));link.download=fn+'.py';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
 document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('select'))return
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('select,#num'))return
  if(['ArrowRight','ArrowLeft'].includes(e.key)&&e.target!==$('n')){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}
 })
 build()
