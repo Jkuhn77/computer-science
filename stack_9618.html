@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack · 9618 pseudocode</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;background:#08111f;color:#eef6ff;font:15px/1.4 system-ui;padding:14px 2.4%;--dim:#a9bdd5;--line:#293e57;--gold:#ffcf72;--mint:#63efcf;color-scheme:dark}
+header,.row,nav,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row{justify-content:space-between}
+small{font:700 12px monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--mint)}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.18;letter-spacing:-1px}h2{font-size:17px}
+main{display:grid;grid-template-columns: minmax(415px,42fr) minmax(0,58fr);gap:12px;margin:12px 0}
+section,nav{background:#101d30;border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+section:first-child{display:flex;flex-direction:column}
+#code{background:#091423;border-radius:10px;overflow:auto;flex:1;min-height:0;height:0;margin-top:12px;padding:8px 0;scrollbar-color:#39516a transparent}
+.line{white-space:pre;width:max-content;min-width:100%;padding-right:7px;border-left:3px solid transparent;font:clamp(13px,1.04vw,16px)/1.62 monospace}
+.line span{display:inline-block;width:39px;color:#7790af;text-align:right;padding-right:12px;font-size:12px}
+.line b{color:#86c9ff}.line em{color:var(--mint);font-style:normal}.line.on{background:#3a3123;border-color:var(--gold);color:white}.on span,.on b{color:var(--gold)}
+button,select,input{font:600 14px system-ui;color:inherit;background:#182a42;border:1px solid #38516e;border-radius:8px;padding:8px 10px;cursor:pointer}button:enabled:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}
+input[type=number]{background:#071423;width:90px;cursor:text}#play,#next{background:var(--mint);color:#082338;min-width:83px}#play{background:#c9e8ff}
+nav{padding:8px 12px;position:sticky;bottom:0}#seek{flex:1;min-width:90px;accent-color:var(--mint);padding:0}#error{color:#ffb19b}
+#visual{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.dim,label,#step{color:var(--dim);font-size:13px}
+#display{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#slots,.values,#history,#out{background:#081525;border-radius:10px;padding:8px}
+.slot{display:grid;grid-template-columns:23px 1fr 95px;align-items:center;gap:5px;font:13px monospace;text-align:center;color:var(--dim);height:30px}
+.slot b{display:block;color:#9eb3ce;background:#14253b;border:1px solid #2b435e;border-radius:5px;line-height:24px;overflow-wrap:anywhere}
+.slot.live b{background:#244468;color:white}
+.slot.top b{border-color:var(--gold);color:var(--gold)}
+.slot.top span{color:var(--gold);font-weight:bold}
+.slot.base span{color:var(--mint)}
+.slot.touched b{background:var(--mint);color:#082338}
+.slot.inactive b{border-style:dashed;color:#91a5bd}
+.slot.zero b{background:none;border:none;font-size:12px}
+.slot span{font-size:12px;text-align:left}
+#side{display:flex;flex-direction:column;gap:6px;min-width:0}
+.values{display:grid;grid-template-columns:auto 1fr;gap:5px;font:14px/1.35 monospace;color:var(--dim)}
+.values b{text-align:right;color:white;overflow-wrap:anywhere}
+.values .changed{color:var(--gold)}
+#history{height:112px;overflow:auto;padding:0 6px}
+table{width:100%;border-collapse:collapse;font:13px monospace;text-align:center}
+th,td{padding:5px 2px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#081525;color:var(--dim);font:12px system-ui}
+tbody tr:last-child{color:var(--mint)}
+#out{color:#ffcca7;font:14px monospace;min-height:36px}
+#note{background:#142f40;border-left:3px solid var(--mint);padding:9px 12px;min-height:76px;border-radius:7px}
+#action{color:var(--mint)}#desc{font-size:14px;margin-top:3px}
+#push{border-color:var(--mint);color:var(--mint)}#pop{border-color:var(--gold);color:var(--gold)}
+.line:nth-child(9),.line:nth-child(17){margin-top:7px}
+@media(min-width:941px){section:first-child{contain:size}body{padding-block:8px}main{margin:8px 0}section{padding:10px}#visual{gap:7px}nav{padding:7px 10px}}
+@media(max-width:940px){main{grid-template-columns:1fr}#code{height:165px;flex:auto}}
+@media(max-width:620px){body{padding:6px}section,nav{padding:8px}#display{grid-template-columns:1fr}.line{font-size:11px}.line span{width:26px;padding-right:6px}button,select{font-size:12px;padding:7px}#seek{flex-basis:50%}#play,#next{min-width:60px}.tools,nav{gap:4px}#visual{gap:7px}.slot{height:27px}}
+@media(prefers-reduced-motion:no-preference){.touched b{animation:appear .24s ease-out}@keyframes appear{from{transform:translateY(-6px);opacity:.5}}}
+#out{white-space:pre-line;max-height:58px;overflow:auto}@media(min-width:941px){.slot{height:27px}.slot b{line-height:23px}#visual{gap:6px}#side{gap:5px}#history{height:103px}.line{line-height:1.47}#desc{font-size:13px}}
+</style></head>
+<body><header><div><small>Cambridge 9618 · 10.4 Abstract data types</small><h1>Stack<span style="color:var(--mint)">.</span> Push and Pop</h1></div></header>
+<main><section><div class="row"><h2>9618 pseudocode</h2><span class="dim" id="lineNo"></span></div><div id="code" tabindex="0" aria-label="Pseudocode"></div></section>
+<section id="visual">
+<div class="row"><div class="tools"><label for="preset">Example</label><select id="preset"><option>Last in, first out</option><option>Empty stack</option><option>Full stack</option><option>Build your own</option></select></div><div class="tools"><button id="skip">Skip setup</button><button id="finishCall">End call →</button></div></div>
+<div class="row"><div class="tools"><label for="entry">Integer</label><input id="entry" type="number" step="1" value="42" required><button id="push">Push</button><button id="pop">Pop</button></div><span class="dim" id="upcoming"></span></div>
+<p id="error" role="alert" hidden>Enter a whole number between −999999 and 999999.</p>
+<div id="display"><div><div class="row"><h2>stack[1:10]</h2><small id="size"></small></div>
+<div id="slots"></div><p class="dim">Dashed cells hold old values outside the stack.</p></div>
+<div id="side"><h2>Variables</h2><div class="values" id="vars"></div>
+<div class="row"><h2>Trace table</h2><span class="dim">Completed calls</span></div>
+<div id="history"><table><thead><tr><th>Call</th><th>Top</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>Program output</small><div id="out"></div></div></div>
+<div id="note" aria-live="polite"><strong id="action"></strong><p id="desc"></p></div>
+</section></main>
+<nav aria-label="Trace controls"><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="seek" type="range" min="0" value="0" aria-label="Step"><output id="step"></output><select id="speed" aria-label="Playback speed"><option value="1800">0.5×</option><option selected value="900">1×</option><option value="450">2×</option><option value="225">4×</option></select><button id="end">Finish</button></nav>
+<script>
+const $=id=>document.getElementById(id)
+const code=`DECLARE stack : ARRAY[1:10] OF INTEGER
+DECLARE topPointer : INTEGER
+DECLARE basePointer : INTEGER
+DECLARE stackful : INTEGER
+DECLARE item : INTEGER
+basePointer ← 1
+topPointer ← 0
+stackful ← 10
+PROCEDURE Push(item : INTEGER)
+    IF topPointer < stackful THEN
+        topPointer ← topPointer + 1
+        stack[topPointer] ← item
+    ELSE
+        OUTPUT "Stack is full, cannot push"
+    ENDIF
+ENDPROCEDURE
+PROCEDURE Pop()
+    IF topPointer = basePointer - 1 THEN
+        OUTPUT "Stack is empty, cannot pop"
+    ELSE
+        item ← stack[topPointer]
+        topPointer ← topPointer - 1
+    ENDIF
+ENDPROCEDURE`.split('\n')
+code.forEach((v,i)=>{
+ const el=document.createElement('div');el.className='line'
+ el.innerHTML='<span>'+(i+1)+'</span>'+v.replace(/</g,'&lt;').replace(/"[^"]*"|\b[A-Z]+\b/g,x=>x.startsWith('"')?'<em>'+x+'</em>':'<b>'+x+'</b>')
+ $('code').append(el)
+})
+const names=['topPointer','basePointer','stackful','item']
+const demos=[[12,27,42,null,null,65,null,null],[null],[10,20,30,40,50,60,70,80,90,100,110],[]]
+const label=x=>x===null?'Pop()':'Push('+x+')'
+let frames=[],pos=0,timer=null
+function initial(){
+ frames=[]
+ const vars={},a=Array(11).fill(null)
+ const add=(line,title,desc,change='')=>frames.push({line,title,desc,change,vars:{...vars},a,log:[],out:[],ready:line===8})
+ add(0,'Last in, first out','Use Next to trace the example or choose Push or Pop to start your own sequence. A new call replaces any unplayed steps after the current stack state.')
+ add(1,'Declare ten integer slots','The first valid array index is 1. Position 0 is only a marker for an empty stack.')
+ names.forEach((name,i)=>{vars[name]='–';add(i+2,'Declare '+name,['Tracks the top position.','Marks the first valid slot.','Stores the highest permitted index.','Pop copies the top value here. Push has a separate parameter with the same name.'][i],name)})
+ vars.basePointer=1;add(6,'Set the base to 1','The first item will be stored in stack[1].','basePointer')
+ vars.topPointer=0;add(7,'Start below the base','0 = 1 − 1. This represents an empty stack. No array element is read.','topPointer')
+ vars.stackful=10;add(8,'The stack is ready','Slots 1 to 10 are available. Follow the example with Next or choose your own operation.','stackful')
+}
+function append(x){
+ const prev=frames.at(-1),v={...prev.vars},a=prev.a.slice(),log=prev.log.slice(),out=prev.out.slice()
+ const push=x!==null,call=label(x),before=v.topPointer,blocked=push?before>=v.stackful:before===v.basePointer-1
+ function snap(line,title,desc,change='',touch=0){
+  const ready=line===16||line===24
+  frames.push({line,title,desc,change,touch,ready,call,vars:{...v},param:push&&!ready?x:null,a:a.slice(),log:log.slice(),out:out.slice()})
+ }
+ if(push){
+  snap(9,call,'The local parameter item receives '+x+'. The stack has not changed yet.','param')
+  snap(10,before+' < 10  →  '+(blocked?'FALSE':'TRUE'),blocked?'All ten positions are occupied. Follow the ELSE branch.':'There is space. Move the pointer before writing the new value.')
+  if(blocked){
+   snap(13,'Take the ELSE branch','Skip both assignments. The top pointer stays at 10.')
+   out.push('Stack is full, cannot push');snap(14,'Stack overflow',out.at(-1)+'. No value is overwritten.')
+  }else{
+   v.topPointer++
+   snap(11,'Advance topPointer to '+v.topPointer,'Reserve slot '+v.topPointer+'. The assignment to the array comes next.','topPointer')
+   a[v.topPointer]=x
+   snap(12,'Write '+x+' into stack['+v.topPointer+']','Copy the parameter into the reserved position. This is now the top item.','',v.topPointer)
+  }
+  snap(15,'End the IF statement',blocked?'The stack remains full.':'The new item is on top.')
+ }else{
+  snap(17,call,'Pop takes no argument. Check for an empty stack before reading the array.')
+  snap(18,before+' = 1 − 1  →  '+(blocked?'TRUE':'FALSE'),blocked?'The pointer is below the base. There is no item to read.':'The stack contains at least one item. Follow the ELSE branch.')
+  if(blocked){
+   out.push('Stack is empty, cannot pop');snap(19,'Stack underflow',out.at(-1)+'. No array access occurs.')
+  }else{
+   snap(20,'Take the ELSE branch','Read the current top before moving the pointer down.')
+   v.item=a[before]
+   snap(21,'Copy '+v.item+' into item','Read stack['+before+']. The pointer still refers to this slot. Pop stores the value without printing it.','item',before)
+   v.topPointer--
+   snap(22,'Move topPointer down to '+v.topPointer,'The old value '+v.item+' remains in memory at index '+before+', outside the active stack. A later Push can overwrite it.','topPointer')
+  }
+  snap(23,'End the IF statement',blocked?'The stack is still empty.':v.topPointer===0?'The last item was removed. The stack is empty.':'The new top value is '+a[v.topPointer]+'.')
+ }
+ log.push([call,before+' → '+v.topPointer,blocked?(push?'Full':'Empty'):push?'Added':v.item])
+ snap(push?16:24,call+' complete',blocked?'The operation failed. Neither the pointer nor the array changed.':push?'The local parameter goes out of scope. The last item pushed will be the first to come out.':'The global variable item holds '+v.item+'. Pop is a procedure with no RETURN statement.')
+}
+function pause(){clearInterval(timer);timer=null}
+function draw(){
+ const f=frames[pos],v=f.vars,top=v.topPointer,last=pos===frames.length-1,known=Number.isInteger(top)
+ if(last)pause()
+ const panel=$('code')
+ Array.from(panel.children).forEach((el,i)=>el.classList.toggle('on',i+1===f.line))
+ const active=panel.children[Math.max(0,f.line-1)]
+ panel.scrollTop+=active.getBoundingClientRect().top-panel.getBoundingClientRect().top-panel.clientHeight*.38
+ $('lineNo').textContent=f.line?'Line '+f.line+' / 24':'Preview'
+ $('size').textContent=!known?'10 slots':f.line===11?'Slot reserved':top===0?'Empty':top===10?'Full · 10 / 10':top+' / 10'
+ $('slots').innerHTML=Array.from({length:11},(_,k)=>{
+  const i=10-k,base=i===v.basePointer,current=i===top,live=i>0&&i<=top,old=!live&&f.a[i]!=null
+  const cls=[live?'live':'',current?'top':'',old?'inactive':'',i===0?'zero':'',base&&!current?'base':'',i===f.touch?'touched':''].join(' ')
+  return '<div class="slot '+cls+'">'+(i||'')+'<b>'+(!i?'0 · empty marker':current&&f.line===11?'reserved':f.a[i]??'–')+'</b><span>'+(current?(base?'← top + base':'← topPointer'):base?'← basePointer':'')+'</span></div>'
+ }).join('')
+ $('vars').innerHTML=[...names,'param'].map(key=>'<span>'+(key==='param'?'item (Push)':key==='item'?'item (global)':key)+'</span><b class="'+(f.change===key?'changed':'')+'">'+(key==='param'?f.param??'–':v[key]??'·')+'</b>').join('')
+ $('rows').innerHTML=f.log.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+ $('history').scrollTop=$('history').scrollHeight
+ $('out').textContent=f.out.join('\n')||'—'
+ $('out').scrollTop=$('out').scrollHeight
+ $('action').textContent=f.title;$('desc').textContent=f.desc
+ $('upcoming').textContent=f.ready?(last?'Choose a call':'Next · '+frames[pos+1].call):f.call||'Setup'
+ $('back').disabled=pos===0;$('next').disabled=$('end').disabled=$('finishCall').disabled=last
+ $('pop').disabled=$('push').disabled=!f.ready&&pos>8
+ $('play').textContent=last?'↻ Replay':timer?'Ⅱ Pause':'▶ Play'
+ $('seek').max=frames.length-1;$('seek').value=pos;$('step').textContent=pos+' / '+(frames.length-1)
+}
+function jump(i){pause();pos=Math.min(frames.length-1,Math.max(0,i));draw()}
+function play(){if(timer)return jump(pos);if(pos===frames.length-1)pos=0;timer=setInterval(()=>{pos++;draw()},+$('speed').value);draw()}
+function setup(){
+ initial();demos[$('preset').selectedIndex].forEach(append);$('error').hidden=true
+ jump([0,8,frames.length-7,8][$('preset').selectedIndex])
+}
+function custom(x){
+ if(x!==null&&(!Number.isInteger(x)||Math.abs(x)>999999)){ $('error').hidden=false;return }
+ $('error').hidden=true
+ const at=Math.max(pos,8)
+ frames.length=at+1;append(x);$('preset').selectedIndex=3;jump(at+1)
+}
+$('push').onclick=()=>custom($('entry').valueAsNumber);$('pop').onclick=()=>custom(null)
+$('entry').oninput=()=>$('error').hidden=true
+$('preset').onchange=()=>{setup();$('preset').blur()}
+$('reset').onclick=()=>jump(0);$('skip').onclick=()=>jump(8)
+$('finishCall').onclick=()=>jump(frames.findIndex((f,i)=>i>pos&&f.ready&&(f.call||frames.length===9)))
+$('end').onclick=()=>jump(frames.length-1)
+$('next').onclick=()=>jump(pos+1);$('back').onclick=()=>jump(pos-1);$('play').onclick=play
+$('seek').oninput=e=>jump(+e.target.value);$('speed').onchange=()=>{if(timer){pause();play()}}
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea'))return
+ if(e.target===$('entry')){if(e.key==='Enter'){$('push').click();e.target.blur()}return}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&!e.target.matches('button,input,a')){e.preventDefault();if(!e.repeat)play()}
+})
+setup()
+</script>
+<script src="navigation.js" data-course="alevel"></script>
+</body></html>
