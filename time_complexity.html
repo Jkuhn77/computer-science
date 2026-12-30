@@ -23,7 +23,7 @@ body>p{font-size:12px}
 }
 @media(max-width:930px){#math{gap:8px 12px}#reason{flex-basis:100%}}
 @media(min-width:931px) and (max-width:1150px){#plot{height:clamp(125px,calc(100vh - 638px),245px)}#code{max-height:clamp(140px,calc(100vh - 590px),330px)}}@media(min-width:931px) and (min-height:961px){#plot{height:min(32vh,345px)}#code{max-height:min(39vh,450px)}}#guide{margin:18px 0;padding:clamp(14px,2vw,28px)}#guide h2{font-size:clamp(21px,2vw,30px);margin:5px 0}#guide p{margin:8px 0;line-height:1.55;font-size:15px}#guide strong,#sum{color:var(--m)}.tables{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0}#guide table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}#guide td,#guide th{padding:5px;border-bottom:1px solid #293d57}#guide thead{background:#091526;color:#b8d1ec}#guide button{padding:2px 8px;min-width:52px}#sizes tr:has([aria-pressed=true]),#passes tr:last-child{background:#164040;color:var(--m);font-weight:bold}#guide [aria-pressed=true]{color:#082135;background:var(--m)}#equation{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:15px;background:#081525;padding:14px;border-radius:10px;font-size:23px;color:var(--y);margin-top:16px}#equation small{color:#c6daee;letter-spacing:.6px}#equation b{text-align:center}@media(max-width:850px){.tables{grid-template-columns:1fr}#guide table{font-size:12px}#equation small{display:block;font-size:10px}#equation{gap:6px;font-size:17px}#equation b{flex:1}}
-</style>
+#guide .tables>div{min-width:0;overflow-x:auto}#sum{overflow-wrap:anywhere}#guide td{font-variant-numeric:tabular-nums}@media(max-width:500px){#guide th,#guide td{padding:4px 2px;font-size:11px}#guide table{table-layout:fixed;overflow-wrap:anywhere}#guide button{min-width:40px}} </style>
 <article><header><div><small>Cambridge 9618　/　19.1 Algorithms　/　Big O • 01</small><h1>Time complexity</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
 <div class="tools"><select id="algo" aria-label="Algorithm"></select><select id="case" aria-label="Search case"><option>Worst · absent</option><option>Best · first probe</option><option>Average · successful</option></select><label for="n">Input size n</label><input id="n" type="range" min="1" value="8" max="256"><input id="num" aria-label="Exact input size" type="number" min="1" max="256" value="8"><button id="half" title="Halve, rounding down to at least 1">÷2</button><button id="double" title="Double, up to 256">×2</button><span id="range">1–256</span></div>
 <main><section><div class="row"><h2>Python</h2><button id="save">↓ Download .py</button></div><div id="code"></div><h3 id="unit"></h3><p id="why"></p><div id="note" aria-live="polite"></div></section>
@@ -217,9 +217,104 @@ function build(){
  $('seek').max=frames.length-1
  maths();graph();show(0)
 }
+const mergeGuide=$('guide').innerHTML
+function explainGrowth(){
+ const list=[...new Set([1,2,4,8,16,32,64,128,256,n])].sort((x,y)=>x-y)
+ const table=(headers,rows,id)=>'<table><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody id="'+id+'">'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ const cell=(value,label)=>'<b>'+value+' <small>'+label+'</small></b>'
+ const depth=m=>Math.floor(Math.log2(m))+1
+ const mean=m=>{let total=0;for(let i=1;i<=m;i++)total+=depth(i);return total/m}
+ const showMean=x=>Number.isInteger(x*100)?fmt(x):'≈ '+fmt(x)
+ const cases=['Worst case','Best case','Average successful search']
+ let title,intro,eq,heading,detail,headers,rows,sum,compare,columns,values,rule,tryIt
+ if(a===0){
+ title='Why does reading the last element take O(1) time?'
+ intro='Python lists support direct indexing. Once Python knows the length, it can locate the last slot without visiting any of the earlier slots.'
+ eq=cell(n,'elements')+' → '+cell(n-1,'last index')+' → '+cell(1,'read')
+ heading='Locate the slot'
+ detail='The negative index −1 means one position back from the end. Follow the three steps below. Only the last step reads an array element.'
+ headers=['Step','Expression','Result']
+ rows=[['Length','len(data)',n],['Position',n+' − 1',n-1],['Read','data['+(n-1)+']',data.at(-1)]]
+ sum='The returned value is '+data.at(-1)+'. The number of array reads is 1.'
+ compare='Try 4 and 256. The index and value change, but how many elements did Python inspect?'
+ columns=['Last index','Value','Reads'];values=m=>[m-1,2*m,1]
+ rule='The operation count stays constant as n grows. We assume the list already exists. Building a list of n elements would be a separate O(n) task.'
+ tryIt='Predict the cost of reading data[0] or data[len(data) // 2]. Both use one direct read, even when the index is in the middle.'
+ }
+ if(a===1){
+ title='Why is binary search logarithmic?'
+ intro='A sorted array lets us discard half of the remaining candidates after each unsuccessful probe. A probe means reading the middle value once, even if the code then tests that value twice.'
+ heading=cases[k]+' · count the probes'
+ if(avg){
+ const total=Math.round(mean(n)*n)
+ eq=cell(fmt(total),'total probes')+' ÷ '+cell(n,'targets')+' → '+cell(showMean(mean(n)),'mean probes')
+ detail='Assume every stored value is equally likely. The first midpoint can match one target, the next level can match two more, then four more. The last level may be only partly filled.'
+ headers=['Probes to find','Targets','Contribution'];rows=[]
+ for(let i=1;i<=depth(n);i++){let t=Math.min(2**(i-1),n-2**(i-1)+1);rows.push([i,t,i+' × '+t+' = '+fmt(i*t)])}
+ sum='Divide the sum of the contributions by '+n+'. The animation follows one target, so its count can differ from this mean.'
+ }else{
+ const probes=frames.filter(f=>f.line===6)
+ eq=k===1?cell(n,'candidates')+' → '+cell(target,'middle value')+' → '+cell(1,'probe'):cell('⌊log₂ '+n+'⌋','round down')+' + '+cell(1,'final probe')+' = '+cell(depth(n),'probes')
+ detail=k===1?'The target matches the first midpoint. The search stops before either bound changes.':'The target is larger than every stored value. Follow the right half each time. The floor brackets ⌊ ⌋ round down, and the final +1 counts the last remaining candidate.'
+ headers=['Probe','Indices left to check','Midpoint index','Value']
+ rows=probes.map((f,i)=>[i+1,f.lo+'–'+f.hi,f.hot[0],data[f.hot[0]]])
+ sum='Target '+target+' · '+(k===1?'found at index '+probes[0].hot[0]+'.':'no candidates remain after '+depth(n)+' probes.')
+ }
+ compare='Compare 8 and 16. The worst case grows from four probes to five. Mean values are rounded to two decimal places.'
+ columns=['Best','Mean','Worst'];values=m=>[1,fmt(mean(m)),depth(m)]
+ rule='After p unsuccessful probes, at most ⌊n / 2ᵖ⌋ candidates remain. For a non-empty array, the worst case takes ⌊log₂ n⌋ + 1 probes. Doubling n adds one probe. The worst and average successful search costs grow as O(log n).'
+ tryIt='The best case is O(1) because the very first midpoint matches. Sorting the input beforehand would be a separate cost.'
+ }
+ if(a===2){
+ title='Why does linear search take O(n) time in the worst case?'
+ intro='Linear search checks values in order. Finding the target at index i requires i + 1 inspections because the first index is zero.'
+ heading=cases[k]+' · count the inspections'
+ eq=avg?cell('('+n+' + 1)','first + last cost')+' ÷ 2 = '+cell(fmt((n+1)/2),'mean inspections'):cell(n,'elements')+' → '+cell(target,'target')+' → '+cell(metric,'inspections')
+ detail=avg?'Each stored value is equally likely. The possible costs are 1 through '+n+'. Their mean is halfway between the first and last costs.':'The trace looks for '+target+'. Each visit adds exactly one inspection.'
+ headers=['Index','Value',avg?'Cost to find':'Match?','Inspections so far'].slice(0,avg?3:4)
+ const length=k===1?1:n
+ rows=Array.from({length:Math.min(length,7)},(_,i)=>{if(length>7&&i===5)return headers.map(()=>'…');let j=i===6?length-1:i;return avg?[j,data[j],j+1]:[j,data[j],data[j]===target?'Yes':'No',j+1]})
+ sum=avg?'The example target '+target+' takes '+frames.at(-1).count+' inspections. The mean is '+fmt(metric)+'.':k===1?'The first value matches. Stop after one inspection.':'The target is absent, so the loop visits all '+n+' elements.'
+ compare='Try 8 and 16. The worst case doubles. The mean rises from 4.5 to 8.5 inspections.'
+ columns=['Best','Mean','Worst'];values=m=>[1,fmt((m+1)/2),m]
+ rule='An absent target or a match in the last slot costs n inspections. The mean for a successful search is (n + 1) / 2. Both grow linearly because multiplying by a constant and adding a fixed amount leave the growth class unchanged.'
+ tryIt='The best case takes one inspection for any non-empty list, so it is O(1). The mean assumes a successful search with equally likely positions.'
+ }
+ if(a===4){
+ title='Why do these nested loops take O(n²) time?'
+ intro='The outer loop picks the first position. For every choice, the inner loop starts again and visits all n positions, including the first position itself.'
+ eq=cell(n,'outer iterations')+' × '+cell(n,'inner iterations each')+' = '+cell(fmt(n*n),'ordered pairs')
+ heading='Build the count row by row';detail='Each row fixes i and lets j run from 0 to '+(n-1)+'. The running total increases by '+n+' each time.'
+ headers=['i','First value','Pairs added','Total pairs']
+ rows=Array.from({length:Math.min(n,7)},(_,i)=>{if(n>7&&i===5)return headers.map(()=>'…');let j=i===6?n-1:i;return [j,data[j],n,fmt((j+1)*n)]})
+ sum=n>1?'The pairs (2, 4) and (4, 2) are different. The pair (2, 2) also counts.':'One element gives one pair, (2, 2).'
+ compare='Try 8 and 16. Doubling both dimensions changes 64 pairs into 256.'
+ columns=['Outer loop','Inner per row','Pairs'];values=m=>[m,m,fmt(m*m)]
+ rule='The count is n × n = n². Doubling the size gives (2n)² = 4n², so the work quadruples.'
+ tryIt='Two nested loops do not always give quadratic growth. If the inner loop ran exactly five times, the count would be 5n, which is O(n).'
+ }
+ if(a===5){
+ title='Why are there 2ⁿ subset masks?'
+ intro='Each element has two independent choices. A 0 leaves it out and a 1 includes it. Every extra element doubles the number of possible masks.'
+ eq=cell(2,'choices')+' raised to '+cell(n,'positions')+' = '+cell('2<sup>'+n+'</sup>','masks')
+ heading='Decode the first masks'
+ detail='Read each bit from left to right alongside the array. For long masks, the leading zeros are omitted. The all-zero mask represents the empty subset.'
+ headers=['Number','Binary mask','Selected values']
+ rows=Array.from({length:Math.min(8,2**n)},(_,i)=>[i,(n>10?'…':'')+i.toString(2).padStart(Math.min(n,10),'0'),'{'+data.filter((_,j)=>Math.floor(i/2**(n-j-1))%2).join(', ')+'}'])
+ sum='Exactly '+(1n<<BigInt(n)).toLocaleString('en-GB')+' masks.'
+ compare='Try 4, 5 and 8. One extra item doubles the work. Doubling the input squares the work.'
+ columns=['Expression','Masks'];values=m=>['2<sup>'+m+'</sup>',fmt(2**m)]
+ rule='The loop makes one visit per mask, so the visit count is O(2ⁿ). The trace skips ahead after 4,096 visits on large inputs. The mathematical total still includes every mask.'
+ tryIt='This example counts visits. Reading all n bits of every mask to build each subset would take O(n × 2ⁿ) time. Avoid running the downloaded loop with a large n.'
+ }
+ const sizes=a===5?[...new Set([1,2,3,4,5,8,10,16,32,n])].sort((x,y)=>x-y):list
+ $('guide').innerHTML='<small>'+examples[a][0]+'　/　A closer look</small><h2>'+title+'</h2><p>'+intro+'</p><div id="equation">'+eq+'</div><div class="tables"><div><h3>1　'+heading+'</h3><p>'+detail+'</p>'+table(headers,rows,'passes')+'<p id="sum">'+sum+'</p></div><div><h3>2　Compare input sizes</h3><p>Choose a size to restart the trace and update both tables. '+compare+'</p>'+table(['Size n',...columns],sizes.map(m=>['<button aria-pressed="'+(m===n)+'">'+m+'</button>',...values(m)]),'sizes')+'</div></div><h3>3　From the count to Big O</h3><p>'+rule+'</p><p>'+tryIt+'</p>'
+}
+
 function guide(){
- $('guide').hidden=a!==3
- if(a!==3)return
+ $('guide').hidden=false
+ if(a!==3)return explainGrowth()
+ $('guide').innerHTML=mergeGuide
  const d=m=>Math.ceil(Math.log2(m)),log=m=>fmt(Math.log2(m)),r=d(n)
  $('equation').innerHTML='<b>'+n+' <small>elements per pass</small></b> × <b>'+r+' <small>passes</small></b> = <b>'+fmt(n*r)+' <small>output writes</small></b>'
  $('rounding').textContent='The ceiling brackets ⌈ ⌉ round up to a whole number and leave integers unchanged. '+(n===1?'One element is already sorted. No passes are needed.':(2**r===n?'log₂ '+n+' = '+r+' exactly.':'log₂ '+n+' ≈ '+log(n)+', so we need '+r+' passes.')+' After '+(r-1)+' passes, groups hold at most '+2**(r-1)+' elements. The next pass can handle up to '+2**r+'.')
@@ -233,7 +328,7 @@ function guide(){
  $('sum').textContent=r?Array(r).fill(n).join(' + ')+' = '+fmt(n*r)+' output writes.':'0 passes × 1 element = 0 output writes.'
  $('sizes').innerHTML=[...new Set([4,8,10,16,20,32,64,100,256,n])].sort((a,b)=>a-b).map(m=>'<tr><td><button aria-pressed="'+(m===n)+'">'+m+'</button></td><td>'+log(m)+'</td><td>'+d(m)+'</td><td>'+fmt(m*d(m))+'</td></tr>').join('')
 }
-$('sizes').onclick=e=>{
+$('guide').onclick=e=>{
  if(e.target.tagName!=='BUTTON')return
  const m=+e.target.textContent,top=e.target.getBoundingClientRect().top
  resize(m)
