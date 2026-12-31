@@ -380,6 +380,11 @@ lessons.push(['queue_adt.html','Circular queue · Python','Follow Enqueue and De
  Array.from({length:10},(_,i)=>node(160+65*Math.sin(i*Math.PI/5),85-65*Math.cos(i*Math.PI/5),i,i===0||i===9,15)).join('')+'<text x="160" y="87" style="fill:#ffcf72;font:bold 22px monospace;text-anchor:middle;dominant-baseline:middle">9 → 0</text>',pythonADTIndex])
 lessons.push(['linked_list_adt.html','Linked list · Python','Follow the main and free lists as you insert at the head, delete a node and search by value.','19.1 ADT 9618 parallel arrays records nodes pointers','#63efcf',
  line('M70 64H128 M176 64H236 M106 124H213')+node(47,64,12,true,22)+node(152,64,42,true,22)+node(259,64,65,true,22)+node(86,124,4)+node(233,124,5),pythonADTIndex])
+const dbTab=document.createElement('button')
+dbTab.textContent='Databases'
+document.querySelector('.tabs').append(dbTab)
+lessons.push(['normalisation.html','Normalisation lab','Turn school reports into linked tables. Explore keys, dependencies and database anomalies.','8.1 database concepts UNF 1NF 2NF 3NF keys relationships','#63efcf',
+'<path d="M75 48H245V125H75" fill="none" stroke="#63efcf" stroke-width="3"/><g transform="translate(15 16)"><rect width="124" height="62" rx="8" fill="#15283c" stroke="#63efcf"/><text x="62" y="21" text-anchor="middle" fill="#63efcf" font-family="monospace" font-size="14">STUDENT</text><path d="M12 33H112M12 46H112M50 28V55" stroke="#506c87"/></g><g transform="translate(181 16)"><rect width="124" height="62" rx="8" fill="#15283c" stroke="#ffce7f"/><text x="62" y="21" text-anchor="middle" fill="#ffce7f" font-family="monospace" font-size="14">ENROLMENT</text><path d="M12 33H112M12 46H112M50 28V55" stroke="#506c87"/></g><g transform="translate(15 92)"><rect width="124" height="62" rx="8" fill="#15283c" stroke="#c7adff"/><text x="62" y="21" text-anchor="middle" fill="#c7adff" font-family="monospace" font-size="14">TEACHER</text><path d="M12 33H112M12 46H112M50 28V55" stroke="#506c87"/></g><g transform="translate(181 92)"><rect width="124" height="62" rx="8" fill="#15283c" stroke="#80cbff"/><text x="62" y="21" text-anchor="middle" fill="#80cbff" font-family="monospace" font-size="14">SUBJECT</text><path d="M12 33H112M12 46H112M50 28V55" stroke="#506c87"/></g>',document.querySelectorAll('.tabs button').length-1])
 const cpuTab=document.createElement('button')
 cpuTab.textContent='CPU architecture'
 document.querySelector('.tabs').append(cpuTab)
@@ -525,6 +530,7 @@ const topics = {
 // ADD LESSONS HERE. Use a topic number followed by pairs of lesson titles and filenames.
 // Example: '1.1': [['Binary conversions','binary.html']],
 const resources={
+ '8.1':[['Normalisation lab','normalisation.html']],
  '4.1':[['Fetch–decode–execute','fetch_decode_execute.html']],
  '4.3':[['Bit manipulation lab','bit_manipulation.html']],
  '4.2':[['Tracing assembly code','assembly_trace.html']],

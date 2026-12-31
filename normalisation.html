@@ -1,0 +1,197 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Normalisation lab · Kuhn Computing</title>
+<style>
+*{box-sizing:border-box}body{--m:#60efd0;--b:#2a405a;--d:#b5c8df;--y:#ffd078;--s:#86c9ff;--p:#c6a9ff;--r:#ffaba9;color:#edf6ff;background:#080f1c;font:15px/1.48 system-ui;margin:auto;padding:14px 2.4%;max-width:1530px}header,.row,.tools,nav,#tabs,#road,.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.row{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-1.3px}h2{font-size:20px;line-height:1.25}h3,small{font:700 12px/1.4 monospace;text-transform:uppercase;letter-spacing:1.2px;color:var(--m)}button,a,select{font:600 14px system-ui;padding:8px 11px;border-radius:8px;border:1px solid #37516e;background:#182a42;color:inherit;text-decoration:none;cursor:pointer}button:hover,a:hover,select:hover{border-color:var(--m)}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--y)}button:disabled{opacity:.42;cursor:default}.primary,#tabs [aria-pressed=true]{background:var(--m);color:#082135}#tabs{margin:16px 0 11px}#road{margin-left:auto;gap:5px;color:var(--d)}#road button{font:700 15px monospace;border-color:transparent;background:transparent}#road .now{border-color:var(--m);color:var(--m);background:#143c3c}.past{color:var(--m)}main{display:grid;grid-template-columns:minmax(245px,24%) minmax(0,1fr);gap:12px}aside,section,nav,details{min-width:0;background:#101d30;border:1px solid var(--b);border-radius:15px;padding:16px}aside{display:flex;flex-direction:column;gap:12px}p,label,.muted,details{color:var(--d);font-size:14px}strong{color:#eef6ff}#task{font-size:15px;color:#f0f5ff}#rule,#insight,#response,.call{background:#142c40;padding:11px 13px;border-left:3px solid var(--m);border-radius:6px;color:#d4e4f6;font-size:14px}#rule{border-color:var(--s)}#response{border-color:var(--y)}#response:empty{display:none}#response.good{border-color:var(--m)}#response.bad{border-color:var(--r)}#controls{margin-top:8px}#controls button{font-size:13px;padding:8px}#view{margin-top:12px}#insight{margin-top:13px}#surface{min-height:426px}#surface>div.row{gap:4px}.box{background:#091524;border:1px solid var(--b);border-radius:10px;overflow:hidden;min-width:0}.cap{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 11px;background:#192d46;font:bold 13px monospace;letter-spacing:.6px;color:var(--tone,var(--m))}.cap span{font:12px system-ui;color:var(--d)}.scroll{overflow:auto}table{width:100%;border-spacing:0;border-collapse:separate;text-align:left;font-size:14px;white-space:nowrap}th,td{padding:7px 9px;border-bottom:1px solid #20344b;border-right:1px solid #20344b}td:last-child,th:last-child{border-right:none}tr:last-child td{border-bottom:0}td{font-variant-numeric:tabular-nums}th{font:600 13px system-ui;color:var(--d);background:#112339}th button,.token{font-size:13px;padding:6px;color:#e5efff;background:#1a314e}th button{width:100%}th:has(button){padding:4px}td span.part{display:block;line-height:1.85}td span.part+span.part{border-top:1px dashed #324a65}.key,th.key{color:var(--y)}.fk{color:var(--s)}.picked,.picked button{background:#443622;color:var(--y)}.problem,.problem button{background:#492938;color:#ffbbbb}.ok,.ok button{background:#15423f;color:var(--m)}.student{background:#183c5b;color:var(--s)}.subject{background:#33284e;color:var(--p)}.both{background:#12443f;color:var(--m)}.chip{display:inline-block;font:700 11px monospace;padding:2px 4px;border-radius:4px;color:#0b1828;background:var(--y);margin-left:4px}.chip.f{background:var(--s)}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.split .wide{grid-column:1/-1}.split th,.split td{padding:4px 7px;font-size:13px}.split th:has(button){padding:3px}.flow{gap:8px;margin:12px 0;color:var(--d)}.flow b,.entity{padding:7px 10px;border-radius:7px;background:#192e46;color:white;font:600 14px monospace}.flow .pk{color:var(--y)}.flow .trans{color:var(--r)}.route{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.route button{font-size:13px}.route .active{outline:2px solid var(--m)}.drop{min-height:94px;flex:1;padding:9px;border:1px dashed var(--tone);border-radius:10px;background:#0b182a}.drop button{margin:5px 3px 0 0}.drop .dest{margin:0;background:transparent;color:var(--tone);border-color:var(--tone)}.drop.over{background:#245266}.trays{display:flex;gap:9px;margin:10px 0}.legend{margin-top:8px;color:var(--d);font-size:13px}.checks{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.checks span{color:var(--m);background:#123d3b;padding:4px 8px;border-radius:6px;font-size:13px}.er{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:12px 0}.er .entity{color:var(--tone);font-size:13px}.edge{font:700 14px monospace;color:#c5d6ec}.edge i{display:inline-block;width:clamp(14px,3vw,65px);vertical-align:middle;border-top:2px solid #6b90ac}nav{margin:10px 0;position:sticky;bottom:3px;z-index:3;box-shadow:0 6px 20px #06101a;padding:10px 14px}#progress{flex:1;accent-color:var(--m);min-width:50px}#play{min-width:80px}details{margin-top:10px}summary{cursor:pointer;color:var(--m);font-weight:bold}details p,.call{margin-top:9px}#compare{margin-top:14px}.count{color:var(--y);font:bold 20px monospace}.case{border:1px solid var(--b);border-radius:10px;padding:12px;min-width:0;background:#0b1728}.case .box{margin:12px 0}.gone{color:var(--r);text-decoration:line-through}#change{margin:10px 0}.case h2{margin-bottom:6px}[hidden]{display:none!important}.flash{animation:appear .38s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(7px)}}.fly{pointer-events:none;position:fixed;z-index:6;background:#254969;color:white;padding:5px 8px;border-radius:5px;font:13px monospace}
+@media(min-width:1050px) and (max-height:800px){body{padding-block:7px}h1{font-size:28px}#tabs{margin:10px 0}section,aside{padding:11px}aside{gap:9px}td,th{padding:5px 7px}.split th,.split td{padding:3px 6px}#insight,#rule,#response{padding:8px 10px}#view,#insight{margin-top:8px}.er{margin:7px 0}nav{margin:7px 0}}
+@media(max-width:1050px){main{grid-template-columns:1fr}#road{margin:0}#surface{min-height:0}aside{gap:8px}.trays{flex-wrap:wrap}button,select,a{font-size:13px;padding:7px}}
+@media(max-width:680px){body{padding:9px}section,aside,nav{padding:10px}.split{grid-template-columns:1fr}.trays{display:grid;grid-template-columns:1fr}.drop{min-height:0}#progress{order:10;flex-basis:100%}#road{width:100%;justify-content:space-between}#tabs button{font-size:12px;padding:7px}#road button{padding:5px}.er{flex-direction:column}.edge{transform:rotate(90deg);margin:14px 0}header{gap:10px}td,th{font-size:13px}.tools{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#view .box+.box,#view .split+.box{margin-top:8px}#view .split>.box+.box{margin-top:0}#view .row{margin-bottom:8px}</style>
+<header><div><small>Cambridge 9618　/　8.1 Database concepts</small><h1>Normalisation lab</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+<div id="tabs"><button id="guided" aria-pressed="true">Guided lesson</button><button id="anomaly" aria-pressed="false">Database anomalies</button><div id="road"></div></div>
+<main id="lab"><aside><small id="phase"></small><h2 id="title"></h2><p id="rule"></p><p id="task"></p><div id="controls" class="tools"><button id="check" class="primary">Check</button><button id="hint">Hint</button><button id="answer">Show answer</button><button id="retry">Retry</button></div><div id="response" role="status"></div></aside>
+<section id="surface"><div class="row"><h2 id="heading"></h2><small id="status"></small></div><div id="view"></div><div id="insight"></div></section></main>
+<nav id="bar"><button id="reset">↺ Reset</button><button id="prev">← Back</button><button id="play">▶ Play</button><button class="primary" id="next">Next →</button><input id="progress" type="range" min="0" max="6" value="0" aria-label="Lesson stage"><span id="counter"></span><select id="speed" aria-label="Time per stage"><option value="12000">12 s</option><option value="8000" selected>8 s</option><option value="4000">4 s</option></select></nav>
+<section id="cases" hidden><div class="row"><h2>What happens when the data changes?</h2><div class="tools"><select id="case" aria-label="Anomaly"><option>Update anomaly</option><option>Insertion anomaly</option><option>Deletion anomaly</option></select><button class="primary" id="change">Apply change</button></div></div><p id="story"></p><div class="split" id="compare"></div><div class="call" id="outcome"></div></section>
+<p id="keys">Select a heading to investigate it. Use ← and → to review the stages. Play demonstrates one solution. Scroll wide tables sideways.</p>
+<details open><summary>School database · rules for this example</summary>
+<p>Each student has a unique StudentID and may take several subjects. A subject can have many students. In this reporting period a student has one mark per subject. A student can take a subject only once.</p>
+<p>Each subject has one assigned teacher. A teacher can teach several subjects. TeacherID identifies a teacher even if two teachers share a name. Names and marks can change. IDs stay the same.</p>
+<p>The grouped entries in each original row are in matching order. For James, C1 goes with CS, T1, Mr Kuhn and 85. M1 goes with Maths, T2, Mrs Smith and 72.</p></details>
+<details><summary>Revision guide · keys and dependencies</summary>
+<p><strong>1NF</strong>　One atomic value per field in each row. Remove repeating groups. Use unique column names and a consistent domain for each column. Identify a primary key that distinguishes every record.</p>
+<p><strong>2NF</strong>　Start in 1NF. Every non-key attribute must depend on the whole of each candidate key. A dependency on only part of a composite key is partial. An enrolment table represents the many-to-many student–subject relationship.</p>
+<p><strong>3NF</strong>　Start in 2NF. In this example, remove the transitive dependency where one non-key attribute determines another. A foreign key can still appear in many records.</p>
+<p><strong>Reading arrows</strong>　X → Y means that knowing X determines one value of Y. Use the school rules to decide what always holds. A few rows of sample data cannot prove a dependency.</p>
+<p><strong>PK</strong>　A primary key uniquely identifies each row. A composite primary key contains several fields. <strong>FK</strong>　A foreign key refers to a key in another table. A field may be part of a primary key and also a foreign key.</p></details>
+<script>
+const $=id=>document.getElementById(id)
+const fields=['StudentID','StudentName','SubjectID','SubjectName','TeacherID','TeacherName','Mark']
+const data=[
+ ['S01','James','C1','CS','T1','Mr Kuhn',85],['S01','James','M1','Maths','T2','Mrs Smith',72],
+ ['S02','Emma','C1','CS','T1','Mr Kuhn',91],['S02','Emma','P1','Physics','T3','Mr Jones',78],
+ ['S03','Oliver','M1','Maths','T2','Mrs Smith',68],['S03','Oliver','P1','Physics','T3','Mr Jones',82],
+ ['S03','Oliver','D1','Digital Media','T1','Mr Kuhn',74]]
+const unique=(k,rows=data)=>[...new Map(rows.map(r=>[r[k],r])).values()]
+const grouped=unique(0).map(r=>fields.map((_,j)=>j<2?r[j]:data.filter(v=>v[0]===r[0]).map(v=>v[j])))
+const tone={STUDENT:'var(--s)',SUBJECT:'var(--p)',ENROLMENT:'var(--m)',TEACHER:'var(--y)'}
+const defs={STUDENT:[0,1],SUBJECT:[2,3,4,5],ENROLMENT:[0,2,6],TEACHER:[4,5]}
+const stages=[
+ ['UNF','Spot the repeating group','Each cell must hold a single value for one record. Several subject entries are packed into each student row.','Select every column that contains a list of values, then check your choice.','James has one StudentID but two subject IDs. Which other fields have two entries for James?','Student reports','Read across each line within a row. James scored 85 in CS and 72 in Maths. Keep each subject with its own teacher and mark.'],
+ ['1NF','Find the primary key','The repeating group has been expanded. Each row represents one student taking one subject.','Select the smallest set of ID columns that will always identify a student’s result.','Can a student take two subjects? Can two students study the same subject? Try one ID on its own.','One row per enrolment','Repeated values are allowed in 1NF. A whole record must be unique. Use the school rules, even if a column happens to be unique today.'],
+ ['1NF','Which key determines each field?','A partial dependency exists when part of a composite key is enough to determine a non-key field.','Select a field, then click its destination. You can also drag it. Sort all five fields.','With just StudentID you know a name. SubjectID tells you the subject and its assigned teacher. Which value needs both IDs?','Remove partial dependencies','Select a key above the table to explore its dependencies. TeacherName follows SubjectID via TeacherID. We will separate it in 3NF.'],
+ ['2NF','Connect the tables','StudentID and SubjectID form the ENROLMENT primary key. Each also refers to a parent table.','Select the two foreign keys in ENROLMENT.','A foreign key points to a record in another table. Which two tables does an enrolment connect?','Three tables in 2NF','One student can take many subjects and each subject can have many students. ENROLMENT represents this many-to-many relationship with two one-to-many links.'],
+ ['2NF','Follow the dependency','A subject determines its assigned teacher. The teacher’s ID determines the teacher’s name.','In SUBJECT, select the non-key field that determines another non-key field, then select the field it determines.','Which ID is shared by CS and Digital Media? What fact about that person repeats?','Find the transitive dependency','The same teacher appears in two subject records. If that teacher changes their name, how many records must be updated?'],
+ ['3NF','Keep the link','Teacher details now have their own table. SUBJECT still needs a way to identify its teacher.','Choose the field to retain in SUBJECT as a foreign key to TEACHER.','Use a stable identifier. Two teachers could have the same name.','Separate the teacher details','TeacherID is the primary key in TEACHER. A matching foreign key in SUBJECT lets us look up the name without copying it.'],
+ ['3NF','Rebuild a report','All four tables now describe one kind of fact each. Matching primary and foreign keys reconnect the data.','Choose an enrolment to follow its links. Then test what happens when the school changes a record.','','Final database','Each enrolment still has a mark. You can reconstruct every original result by following the keys.']]
+let pos=0,states,timer=null,changed=false
+const expected=[[2,3,4,5,6],[0,2],[],[0,2],[4,5],[4],[]],dest={1:'STUDENT',3:'SUBJECT',4:'SUBJECT',5:'SUBJECT',6:'ENROLMENT'}
+function fresh(){return {sel:[],routes:{},field:null,focus:'',ok:false,shown:false,feedback:'',kind:'',joined:0}}
+const S=()=>states[pos]
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+const pk='<span class="chip">PK</span>',fk='<span class="chip f">FK</span>'
+const idButton=(id,label)=>'<button data-field="'+id+'" aria-pressed="'+S().sel.includes(id)+'">'+label+'</button>'
+function table(name,cols,rows,opts={}){
+ const {keys=[],refs=[],click=false,style=()=>'',head=()=>'',suffix=''}=opts
+ const title=name+(suffix?' · '+suffix:'')
+ return '<div class="box" style="--tone:'+(tone[name]||'var(--m)')+'"><div class="cap">'+title+'<span>'+rows.length+' records</span></div><div class="scroll"><table aria-label="'+title+'"><thead><tr>'+cols.map(j=>{
+ let label=fields[j]+(keys.includes(j)?pk:'')+(refs.includes(j)?fk:'')
+ return '<th data-col="'+j+'" class="'+(keys.includes(j)?'key ':'')+head(j)+'">'+(click?idButton(j,label):label)+'</th>'
+ }).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr>'+cols.map(j=>'<td class="'+style(j,i,r)+'">'+(Array.isArray(r[j])?r[j].map(v=>'<span class="part">'+v+'</span>').join(''):r[j])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'
+}
+function er(final){
+ const node=t=>'<span class="entity" style="--tone:'+tone[t]+'">'+t+'</span>'
+ const edge=(a,b)=>'<span class="edge">'+a+' <i></i> '+b+'</span>'
+ return '<div class="er">'+node('STUDENT')+edge(1,'M')+node('ENROLMENT')+edge('M',1)+node('SUBJECT')+(final?edge('M',1)+node('TEACHER'):'')+'</div>'
+}
+function partial(){
+ const s=S(),options=['STUDENT','SUBJECT','ENROLMENT']
+ const token=j=>'<button draggable="true" data-move="'+j+'" class="token '+(s.field===j?'active ':'')+(s.kind==='bad'&&s.routes[j]&&s.routes[j]!==dest[j]?'problem':'')+'">'+fields[j]+'</button>'
+ const f=s.focus,highlight=j=>f&&dest[j]===f?({STUDENT:'student',SUBJECT:'subject',ENROLMENT:'both'})[f]:''
+ return '<div class="route">'+options.map((t,i)=>'<button data-focus="'+t+'" class="'+(f===t?'active':'')+'">'+['StudentID','SubjectID','Both IDs'][i]+'</button>').join('')+'</div>'+
+ table('ENROLMENT REPORT',fields.map((_,i)=>i),data,{keys:[0,2],style:highlight,head:highlight})+
+ '<div class="route"><small>Fields</small>'+Object.keys(dest).filter(j=>!s.routes[j]).map(j=>token(+j)).join('')+(Object.keys(s.routes).length===5?'All assigned':'')+'</div><div class="trays">'+options.map((t,i)=>'<div class="drop" data-drop="'+t+'" style="--tone:'+tone[t]+'"><button class="dest" data-to="'+t+'">'+t+'</button><p>'+['StudentID','SubjectID','StudentID + SubjectID'][i]+'</p>'+Object.keys(dest).filter(j=>s.routes[j]===t).map(j=>token(+j)).join('')+'</div>').join('')+'</div>'
+}
+const explanations=['Each student has several subjects. Expand the five matching lists together to get seven enrolments.','StudentID + SubjectID identifies one mark. Neither ID is unique alone.','StudentName depends on StudentID. SubjectName and the teacher details depend on SubjectID. Only Mark needs both IDs.','Both IDs are foreign keys and together form the primary key.','SubjectID → TeacherID → TeacherName. T1 appears twice in SUBJECT.','Keep TeacherID in SUBJECT and store the teacher’s name once in TEACHER.','']
+function content(){
+ const s=S(),a=s.sel,selected=j=>a.includes(j)?s.ok?'ok':'picked':''
+ if(pos<2)return table(pos?'ENROLMENT REPORT':'SCHOOL REPORT',fields.map((_,j)=>j),pos?data:grouped,{click:true,keys:pos&&s.ok?a:[],head:selected,style:(j,i,r)=>pos&&a.includes(j)&&data.some((x,k)=>k!==i&&a.every(c=>x[c]===r[c]))?'problem':selected(j)})
+ if(pos===2)return partial()
+ const r=data[s.joined]
+ function box(t,cols=defs[t],click=false){
+ const en=t==='ENROLMENT',k=cols[0],keys=en?[0,2]:[k]
+ return table(t,cols,en?data:unique(k),{keys,click,refs:en&&(pos!==3||s.ok)?keys:t==='SUBJECT'&&cols.length===3?[4]:[],head:j=>click?selected(j):'',style:(j,i,x)=>pos===6?(en?i===s.joined:r[k]===x[k])?'ok':'':click?selected(j):''})
+ }
+ const split=x=>'<div class="split">'+x+'</div>'
+ if(pos===3)return split(box('STUDENT')+box('SUBJECT'))+box('ENROLMENT',defs.ENROLMENT,true)+(s.ok?er(false):'')
+ if(pos===4)return '<div class="flow"><b class="pk">SubjectID</b> → <b>'+ (fields[a[0]]||'?')+'</b> → <b class="trans">'+(fields[a[1]]||'?')+'</b></div>'+box('SUBJECT',defs.SUBJECT,true)
+ if(pos===5)return split(box('SUBJECT',s.ok?[2,3,4]:[2,3])+box('TEACHER',[4,5],true))+(s.ok?er(true):'')
+ return '<div class="row"><label>Follow an enrolment <select id="join">'+data.map((x,i)=>'<option '+(i===s.joined?'selected':'')+'>'+x[0]+' / '+x[2]+'</option>').join('')+'</select></label><strong>'+r[1]+' · '+r[3]+' · '+r[5]+' · Mark '+r[6]+'</strong></div>'+split('<div>'+box('STUDENT')+box('TEACHER')+'</div><div>'+box('SUBJECT',[2,3,4])+box('ENROLMENT')+'</div>')+er(true)
+}
+function render(){
+ const s=S(),[phase,title,rule,task,h,heading,info]=stages[pos]
+ for(const [id,v] of Object.entries({phase,title,rule,task,heading,insight:info,response:s.feedback,status:pos===6?'Explore':s.ok?s.shown?'Worked answer':'Correct':'Your turn',counter:(pos+1)+' / 7'}))$(id).textContent=v
+ $('response').className=s.kind
+ $('progress').value=pos
+ $('prev').disabled=!pos
+ $('next').disabled=pos===6
+ $('controls').hidden=pos===6
+ $('road').innerHTML=['UNF','1NF','2NF','3NF'].map((l,i)=>'<button data-pos="'+[0,1,3,5][i]+'" class="'+(phase===l?'now':'')+'">'+l+'</button>').join(' → ')
+ const old=[...$('view').querySelectorAll('.scroll')].map(e=>e.scrollLeft)
+ $('view').innerHTML=content()+(pos>1?'<div class="legend">PK · Primary key　 FK · Foreign key</div>':'')+(pos===6?'<button id="test">Test database anomalies →</button>':'')
+ if($('join')){$('join').onchange=e=>{s.joined=e.target.selectedIndex;render();$('join').focus()};$('test').onclick=()=>mode(true)}
+ if(last===pos)$('view').querySelectorAll('.scroll').forEach((e,i)=>e.scrollLeft=old[i]||0)
+ else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('view').animate([{opacity:.3,transform:'translateY(7px)'},{opacity:1,transform:'none'}],250)
+ last=pos
+}
+let last=-1
+function assess(show=false){
+ const s=S(),a=expected[pos]
+ if(show){s.sel=[...a];s.routes={...dest};s.field=null}
+ s.shown=show
+ s.ok=pos===2?Object.keys(dest).every(j=>s.routes[j]===dest[j]):a.length===s.sel.length&&a.every((j,i)=>pos===4?s.sel[i]===j:s.sel.includes(j))
+ s.kind=s.ok?'good':'bad'
+ s.feedback=s.ok?explanations[pos]:stages[pos][4]
+ if(!s.ok&&pos===1&&s.sel.length){
+ const match=data.find(r=>data.some(x=>x!==r&&s.sel.every(j=>x[j]===r[j])))
+ s.feedback=match?'Repeated combination '+s.sel.map(j=>match[j]).join(' / ')+'. Look at the highlighted rows.':'Unique in this sample. Can you guarantee uniqueness using just two IDs?'
+ }
+ if(!s.ok&&pos===2)s.feedback=Object.keys(s.routes).length<5?'Place all five fields first.':'Reconsider the highlighted fields. '+stages[2][4]
+ render()
+}
+function place(j,t){
+ if(!(j in dest))return
+ const before=$('view').querySelector('[data-move="'+j+'"]').getBoundingClientRect()
+ Object.assign(S(),{field:null,ok:false,feedback:'',kind:''});S().routes[j]=t;render()
+ const el=$('view').querySelector('[data-move="'+j+'"]'),after=el.getBoundingClientRect()
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{transform:'translate('+(before.x-after.x)+'px,'+(before.y-after.y)+'px)'},{transform:'none'}],350)
+}
+$('view').addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b||b.id==='test')return
+ stop()
+ const d=b.dataset,s=S()
+ if(d.field!=null){
+ const j=+d.field
+ s.sel=s.sel.includes(j)?s.sel.filter(v=>v!==j):pos===5||pos===4&&s.sel.length===2?[j]:[...s.sel,j]
+ Object.assign(s,{ok:false,feedback:'',kind:''})
+ }else if(d.move)s.field=+d.move
+ else if(d.focus)s.focus=d.focus
+ else if(d.to){if(s.field!==null)return place(s.field,d.to);s.feedback='Choose a field first.'}
+ render()
+ const key=Object.keys(d)[0]
+ if(key)$('view').querySelector('[data-'+key+'="'+d[key]+'"]')?.focus({preventScroll:true})
+})
+$('view').ondragstart=e=>{stop();e.dataTransfer.setData('text/plain',e.target.dataset.move)}
+$('view').ondragover=e=>{if(e.target.closest('[data-drop]'))e.preventDefault()}
+$('view').ondrop=e=>{e.preventDefault();const t=e.target.closest('[data-drop]');if(t&&pos===2)place(+e.dataTransfer.getData('text/plain'),t.dataset.drop)}
+function go(i){stop();pos=Math.min(6,Math.max(0,i));render()}
+$('road').onclick=e=>{if(e.target.dataset.pos)go(+e.target.dataset.pos)}
+$('prev').onclick=()=>go(pos-1)
+$('next').onclick=()=>go(pos+1)
+$('progress').oninput=e=>go(+e.target.value)
+$('reset').onclick=()=>{states=stages.map(fresh);changed=false;$('case').selectedIndex=0;last=-1;go(0)}
+$('retry').onclick=()=>{states[pos]=fresh();go(pos)}
+$('check').onclick=()=>{stop();assess()}
+$('answer').onclick=()=>{stop();assess(true)}
+$('hint').onclick=()=>{stop();S().feedback=stages[pos][4];S().kind='';render()}
+$('play').onclick=()=>{
+ if(timer)return stop()
+ if(pos===6)$('reset').click()
+ assess(true);$('play').textContent='Ⅱ Pause'
+ timer=setInterval(()=>{if(++pos===6)go(6);else assess(true)},+$('speed').value)
+}
+$('speed').onchange=()=>{if(timer){stop();$('play').click()}}
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select')||$('lab').hidden)return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(pos+(e.key==='ArrowRight'?1:-1))}
+}
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+function mode(on){
+ stop()
+ for(const id of ['road','lab','bar','keys'])$(id).hidden=on
+ $('cases').hidden=!on
+ $('anomaly').setAttribute('aria-pressed',on);$('guided').setAttribute('aria-pressed',!on)
+ if(on)demo()
+}
+function demo(){
+ const i=$('case').selectedIndex
+ $('story').textContent=['Mr Kuhn changes his surname to Vega. What happens if you update just one record in each design?','Ms Patel (T4) joins before being assigned a class. Can you record her details?','Oliver drops Digital Media. He was its only student. Will the school still have a record of the subject?'][i]
+ $('change').textContent=changed?'↶ Undo change':['Rename once','Add teacher','Remove enrolment'][i]
+ const left=data.map(r=>r.slice()),right=unique(i===2?2:4).map(r=>r.slice())
+ if(changed){
+ if(!i){left[0][5]='Mr Vega';right[0][5]='Mr Vega'}
+ if(i===1)right.push([,,,, 'T4','Ms Patel'])
+ if(i===2)left.pop()
+ }
+ const side=(title,body,n)=>'<div class="case"><h2>'+title+'</h2>'+body+'<p class="count">'+n+'</p></div>'
+ $('compare').innerHTML=side('1NF · One report table',table('REPORT',[0,2,3,4,5],left,{keys:[0,2],style:(j,k,r)=>!i&&r[4]==='T1'&&j===5?(changed&&k?'problem':'picked'):i===2&&r[2]==='D1'?'problem':''}),['3 copies of the teacher’s name',changed?'Blocked · missing both key fields':'7 enrolments',changed?'0 records of Digital Media':'1 record of Digital Media'][i])+side('3NF · Separate tables',table(i===2?'SUBJECT':'TEACHER',i===2?[2,3,4]:[4,5],right,{keys:[i===2?2:4],style:(j,k,r)=>(i===2?r[2]==='D1':r[4]===(i?'T4':'T1'))?'ok':''}),['1 copy of the teacher’s name',right.length+' teachers','4 subjects · '+left.length+' enrolments'][i])
+ $('outcome').textContent=changed?['T1 now has conflicting names in the report. Three rows need updating in 1NF and two subjects in 2NF. In 3NF all subjects refer to one teacher record.','The report requires a real StudentID and SubjectID. TEACHER needs only the new ID and name, so no fictitious enrolment is needed.','Deleting the report row loses the subject details. In 3NF only the S03 / D1 row in ENROLMENT is removed. D1 remains in SUBJECT.'][i]:'Predict the result, then apply the change. This experiment uses a separate copy of the school data.'
+}
+$('case').onchange=()=>{changed=false;demo()}
+$('change').onclick=()=>{changed=!changed;demo()}
+$('guided').onclick=()=>mode(false)
+$('anomaly').onclick=()=>mode(true)
+$('reset').click()
+</script></html>
