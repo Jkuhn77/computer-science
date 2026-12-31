@@ -108,8 +108,8 @@ article a{display:flex;flex-direction:column}
 <main>
 
 <div class="lead"><small>Pearson Edexcel · 1CP2</small><h1>GCSE Computer Science<span>.</span></h1>
-<p>Explore binary numbers, practise Python and trace searching and sorting algorithms.</p></div><div class="row"><div class="links"><button aria-pressed="true" id="all">Lessons</button><button aria-pressed="false" id="saved">Saved (0)</button></div><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input type="search" placeholder="Search lessons…" aria-label="Search lessons" id="query"></label></div>
-<div class="tabs"><button aria-pressed="true">All topics</button><button aria-pressed="false">Data representation</button><button aria-pressed="false">Python programming</button><button aria-pressed="false">Algorithms</button></div>
+<p>Explore the CPU and binary numbers, practise Python and trace searching and sorting algorithms.</p></div><div class="row"><div class="links"><button aria-pressed="true" id="all">Lessons</button><button aria-pressed="false" id="saved">Saved (0)</button></div><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input type="search" placeholder="Search lessons…" aria-label="Search lessons" id="query"></label></div>
+<div class="tabs"><button aria-pressed="true">All topics</button><button aria-pressed="false">Data representation</button><button aria-pressed="false">Python programming</button><button aria-pressed="false">Algorithms</button><button aria-pressed="false">Hardware</button></div>
 <h2 id="heading" style="font-size:23px;margin-bottom:16px">Interactive lessons</h2><div id="grid"></div><div hidden id="empty"><p id="msg"></p><button id="reset">Show all lessons</button></div>
 
 <dialog aria-labelledby="binaryTitle" id="modal-binary"><form method="dialog"><button autofocus>Close ×</button></form><section class="lab" id="binary"><small>01 / Data representation</small>
@@ -230,21 +230,23 @@ const lessons=[
  ]
 
 ]
+lessons.push(['gcse_cpu.html','Inside the CPU','3.1.1 · Follow the fetch–decode–execute cycle, watch the buses and try five challenges.','hardware RAM von Neumann clock control unit registers ALU opcode operand FDE','#60efd0','<rect x="20" y="24" width="104" height="122" rx="12" fill="#15354b" stroke="#60efd0"/><rect x="220" y="24" width="80" height="122" rx="12" fill="#15354b" stroke="#83ccff"/><g stroke-width="3"><path d="M124 54H220" stroke="#ffd078"/><path d="M124 85H220" stroke="#83ccff"/><path d="M124 116H220" stroke="#c6a9ff"/></g><g fill="#edf6ff" text-anchor="middle" font-family="monospace" font-size="18"><text x="72" y="91">CPU</text><text x="260" y="91">RAM</text></g>',4])
 let bookmarks=[]
 try{bookmarks=JSON.parse(localStorage.getItem('jk-gcse-lessons')||'[]')}catch{}
 let topic=0,onlySaved=false
+const gcseDecks=typeof decks==="undefined"?[]:decks
 const notesTab=document.createElement('button')
 notesTab.textContent='Lesson Notes'
-if(decks.length)document.querySelector('.tabs').append(notesTab)
-const notesIndex=!decks.length?-1:document.querySelectorAll('.tabs button').length-1
-for(const d of decks)lessons.push([deckLink(d),d.title,d.description,d.topic+' '+d.slides.map(s=>s[0]).join(' '),'#63efcf','',notesIndex])
+if(gcseDecks.length)document.querySelector('.tabs').append(notesTab)
+const notesIndex=!gcseDecks.length?-1:document.querySelectorAll('.tabs button').length-1
+for(const d of gcseDecks)lessons.push([deckLink(d),d.title,d.description,d.topic+' '+d.slides.map(s=>s[0]).join(' '),'#63efcf','',notesIndex])
 const tabs=[...document.querySelectorAll('.tabs button')]
 lessons.forEach(([file,title,desc,keys,color,art],i)=>{
  const card=document.createElement('article')
  card.style.setProperty('--c',color)
 card.innerHTML=`<a href="${file}"><div class="art">${diagram(320,170,art)}</div><div class="copy"><div class="tag">${tabs[lessons[i][6]].textContent}</div><h3>${title}</h3><p>${desc}</p><span class="go">Open lesson　→</span></div></a><button class="save" aria-label="Save ${title}"><svg width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2H15V20L9 16L3 20Z"/></svg></button>`
  if(lessons[i][6]===notesIndex){
-  const d=decks.find(d=>deckLink(d)===file)
+  const d=gcseDecks.find(d=>deckLink(d)===file)
   const cover=new Image()
   cover.src=slidePath(d,0);cover.loading='lazy';cover.alt=''
   cover.style.cssText='width:100%;height:100%;object-fit:contain;position:absolute;inset:0'
@@ -296,7 +298,7 @@ document.querySelectorAll('#grid a[href^="#"]').forEach(link=>{
 })
 window.addEventListener('hashchange',()=>openExercise(location.hash))
 openExercise(location.hash)
-function returnToNotes(){if(location.hash==='#notes'&&decks.length){notesTab.click();notesTab.scrollIntoView({block:'start'})}}
+function returnToNotes(){if(location.hash==='#notes'&&gcseDecks.length){notesTab.click();notesTab.scrollIntoView({block:'start'})}}
 window.addEventListener('hashchange',returnToNotes)
 returnToNotes()
 </script></body></html>

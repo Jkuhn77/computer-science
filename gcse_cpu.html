@@ -1,0 +1,267 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside the CPU · GCSE | Kuhn Computing</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1460px;padding:12px 2%;background:#080f1c;color:#edf6ff;font:15px/1.45 system-ui;--m:#60efd0;--d:#b2c5dd;--b:#293f59;--y:#ffd078;--p:#c6a9ff;--s:#83ccff}
+header,.row,.tools,nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.row{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,34px);line-height:1.16;letter-spacing:-1px}h2{font-size:20px}small{font:bold 12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}button,a,select,input{font:inherit;color:inherit;padding:7px 11px;background:#15263c;border:1px solid #354c68;border-radius:9px;text-decoration:none;font-size:14px}button,a,select{cursor:pointer}button:hover,a:hover,select:hover{border-color:var(--m)}button:disabled{opacity:.42;cursor:default}button[aria-pressed=true],.primary{background:var(--m);color:#082132;font-weight:bold}input[type=number]{width:64px;background:#09121e;padding:6px}label,.dim,details{color:var(--d)}input{color:white;accent-color:var(--m)}.row{margin:10px 0}.tools{gap:6px}.panel,details,nav{background:#101d30;border:1px solid var(--b);border-radius:14px;padding:12px;margin:9px 0}#phases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.phase{padding:8px 14px;background:#111f32;border-radius:9px;color:var(--d);border:1px solid var(--b)}.phase b{margin-right:12px}.lit{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 11%,#081423)}
+#board{overflow:auto}#map{display:block;width:100%;height:clamp(340px,calc(100dvh - 337px),525px);font:16px system-ui}#explain{display:grid;grid-template-columns:23% 1fr;gap:14px;align-items:center;border-left:4px solid var(--m);padding:10px 14px;min-height:76px;margin:0}#explain b{font-size:17px}#seek{flex:1;min-width:100px;padding:0}nav{padding:8px;position:sticky;bottom:3px;z-index:2}#count{font:14px monospace}summary{cursor:pointer;color:white;font-weight:600}details p{margin:8px 0}strong{color:var(--m)}.line{margin:12px 0}.challenge{padding:18px}#work{background:#091526;border-radius:12px;padding:16px;margin:16px 0}#feedback{margin-top:12px;color:var(--y)}#work label{display:flex;gap:10px;justify-content:space-between;align-items:center;max-width:480px;margin:6px 0}#work select{max-width:56%}.slots{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;max-width:700px;text-align:center}.slots div{border:1px solid var(--b);border-radius:10px;padding:10px;display:grid;align-content:center;gap:6px}.slots select{max-width:100%;width:100%;min-width:0}.slots div:first-child{border-color:var(--m)}.slots div:last-child{border-color:var(--p)}[hidden]{display:none!important}#warn{color:#ffb6a9}
+@media(max-width:900px){#map{min-width:870px;height:auto}.phase span{display:none}.phase{padding:8px;text-align:center}.phase b{margin:0}#explain{grid-template-columns:1fr;gap:4px}.slots{grid-template-columns:1fr}#seek{flex-basis:100%}button,select,a{font-size:13px;padding:7px}.phone{display:block!important}nav{position:static}}
+@media(max-height:760px) and (min-width:901px){body{padding-top:5px}.row,nav{margin:5px 0}h1{font-size:26px}#map{height:calc(100dvh - 290px);min-height:305px}}
+#ordered{padding:0;margin:0;display:grid;gap:6px;list-style:none}
+.fetchrow{display:flex;align-items:center;gap:8px;border:1px solid #304961;border-radius:9px;background:#12243a;padding:5px 8px;user-select:none;cursor:grab;touch-action:none}
+.fetchrow b{color:var(--m);min-width:36px;font:700 16px monospace}
+.fetchrow span{flex:1}.fetchrow button{padding:4px 10px;font-size:17px}
+.fetchrow.dragging{opacity:.28}.fetchrow.target{border-color:var(--m);background:#173b42}
+.fetchrow.ghost{position:fixed;pointer-events:none;z-index:10;opacity:.92;border-color:var(--m);box-shadow:0 6px 20px #0007;cursor:grabbing}
+@media(max-width:600px){#work:has(#ordered){padding:3px}.fetchrow{font-size:13px;gap:5px;padding:5px}.fetchrow button{padding:5px 7px}.fetchrow b{min-width:27px;font-size:13px}}
+</style>
+<header><div><small>Pearson Edexcel · GCSE 3.1.1</small><h1>Inside the CPU</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<div class="row"><div class="tools"><button id="sim" aria-pressed="true">Fetch–decode–execute</button><button id="quiz" aria-pressed="false">Test yourself</button></div><div class="tools" id="settings"><select id="mode" aria-label="Detail"><option>Big picture</option><option selected>Step by step</option></select><label>RAM[5] <input id="x" type="number" min="0" max="127" value="3" required></label><label>RAM[6] <input id="y" type="number" min="0" max="127" value="4" required></label><label><input id="binary" type="checkbox"> Show binary</label></div></div>
+<main id="lab">
+<p id="warn" role="alert"></p>
+<div id="phases"><div class="phase" style="--c:var(--s)"><b>1　Fetch</b><span>Get the instruction</span></div><div class="phase" style="--c:var(--p)"><b>2　Decode</b><span>Interpret it</span></div><div class="phase" style="--c:var(--m)"><b>3　Execute</b><span>Carry it out</span></div></div>
+<p class="phone dim" style="display:none">Swipe across the diagram to see RAM. Rotate for a wider view.</p>
+<div id="board"><svg id="map" viewBox="0 0 1120 430" role="img" aria-label="CPU and main memory connected by the address, data and control buses"></svg></div>
+<div class="panel" id="explain"><div><small id="where"></small><br><b id="action"></b></div><p id="note" aria-live="polite"></p></div>
+<nav><button id="reset">↺ Reset</button><button id="prev">← Back</button><button class="primary" id="play">▶ Play</button><button id="next">Next →</button><input id="seek" type="range" min="0" value="0" aria-label="Trace position"><span id="count"></span><select id="speed" aria-label="Playback speed"><option value="3200">Slow</option><option value="1900" selected>Normal</option><option value="950">Fast</option></select></nav>
+<p class="dim" id="guide"></p>
+</main>
+<section id="test" hidden class="panel challenge"><div class="row"><small id="score"></small><button id="restart">Restart challenges</button></div><div id="qnav" class="line"></div><h2 id="question"></h2><div id="work"></div><div class="tools"><button class="primary" id="check">Check answer</button><button id="hint">Hint</button><button id="answer">Show answer</button><button id="retry">Retry</button><button id="advance">Next challenge →</button></div><p id="feedback" role="status"></p></section>
+<h2 style="margin-top:20px">Revision notes</h2>
+<details><summary>What makes this a stored-program computer?</summary><p>In the von Neumann model, instructions and data share main memory. In this example addresses 0–3 hold instructions, 5 and 6 hold input data and 7 receives the result. The CPU fetches one instruction at a time. It repeats the cycle until END in this example.</p></details>
+<details><summary>CPU components and registers</summary><p>The control unit (CU) decodes instructions and coordinates transfers and operations. The arithmetic logic unit (ALU) performs calculations and logical operations. Registers are small, fast storage locations inside the CPU. They temporarily hold addresses, instructions, data and intermediate results. RAM is outside the CPU.</p><p>The Program Counter (PC) holds the next instruction address. The Memory Address Register (MAR) holds the address being accessed. The Memory Data Register (MDR) holds a word travelling to or from memory. The Current Instruction Register (CIR) keeps the instruction being processed. The accumulator (ACC) holds a value or result.</p><p>This seven-step teaching model shows READ before the address during fetch. In hardware the signals can overlap. Memory needs both a valid address and a read request. During a fetch the CPU expects an instruction. During an operand read it expects data. The bits alone do not tell it which is which.</p></details>
+<details><summary>Three buses and their directions</summary><p>A bus is a group of parallel wires carrying signals. <b style="color:var(--y)">Address →</b> The CPU selects a RAM location for both reading and writing. <b style="color:var(--s)">Data ↔</b> RAM sends instructions and data to the CPU during reads. The CPU sends values to RAM during writes. <b style="color:var(--p)">Control ↔</b> The CPU issues READ or WRITE. Other lines can return signals such as READY. Individual control lines can have different directions.</p></details>
+<details><summary>Address bus width</summary><p>With n address bits, there are 2ⁿ possible addresses. Three bits select eight locations, 000 to 111. Four bits select sixteen. One extra address wire doubles the number of locations. The number of bytes also depends on the size of each location.</p></details>
+<details><summary>Clock speed and performance</summary><p>The clock synchronises CPU operations. One gigahertz means one billion cycles per second. An instruction can take several clock cycles. For otherwise identical processors, a higher frequency can allow more operations per second. Architecture, memory and workload also affect performance. The animated pulse shows timing conceptually. Playback speed only changes how fast you watch.</p></details>
+<details><summary>Extra · Opcode, operand and example binary codes</summary><p>This teaching model gives a byte four opcode bits and four operand bits. LOAD = 0101, ADD = 0001, STORE = 0011 and END = 0000. END ignores its last four bits. The operands here specify addresses. RAM uses eight locations, so only addresses 0–7 are needed. Real processors use different formats. You do not need to memorise these codes.</p></details>
+<details><summary>Common mistakes</summary><p>ADD 6 uses the value at address 6. The address itself is not added. The instruction travels on the data bus. READ is a control signal. The CU decodes the instruction and the ALU does the arithmetic. STORE changes RAM and leaves the accumulator value in the CPU.</p></details>
+<script>
+const $=id=>document.getElementById(id),M='#60efd0',Y='#ffd078',P='#c6a9ff',B='#83ccff',D='#adc3dc',W='#edf6ff'
+const ops=['LOAD','ADD','STORE','END'],args=[5,6,7,null],codes=['0101','0001','0011','0000']
+const bits=(v,n)=>v.toString(2).padStart(n,'0'),bin=()=>$('binary').checked,fmt=v=>v==null?'—':bin()?bits(v,8):v,addr=v=>v==null?'—':bin()?bits(v,3):v
+function parts(i){return bin()?[codes[i],bits(args[i]||0,4)]:[ops[i],args[i]??'']}
+function inst(i){return parts(i).join(' ').trim()}
+let frames=[],pos=0,timer=null,valid=true,target=null
+function build(){
+ stop()
+ valid=[$('x'),$('y')].every(e=>e.validity.valid)
+ $('warn').textContent=valid?'':'Enter two whole numbers from 0 to 127. The previous diagram is paused.'
+ if(!valid){controls();return}
+ let x=+$('x').value,y=+$('y').value
+ let state={pc:0,mar:null,mdr:null,ir:null,data:null,res:null,out:null,split:false,alu:'Waiting'},i=0
+ frames=[]
+ function step(phase,title,note,focus='',path='',value='',colour=M,row=-1,patch={}){
+ Object.assign(state,patch)
+ frames.push({...state,i,phase,title,note,focus,path,value,colour,row})
+ }
+ step(-1,'Ready to begin','Find the four instructions and two numbers in the same RAM. Press Next to fetch the first instruction. Watch where the address goes and what comes back.','pc')
+ for(i=0;i<4;i++){
+ let n=args[i],v=i===0?x:y,word=ops[i]+(n?' '+n:'')
+ step(0,'Check the PC','The control unit checks the Program Counter (PC). It holds '+i+', the address of the next instruction.','pc','','',Y,-1,{split:false,alu:'Waiting'})
+ step(0,'Copy PC → MAR','The CPU copies address '+i+' from the PC into the Memory Address Register (MAR). Both registers now hold '+i+'.','mar','M128 100 H360',addr(i),Y,-1,{mar:i})
+ step(0,'Increment the PC','The PC advances to '+(i+1)+'. The MAR keeps '+i+' so the CPU can still fetch the current instruction.','pc','M45 52 V42 H197 V52','+1',Y,-1,{pc:i+1})
+ step(0,'Request a read','The control unit sends a READ request to main memory on the control bus. RAM needs the address as well before it can return the instruction.','cu','M454 308 H820','READ',P)
+ step(0,'Send the address','The MAR sends address '+i+' to main memory on the address bus. Notice which RAM row is selected.','mar','M465 99 H820',addr(i),Y,i)
+ step(0,'Read RAM → MDR','The contents of address '+i+' travel along the data bus into the Memory Data Register (MDR). The instruction in RAM stays unchanged.','mdr','M820 200 H465',inst(i),B,i,{mdr:inst(i)})
+ step(0,'Copy MDR → CIR','The CPU copies '+word+' from the MDR into the Current Instruction Register (CIR). The fetch is complete. Decoding comes next.','ir','M257 210 H241 V164 H225',inst(i),B,i,{ir:i})
+ step(1,'Decode '+word,['LOAD means copy the value at address 5 into the accumulator.','ADD means use the value at address 6. The 6 is an address.','STORE means write the accumulator value to address 7.','END tells this model to stop. It needs no operand.'][i]+' The control unit interprets the instruction.','cu','M18 146 H9 V278 H18',inst(i),P,i,{split:true})
+ if(i===3){step(2,'Program finished','RAM[7] now contains '+(x+y)+'. The CPU stops this program before fetching address 4. Change either input to try a different sum.','cu','','',M,7);break}
+ step(2,'Copy operand → MAR','The control unit copies the operand '+n+' into the MAR. This selects the address for the '+(i===2?'result.':'data. The PC stays at '+(i+1)+'.'),'mar','M225 285 H241 V99 H257',addr(n),Y,-1,{mar:n})
+ if(i===2)step(2,'Copy ACC → MDR','The accumulator (ACC) supplies the result to the MDR, ready to write to RAM.','mdr','M120 211 H360',fmt(x+y),B,-1,{mdr:fmt(x+y)})
+ step(2,'Send address '+n,'The MAR supplies address '+n+' on the address bus. The CIR still holds '+word+'.','mar','M465 99 H820',addr(n),Y,n)
+ step(2,i===2?'Request a write':'Request data',i===2?'WRITE tells RAM to accept a value from the CPU. Watch the data bus reverse direction.':'READ requests the value stored at address '+n+'. We are still executing '+word+'.','cu','M454 308 H820',i===2?'WRITE':'READ',P,n)
+ if(i===2){step(2,'Store '+(x+y),'The result travels from the CPU to RAM. Address 7 now holds '+(x+y)+'.','mdr','M465 200 H820',fmt(x+y),B,7,{out:x+y});continue}
+ step(2,'Receive '+v,'RAM sends '+v+' along the data bus. This is data for the current instruction, so it stays in the MDR while the CIR keeps the instruction.','mdr','M820 200 H465',fmt(v),B,n,{mdr:fmt(v)})
+ if(!i)step(2,'Load '+x,'The CPU copies '+x+' into the accumulator. The next cycle fetches the instruction at address 1.','res','M360 211 H120',fmt(x),M,n,{res:x})
+ else{
+ step(2,'Calculate the sum','The control unit directs the ALU to add the accumulator value '+x+' and the data value '+y+'.','alu','M333 232 V254',fmt(y),M,n,{alu:x+' + '+y+' = '+(x+y)})
+ step(2,'Keep the result','The ALU sends '+(x+y)+' back to the accumulator. RAM[7] is still empty until STORE executes.','res','M265 288 H241 V210 H225',fmt(x+y),M,n,{res:x+y})
+ }
+ }
+ pos=0;paint(false)
+}
+function rect(x,y,w,h,fill='#112239',stroke='#304961',r=10){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.6"/>'}
+function txt(x,y,t,c=W,size=16,bold=600){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+bold+'" text-anchor="middle" dominant-baseline="middle">'+t+'</text>'}
+function diagram(f,motion){
+ let z=rect(1,11,490,405,'#101e31')+txt(245,35,'CENTRAL PROCESSING UNIT',M,17)
+ function unit(id,x,y,w,h,title,value,sub=''){
+ const on=f.focus===id
+ z+=rect(x,y,w,h,on?'#19374a':'#091524',on?f.colour:'#324960')+txt(x+w/2,y+15,title,D,id==='ir'?13:14)+txt(x+w/2,y+h-15,value,on?f.colour:W,18)
+ if(sub)z+=txt(x+w/2,y+h/2,sub,D,13,400)
+ }
+ unit('pc',18,52,207,67,'Program Counter (PC)',addr(f.pc),'Next instruction address')
+ unit('ir',18,127,207,52,'Current Instruction Register','CIR · '+(f.ir===null?'—':inst(f.ir)))
+ unit('res',18,187,207,52,'Accumulator (ACC)',fmt(f.res))
+ unit('mar',257,52,208,83,'Memory Address Register',addr(f.mar),'MAR · Address for RAM')
+ unit('mdr',257,149,208,83,'Memory Data Register',f.mdr??'—','MDR · Word in transit')
+ z+=rect(18,254,207,98,'#191f3b',f.focus==='cu'?P:'#4a476d')+txt(121,273,'Control unit',P,17)+txt(73,298,'Opcode',P,14)+txt(170,298,'Operand',Y,14)
+ const [op,arg]=f.split?parts(f.ir):['—','—']
+ z+=txt(73,326,op,P,18)+txt(170,326,f.split&&f.ir===3?'Unused':arg,Y,17)
+ z+='<path d="M265 255H330L358 276L386 255H452L419 351H298Z" fill="#103038" stroke="'+(f.focus==='alu'?M:'#408585')+'" stroke-width="2"/>'+txt(358,300,'ALU',M,18)+txt(358,327,f.alu,W,16)
+ z+=rect(18,365,436,38,'#0c1829')+txt(65,385,'Clock',D,15)+'<path d="M112 393h20v-17h20v17h20v-17h20v17h20v-17h20v17h20" stroke="'+M+'" fill="none" stroke-width="2"/><circle cx="'+(132+(pos%6)*20)+'" cy="'+(pos%2?393:376)+'" r="5" fill="'+Y+'"/>'+txt(353,385,'Synchronises CPU',D,14)
+ z+=rect(820,11,298,405,'#101e31')+txt(969,35,'PRIMARY MEMORY · RAM',M,17)+txt(868,65,'Address',D,14)+txt(998,65,'Contents',D,14)
+ for(let j=0;j<8;j++){
+ let y=83+39*j,active=f.row===j
+ z+=rect(831,y,276,35,active?'#233852':'#0a1626',active?f.colour:'#1b3046',6)+txt(868,y+18,addr(j),Y)
+ if(j<4){let [o,a]=parts(j);z+=txt(960,y+18,o,P)+txt(1049,y+18,a,Y)}
+ else z+=txt(998,y+18,j===4?'—':fmt(j===7?f.out:+$(j===5?'x':'y').value),B,17)
+ }
+ z+=txt(970,405,'Instructions and data',D,14)
+ const buses=[['Address bus',Y,99,'CPU → RAM'],['Data bus',B,200,'Instructions & values'],['Control bus',P,308,'READ · WRITE · responses']]
+ for(let [name,c,y,caption] of buses){
+ z+=txt(655,y-30,name,c,18)+txt(655,y+30,caption,D,14)+'<path d="M492 '+y+'H819" stroke="'+c+'" stroke-width="3" opacity=".65"/><path d="M819 '+y+'l-13 -7v14Z'+(c!==Y?' M492 '+y+'l13 -7v14Z':'')+'" fill="'+c+'"/>'
+ }
+ z+=txt(655,382,'Cycle '+(f.i+1)+' of 4',W,17)+txt(655,405,f.phase<0?'Ready':f.phase===0?'Fetching':ops[f.i],M,15)
+ if(f.alu!=='Waiting'&&f.focus==='alu')z+='<path d="M225 210H241V245H310V254" stroke="'+M+'" stroke-width="3"/><path d="M303 245L310 255L317 245Z" fill="'+M+'"/>'
+ let path=f.path.replace('M454 308 H820','M225 307 H243 V360 H477 V308 H820')
+ if(path){
+ z+='<path id="route" d="'+path+'" stroke="'+f.colour+'" stroke-width="3" fill="none" stroke-dasharray="6 5"/><g id="packet">'+(f.focus==='ir'?'<circle r="5" fill="'+B+'" stroke="white"/>':rect(-57,-15,114,30,f.colour,f.colour,7)+txt(0,1,f.value,'#081422',16,800))+'</g>'
+ }
+ $('map').innerHTML=z
+ if(path){
+ const r=$('route'),g=$('packet'),len=r.getTotalLength(),start=performance.now(),duration=motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches?Math.min(1150,interval()*.76):0
+ function fly(now){
+ if(!g.isConnected)return
+ let q=duration?Math.min(1,Math.max(0,(now-start)/duration)):1
+ let pt=r.getPointAtLength(len*q)
+ g.setAttribute('transform','translate('+Math.max(58,pt.x)+' '+pt.y+')')
+ if(q<1)requestAnimationFrame(fly)
+ else if(path.includes('820'))g.setAttribute('transform','translate(655 '+(f.colour===Y?99:f.colour===B?200:308)+')')
+ else g.remove()
+ }
+ fly(start)
+ }
+}
+const big=()=>$('mode').selectedIndex===0
+function ends(){return frames.map((f,i)=>i).filter(i=>!big()||i===0||i===frames.length-1||frames[i].phase!==frames[i+1].phase)}
+function interval(){return +$('speed').value*(big()?.66:1)}
+function controls(){
+ let list=ends(),at=list.findIndex(i=>i>=pos)
+ $('seek').max=list.length-1;$('seek').value=at;$('count').textContent=at+' / '+(list.length-1)
+ $('prev').disabled=!valid||!pos;$('next').disabled=!valid||pos===frames.length-1
+ $('play').disabled=$('seek').disabled=!valid
+ $('play').textContent=timer?'Ⅱ Pause':pos===frames.length-1?'↻ Replay':'▶ Play'
+ $('guide').textContent=(big()?'Next animates one whole stage.':'Next shows one transfer or operation.')+' Use ← and → to review. Editing RAM restarts the program. Inputs must be 0–127.'
+}
+function paint(motion=true){
+ let f=frames[pos];diagram(f,motion)
+ document.querySelectorAll('.phase').forEach((el,j)=>el.classList.toggle('lit',j===f.phase))
+ $('where').textContent=f.phase<0?'Stored program':f.phase===0?'Fetch · '+(pos-frames.findIndex(x=>x.phase===0&&x.i===f.i)+1)+' of 7':ops[f.i]+' · '+['Fetch','Decode','Execute'][f.phase]
+ let summary=big()&&ends().includes(pos)&&f.phase===0
+ $('action').textContent=summary?'Instruction fetched':f.title;$('note').textContent=summary?'The CPU sent address '+f.i+' and a READ signal. RAM returned '+inst(f.ir)+' on the data bus. The next instruction address is now '+f.pc+'.':f.note;$('explain').style.borderColor=f.colour
+ controls()
+}
+function stop(){clearTimeout(timer);timer=null;target=null;if(frames.length)controls()}
+function run(end){
+ stop();target=end
+ function tick(){pos++;timer=pos<end?setTimeout(tick,interval()):null;paint()}
+ if(pos<end)tick()
+}
+function go(n){stop();pos=n;paint(false)}
+function next(){if(!valid)return;if(timer&&target<frames.length-1){go(target);return}if(pos<frames.length-1)run(ends().find(j=>j>pos))}
+function back(){if(valid)go(ends().filter(j=>j<pos).pop()||0)}
+$('next').onclick=next;$('prev').onclick=back
+$('play').onclick=()=>{if(timer)return stop();if(pos===frames.length-1)pos=0;run(frames.length-1)}
+$('seek').oninput=e=>go(ends()[+e.target.value])
+$('reset').onclick=()=>{if(!valid){$('x').value=3;$('y').value=4}build()}
+$('mode').onchange=()=>go(pos)
+$('binary').onchange=()=>{const old=pos;build();if(valid)go(old)}
+$('x').oninput=$('y').oninput=build
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+build()
+const questions=[
+ ['Buses','Which bus carries each item?',['Address 5','READ signal','Instruction LOAD 5'],['Address bus','Control bus','Data bus'],['Control bus','Data bus','Address bus'],'Separate the location, the command and the contents.','The address selects the location. READ travels on the control bus and the instruction returns on the data bus.'],
+ ['Decode','Decode ADD 6 when RAM[6] holds 4.',['Opcode','Operand','Value added'],['ADD','6','4'],['4','ADD','6','LOAD'],'Which part tells the CPU what to do? Which part tells it where to look?','ADD is the operation, 6 is the address and 4 is the number at that address.'],
+ ['Predict','What will STORE 7 write to RAM?',['RAM[7]'],[],[],'Follow LOAD 5, then ADD 6. STORE copies the result.','The CPU adds the contents of locations 5 and 6.'],
+ ['Label','Label the CPU diagram using the clues.',['Decodes instructions','Performs calculations','Temporary storage','Synchronises operations','Stores the program'],['Control unit','ALU','Registers','Clock','RAM'],['ALU','Clock','RAM','Registers','Control unit'],'The three components on the left are inside the CPU.','The control unit coordinates the CPU, the ALU calculates and registers hold temporary values. The clock synchronises operations. RAM stores instructions and data.'],
+ ['Order','Put the seven fetch steps in order. Drag an action to its correct position or use the up and down buttons.',[],['Check the PC for the next instruction address','Copy the PC address into the MAR','Increment the PC','Send READ on the control bus','Send the MAR address on the address bus','Transfer the instruction from RAM to the MDR on the data bus','Copy the MDR contents into the CIR'],[],'Save the address before advancing the PC. In this model, show READ before sending the address.','The MAR preserves the original address. The instruction passes through the MDR to the CIR before decoding begins.']
+]
+let q=0,passed=new Set(),seq=[],revealed=false
+function switchTab(test){
+ stop();$('lab').hidden=$('settings').hidden=test;$('test').hidden=!test
+ $('sim').setAttribute('aria-pressed',!test);$('quiz').setAttribute('aria-pressed',test)
+}
+$('sim').onclick=()=>switchTab(false);$('quiz').onclick=()=>switchTab(true)
+function score(){
+ $('score').textContent='Challenge '+(q+1)+' of 5 · '+passed.size+' solved'
+ $('qnav').innerHTML=questions.map(([t],i)=>'<button data-q="'+i+'" aria-pressed="'+(q===i)+'">'+(passed.has(i)?'✓ ':'')+t+'</button>').join('')
+}
+function order(){
+ const list=$('ordered')
+ list.innerHTML=seq.map((j,k)=>'<li class="fetchrow"><b>⠿ '+(k+1)+'</b><span>'+questions[4][3][j]+'</span>'+[-1,1].map(d=>'<button data-dir="'+d+'" aria-label="Move step '+(k+1)+(d<0?' up':' down')+'" '+(seq[k+d]==null?'disabled':'')+'>'+(d<0?'↑':'↓')+'</button>').join('')+'</li>').join('')
+ const rows=Array.from(list.children)
+ function move(from,to,d){
+ if(from===to||to<0||to>=seq.length)return
+ seq.splice(to,0,seq.splice(from,1)[0])
+ $('feedback').textContent=''
+ order()
+ if(d){const row=list.children[to];(row.querySelector('[data-dir="'+d+'"]:enabled')||row.querySelector('button:enabled')).focus()}
+ }
+ rows.forEach((row,k)=>{
+ row.querySelectorAll('button').forEach(btn=>btn.onclick=()=>move(k,k+Number(btn.dataset.dir),btn.dataset.dir))
+ row.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||e.target.closest('button'))return
+ e.preventDefault()
+ const box=row.getBoundingClientRect(),ghost=row.cloneNode(true)
+ let to=k,y=e.clientY,raf
+ ghost.classList.add('ghost')
+ Object.assign(ghost.style,{width:box.width+'px',left:box.left+'px',top:box.top+'px'})
+ document.body.append(ghost);row.classList.add('dragging')
+ row.setPointerCapture(e.pointerId)
+ function update(){
+ ghost.style.top=(y-e.clientY+box.top)+'px'
+ const bounds=rows.map(r=>r.getBoundingClientRect())
+ to=bounds.findIndex(b=>y<b.bottom+3)
+ if(to<0)to=rows.length-1
+ rows.forEach((r,i)=>r.classList.toggle('target',i===to))
+ }
+ function scrollEdge(){
+ if(y<48||y>innerHeight-48){window.scrollBy(0,y<48?-9:9);update()}
+ raf=requestAnimationFrame(scrollEdge)
+ }
+ update();scrollEdge()
+ row.onpointermove=ev=>{y=ev.clientY;update()}
+ row.onpointerup=row.onpointercancel=row.onlostpointercapture=ev=>{
+ cancelAnimationFrame(raf);ghost.remove()
+ row.onpointerup=row.onpointermove=row.onpointercancel=row.onlostpointercapture=null
+ rows.forEach(r=>r.classList.remove('target','dragging'))
+ if(ev.type==='pointerup'){y=ev.clientY;move(k,to)}
+ }
+ }
+ })
+}
+function show(i){
+ q=i;seq=[];revealed=false;score()
+ let [,title,labels,ans,options]=questions[q]
+ $('question').textContent=title;$('feedback').textContent=''
+ $('advance').textContent=q===4?'Return to CPU':'Next challenge →'
+ const inputs=labels.map((t,j)=>'<label>'+t+'<select aria-label="'+t+'"><option value="">Choose…</option>'+options.map(v=>'<option>'+v+'</option>').join('')+'</select></label>')
+ $('work').innerHTML=q===2?'<p>LOAD 5　→　ADD 6　→　STORE 7　→　END</p><div class="line"><label>RAM[5]<input type="number" id="a" min="0" max="127" required value="'+(valid?$('x').value:3)+'"></label><label>RAM[6]<input type="number" id="b" min="0" max="127" required value="'+(valid?$('y').value:4)+'"></label></div><label>Your prediction <input id="guess" type="number" required min="0" max="254"></label><button id="verify">Run these inputs in the simulator →</button>':q===3?'<div class="slots"><div><strong>CPU</strong>'+inputs.slice(0,3).join('')+'</div><div>Timing signal →'+inputs[3]+'</div><div>Primary memory'+inputs[4]+'</div></div>':q===4?'<ol id="ordered" aria-label="Fetch order"></ol>':inputs.join('')
+ if(q===4){seq=[3,1,5,0,6,4,2];order()}
+ if(q===2)$('verify').onclick=()=>{if(!$('a').reportValidity()||!$('b').reportValidity())return;revealed=true;$('feedback').textContent='You ran the example. Press Retry to make a fresh prediction.';$('x').value=$('a').value;$('y').value=$('b').value;switchTab(false);build();$('play').click()}
+}
+$('work').oninput=e=>{$('feedback').textContent='';if(['a','b'].includes(e.target.id))$('guess').value=''}
+$('qnav').onclick=e=>{if(e.target.dataset.q!=null)show(+e.target.dataset.q)}
+$('hint').onclick=()=>$('feedback').textContent=questions[q][5]
+function check(reveal){
+ let [, ,labels,ans,,,why]=questions[q],values=[]
+ if(q===2){
+ if(!$('a').reportValidity()||!$('b').reportValidity())return
+ ans=[String(+$('a').value + +$('b').value)];values=[$('guess').value]
+ }else values=q===4?seq.map(j=>ans[j]):Array.from($('work').querySelectorAll('select'),e=>e.value)
+ const bad=ans.findIndex((v,j)=>values[j]!==v)
+ if(reveal&&q===4){revealed=true;seq=ans.map((_,j)=>j);order();$('feedback').textContent=why+' Press Retry for a scored attempt.';return}if(reveal){revealed=true;$('feedback').textContent=ans.join(' → ')+'. '+why+' Press Retry for a scored attempt.';return}
+ if(bad!==-1){$('feedback').textContent=(q===4?'Review step '+(bad+1):'Check '+labels[bad])+'. '+questions[q][5];return}
+ if(!revealed)passed.add(q)
+ score();$('feedback').textContent='Correct. '+why+(revealed?' Use Retry for a scored attempt.':passed.size===5?' All five challenges solved!':'')
+}
+$('check').onclick=()=>check(false);$('answer').onclick=()=>check(true)
+$('retry').onclick=()=>show(q);$('restart').onclick=()=>{passed.clear();show(0)}
+$('advance').onclick=()=>q===4?switchTab(false):show(q+1)
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault();let d=e.key==='ArrowRight'?1:-1
+ if(!$('test').hidden){if(q+d>=0&&q+d<5)show(q+d)}else d===1?next():back()
+}
+show(0)
+</script></html>
