@@ -4,6 +4,9 @@
 @media(min-width:950px) and (max-height:790px){body{padding-block:7px}section,aside{padding:10px 12px}h1{font-size:28px}#tabs{margin:8px 0}#board button,.cell{line-height:34px}#board{gap:5px;margin:7px 0}.lower{margin-top:7px}td,th{padding:2px 6px}#printer button{padding:4px 7px}nav{margin:7px 0}#explain{padding:8px}}
 @media(max-width:950px){main{grid-template-columns:1fr}#seek{order:10;flex-basis:100%}nav{gap:5px}button,a,select{font-size:12px;padding:7px}#printer{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:610px){section,aside,nav{padding:9px}#board{grid-template-columns:48px repeat(8,minmax(0,1fr)) 29px;gap:3px;font-size:11px}#board button,.cell{font-size:16px;line-height:32px;border-radius:5px}#board strong{font-size:10px}#board .focus{outline-width:1px}.lower{grid-template-columns:1fr}#tabs{gap:4px}#tabs button{padding:7px 5px}#tabs #score{margin:0}#legend{font-size:12px}td,th{padding:3px}#board .index{font-size:12px}}
+#board button.mask.mistake{background:#562431;color:#ffd9d9;border:2px solid #ff8989;position:relative}
+#board button.mistake:after{content:'!';position:absolute;top:-3px;right:2px;font:bold 13px system-ui;color:#ffaba6}
+#feedback span{display:block;margin:4px 0;line-height:1.35}#feedback span:first-child{font-weight:bold;font-size:15px}
 </style>
 <header><div><small>Cambridge 9618　/　4.3 Assembly language</small><h1>Bit manipulation</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
 <div id="tabs"><button>Bit Manipulation Lab</button><button>Status Register</button><button>Your Turn</button><small id="score"></small></div>
@@ -20,7 +23,7 @@
 <section><div class="row"><h2 id="heading">8-bit accumulator</h2><div class="tools"><button id="random">Random ACC</button><button id="zero">Zero mask</button><button id="ones">All ones</button></div></div>
 <div id="printer"></div>
 <div id="board"></div>
-<div id="legend"><span class="gold">■ Mask acts here</span><span class="mint">↑ 0 to 1</span><span class="red">↓ 1 to 0</span><span>■ Unchanged</span></div>
+<div id="legend"><span hidden id="review" class="red">! Check these mask bits</span><span class="gold">■ Mask acts here</span><span class="mint">↑ 0 to 1</span><span class="red">↓ 1 to 0</span><span>■ Unchanged</span></div>
 <div class="lower"><div id="explain" aria-live="polite"><small id="phase"></small><div id="calc"></div><p id="why"></p></div><table aria-label="Truth table"><thead><tr><th>ACC</th><th>Mask</th><th id="truthOp"></th></tr></thead><tbody id="truth"></tbody></table></div>
 </section></main>
 <nav><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="seek" type="range" min="0" value="0" aria-label="Execution step"><span id="step"></span><select id="speed" aria-label="Playback speed"><option value="2400">0.5×</option><option value="1200" selected>1×</option><option value="600">2×</option><option value="300">4×</option></select><button id="finish">Finish</button><button id="again">Execute again</button></nav>
@@ -51,7 +54,9 @@ const tasks=[
 let tab=0,idx=0,acc,initial,op,ram,addr=100,direct=false,pos=0,timer=null,compare=false,historyBytes=[],edited=false
 const solved=new Set(),list=()=>[lab,printer,tasks][tab],mask=()=>ram[addr],last=()=>compare?10:9
 function pause(){clearInterval(timer);timer=null;$('play').textContent=pos===last()?'↻ Replay':'▶ Play'}
-function restart(){pause();pos=0;historyBytes=[];$('feedback').textContent='';render()}
+let wrongBits=0
+function clearFeedback(){wrongBits=0;$('feedback').replaceChildren()}
+function restart(){clearFeedback();pause();pos=0;historyBytes=[];$('feedback').textContent='';render()}
 function load(i,keep=false){
  const r=list()[i];idx=i;$('scenario').selectedIndex=i
  if(!keep)initial=tab===2?r[3]:tab===1?134:i===7?183:181
@@ -73,14 +78,14 @@ function render(){
  const m=mask(),r=apply(op,acc,m),done=pos>=9,col=pos>0&&pos<=8?8-pos:-1
  const a=bit(acc,col),b=bit(m,col),v=bit(r,col),current=done?r:acc
  $('score').textContent=tab===2?solved.size+' / '+tasks.length+' solved':''
- $('task').textContent=tab===2?list()[idx][0]:tab===1?'Each flag is on when its bit is 1. Select a flag to change its starting state.':'Click ACC or mask bits to edit them. Press Next to trace the result.'
+ $('task').textContent=tab===2?list()[idx][0]+' Your instruction must work for every starting ACC.':tab===1?'Each flag is on when its bit is 1. Select a flag to change its starting state.':'Click ACC or mask bits to edit them. Press Next to trace the result.'
  $('op').value=op;$('mode').selectedIndex=direct?1:0;$('address').value=addr
  $('memory').hidden=!direct
  $('ram').innerHTML=Object.entries(ram).map(([k,x])=>'<tr class="'+(+k===addr?'now':'')+'"><td>'+k+'</td><td>'+bin(x)+'</td></tr>').join('')
  $('instruction').textContent=op+' '+(direct?addr:'#B'+bin(m))+(compare?'\nCMP #B00000010':'')
  $('operand').textContent=direct?'Read M['+addr+'] = '+bin(m)+' ('+m+'). Edit its contents in the mask row.':'Use the immediate binary mask '+bin(m)+' ('+m+').'
  $('heading').textContent='ACC = '+bin(current)+' · '+current
- $('goal').textContent=tab===2?'Check answer tests your rule for every possible starting byte.':edited?'Custom settings. Reset restores the scenario.':compare?'AND works on a copy. CMP checks whether the result equals 2.':'Execute again uses the previous result as the new ACC.'
+ $('goal').textContent=tab===2?'Only a rule that works for all 256 values earns a point.':edited?'Custom settings. Reset restores the scenario.':compare?'AND works on a copy. CMP checks whether the result equals 2.':'Execute again uses the previous result as the new ACC.'
  $('trail').textContent=historyBytes.length?'Recent ACC values · '+[...historyBytes,acc,...(done?[r]:[])].slice(-4).map(bin).join(' → '):''
  if(tab===1)$('printer').innerHTML=flags.map((name,i)=>'<button data-flag="'+i+'" aria-pressed="'+!!bit(compare?acc:current,i)+'"><b>Bit '+i+' · '+(bit(compare?acc:current,i)?'ON':'OFF')+'</b>'+name+'</button>').reverse().join('')
  const board=$('board'),focus=document.activeElement?.dataset?.edit
@@ -93,6 +98,12 @@ function render(){
  let known=pos>=8-i,change=bit(acc,i)!==bit(r,i)
  return '<span class="cell '+(known&&change?bit(r,i)?'up':'down':'')+(col===i?' focus':'')+'">'+(known?bit(r,i):'·')+'</span>'
  },pos>=8?r:'–')
+ $('review').hidden=!wrongBits
+ for(let i=0;i<8;i++)if(bit(wrongBits,i)){
+   const btn=board.querySelector('[data-edit="mask'+i+'"]')
+   btn.classList.add('mistake');btn.setAttribute('aria-invalid','true')
+   btn.setAttribute('aria-label','Check mask bit '+i)
+ }
  if(focus)board.querySelector('[data-edit="'+focus+'"]')?.focus({preventScroll:true})
  $('truthOp').textContent=op
  $('truth').innerHTML=[0,1,2,3].map(j=>'<tr class="'+(col>=0&&j===a*2+b?'now':'')+'"><td>'+(j>>1)+'</td><td>'+(j&1)+'</td><td>'+apply(op,j>>1,j&1)+'</td></tr>').join('')
@@ -122,18 +133,52 @@ function play(){
  render()
 }
 function grade(){
- const [,want,key,,requires]=tasks[idx]
- if(requires&&(!direct||addr!==100))return 'Use Direct and select address 100.'
- for(let x=0;x<256;x++){
- const got=apply(op,x,mask()),target=apply(want,x,key)
- if(got!==target){
- const i=Math.floor(Math.log2(got^target))
- return 'Try ACC '+bin(x)+'. Your result is '+bin(got)+'. Bit '+i+' should be '+bit(target,i)+'. Check what your mask does there.'
+ clearFeedback()
+ const [,want,key,,requires]=tasks[idx],m=mask(),input=acc
+ const got=apply(op,input,m),expected=apply(want,input,key)
+ let errors=0
+ for(let x=0;x<256;x++)errors|=apply(op,x,m)^apply(want,x,key)
+ wrongBits=errors
+ const addressIssue=requires&&(!direct||addr!==100)
+ const box=$('feedback')
+ const add=(msg,cls='')=>{
+   const el=document.createElement('span')
+   el.textContent=msg;el.className=cls;box.append(el)
  }
+ if(!errors&&!addressIssue){
+   solved.add(idx)
+   add('Correct · 256 of 256','mint')
+   add('Your instruction works for every starting ACC.')
+   return
  }
- solved.add(idx);return 'Correct for all 256 starting values. '+op+' with '+bin(mask())+' works every time.'
+ if(!errors){
+   add('Correct mask · check addressing','gold')
+ }else if(got===expected){
+   add('Partially correct','gold')
+   add('For the starting ACC '+bin(input)+', your result '+bin(got)+' is correct. The rule fails for other inputs.')
+ }else{
+   add('Try again','red')
+   add('For '+bin(input)+', your result is '+bin(got)+'. Expected '+bin(expected)+'.')
+ }
+ if(addressIssue)add('Select Direct and use address 100.')
+ if(!errors)return
+ const rules={AND:['clear','preserve'],OR:['preserve','set'],XOR:['preserve','toggle']}
+ const groups={}
+ for(let i=7;i>=0;i--){
+   if(!bit(errors,i))continue
+   const action=rules[op][bit(m,i)],goal=rules[want][bit(key,i)]
+   ;(groups[action+' '+goal]??=[]).push(i)
+ }
+ for(const [pair,indices] of Object.entries(groups)){
+   const [action,goal]=pair.split(' ')
+   const which=(indices.length===1?'bit ':'bits ')+new Intl.ListFormat('en-GB').format(indices.map(String))
+   const reason=action==='clear'&&goal==='preserve'?' if they start at 1':action==='set'&&goal==='preserve'?' if they start at 0':''
+   add('Your instruction would '+action+' '+which+(indices.length===1?reason.replace('they start','it starts'):reason)+'. '+goal[0].toUpperCase()+goal.slice(1)+' '+(indices.length===1?'it':'them')+' instead.')
+ }
+ add(op+' mask · 0 to '+rules[op][0]+', 1 to '+rules[op][1]+'.','gold')
+ if(!Object.values(rules[op]).includes(rules[want][0])&&key!==255||!Object.values(rules[op]).includes(rules[want][1])&&key!==0)add('Choose a different opcode to perform the required action.')
 }
-$('grade').onclick=()=>{pause();$('feedback').textContent=grade();render()}
+$('grade').onclick=()=>{pause();grade();render()}
 $('advance').onclick=()=>load((idx+1)%tasks.length)
 $('tabs').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>switchTab(i))
 $('scenario').onchange=e=>{
@@ -158,7 +203,7 @@ $('printer').onclick=e=>{
 }
 $('random').onclick=()=>{acc=Math.floor(Math.random()*256);restart()}
 $('zero').onclick=()=>changeMask(0);$('ones').onclick=()=>changeMask(255)
-$('again').onclick=()=>{historyBytes.push(acc);acc=apply(op,acc,mask());pos=0;play()}
+$('again').onclick=()=>{clearFeedback();historyBytes.push(acc);acc=apply(op,acc,mask());pos=0;play()}
 $('play').onclick=play;$('next').onclick=()=>jump(pos+1);$('back').onclick=()=>jump(pos-1)
 $('reset').onclick=()=>load(idx);$('finish').onclick=()=>jump(last())
 $('seek').oninput=e=>jump(+e.target.value)
