@@ -7,6 +7,7 @@
 #board button.mask.mistake{background:#562431;color:#ffd9d9;border:2px solid #ff8989;position:relative}
 #board button.mistake:after{content:'!';position:absolute;top:-3px;right:2px;font:bold 13px system-ui;color:#ffaba6}
 #feedback span{display:block;margin:4px 0;line-height:1.35}#feedback span:first-child{font-weight:bold;font-size:15px}
+#support{background:#071526;padding:9px 11px;margin:8px 0;border-left:3px solid var(--m);border-radius:6px;color:#d0def0;font-size:14px}#support strong,#support code{display:block;color:var(--m);font:600 14px/1.5 monospace}#support p{margin:5px 0}#challenge button{font-size:13px;padding:6px 9px}#score{letter-spacing:.5px}
 </style>
 <header><div><small>Cambridge 9618　/　4.3 Assembly language</small><h1>Bit manipulation</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
 <div id="tabs"><button>Bit Manipulation Lab</button><button>Status Register</button><button>Your Turn</button><small id="score"></small></div>
@@ -17,7 +18,7 @@
 <div class="two"><div><label for="op">Opcode</label><select id="op"><option>AND</option><option>OR</option><option>XOR</option></select></div><div><label for="mode">Addressing</label><select id="mode"><option>Immediate</option><option>Direct</option></select></div></div>
 <div id="memory"><div class="row"><label for="address">Memory address</label><select id="address" style="width:auto"><option>100</option><option>101</option><option>102</option></select></div><table><thead><tr><th>Address</th><th>Contents</th></tr></thead><tbody id="ram"></tbody></table></div>
 <pre id="instruction"></pre><p id="operand"></p>
-<div id="challenge"><button id="grade">Check answer</button><button id="advance">Next task →</button><p id="feedback" aria-live="polite"></p></div>
+<div id="challenge"><button id="grade">Check answer</button><button id="advance">Next task →</button><div><button id="hint">Hint</button><button id="answer">Show answer</button></div><div id="support" hidden aria-live="polite"></div><p id="feedback" aria-live="polite"></p></div>
 <p id="goal"></p><div id="trail"></div>
 </aside>
 <section><div class="row"><h2 id="heading">8-bit accumulator</h2><div class="tools"><button id="random">Random ACC</button><button id="zero">Zero mask</button><button id="ones">All ones</button></div></div>
@@ -58,6 +59,7 @@ let wrongBits=0
 function clearFeedback(){wrongBits=0;$('feedback').replaceChildren()}
 function restart(){clearFeedback();pause();pos=0;historyBytes=[];$('feedback').textContent='';render()}
 function load(i,keep=false){
+ help=""
  const r=list()[i];idx=i;$('scenario').selectedIndex=i
  if(!keep)initial=tab===2?r[3]:tab===1?134:i===7?183:181
  acc=initial;op=tab===2?'AND':r[1];compare=tab!==2&&!!r[3];edited=false
@@ -77,7 +79,8 @@ function changeMask(m){ram[addr]=m;edited=true;restart()}
 function render(){
  const m=mask(),r=apply(op,acc,m),done=pos>=9,col=pos>0&&pos<=8?8-pos:-1
  const a=bit(acc,col),b=bit(m,col),v=bit(r,col),current=done?r:acc
- $('score').textContent=tab===2?solved.size+' / '+tasks.length+' solved':''
+ $('score').textContent=tab===2?solved.size+' / '+tasks.length+' solved · '+assisted.size+' assisted':''
+ if(tab===2)showHelp()
  $('task').textContent=tab===2?list()[idx][0]+' Your instruction must work for every starting ACC.':tab===1?'Each flag is on when its bit is 1. Select a flag to change its starting state.':'Click ACC or mask bits to edit them. Press Next to trace the result.'
  $('op').value=op;$('mode').selectedIndex=direct?1:0;$('address').value=addr
  $('memory').hidden=!direct
@@ -85,7 +88,7 @@ function render(){
  $('instruction').textContent=op+' '+(direct?addr:'#B'+bin(m))+(compare?'\nCMP #B00000010':'')
  $('operand').textContent=direct?'Read M['+addr+'] = '+bin(m)+' ('+m+'). Edit its contents in the mask row.':'Use the immediate binary mask '+bin(m)+' ('+m+').'
  $('heading').textContent='ACC = '+bin(current)+' · '+current
- $('goal').textContent=tab===2?'Only a rule that works for all 256 values earns a point.':edited?'Custom settings. Reset restores the scenario.':compare?'AND works on a copy. CMP checks whether the result equals 2.':'Execute again uses the previous result as the new ACC.'
+ $('goal').textContent=tab===2?(revealed.has(idx)?'Answer viewed. This task counts as assisted once correct.':'Hints keep your point available. Showing the answer counts as assisted practice.'):edited?'Custom settings. Reset restores the scenario.':compare?'AND works on a copy. CMP checks whether the result equals 2.':'Execute again uses the previous result as the new ACC.'
  $('trail').textContent=historyBytes.length?'Recent ACC values · '+[...historyBytes,acc,...(done?[r]:[])].slice(-4).map(bin).join(' → '):''
  if(tab===1)$('printer').innerHTML=flags.map((name,i)=>'<button data-flag="'+i+'" aria-pressed="'+!!bit(compare?acc:current,i)+'"><b>Bit '+i+' · '+(bit(compare?acc:current,i)?'ON':'OFF')+'</b>'+name+'</button>').reverse().join('')
  const board=$('board'),focus=document.activeElement?.dataset?.edit
@@ -132,6 +135,50 @@ function play(){
  timer=setInterval(()=>{pos++;if(pos===last())pause();render()},+$('speed').value)
  render()
 }
+const hints=[
+ 'Use OR to force one bit on. Count six places left from bit 0. What mask bit leaves the other positions unchanged?',
+ 'Start with eight 1s. AND preserves a bit wherever the mask has a 1. Which single position needs a 0?',
+ 'The rightmost bit is bit 0. Choose the operation that turns 0 into 1 and 1 into 0 when paired with a 1.',
+ 'Use AND as a filter. Keep only the position worth 2. That bit must stay unchanged, even if it starts at 0.',
+ 'Use OR. Locate the columns worth 128 and 4. Set those two mask bits and preserve the rest.',
+ 'Use the toggle operation. Every position needs to change, whether it starts at 0 or 1.',
+ 'Which operation always produces 0 when one input is 0? Use that rule in every column.',
+ 'Select Direct and address 100. Use AND to clear both end positions while keeping the six middle bits unchanged.'
+]
+const reasons=[
+ 'OR sets bit 6 and preserves the other seven bits.',
+ 'AND clears bit 3. The seven 1s preserve every other bit.',
+ 'XOR flips bit 0. The seven 0s leave the remaining bits alone.',
+ 'AND preserves bit 1 and clears the other seven bits.',
+ 'OR sets bits 7 and 2. All six remaining bits are preserved.',
+ 'XOR with 1 flips each bit, so every position changes.',
+ 'AND with 0 always gives 0, even when the input is 1.',
+ 'AND clears bits 7 and 0. The middle six 1s preserve their bits. The operand 100 is the address of the mask.'
+]
+const revealed=new Set(),assisted=new Set()
+let help=''
+function showHelp(){
+ const [,operation,key,,requires]=tasks[idx]
+ $('hint').textContent=help==='hint'?'Hide hint':'Hint'
+ $('answer').textContent=help==='answer'?'Hide answer':'Show answer'
+ $('support').hidden=!help
+ if(!help)return
+ if(help==='hint'){$('support').textContent=hints[idx];return}
+ const instruction=operation+(requires?' 100':' #B'+bin(key))
+ $('support').innerHTML='<strong>'+instruction+'</strong>'+(requires?'<code>M[100] = '+bin(key)+'</code>':'')+'<p>'+reasons[idx]+'</p><code>'+bin(acc)+' '+operation+' '+bin(key)+'<br>→ '+bin(apply(operation,acc,key))+'</code><button id="useAnswer">Load answer into lab</button>'
+ $('useAnswer').onclick=()=>{
+ op=operation;direct=!!requires;addr=100;ram[addr]=key;restart()
+ }
+}
+function toggleHelp(which){
+ pause()
+ help=help===which?'':which
+ if(help==='answer'&&!solved.has(idx))revealed.add(idx)
+ render()
+}
+$('hint').onclick=()=>toggleHelp('hint')
+$('answer').onclick=()=>toggleHelp('answer')
+
 function grade(){
  clearFeedback()
  const [,want,key,,requires]=tasks[idx],m=mask(),input=acc
@@ -146,9 +193,9 @@ function grade(){
    el.textContent=msg;el.className=cls;box.append(el)
  }
  if(!errors&&!addressIssue){
-   solved.add(idx)
+   if(revealed.has(idx))assisted.add(idx);else solved.add(idx)
    add('Correct · 256 of 256','mint')
-   add('Your instruction works for every starting ACC.')
+   add(assisted.has(idx)?'Correct with the answer shown. Try the next task using just a hint.':'Your instruction works for every starting ACC.')
    return
  }
  if(!errors){
