@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bit manipulation · Cambridge 9618</title>
+<style>
+*{box-sizing:border-box}body{--m:#60efd0;--y:#ffd27d;--b:#2a405a;--d:#b3c5db;background:#080f1c;color:#edf6ff;font:15px/1.45 system-ui;max-width:1380px;margin:auto;padding:14px 2.5%}header,.row,.tools,nav,#tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.row{justify-content:space-between}small,h3{font:700 12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-1px}h2{font-size:18px}button,a,select{font:600 14px system-ui;color:inherit;background:#182a42;border:1px solid #354c68;border-radius:8px;padding:8px 11px;text-decoration:none;cursor:pointer;max-width:100%}button:hover,a:hover{border-color:var(--m)}button:disabled{opacity:.42;cursor:default}#tabs{margin:14px 0 10px}#tabs [aria-pressed=true],#next,#grade{background:var(--m);color:#082033}main{display:grid;grid-template-columns: minmax(270px,29%) minmax(0,1fr);gap:12px}section,aside,nav,details{padding:15px;background:#101d30;border:1px solid var(--b);border-radius:15px;min-width:0}p,label,.dim,summary{font-size:14px;color:var(--d)}label{display:block;margin:10px 0 4px}aside select{width:100%}.two{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}pre{background:#071424;white-space:pre-wrap;padding:12px;border-radius:8px;color:var(--y);font:bold 17px/1.6 monospace;margin:10px 0}#task{margin-top:7px}#memory{margin:8px 0;background:#172d45;padding:8px;border-radius:8px}#memory code{color:var(--y)}#board{display:grid;grid-template-columns:94px repeat(8,minmax(0,1fr)) 54px;gap:6px;align-items:center;text-align:center;margin:10px 0;font:14px monospace;color:var(--d)}#board strong{text-align:left;color:#e3efff}#board button,.cell{padding:0;line-height:clamp(34px,5.7vh,54px);font-size:22px;font-family:monospace;font-weight:bold;border-radius:8px;color:#99d0ff;background:#183555;border:1px solid #375c82}#board button.mask{color:#d4beff;background:#30284c;border-color:#554675}#board button.affect{color:var(--y);background:#40341e;border-color:#936b30}#board button:hover{border-color:white}.cell{color:#bbcadc;background:#192739;border-color:var(--b)}.cell.up{color:#66f4c7;background:#113d36}.cell.down{color:#ffa69d;background:#492532}#board .focus{outline:2px solid var(--y);outline-offset:1px}#board .index{font-weight:bold;font-size:15px;color:white}#board .index.active{color:var(--y)}.mint{color:var(--m)}.gold{color:var(--y)}.red{color:#ffa69d}#legend{font-size:13px;color:var(--d);display:flex;flex-wrap:wrap;gap:4px 14px}.lower{display:grid;grid-template-columns:1fr 35%;gap:12px;margin-top:12px}#explain{background:#122c3e;border-left:3px solid var(--m);padding:12px;border-radius:7px}#calc{font:700 17px/1.4 monospace;margin:6px 0;color:var(--y)}table{border-collapse:collapse;text-align:center;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--b);padding:3px 6px}th{color:var(--d);font-weight:500}tr.now{background:#46391e;color:var(--y);font-weight:bold}nav{position:sticky;bottom:4px;margin:10px 0;z-index:3;box-shadow:0 6px 20px #050914;padding:10px}#seek{flex:1;min-width:60px;accent-color:var(--m)}#again{color:var(--m)}details{margin-top:10px}summary{cursor:pointer;color:var(--m);font-weight:bold}details p{margin:10px 0}#printer{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}#printer button{font-size:13px;text-align:left}#printer [aria-pressed=true]{background:#12443f;border-color:#4bcab0}#printer b{display:block;font:12px monospace;color:var(--d)}#printer [aria-pressed=true] b{color:var(--m)}#feedback,#trail{margin-top:10px;overflow-wrap:anywhere}#trail{font:13px/1.5 monospace;color:var(--m)}#challenge button{margin:7px 3px 0 0}#score{margin-left:auto}#goal{margin-top:9px}#goal b{color:var(--m)}[hidden]{display:none!important}
+@media(min-width:950px) and (max-height:790px){body{padding-block:7px}section,aside{padding:10px 12px}h1{font-size:28px}#tabs{margin:8px 0}#board button,.cell{line-height:34px}#board{gap:5px;margin:7px 0}.lower{margin-top:7px}td,th{padding:2px 6px}#printer button{padding:4px 7px}nav{margin:7px 0}#explain{padding:8px}}
+@media(max-width:950px){main{grid-template-columns:1fr}#seek{order:10;flex-basis:100%}nav{gap:5px}button,a,select{font-size:12px;padding:7px}#printer{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:610px){section,aside,nav{padding:9px}#board{grid-template-columns:48px repeat(8,minmax(0,1fr)) 29px;gap:3px;font-size:11px}#board button,.cell{font-size:16px;line-height:32px;border-radius:5px}#board strong{font-size:10px}#board .focus{outline-width:1px}.lower{grid-template-columns:1fr}#tabs{gap:4px}#tabs button{padding:7px 5px}#tabs #score{margin:0}#legend{font-size:12px}td,th{padding:3px}#board .index{font-size:12px}}
+</style>
+<header><div><small>Cambridge 9618　/　4.3 Assembly language</small><h1>Bit manipulation</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+<div id="tabs"><button>Bit Manipulation Lab</button><button>Status Register</button><button>Your Turn</button><small id="score"></small></div>
+<main><aside>
+<h3 id="category"></h3>
+<label for="scenario" id="sl">Scenario</label><select id="scenario"></select>
+<p id="task"></p>
+<div class="two"><div><label for="op">Opcode</label><select id="op"><option>AND</option><option>OR</option><option>XOR</option></select></div><div><label for="mode">Addressing</label><select id="mode"><option>Immediate</option><option>Direct</option></select></div></div>
+<div id="memory"><div class="row"><label for="address">Memory address</label><select id="address" style="width:auto"><option>100</option><option>101</option><option>102</option></select></div><table><thead><tr><th>Address</th><th>Contents</th></tr></thead><tbody id="ram"></tbody></table></div>
+<pre id="instruction"></pre><p id="operand"></p>
+<div id="challenge"><button id="grade">Check answer</button><button id="advance">Next task →</button><p id="feedback" aria-live="polite"></p></div>
+<p id="goal"></p><div id="trail"></div>
+</aside>
+<section><div class="row"><h2 id="heading">8-bit accumulator</h2><div class="tools"><button id="random">Random ACC</button><button id="zero">Zero mask</button><button id="ones">All ones</button></div></div>
+<div id="printer"></div>
+<div id="board"></div>
+<div id="legend"><span class="gold">■ Mask acts here</span><span class="mint">↑ 0 to 1</span><span class="red">↓ 1 to 0</span><span>■ Unchanged</span></div>
+<div class="lower"><div id="explain" aria-live="polite"><small id="phase"></small><div id="calc"></div><p id="why"></p></div><table aria-label="Truth table"><thead><tr><th>ACC</th><th>Mask</th><th id="truthOp"></th></tr></thead><tbody id="truth"></tbody></table></div>
+</section></main>
+<nav><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><input id="seek" type="range" min="0" value="0" aria-label="Execution step"><span id="step"></span><select id="speed" aria-label="Playback speed"><option value="2400">0.5×</option><option value="1200" selected>1×</option><option value="600">2×</option><option value="300">4×</option></select><button id="finish">Finish</button><button id="again">Execute again</button></nav>
+<p>Use ← and → to step. The animation shows one column at a time for learning. Each logical instruction operates on the whole byte.</p>
+<details open><summary>A closer look · choosing the mask</summary>
+<p>Bit 0 is on the right. Its value is 1. Bit 1 is worth 2, bit 3 is worth 8 and bit 7 is worth 128. To change one bit, first decide what all the other bits must do.</p>
+<table><thead><tr><th>Opcode</th><th>Mask bit 0</th><th>Mask bit 1</th><th>Example for bit 3</th></tr></thead><tbody><tr><td>AND</td><td>Clear</td><td>Preserve</td><td>11110111 clears</td></tr><tr><td>OR</td><td>Preserve</td><td>Set</td><td>00001000 sets</td></tr><tr><td>XOR</td><td>Preserve</td><td>Toggle</td><td>00001000 toggles</td></tr></tbody></table>
+<p><b>Immediate</b> · <code>OR #B00001000</code> uses the binary value 8 directly. <b>Direct</b> · <code>OR 100</code> uses the byte stored at address 100. If that byte is 00001000, both instructions give the same result.</p>
+<p><b>Testing a flag</b> · <code>AND #B00000010</code> keeps bit 1 and clears the others. <code>CMP #B00000010</code> then tests whether ACC equals 2. CMP leaves ACC unchanged. To preserve the original flags, test a copy of the status byte.</p></details>
+<script>
+const $=id=>document.getElementById(id),bin=x=>x.toString(2).padStart(8,'0'),bit=(x,i)=>(x>>i)&1
+const apply=(op,x,m)=>op==='AND'?x&m:op==='OR'?x|m:x^m
+const flags=['Error','Network connected','Printing','Cover open','Low ink','Out of paper','Paper jam','Power on']
+const lab=[
+ ['Toggle bit 3','XOR',8],['Set bit 3 to 1','OR',8],['Clear bit 3','AND',247],['Isolate bit 3','AND',8],
+ ['Clear all bits','AND',0],['Set all bits','OR',255],['Toggle all bits','XOR',255],['Check bit 1 with CMP','AND',2,true],['Custom instruction','XOR',0]]
+const printer=[
+ ['Report a paper jam','OR',64],['Clear the paper jam','AND',191],['Toggle the cover sensor','XOR',8],['Check the network connection','AND',2,true],['Clear all flags','AND',0],['Custom instruction','XOR',0]]
+const tasks=[
+ ['Set bit 6 to 1. Preserve every other bit.','OR',64,181],
+ ['Clear bit 3. Preserve every other bit.','AND',247,189],
+ ['Toggle bit 0. Preserve every other bit.','XOR',1,170],
+ ['Keep bit 1 unchanged. Clear all other bits.','AND',2,231],
+ ['Set bits 7 and 2. Preserve all remaining bits.','OR',132,35],
+ ['Toggle every bit.','XOR',255,112],
+ ['Clear every bit.','AND',0,209],
+ ['Use direct addressing at 100 to clear bits 7 and 0 only.','AND',126,255,true]]
+let tab=0,idx=0,acc,initial,op,ram,addr=100,direct=false,pos=0,timer=null,compare=false,historyBytes=[],edited=false
+const solved=new Set(),list=()=>[lab,printer,tasks][tab],mask=()=>ram[addr],last=()=>compare?10:9
+function pause(){clearInterval(timer);timer=null;$('play').textContent=pos===last()?'↻ Replay':'▶ Play'}
+function restart(){pause();pos=0;historyBytes=[];$('feedback').textContent='';render()}
+function load(i,keep=false){
+ const r=list()[i];idx=i;$('scenario').selectedIndex=i
+ if(!keep)initial=tab===2?r[3]:tab===1?134:i===7?183:181
+ acc=initial;op=tab===2?'AND':r[1];compare=tab!==2&&!!r[3];edited=false
+ addr=100;direct=tab===2&&!!r[4];ram={100:tab===2?0:r[2],101:2,102:255}
+ restart()
+}
+function switchTab(t){
+ tab=t
+ Array.from($('tabs').querySelectorAll('button')).forEach((b,j)=>b.setAttribute('aria-pressed',j===tab))
+ $('category').textContent=['Build an instruction','Printer flags','One instruction per task'][tab]
+ $('scenario').replaceChildren(...list().map((r,j)=>new Option(tab===2?'Task '+(j+1)+' of '+tasks.length:r[0],j)))
+ $('sl').textContent=tab===2?'Challenge':'Scenario'
+ $('challenge').hidden=tab!==2;$('random').hidden=tab===2;$('printer').hidden=tab!==1
+ load(0)
+}
+function changeMask(m){ram[addr]=m;edited=true;restart()}
+function render(){
+ const m=mask(),r=apply(op,acc,m),done=pos>=9,col=pos>0&&pos<=8?8-pos:-1
+ const a=bit(acc,col),b=bit(m,col),v=bit(r,col),current=done?r:acc
+ $('score').textContent=tab===2?solved.size+' / '+tasks.length+' solved':''
+ $('task').textContent=tab===2?list()[idx][0]:tab===1?'Each flag is on when its bit is 1. Select a flag to change its starting state.':'Click ACC or mask bits to edit them. Press Next to trace the result.'
+ $('op').value=op;$('mode').selectedIndex=direct?1:0;$('address').value=addr
+ $('memory').hidden=!direct
+ $('ram').innerHTML=Object.entries(ram).map(([k,x])=>'<tr class="'+(+k===addr?'now':'')+'"><td>'+k+'</td><td>'+bin(x)+'</td></tr>').join('')
+ $('instruction').textContent=op+' '+(direct?addr:'#B'+bin(m))+(compare?'\nCMP #B00000010':'')
+ $('operand').textContent=direct?'Read M['+addr+'] = '+bin(m)+' ('+m+'). Edit its contents in the mask row.':'Use the immediate binary mask '+bin(m)+' ('+m+').'
+ $('heading').textContent='ACC = '+bin(current)+' · '+current
+ $('goal').textContent=tab===2?'Check answer tests your rule for every possible starting byte.':edited?'Custom settings. Reset restores the scenario.':compare?'AND works on a copy. CMP checks whether the result equals 2.':'Execute again uses the previous result as the new ACC.'
+ $('trail').textContent=historyBytes.length?'Recent ACC values · '+[...historyBytes,acc,...(done?[r]:[])].slice(-4).map(bin).join(' → '):''
+ if(tab===1)$('printer').innerHTML=flags.map((name,i)=>'<button data-flag="'+i+'" aria-pressed="'+!!bit(compare?acc:current,i)+'"><b>Bit '+i+' · '+(bit(compare?acc:current,i)?'ON':'OFF')+'</b>'+name+'</button>').reverse().join('')
+ const board=$('board'),focus=document.activeElement?.dataset?.edit
+ const row=(title,fn,end)=>'<strong>'+title+'</strong>'+Array.from({length:8},(_,j)=>fn(7-j)).join('')+'<b>'+end+'</b>'
+ function button(type,x,i){
+ const act=type==='mask'&&(op==='AND'?!bit(m,i):bit(m,i))
+ return '<button class="'+type+(act?' affect':'')+(col===i?' focus':'')+'" data-edit="'+type+i+'" aria-label="'+type+' bit '+i+'" aria-pressed="'+!!bit(x,i)+'">'+bit(x,i)+'</button>'
+ }
+ board.innerHTML=row('Bit',i=>'<span class="index '+(i===col?'active':'')+'">'+i+'</span>','Den')+row('Value',i=>'<span>'+2**i+'</span>','')+row('Before',i=>button('ACC',acc,i),acc)+row(op,i=>button('mask',m,i),m)+row('Result',i=>{
+ let known=pos>=8-i,change=bit(acc,i)!==bit(r,i)
+ return '<span class="cell '+(known&&change?bit(r,i)?'up':'down':'')+(col===i?' focus':'')+'">'+(known?bit(r,i):'·')+'</span>'
+ },pos>=8?r:'–')
+ if(focus)board.querySelector('[data-edit="'+focus+'"]')?.focus({preventScroll:true})
+ $('truthOp').textContent=op
+ $('truth').innerHTML=[0,1,2,3].map(j=>'<tr class="'+(col>=0&&j===a*2+b?'now':'')+'"><td>'+(j>>1)+'</td><td>'+(j&1)+'</td><td>'+apply(op,j>>1,j&1)+'</td></tr>').join('')
+ let phase='Ready',calc='Start at bit 7',why='Predict which bits will change. The highlighted mask bits show where the instruction can change ACC.'
+ if(col>=0){
+ phase='Bit '+col+' · worth '+2**col
+ calc=a+' '+op+' '+b+' = '+v
+ why=({AND:['A mask bit of 0 clears this bit.','A mask bit of 1 keeps the original bit.'],OR:['A mask bit of 0 keeps the original bit.','A mask bit of 1 sets this bit to 1.'],XOR:['A mask bit of 0 keeps the original bit.','A mask bit of 1 toggles this bit.']})[op][b]+(pos===8?' Next, write the result to ACC.':'')
+ }else if(pos===9){
+ phase='Write back';calc='ACC ← '+bin(r)+' ('+r+')'
+ why=compare?'Next, compare the new ACC with 2.':r===acc?'ACC stays the same for this input.':'The result replaces the original byte in ACC.'
+ }else if(pos===10){
+ phase='Comparison';calc=r+' = 2 ? '+(r===2?'True':'False')
+ why=(m===2&&op==='AND'?(tab===1?'Network connection is '+(r?'on':'off')+'.':'Bit 1 was '+(r?'set.':'clear.')):'This edited mask may also test other bits.')+' CMP leaves ACC unchanged.'
+ }
+ $('phase').textContent=phase;$('calc').textContent=calc;$('why').textContent=why
+ $('step').textContent=pos+' / '+last();$('seek').max=last();$('seek').value=pos
+ $('back').disabled=!pos;$('next').disabled=$('finish').disabled=pos===last()
+ $('again').disabled=pos!==last()||compare
+ $('play').textContent=timer?'Ⅱ Pause':pos===last()?'↻ Replay':'▶ Play'
+}
+function jump(p){pause();pos=Math.min(last(),Math.max(0,p));render()}
+function play(){
+ if(timer)return pause()
+ if(pos===last())pos=0
+ timer=setInterval(()=>{pos++;if(pos===last())pause();render()},+$('speed').value)
+ render()
+}
+function grade(){
+ const [,want,key,,requires]=tasks[idx]
+ if(requires&&(!direct||addr!==100))return 'Use Direct and select address 100.'
+ for(let x=0;x<256;x++){
+ const got=apply(op,x,mask()),target=apply(want,x,key)
+ if(got!==target){
+ const i=Math.floor(Math.log2(got^target))
+ return 'Try ACC '+bin(x)+'. Your result is '+bin(got)+'. Bit '+i+' should be '+bit(target,i)+'. Check what your mask does there.'
+ }
+ }
+ solved.add(idx);return 'Correct for all 256 starting values. '+op+' with '+bin(mask())+' works every time.'
+}
+$('grade').onclick=()=>{pause();$('feedback').textContent=grade();render()}
+$('advance').onclick=()=>load((idx+1)%tasks.length)
+$('tabs').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>switchTab(i))
+$('scenario').onchange=e=>{
+ if(tab===1)initial=compare||pos<9?acc:apply(op,acc,mask())
+ load(e.target.selectedIndex,tab===1)
+}
+$('op').onchange=e=>{op=e.target.value;edited=true;restart()}
+$('mode').onchange=e=>{direct=!!e.target.selectedIndex;restart()}
+$('address').onchange=e=>{addr=+e.target.value;edited=true;restart()}
+$('board').onclick=e=>{
+ const id=e.target.dataset.edit
+ if(!id)return
+ const x=1<<Number(id.slice(-1))
+ if(id.startsWith('mask'))changeMask(mask()^x)
+ else {acc^=x;restart()}
+}
+$('printer').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(pos>=9&&!compare)acc=apply(op,acc,mask())
+ acc^=1<<Number(b.dataset.flag);restart()
+}
+$('random').onclick=()=>{acc=Math.floor(Math.random()*256);restart()}
+$('zero').onclick=()=>changeMask(0);$('ones').onclick=()=>changeMask(255)
+$('again').onclick=()=>{historyBytes.push(acc);acc=apply(op,acc,mask());pos=0;play()}
+$('play').onclick=play;$('next').onclick=()=>jump(pos+1);$('back').onclick=()=>jump(pos-1)
+$('reset').onclick=()=>load(idx);$('finish').onclick=()=>jump(last())
+$('seek').oninput=e=>jump(+e.target.value)
+$('speed').onchange=()=>{if(timer){pause();play()}}
+document.querySelectorAll('select').forEach(el=>el.addEventListener('change',()=>el.blur()))
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select'))return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}
+})
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+switchTab(0)
+</script></html>

@@ -385,6 +385,8 @@ assemblyTab.textContent='Assembly language'
 document.querySelector('.tabs').append(assemblyTab)
 lessons.push(['assembly_trace.html','Tracing assembly code','Follow ACC, IX and memory through a loop, then complete a four-mark trace table.','4.2 assembly language tracing addressing 9618 ASCII','#63efcf',
 '<rect x="28" y="61" width="264" height="38" rx="6" fill="#45351d"/><g font-family="monospace" font-size="21" font-weight="bold"><text x="46" y="44" fill="#99bbdd">78　JPE 91</text><text x="46" y="87" fill="#ffce73">79　LDX 110</text><text x="46" y="132" fill="#63efcf">80　SUB #32</text></g>',document.querySelectorAll('.tabs button').length-1])
+lessons.push(['bit_manipulation.html','Bit manipulation lab','Build masks with AND, OR and XOR. Control a printer’s status flags and test your instructions.','4.3 bits masking flags AND OR XOR direct immediate addressing','#63efcf',
+[...['10110101','00001000','10111101']].map((bits,r)=>'<text x="12" y="'+(46+r*45)+'" fill="#afc7df" font-size="12">'+['ACC','XOR','OUT'][r]+'</text>'+[...bits].map((b,i)=>'<rect x="'+(51+i*32)+'" y="'+(23+r*45)+'" width="28" height="34" rx="5" fill="'+(i===4?['#406590','#ffce73','#63efcf'][r]:'#253d58')+'"/><text x="'+(65+i*32)+'" y="'+(46+r*45)+'" font-size="18" font-family="monospace" text-anchor="middle" fill="'+(i===4&&r?'#081525':'white')+'">'+b+'</text>').join('')).join(''),document.querySelectorAll('.tabs button').length-1])
 const growthTab=document.createElement('button')
 growthTab.textContent='Big O'
 document.querySelector('.tabs').append(growthTab)
@@ -518,6 +520,7 @@ const topics = {
 // ADD LESSONS HERE. Use a topic number followed by pairs of lesson titles and filenames.
 // Example: '1.1': [['Binary conversions','binary.html']],
 const resources={
+ '4.3':[['Bit manipulation lab','bit_manipulation.html']],
  '4.2':[['Tracing assembly code','assembly_trace.html']],
  '10.4':[['Stack · Push and Pop (9618 pseudocode)','stack_9618.html'],['Circular queue · 9618 pseudocode','circular_queue_9618.html'],['Linked list · 9618 pseudocode','linked_list_9618.html']],
  '9.2':[['Linear search · 9618 pseudocode','linear_search_9618.html'],['Bubble sort · 9618 pseudocode','bubble_sort_9618.html']],
