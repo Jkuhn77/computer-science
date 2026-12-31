@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fetch–decode–execute · CPU lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1510px;padding:10px 2%;background:#080f1c;color:#edf6ff;font:15px/1.45 system-ui;--m:#60efd0;--d:#b2c5de;--y:#ffd078;--line:#304661}header,nav,.row,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.row{justify-content:space-between}small,h3{font:bold 12px monospace;letter-spacing:1.3px;color:var(--m);text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.4vw,34px);line-height:1.13;letter-spacing:-.8px}h2{font-size:18px}button,a,select,input{font:600 14px system-ui;background:#172942;border:1px solid #39516c;color:inherit;padding:7px 10px;border-radius:8px;text-decoration:none;cursor:pointer}button:hover,a:hover{border-color:var(--m)}button:disabled{opacity:.42;cursor:default}#next,#play{background:var(--m);color:#082033}#play{min-width:80px}p,label,details{color:var(--d);font-size:14px}.row{margin:9px 0}.tools{gap:6px}#phases{display:flex;gap:4px}#phases b{padding:6px 12px;border-radius:6px;background:#172439;color:var(--d);font-size:13px}#phases .on{background:#194740;color:var(--m)}#map{display:block;width:100%;height:clamp(320px,calc(100vh - 321px),575px)}#diagram{overflow:auto;background:#0b1525;border:1px solid var(--line);border-radius:14px;padding:4px}svg text{font-family:system-ui;fill:#dcecff}svg .value{font:bold 21px monospace;fill:white}svg .sub{font:13px monospace;fill:#b8cce4}svg .slot{fill:#152841;stroke:#46617f;stroke-width:1.3}svg .hot .slot{stroke:var(--c);stroke-width:2.6;fill:#1e3549}svg .hot .value{fill:var(--c)}svg .wire{fill:none;stroke:#385370;stroke-width:2;stroke-linejoin:round}svg .bus{stroke-width:4}#note,nav,details{background:#101d30;border-radius:12px;border:1px solid var(--line);padding:11px 14px;margin-top:8px}#note{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:16px;min-height:77px;border-left:4px solid var(--c)}#transfer{font:bold 17px/1.35 monospace;color:var(--c);overflow-wrap:anywhere}#note p{font-size:15px;color:#d9e7fa}nav{position:sticky;bottom:3px;z-index:2;box-shadow:0 6px 16px #07101f}#seek{accent-color:var(--m);flex:1;min-width:70px;padding:0}#counter{font:14px monospace}summary{cursor:pointer;font-weight:bold;color:var(--m)}details p{margin:9px 0}table{width:100%;border-collapse:collapse;font:14px/1.5 monospace;text-align:left}td,th{padding:5px 8px;border-bottom:1px solid var(--line)}th{color:#fff}tr.active{background:#29415b;color:var(--y)}.scroll{overflow:auto;max-height:360px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}#cycle{font:600 14px monospace;color:var(--y)}input[type=number]{width:70px;cursor:text}#message{color:#ffac98}#log button{padding:3px 8px}#program{max-width:100%}#trace td{white-space:nowrap}#moving{pointer-events:none}
+@media(max-width:1000px){#map{min-width:910px;height:auto}button,select,a{font-size:12px;padding:7px}nav{gap:5px}#seek{order:15;flex-basis:100%}#note{grid-template-columns:1fr;gap:3px}.pair{grid-template-columns:1fr}#phases b{padding:6px}body{padding:8px}#note p{font-size:14px}}
+@media(min-width:1001px) and (max-height:780px){body{padding-top:6px}h1{font-size:26px}.row{margin:6px 0}#map{height:calc(100vh - 274px);min-height:305px}nav,#note{padding:7px 10px;margin-top:6px}}
+</style>
+<header><div><small>Cambridge 9618　/　4.1 CPU architecture</small><h1>Fetch–decode–execute</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+<div class="row"><div class="tools"><select id="program" aria-label="Program"><option>LDD → ADD → STO → OUT</option><option>LDD → SUB → STO → OUT</option><option>LDD → CMP → JPE</option></select><label>RAM[5] <input type="number" id="x" min="0" max="255" value="64" required></label><label>RAM[6] <input type="number" id="y" min="0" max="255" value="1" required></label><button id="apply">Apply</button><button id="branchToggle" hidden>Switch outcome</button></div><div id="phases"><b>Fetch</b><b>Decode</b><b>Execute</b></div><span id="cycle"></span></div>
+<p id="message" role="alert"></p>
+<div id="diagram"><svg id="map" viewBox="0 0 1240 486" role="img" aria-label="CPU registers and RAM connected by address, data and control buses"></svg></div>
+<div id="note" aria-live="polite"><div><small id="stage"></small><div id="transfer"></div></div><p id="desc"></p></div>
+<nav><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button><button id="replay">Replay step</button><input id="seek" type="range" min="0" value="0" aria-label="Transfer step"><span id="counter"></span><select id="speed" aria-label="Speed"><option value="3600">0.5×</option><option selected value="1800">1×</option><option value="900">2×</option><option value="450">4×</option></select><button id="prevOp">← Instruction</button><button id="nextOp">Instruction →</button><button id="finish">Finish</button></nav>
+<details id="trace"><summary>Register trace · select a step to revisit it</summary><p>Each row shows the state after a teaching step. Addresses and register values are shown in denary. CIR and MDR show the full binary word.</p><div class="scroll"><table><thead><tr><th>Step</th><th>Stage</th><th>Transfer</th><th>PC</th><th>MAR</th><th>MDR</th><th>CIR</th><th>ACC</th><th>RAM[7]</th><th>OUT</th></tr></thead><tbody id="log"></tbody></table></div></details>
+<details open><summary>Where does the MDR send its contents?</summary><div class="pair"><div><p>The memory data register (MDR), also called the memory buffer register (MBR), holds a word in transit. The control unit knows which operation requested it. The same bits can represent an instruction or a number.</p>
+<table><tr><th>Purpose</th><th>Route</th></tr><tr><td>Fetch instruction</td><td>RAM → MDR → CIR</td></tr><tr><td>LDD operand</td><td>RAM → MDR → ACC</td></tr><tr><td>ADD or SUB</td><td>RAM → MDR → ALU → ACC</td></tr><tr><td>STO result</td><td>ACC → MDR → RAM</td></tr></table><p>For arithmetic, the ALU also receives the current ACC. During a data read, the CIR keeps the instruction being executed.</p></div><div><p><b>Try an experiment.</b> Enter 85 in RAM[5] and press Load. The instruction at 0 and the data at 5 now both contain 0101 0101. Watch which register receives each copy.</p><p><b>Address bus</b> · The CPU places the 4-bit address on this bus. <b>Data bus</b> · An 8-bit word travels in either direction. <b>Control bus</b> · The CU requests READ or WRITE. The diagram shows the request lines only.</p><p>The animation separates transfers so you can follow them. Hardware can overlap steps. One animation step does not necessarily equal one clock cycle. Use ← and → to step, or Space to play and pause.</p></div></div></details>
+<details open><summary>Read the word · opcode, operand or data?</summary>
+<p>RAM stores bits. The colours are teaching annotations. For the five instruction locations, <b style="color:#c3a0ff">violet</b> shows the operation and <b style="color:#ffc86c">amber</b> shows the address, immediate value or function field. <b style="color:#67efd2">Mint</b> shows an entire data byte. Unused locations contain zero. The CU decodes the CIR, not the colours.</p>
+<p><code>0101 0101</code> as an unsigned byte is 64 + 16 + 4 + 1 = 85. As an instruction in this model it is <code>LDD 5</code>. If RAM[5] contains 3, ACC receives 3. In contrast, <code>LDM #5</code> puts 5 straight into ACC without reading RAM[5].</p>
+<p><b>Inside the CPU</b> the CU selects the ALU operation and enables the ACC to receive the result. The numbers travel between the registers and ALU. These internal control signals are separate from the external READ and WRITE signals.</p>
+<p><b>Try the branch.</b> Run the third program with RAM[5] = 3. CMP #3 reports equality. JPE 4 replaces the incremented PC value 3 with 4, skipping LDM #0. Try RAM[5] = 7 and compare the instruction addresses.</p>
+<p><b>Predict the output.</b> The addition program starts with 64 + 1. STO writes 65 to RAM[7] and OUT displays A. Change RAM[5] to 51, press Apply and run again. Code 52 displays the digit 4. By contrast, 3 + 1 produces code 4, a non-printing control character labelled EOT in this model.</p></details>
+<details><summary>9618 instruction set · reference</summary>
+<p>ACC is the accumulator and IX is the index register. M[a] means the contents of memory location a. An address can be symbolic or absolute. The supplied notation uses # for denary, B for binary and &amp; for hexadecimal. This table includes instructions beyond the three simulated programs.</p>
+<table><thead><tr><th>Opcode</th><th>Operand</th><th>Effect</th></tr></thead><tbody>
+<tr><td>LDM</td><td>#n</td><td>Immediate · ACC ← n</td></tr>
+<tr><td>LDD</td><td>address</td><td>Direct · ACC ← M[address]</td></tr>
+<tr><td>LDI</td><td>address</td><td>Indirect · ACC ← M[M[address]]</td></tr>
+<tr><td>LDX</td><td>address</td><td>Indexed · ACC ← M[address + IX]</td></tr>
+<tr><td>LDR</td><td>#n</td><td>IX ← n</td></tr>
+<tr><td>MOV</td><td>IX</td><td>IX ← ACC</td></tr>
+<tr><td>STO</td><td>address</td><td>M[address] ← ACC</td></tr>
+<tr><td>ADD</td><td>address</td><td>ACC ← ACC + M[address]</td></tr>
+<tr><td>ADD</td><td>#n / Bn / &amp;n</td><td>ACC ← ACC + n</td></tr>
+<tr><td>SUB</td><td>address</td><td>ACC ← ACC − M[address]</td></tr>
+<tr><td>SUB</td><td>#n / Bn / &amp;n</td><td>ACC ← ACC − n</td></tr>
+<tr><td>INC</td><td>ACC or IX</td><td>Add one to the selected register.</td></tr>
+<tr><td>DEC</td><td>ACC or IX</td><td>Subtract one from the selected register.</td></tr>
+<tr><td>JMP</td><td>address</td><td>PC ← address</td></tr>
+<tr><td>CMP</td><td>address</td><td>Test ACC = M[address].</td></tr>
+<tr><td>CMP</td><td>#n</td><td>Test ACC = n.</td></tr>
+<tr><td>CMI</td><td>address</td><td>Test ACC = M[M[address]].</td></tr>
+<tr><td>JPE</td><td>address</td><td>Jump if the comparison was true.</td></tr>
+<tr><td>JPN</td><td>address</td><td>Jump if the comparison was false.</td></tr>
+<tr><td>IN</td><td>—</td><td>Read a character and place its ASCII code in ACC.</td></tr>
+<tr><td>OUT</td><td>—</td><td>Display the character whose ASCII code is in ACC.</td></tr>
+<tr><td>END</td><td>—</td><td>Return control to the operating system.</td></tr>
+</tbody></table></details>
+<details><summary>How this teaching CPU encodes the instructions</summary>
+<p>The 9618 mnemonics describe operations. The 4-bit codes below belong to this 16-location model and are not an official Cambridge binary encoding. The model retains the original example’s LDD, ADD, SUB, STO, OUT and END words. The new immediate instructions and JPE use local codes.</p>
+<table><tr><th>First 4 bits</th><th>Last 4 bits</th><th>Meaning</th></tr>
+<tr><td>0101</td><td>address</td><td>LDD</td></tr><tr><td>0001</td><td>address</td><td>ADD</td></tr><tr><td>0010</td><td>address</td><td>SUB</td></tr><tr><td>0011</td><td>address</td><td>STO</td></tr><tr><td>0100</td><td>value</td><td>LDM #n</td></tr><tr><td>0110</td><td>value</td><td>CMP #n</td></tr><tr><td>0111</td><td>address</td><td>JPE</td></tr><tr><td>1001</td><td>0010</td><td>OUT · function code</td></tr><tr><td>0000</td><td>0000</td><td>END · no operand</td></tr></table>
+<p>Arithmetic wraps modulo 256. In this model Z records a zero result or equality after CMP. Cache is bypassed, no interrupts are raised and the clock pulse represents a teaching step.</p></details>
+<script>
+const $=id=>document.getElementById(id),bits=(x,w=4)=>x==null?'–':x.toString(2).padStart(w,'0'),word=x=>x==null?'–':bits(x,8).replace(/(.{4})/,'$1 ')
+const A='#ffc86c',D='#67efd2',C='#c3a0ff',I='#8fcaff',names={0:'END',1:'ADD',2:'SUB',3:'STO',4:'LDM',5:'LDD',6:'CMP',7:'JPE',9:'OUT'}
+const decode=x=>names[x>>4]+([0,9].includes(x>>4)?'':([4,6].includes(x>>4)?' #':' ')+(x&15))
+const ascii=x=>x==null?'–':x>127?'Non-ASCII':x===127?'DEL':x===32?'SPACE':x<32?'NUL SOH STX ETX EOT ENQ ACK BEL BS HT LF VT FF CR SO SI DLE DC1 DC2 DC3 DC4 NAK SYN ETB CAN EM SUB ESC FS GS RS US'.split(' ')[x]:String.fromCharCode(x)
+const safe=x=>ascii(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const fields=x=>x==null?'–':'<tspan fill="#c3a0ff">'+bits(x>>4)+'</tspan> <tspan fill="#ffc86c">'+bits(x&15)+'</tspan>'
+let frames=[],pos=0,timer=null,raf=0,starts=[]
+function simulate(mode,x,y){
+ frames=[];starts=[]
+ const ram=[...(mode===2?[85,99,116,64,0]:[85,mode===0?22:38,55,146,0]),x,y,...Array(9).fill(0)]
+ const s={pc:0,mar:null,mdr:null,cir:null,acc:null,alu:null,cu:'Ready',z:null,out:null,address:null,data:null,signal:null,phase:'Ready',cycle:0,inst:'',at:0,role:''}
+ function step(rt,msg,path='',value='',color=I,hot='',row=null){
+ frames.push({...s,ram:ram.slice(),rt,msg,path,value,color,hot,row})
+ }
+ function bus(){s.data=null;s.address=null;s.signal=null}
+ function select(){
+ s.address=s.mar
+ step('Address bus ← MAR','The MAR drives address '+bits(s.mar)+' onto the address bus. RAM selects location '+s.mar+'.','M760 84 H966',bits(s.mar),A,'mar',s.mar)
+ }
+ function request(sig){
+ s.signal=sig
+ step('CU → '+sig,'The control unit requests a '+sig.toLowerCase()+' at location '+s.mar+'. The address stays on the address bus.','M760 389 H966',sig,C,'cu',s.mar)
+ }
+ function read(fetch){
+ select();request('READ')
+ s.data=ram[s.mar]
+ step('Data bus ← M[MAR]','RAM drives '+word(s.data)+' onto the data bus. This read was requested for '+(fetch?'an instruction.':'an operand.'),'M966 232 H860',word(s.data),D,'',s.mar)
+ s.mdr=s.data;s.kind=fetch?'Instruction':'Data'
+ step('MDR ← Data bus','The MDR captures the byte from RAM. '+(fetch?'No conversion occurs. This word is going to the CIR, even though its unsigned value is '+s.mdr+'.':'The CIR still holds '+s.inst+'.'),'M860 232 H760',word(s.data),D,'mdr',s.mar)
+ bus()
+ }
+ step('PC = 0000','Press Next to fetch the first instruction. Follow the moving word and watch the bus labels. RAM[5] holds '+x+(mode===2?'. Compare it with 3.':' and RAM[6] holds '+y+'.'))
+ while(s.cycle<8){
+ starts.push(frames.length);s.cycle++;s.at=s.pc;s.phase='Fetch';s.role='Instruction';s.cu='Fetch';s.inst='';s.mar=s.pc
+ step('MAR ← PC','Copy the address of the next instruction into the MAR. The PC still holds '+s.pc+'.','M222 84 H255 V33 H544 V84 H568',bits(s.pc),A,'mar')
+ s.pc=(s.pc+1)%16
+ step('PC ← PC + 1','The PC advances to '+s.pc+'. The MAR keeps the old address '+s.mar+' for this fetch.','M64 117 V144 H186 V117','+1',A,'pc')
+ read(true)
+ s.cir=s.mdr
+ step('CIR ← MDR','The CU requested an instruction, so the byte goes to the current instruction register. The bit pattern alone does not determine its destination.','M663 198 V155 H395 V117',word(s.cir),D,'cir')
+ s.phase='Decode';s.role='';s.inst=decode(s.cir);s.cu=s.inst
+ const op=s.cir>>4,arg=s.cir&15
+ step('Decode '+word(s.cir),'Opcode '+bits(op)+' selects '+names[op]+'. '+(op===9?'0010 selects the output function.':op===0?'No operand is needed.':[4,6].includes(op)?'The immediate value is '+arg+'. No extra memory read is needed.':'The low four bits '+bits(arg)+' specify address '+arg+'.'),'M489 93 H519 V388 H568',word(s.cir),C,'cu')
+ s.phase='Execute';s.role=''
+ if([1,2,3,5].includes(op)){
+ s.mar=arg;s.role=op===3?'Store':'Operand'
+ step('MAR ← CIR operand','Use the address field from '+s.inst+'. The PC stays at '+s.pc+' because this is data access.','M489 69 H568',bits(arg),A,'mar')
+ if(op===3){
+ s.mdr=s.acc;s.kind='Data'
+ step('MDR ← ACC','Copy the result into the MDR for writing. The accumulator keeps its value.','M126 268 V292 H663 V268',word(s.acc),D,'mdr')
+ select();s.data=s.mdr
+ step('Data bus ← MDR','For a store, the CPU drives the data bus towards RAM. Memory has not changed yet.','M760 232 H860',word(s.data),D,'mdr',arg)
+ request('WRITE');ram[arg]=s.data
+ step('M[MAR] ← Data bus','RAM stores '+s.data+' at location '+arg+'. The address and data are valid during the write.','M860 232 H966',word(s.data),D,'',arg)
+ bus()
+ }else{
+ read(false)
+ if(op===5){
+ s.acc=s.mdr
+ step('ACC ← MDR','The CU is executing LDD. Copy the operand '+s.acc+' into the accumulator. The instruction remains in the CIR.','M568 211 H544 V171 H126 V198',word(s.acc),D,'acc')
+ }else{
+ const old=s.acc,sign=op===1?'+':'−',raw=op===1?old+s.mdr:old-s.mdr
+ s.alu=names[op]
+ step('CU → ALU · '+names[op],'The CU selects '+(op===1?'addition':'subtraction')+' and enables the operand paths. This internal signal carries no operand data.','M600 354 V319 H438 V268',names[op],C,'alu')
+ s.alu=old+' '+sign+' …'
+ step('ALU input A ← ACC','The first operand is the value already in ACC.','M222 215 H299',word(old),D,'alu')
+ s.alu=old+' '+sign+' '+s.mdr
+ step('ALU input B ← MDR','Route the new operand to the ALU. Sending it straight to ACC would overwrite the first operand.','M568 242 H489',word(s.mdr),D,'alu')
+ step('CU → ACC · write enable','The CU enables the accumulator to latch the ALU result. The result travels directly from the ALU to ACC.','M600 354 V319 H178 V268','ACC write',C,'acc')
+ s.acc=raw&255;s.z=Number(s.acc===0)
+ step('ACC ← ALU result',s.alu+' = '+raw+(raw!==s.acc?'. With 8 bits the result wraps to '+s.acc:'')+'. The zero flag is '+s.z+'.','M299 252 H222',word(s.acc),D,'acc')
+ }
+ }
+ }else if(op===4){
+ s.acc=arg
+ step('ACC ← #'+arg,'LDM uses the immediate value in the CIR. No operand read from memory is required.','M328 117 V171 H126 V198',word(arg),D,'acc')
+ }else if(op===6){
+ s.alu='Compare'
+ step('CU → ALU · compare','The CU selects comparison. The ALU compares ACC with the immediate value from the CIR.','M600 354 V319 H438 V268','CMP',C,'alu')
+ s.alu=s.acc+' = '+arg+' ?'
+ step('Compare ACC with #'+arg,'Test '+s.acc+' against '+arg+'. The comparison leaves ACC unchanged.','M395 117 V198',bits(arg),A,'alu')
+ s.z=Number(s.acc===arg)
+ step('Z ← '+s.z,'The comparison is '+(s.z?'true':'false')+'. Keep this result while fetching JPE.','M394 268 V354','Z = '+s.z,C,'flags')
+ }else if(op===7){
+ const take=s.z===1
+ step('CU checks Z','The PC already holds 3. '+(take?'Z is 1, so the CU enables the branch.':'Z is 0, so no branch is taken.'),'M489 388 H568','Z = '+s.z,C,'cu')
+ if(take)s.pc=arg
+ step(take?'PC ← 0100':'PC stays at 0011',take?'JPE replaces 3 with 4. The next fetch skips address 3, so ACC keeps its value.':'JPE leaves the incremented PC alone. Fetch LDM #0 at address 3 next.',take?'M299 94 H222':'',bits(arg),A,'pc')
+ }else if(op===9){
+ s.out=s.acc
+ step('OUT · ASCII '+s.acc,s.acc>127?'This value lies outside standard 7-bit ASCII.':s.acc<32||s.acc===127?'Code '+s.acc+' is the non-printing control character '+ascii(s.acc)+'. The display shows its name.':'Code '+s.acc+' represents “'+ascii(s.acc)+'”. ACC stays unchanged.','M126 268 V354',word(s.acc),D,'out')
+ }else{
+ s.cu='Halted'
+ step('END','Stop fetching instructions. '+(s.out==null?'The branch was '+(s.z?'taken':'not taken')+'. ACC = '+s.acc+'.':'RAM[7] contains '+ram[7]+'. OUT used code '+s.out+' ('+ascii(s.out)+').'),'','',C,'cu')
+ break
+ }
+ }
+}
+const text=(x,y,t,c='',fill='',size=15)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" class="'+c+'" style="'+(fill?'fill:'+fill+';':'')+(c?'':'font-size:'+size+'px;font-weight:600')+'">'+t+'</text>'
+function box(x,y,w,h,fill,stroke,r=10){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'"/>'}
+function render(f,route=f){
+ const hot=route.hot
+ function reg(id,x,y,label,value,caption){
+ return '<g class="'+(id===hot?'hot':'')+'"><rect class="slot" x="'+x+'" y="'+y+'" width="'+(x===299?190:192)+'" height="70" rx="10"/>'+text(x+95,y+19,label,'','#bed3eb',14)+text(x+95,y+45,value,'value')+text(x+95,y+62,caption,'sub')+'</g>'
+ }
+ const color=route.color
+ $('map').style.setProperty('--c',color)
+ let h=box(6,5,770,476,'#101f33','#34516c',14)+text(123,29,'CPU   /   Processor','','#86dffc',17)+box(966,5,268,476,'#101f33','#34516c',14)+text(1100,29,'Main memory · RAM','','#86dffc',17)
+ const wires=['M222 84 H255 V33 H544 V84 H568','M64 117 V144 H186 V117','M663 198 V155 H395 V117','M489 93 H519 V388 H568','M489 69 H568','M126 268 V292 H663 V268','M568 211 H544 V171 H126 V198','M222 215 H299','M568 242 H489','M299 252 H222','M299 94 H222','M126 268 V354','M394 268 V354','M489 388 H568']
+ h+=wires.map(d=>'<path class="wire" d="'+d+'"/>').join('')
+ for(const [name,y,val,c] of [['Address',84,f.address==null?'–':bits(f.address),A],['Data',232,f.data==null?'–':word(f.data),D],['Control',389,f.signal||'–',C]]){
+ const active=val!=='–',ink=active?c:'#506982'
+ h+=text(870,y-32,name+' bus','',c,16)+'<path d="M760 '+y+' H958" stroke="'+ink+'" stroke-width="4"/><path d="M966 '+y+' l-13 -8 v16Z'+(name==='Data'?' M760 '+y+' l13 -8 v16Z':'')+'" fill="'+ink+'"/>'+text(870,y+31,val,'value',active?c:'#617b94')
+ }
+ h+=reg('pc',30,47,'PC · Program counter',bits(f.pc),'Next instruction')+reg('mar',568,47,'MAR · Address',bits(f.mar),f.mar==null?'No address':'Location '+f.mar)
+ h+=reg('cir',299,47,'CIR · Instruction',fields(f.cir),f.cir===146?'Opcode  Function':f.cir===0?'Opcode  Unused':'Opcode   Operand')
+ h+=reg('acc',30,198,'ACC · Accumulator',word(f.acc),f.acc==null?'No value':'Denary '+f.acc)
+ h+=reg('alu',299,198,'ALU · Arithmetic',f.alu||'–','8-bit result')+reg('mdr',568,198,'MDR / MBR · Word',word(f.mdr),f.mdr==null?'No word':f.kind==='Instruction'?'Instruction word':'Data · '+f.mdr)
+ h+=reg('out',30,354,'Output device',safe(f.out),f.out==null?'ASCII':f.out>127?'Code '+f.out:'ASCII '+f.out)+reg('cu',568,354,'CU · Control & decode',f.cu,'Instruction control')
+ h+=reg('flags',299,354,'Status register','Z = '+(f.z??'–'),'Zero flag')
+ h+=box(16,431,268,44,'#091625','#304661',6)+text(47,448,'ASCII','sub',I)+text(47,467,'Char','sub')
+ const codes=[48,49,52,65,66,97]
+ if(f.out>=33&&f.out<=126&&!codes.includes(f.out))codes[5]=f.out
+ codes.forEach((v,i)=>{
+ const x=89+35*i,hit=f.out===v
+ if(hit)h+=box(x-15,433,30,40,'#13483f',D,5)
+ h+=text(x,448,v,'sub',hit?D:'#ccdcf3')+text(x,467,safe(v),'',hit?D:'#fff',15)
+ })
+ h+=text(395,458,'Interrupts · none','sub')+text(660,458,'Clock · step pulse','sub')+'<circle id="pulse" cx="568" cy="454" r="6" fill="#60efd0"/>'
+ h+=text(1005,52,'Addr','sub')+text(1088,52,'<tspan fill="#c3a0ff">Op</tspan> <tspan fill="#ffc86c">Field</tspan>','sub')+text(1186,52,'Meaning','sub')
+ f.ram.forEach((value,i)=>{
+ const y=59+i*26,active=i===route.row||i===f.address
+ h+=box(975,y,250,24,active?'#294660':i===f.at?'#183d42':i%2?'#12243b':'#0a1728',active?color:'none',4)
+ h+=text(1005,y+17,bits(i),'sub',active?A:'#c7dbef')+text(1088,y+17,i<5?fields(value):bits(value,8),'sub',i<5?I:D)+text(1184,y+17,i<5?decode(value):i<=7?value:'–','sub',i<5?I:D)
+ })
+ if(route.path)h+='<defs><marker id="tip" markerWidth="4" markerHeight="4" refX="4" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="'+color+'"/></marker></defs><path marker-end="url(#tip)" id="path"  d="'+route.path+'" stroke="'+color+'" stroke-width="3.5" stroke-linejoin="round" fill="none"/><g id="moving">'+box(-51,-14,102,28,color,'#fff',8)+text(0,5,route.value,'','#071524',16)+'</g>'
+ $('map').innerHTML=h
+ if(route.path){move(1);if(['Data bus ← M[MAR]','Data bus ← MDR'].includes(f.rt)&&f===frames[pos])$('moving').style.opacity='1'}
+}
+function move(t){
+ const path=$('path'),len=path.getTotalLength(),p=path.getPointAtLength(len*t)
+ path.setAttribute('stroke-dasharray',len*t+' '+(len+1))
+ $('moving').setAttribute('transform','translate('+p.x+' '+p.y+')')
+ $('moving').style.opacity=t>=1?'0':'1'
+}
+function paint(i,animate=true){
+ cancelAnimationFrame(raf)
+ pos=i
+ const f=frames[i],previous=frames[i-1]
+ if(i===frames.length-1)stop()
+ $('stage').textContent=f.phase+(f.role?' · '+f.role:'')
+ $('transfer').textContent=f.rt;$('desc').textContent=f.msg
+ $('note').style.setProperty('--c',f.color)
+ $('cycle').textContent=f.cycle?'#'+f.cycle+' · @'+bits(f.at)+(f.inst?' · '+f.inst:''):'Ready'
+ for(const el of $('phases').children)el.classList.toggle('on',el.textContent===f.phase)
+ $('seek').value=i;$('counter').textContent=i+' / '+(frames.length-1)
+ $('back').disabled=$('reset').disabled=$('replay').disabled=$('prevOp').disabled=!i
+ $('next').disabled=$('finish').disabled=$('nextOp').disabled=i===frames.length-1
+ $('play').textContent=timer?'Ⅱ Pause':i===frames.length-1?'↻ Replay':'▶ Play'
+ $('log').querySelector('.active')?.classList.remove('active')
+ const tr=$('log').children[i];tr.classList.add('active')
+ if($('trace').open)tr.parentElement.parentElement.parentElement.scrollTop=tr.offsetTop-130
+ if(!animate||!i||matchMedia('(prefers-reduced-motion: reduce)').matches){render(f);return}
+ const duration=Math.min(1180,+$('speed').value*.78),start=performance.now()
+ render(f.path?{...previous,cu:f.phase==='Fetch'?'Fetch':f.phase==='Decode'?'Decode':previous.cu,address:f.address==null?null:previous.address,signal:f.signal==null?null:previous.signal,data:f.data==null?null:previous.data}:f,f)
+ function tick(now){
+ const t=Math.max(0,Math.min(1,(now-start)/duration))
+ if(t===1){render(f);return}
+ if(f.path)move(t*t*(3-2*t))
+ $('pulse').setAttribute('r',5+5*Math.sin(Math.PI*t))
+ raf=requestAnimationFrame(tick)
+ }
+ tick(start)
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(i,animate=false){stop();paint(Math.max(0,Math.min(frames.length-1,i)),animate)}
+function play(){
+ if(timer){go(pos);return}
+ if(pos===frames.length-1)go(0)
+ timer=setInterval(()=>paint(pos+1),+$('speed').value)
+ paint(pos+1)
+}
+$('trace').ontoggle=()=>{if($('trace').open)$('trace').querySelector('.scroll').scrollTop=$('log').children[pos].offsetTop-130}
+let arithmeticX='64',branchX='3',wasBranch=false
+$('branchToggle').onclick=()=>{
+ $('x').value=+$('x').value===3?7:3
+ build()
+}
+function build(){
+ const branch=$('program').selectedIndex===2
+ $('y').parentElement.hidden=branch
+ $('branchToggle').hidden=!branch
+ if(branch!==wasBranch){
+  if(wasBranch){branchX=$('x').value;$('x').value=arithmeticX}
+  else{arithmeticX=$('x').value;$('x').value=branchX}
+  wasBranch=branch
+ }
+
+ if(!(branch?[$('x')]:[$('x'),$('y')]).every(e=>e.validity.valid)){$('message').textContent='Enter whole numbers from 0 to 255. The previous trace is still loaded.';return}
+ $('message').textContent=''
+ simulate($('program').selectedIndex,+$('x').value,branch?0:+$('y').value)
+ $('seek').max=frames.length-1
+ $('log').innerHTML=frames.map((f,i)=>'<tr><td><button data-step="'+i+'">'+i+'</button></td>'+[f.phase,f.rt,f.pc,f.mar,word(f.mdr),word(f.cir),f.acc,f.ram[7],safe(f.out)].map(v=>'<td>'+(v??'–')+'</td>').join('')+'</tr>').join('')
+ go(0)
+}
+$('log').onclick=e=>{if(e.target.dataset.step!=null)go(+e.target.dataset.step)}
+$('apply').onclick=build
+$('program').onchange=()=>{$('program').blur();build()}
+for(const id of ['x','y']){
+ $(id).oninput=()=>{stop();$('message').textContent='Press Apply to restart with these values.'}
+ $(id).onkeydown=e=>{if(e.key==='Enter'){build();e.target.blur()}}
+}
+$('play').onclick=play;$('next').onclick=()=>go(pos+1,true);$('back').onclick=()=>go(pos-1);$('reset').onclick=()=>go(0)
+$('replay').onclick=()=>go(pos,true);$('finish').onclick=()=>go(frames.length-1)
+$('nextOp').onclick=()=>go(starts.find(x=>x>pos+1)-1||frames.length-1)
+$('prevOp').onclick=()=>go((starts.filter(x=>x<=pos).at(-1)||1)-1)
+$('seek').oninput=e=>go(+e.target.value)
+$('speed').onchange=()=>{if(timer){stop();timer=setInterval(()=>paint(pos+1),+$('speed').value)}$('speed').blur()}
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,input[type=number]'))return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.key==='ArrowRight'?go(pos+1,true):go(pos-1)}
+ if(e.code==='Space'&&!e.repeat&&!e.target.matches('button,summary,a,input')){e.preventDefault();play()}
+})
+build()
+</script></html>
