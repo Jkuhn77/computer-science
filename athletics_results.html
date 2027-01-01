@@ -1,0 +1,164 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Trace 04 — Athletics Results · Kuhn Computing</title><link rel="icon" href="/favicon.ico"><link rel="icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box}body{--m:#60efd0;--d:#b5c8df;--b:#293f59;color-scheme:dark;margin:auto;max-width:1460px;padding:14px 2.5%;background:#080f1c;color:#edf6ff;font:15px/1.5 system-ui}header,.row,.between,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer,.between{justify-content:space-between}small{font:bold 12px monospace;letter-spacing:1.4px;color:var(--m)}h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px}h2{font-size:19px}p{color:var(--d);margin:7px 0 11px}button,a,input,select{background:#192a40;color:inherit;text-decoration:none;padding:8px 11px;border:1px solid #38516e;font:600 14px system-ui;border-radius:9px;cursor:pointer}button:hover,a:hover,.sel{border-color:var(--m);color:var(--m);background:#14353d}button:disabled{opacity:.42;cursor:default}.primary{background:var(--m);color:#082338}main{display:grid;grid-template-columns:1fr 1.27fr;gap:12px;align-items:start}section,aside,dialog{border:1px solid var(--b);border-radius:16px;background:#101d30;padding:16px;min-width:0}aside{position:sticky;top:8px}b,code,output{color:var(--m)}footer{margin-top:10px;color:var(--d)}input{accent-color:var(--m)}input[type=text]{cursor:text;background:#081525;width:100%;margin:7px 0;font:16px monospace}.card,.call{background:#081525;padding:12px;border-radius:10px;margin:10px 0}.call{border-left:3px solid var(--m);background:#143045}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:6px;border-bottom:1px solid var(--b)}th{color:var(--d);font-size:13px}.note{font-size:13px;color:var(--d)}dialog{width:min(510px,96vw);color:white}dialog::backdrop{background:#030912cc}
+#question{font-size:16px;line-height:1.88;margin:10px 0}#question p{color:inherit}.phrase{cursor:pointer;border-radius:4px}.phrase:hover,.phrase:focus-visible{text-decoration:underline}.mapped{color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}.hot{outline:2px solid #ffbd73;outline-offset:1px}#legend button{font-size:13px;color:var(--c);padding:5px 8px}#legend .chosen{background:var(--c);color:#071524}#legend{gap:6px}.tog{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}.tog input{appearance:none;width:38px;border-radius:22px;padding:2px;height:22px;margin:0}.tog input:before{content:'';display:block;background:#b9c9de;width:16px;height:16px;border-radius:50%}.tog input:checked{background:#16544e}.tog input:checked:before{background:var(--m);margin-left:16px}
+#listing{position:relative;overflow:auto;background:#081525;border-radius:10px;margin-top:8px;max-height:430px;padding:6px 0}.line{display:block;white-space:pre;font:14px/1.55 monospace;border:0;background:none;text-align:left;padding:1px 9px;width:max-content;min-width:100%;color:var(--c,#e1edff);border-radius:3px}.line i{font-style:normal;color:#99aac5;display:inline-block;width:28px}.lit,.lit:hover{background:#59371e;color:#ffe1b5}.related{background:#164045}.actions{margin:10px 0}#range{width:100%;padding:0}.vars{display:flex;gap:6px;flex-wrap:wrap}.vars span{background:#081525;padding:5px 9px;border-radius:6px;font:14px monospace}#trace{max-height:235px;overflow:auto}#out{white-space:pre-wrap;font:15px monospace;color:var(--m)}.ticket{border:1px dashed #516682;color:var(--d);padding:5px 10px;border-radius:7px}.ticket.now{border-color:#ffbf78;color:#ffbf78}.ticket.paid{border-color:var(--m);color:var(--m)}#info{min-height:77px}#error{color:#ffbc83}.space{margin-top:10px}#codePanel[hidden],#start[hidden],[hidden]{display:none!important}.intro{background:linear-gradient(125deg,#142c40,#17213a)}#start{padding:24px}#start h2{font-size:24px;margin-top:12px}.slip{border:1px dashed #65829b;border-radius:13px;padding:16px;margin:20px 0;background:#0a1828}.slip strong{font-size:28px}.slip .between{border-bottom:1px dashed #415770;padding-bottom:12px;margin-bottom:12px}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{position:static}section,aside,#start{padding:12px}.line{font-size:13px}#question{font-size:15px}#listing{max-height:300px}body{padding:10px}button,a{padding:7px}}@media(min-width:901px) and (max-height:820px){#listing{max-height:330px}.line{font-size:13px}#question{font-size:15px;line-height:1.7}section,aside{padding:12px}}
+#trace{height:217px;max-height:none;overflow:auto;overflow-anchor:none;scrollbar-gutter:stable;margin-top:5px}
+#trace table{table-layout:fixed;border-collapse:separate;border-spacing:0;font:14px monospace}
+#trace td,#trace th{text-align:center;height:31px;padding:0 2px;border-right:1px solid var(--b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trace th{position:sticky;top:0;background:#20354e;color:#eef6ff;font:600 13px system-ui}
+#trace tr:last-child td{background:#154040;color:var(--m);font-weight:bold}
+#trace td:first-child{color:#ffc07a}
+#trace th:nth-child(4){width:19%}
+#info{height:85px;overflow:auto}
+@media(max-width:600px){#trace th{font-size:10px}#trace td{font-size:12px}#info{height:114px}}
+@media(min-width:901px) and (max-height:850px){#listing{max-height:clamp(145px,calc(100vh - 602px),245px)}#trace{height:155px}#codePanel{padding:10px}#info{margin:5px 0;padding:7px;height:76px}#codePanel .note{margin:4px 0}}
+@media(max-width:900px){#vars{height:96px;align-content:start;overflow:auto}#out{height:45px}#queue{height:40px;overflow:auto}}
+#tickets{min-height:42px;max-height:92px;overflow:auto}#out{height:67px}#queue{overflow:auto;max-height:48px}.ticket.invalid{color:#ff9997;border-color:#ff9997}.slip strong{font-size:21px}#trace th{width:auto}#trace th:first-child{width:11%}#trace th:last-child{width:23%}#trace td:last-child{font-size:12px}#trace table{min-width:420px}
+#tickets{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-height:none}#tickets span{text-align:center;border-radius:6px;border:1px solid #37516a;background:#081525;font:700 18px monospace;padding:4px 0}#tickets i{font:12px monospace;display:block;color:#abc0d7;margin-bottom:3px}#tickets .seen{color:var(--m)}#tickets .now{border-color:#ffbf78;color:#ffbf78;background:#50381d}#trace table{min-width:510px}#trace th,#trace th:first-child,#trace th:nth-child(4),#trace th:last-child{width:auto;font-size:12px}#trace td{font-size:12px}#out{height:auto}#vars .yes{color:#60efd0}#vars .no{color:#ffaf95}#sample{font:18px monospace}.slip strong{letter-spacing:3px}#queue{height:auto}#rules{font-size:14px;color:#ffce90}#live .card{margin-bottom:0}
+#tickets{grid-template-columns:repeat(6,1fr)}#tickets span{font-size:16px}#tickets small{display:block;font:11px monospace;min-height:14px;letter-spacing:0;color:#ffce85}#trace table{min-width:560px}#trace th:last-child{width:24%}#trace td:last-child{font-size:11px}#out{min-height:63px}#queue{font-size:12px}#info{overflow:auto}#listing .line:first-child{white-space:pre-wrap;width:100%;overflow-wrap:anywhere}#vars{height:auto;min-height:60px}#sample{width:100%}.slip input{width:86px}
+</style>
+<header><div><small>GCSE / PYTHON PROBLEM SOLVING</small><h1>Python Trace 04 — Athletics Results</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<div class="between actions"><div class="row"><button id="read" onclick="view(false)">1 · Read the problem</button><button id="run" onclick="view(true)">2 · Trace the Python</button></div><label class="tog"><input type="checkbox" id="reveal">Show highlighted answers</label></div>
+<main><aside><div class="between"><small>THE EXAM QUESTION</small><button id="clear" onclick="clearTags()">Clear my labels</button></div>
+<div id="question"></div>
+<div class="row" id="legend"></div>
+<p class="note" id="help"></p><div id="feedback" aria-live="polite"></div>
+<div id="live" hidden><div class="between"><small>RACE TIMES · SECONDS</small><button onclick="edit()">Edit inputs</button></div><div class="row space" id="tickets"></div><p id="queue" class="note"></p><div id="vars" class="vars"></div><div class="card"><small>OUTPUT</small><div id="out"></div><div id="rules"></div></div></div>
+</aside>
+<section id="start" class="intro"><small>BEFORE YOU WRITE CODE</small><h2>Which words tell you what to do?</h2>
+<p>Choose a category below the question, then select the matching phrases. You can label several phrases with the same category. Select one again to remove your label.</p>
+<p>Switch on <b>Show highlighted answers</b> to compare your choices. Switch it off to return to your own work.</p>
+<div class="slip"><div class="between"><small>PREDICT THE RESULTS</small><span>800 m final</span></div><code style="font-size:19px">[0, 152, 141, 0, 163, 144]</code><p>Which entries belong in the calculation? Predict all three times in seconds.</p><div class="row"><label>Fastest <input type="number" id="fast"></label><label>Slowest <input type="number" id="slow"></label><label>Mean <input type="number" id="mean"></label><button onclick="predict()">Check</button></div><p id="bill" role="status"></p></div>
+<details><summary>Why is zero a trap?</summary><p>Zero marks a non-finisher. If fastest starts at zero, no positive time can beat it. Use the first finisher to set both extremes, even if several runners failed to finish before them.</p></details><br>
+<button class="primary" onclick="view(true)">Trace the Python →</button></section>
+<section id="codePanel" hidden><div class="between"><h2>Python solution</h2><div class="row"><a download="athletics_results.py" id="save">Save .py ↓</a><b id="counter"></b></div></div>
+<div id="listing"></div><div id="info" class="call" aria-live="polite"></div>
+<input type="range" id="range" min="0" aria-label="Trace step">
+<div class="row"><button onclick="jump(0)">↺ Reset</button><button id="prev" onclick="jump(pos-1)">← Back</button><button id="play" class="primary" onclick="play()">▶ Play</button><button id="next" onclick="jump(pos+1)">Next →</button><select id="speed" aria-label="Speed"><option value="1700">Slow</option><option value="900" selected>Normal</option><option value="350">Fast</option></select></div>
+<p class="note">Select a line or phrase to explore the link. Use ← and → to trace. The orange outline follows the current step.</p>
+<small>TRACE TABLE · BLANK = UNCHANGED</small><div id="trace"></div></section></main>
+<dialog id="modal"><h2>Edit race results</h2><p>Enter one to six times in whole seconds, separated by commas. Use 0 for a non-finisher. The simulator accepts values from 0 to 999.</p><label>Race times<input type="text" id="sample"></label><div class="row" id="presets"></div><p id="error" role="alert"></p><div class="row"><button onclick="apply()">Start trace</button><button onclick="$('modal').close()">Cancel</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const cats=['Input','Output','Selection','Iteration','Calculation','Storage','Validation'],col=['#82c8ff','#7ef2b4','#ffc07a','#c8aeff','#ffe478','#ffa9d9','#ff9997']
+const phrases=['Read the supplied list','Visit each result in order','Ignore zero entries','count the finishers','add their times together','first finisher','remember both the fastest and slowest times','a smaller time','a larger time','at least one athlete finishes','calculate the mean time','display the fastest, slowest and mean times','display “No finishers”']
+const keys=[0,3,6,5,4,2,5,2,2,2,4,1,1]
+const examples=[[0,152,141,0,163,144],[152,141,163,144],[0,0,147,0],[0,0,0],[145,145,145],[152,160,141,141,159],[171,164,151,143,128],[132,144,158,166]]
+const names=['Original','All finish','One finisher','No finishers','All equal','Joint fastest','Faster each time','Slower each time']
+let sample=examples[0],source,lines,tags=keys.map(()=>-1),brush=-1,tracing=false,frames=[],pos=0,timer=null,inspect=0
+const map=[-1,0,4,3,1,0,2,3,4,5,6,6,7,6,8,6,9,10,11,11,11,9,12]
+const why=['','Each position represents one runner. The input is already stored as a list.','Start the accumulator before the loop.','Count finishers separately from the number of entries.','The first index is 0. The final index is one less than the list length.','Read the time at this position. Runner numbers start at 1.','Zero means did not finish. Skip every calculation for this entry.','Increase the counter only for a valid finish.','Add the time once to the running total.','The count is already updated. The first valid result makes it 1.','Use a real result as the starting minimum.','That same result is also the starting maximum.','Less time means a faster run. Equal times leave the record unchanged.','Replace the minimum with this time.','The largest time belongs to the slowest finisher.','Replace the maximum with this time.','Check the counter after the loop. If nobody finished, avoid division by zero.','Divide by finishers, not list length. Round the answer to two decimal places.','Display the minimum in seconds.','Display the maximum in seconds.','Display the mean in seconds.','There are no valid times to report.','No comparison or division is needed.']
+function predict(){let a=['fast','slow','mean'].map(k=>$(k).value);$('bill').textContent=a.includes('')?'Enter all three predictions.':+a[0]!==141?'Ignore both zeros. Which positive time is smallest?':+a[1]!==163?'The slowest runner took the most seconds.':+a[2]!==150?'Both extremes are correct. Divide 600 seconds by the number who finished.':'Correct! Four athletes finished. Their mean is 600 ÷ 4 = 150 seconds.'}
+function clearTags(){tags.fill(-1);brush=-1;question()}
+function question(){
+let reveal=$('reveal').checked,active=tracing?map[inspect||frames[pos].n]:-1
+function h(i){let k=reveal?keys[i]:tags[i];return '<span role="button" tabindex="0" data-i="'+i+'" title="'+(cats[k]||'Choose a category')+'" class="phrase '+(k>=0?'mapped ':'')+(active===i?'hot':'')+'" style="--c:'+col[k]+'">'+phrases[i]+'</span>'}
+$('question').innerHTML='<p>A school records the results of an 800 m race in whole seconds. A zero means the runner did not finish.</p><p>'+h(0)+'. '+h(1)+'. '+h(2)+', '+h(3)+' and '+h(4)+'.</p><p>Starting with the '+h(5)+', '+h(6)+'. Update the fastest for '+h(7)+' and the slowest for '+h(8)+'.</p><p>If '+h(9)+', '+h(10)+' to two decimal places and '+h(11)+'. Otherwise, '+h(12)+'.</p><p class="note">Use one pass without min(), max() or sum().</p>'
+$('legend').innerHTML=cats.map((c,i)=>reveal||tracing?'<span class="note" style="color:'+col[i]+'">'+c+'</span>':'<button style="--c:'+col[i]+'" class="'+(brush===i?'chosen':'')+'" onclick="brush='+i+';question()">'+c+'</button>').join('')
+$('clear').hidden=reveal||tracing
+$('help').textContent=tracing?'Select a phrase to locate its Python lines.':reveal?'Colours show the main role of each phrase. Select one to see why.':brush<0?'Select a category first, then label the question.':cats[brush]+' selected · '+tags.filter(k=>k>=0).length+' of 13 labelled.'
+$('feedback').innerHTML=!tracing&&reveal?'<div class="call">'+tags.filter((k,i)=>k===keys[i]).length+' matches · '+tags.filter((k,i)=>k>=0&&k!==keys[i]).length+' different · '+tags.filter(k=>k<0).length+' unlabelled.<br><span class="note">Each phrase shows its main role. A zero skips one entry. It does not end the race list.</span></div>':''
+if(reveal&&!tracing){
+let diff=phrases.map((t,i)=>tags[i]>=0&&tags[i]!==keys[i]?'<tr><td>'+t+'</td><td>'+cats[tags[i]]+'</td><td>'+cats[keys[i]]+'</td></tr>':'').join('')
+if(diff)$('feedback').innerHTML+='<details open><summary>Compare labels</summary><table><tr><th>Phrase</th><th>Yours</th><th>Model</th></tr>'+diff+'</table></details>'
+}
+}
+function pick(i){if(tracing){let matches=map.flatMap((m,j)=>m===i?[j]:[]);explore(matches[0]);return}
+if($('reveal').checked){$('help').textContent=phrases[i]+' · '+cats[keys[i]]+'. '+why[map.indexOf(i)]+(tags[i]>=0?' Your label was '+cats[tags[i]]+'.':'');return}
+if(brush<0){$('help').textContent='Choose a category below the question before labelling a phrase.';return}
+tags[i]=tags[i]===brush?-1:brush;question()}
+$('question').onclick=e=>{if(e.target.dataset.i!==undefined)pick(+e.target.dataset.i)}
+$('question').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}}
+$('reveal').onchange=()=>tracing?draw():question()
+function build(){
+source=`times = [${sample.join(', ')}]
+total = 0
+count = 0
+for index in range(len(times)):
+    time = times[index]
+    if time > 0:
+        count = count + 1
+        total = total + time
+        if count == 1:
+            fastest = time
+            slowest = time
+        elif time < fastest:
+            fastest = time
+        elif time > slowest:
+            slowest = time
+if count > 0:
+    mean = round(total / count, 2)
+    print("Fastest:", fastest)
+    print("Slowest:", slowest)
+    print(f"Mean: {mean:.2f}")
+else:
+    print("No finishers")`
+lines=source.split('\n');$('save').href='data:text/plain;charset=utf-8,'+encodeURIComponent(source)
+frames=[];pos=inspect=0
+let v={},out=[]
+function step(n,msg){frames.push({n,msg,v:{...v},out:[...out]})}
+function print(n,msg){out.push(msg);step(n,msg)}
+step(1,'Read '+sample.length+' entries.')
+v.total=0;step(2,'Total → 0.');v.count=0;step(3,'Count → 0.')
+sample.forEach((t,i)=>{
+v.index=i;step(4,'Index '+i+' · runner '+(i+1)+'.')
+v.time=t;step(5,'times['+i+'] → '+t)
+step(6,t+' > 0 → '+(t?'True':'False · skip this runner.'))
+if(!t)return
+v.count++;step(7,'Finishers → '+v.count)
+let old=v.total;v.total+=t;step(8,old+' + '+t+' = '+v.total)
+step(9,v.count+' == 1 → '+(v.count===1?'True':'False'))
+if(v.count===1){v.fastest=t;step(10,'Fastest → '+t);v.slowest=t;step(11,'Slowest → '+t);return}
+step(12,t+' < '+v.fastest+' → '+(t<v.fastest?'True':'False'))
+if(t<v.fastest){v.fastest=t;step(13,'Fastest → '+t);return}
+step(14,t+' > '+v.slowest+' → '+(t>v.slowest?'True':'False'))
+if(t>v.slowest){v.slowest=t;step(15,'Slowest → '+t)}
+})
+step(4,'All indices visited. Exit the loop.')
+step(16,v.count+' > 0 → '+(v.count?'True':'False'))
+if(v.count){v.mean=(v.total/v.count).toFixed(2);step(17,v.total+' ÷ '+v.count+' ≈ '+v.mean);print(18,'Fastest: '+v.fastest);print(19,'Slowest: '+v.slowest);print(20,'Mean: '+v.mean)}
+else{step(21,'Take the else branch.');print(22,'No finishers')}}
+function show(v){return String(v??'')}
+function view(t){stop();tracing=t;inspect=0;$('start').hidden=t;$('live').hidden=$('codePanel').hidden=!t;$('read').classList.toggle('sel',!t);$('run').classList.toggle('sel',t);if(t)draw();else question()}
+function explore(n){stop();inspect=n;draw()}
+function draw(){
+let f=frames[pos],n=inspect||f.n,v=f.v,colour=$('reveal').checked
+question()
+$('listing').innerHTML=lines.map((l,i)=>'<button class="line '+(n===i+1?'lit':map[n]===map[i+1]?'related':'')+'" style="--c:'+(colour?col[keys[map[i+1]]]:'#e1edff')+'" onclick="explore('+(i+1)+')"><i>'+(i+1)+'</i>'+esc(l)+'</button>').join('')
+let box=$('listing'),el=box.children[n-1];box.scrollTop=el.offsetTop-box.clientHeight/2
+$('info').innerHTML=inspect?'<button style="float:right" onclick="inspect=0;draw()">Return to trace</button><b>Explore line '+n+'</b> · '+why[n]+'<br><span class="note">Trace paused at line '+f.n+'. Values have not changed.</span>':'<b>Line '+n+' · ' +esc(f.msg)+'</b><br>'+why[n]
+$('counter').textContent=(pos+1)+' / '+frames.length;$('range').max=frames.length-1;$('range').value=pos
+$('tickets').innerHTML=sample.map((t,i)=>{let now=v.index===i&&f.n<=15&&!f.msg.startsWith('All indices'),seen=i<v.index||i===v.index&&f.n!==4||f.msg.startsWith('All indices')
+let tag=!seen?'':!t?'DNF':t===v.fastest&&t===v.slowest?'F / S':t===v.fastest?'Fast':t===v.slowest?'Slow':''
+return '<span class="'+(now?'now':seen?'seen':'')+'"><i>'+i+'</i>'+t+'<small>'+tag+'</small></span>'}).join('')
+$('vars').innerHTML=Object.entries(v).map(([k,x])=>'<span>'+k+' <b>'+x+'</b></span>').join('')
+$('queue').textContent='Index above time · DNF = did not finish · F / S = both extremes'
+$('out').textContent=f.out.join('\n')||'—'
+const cols=['total','count','index','time','fastest','slowest','mean','Output'],trace=$('trace')
+const empty=Math.max(0,Math.round(trace.clientHeight/31)-2-pos)
+trace.innerHTML='<table><thead><tr>'+['Line',...cols].map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+
+ '<tr aria-hidden="true">'.concat('<td></td>'.repeat(9),'</tr>').repeat(empty)+
+ frames.slice(0,pos+1).map((t,i)=>'<tr><td>'+t.n+'</td>'+cols.map(k=>{
+ const value=k==='Output'?(t.out.length>(frames[i-1]?.out.length||0)?t.out.at(-1):''):t.v[k]===frames[i-1]?.v[k]?'':t.v[k]
+ return '<td>'+esc(show(value))+'</td>'
+ }).join('')+'</tr>').join('')+'</tbody></table>'
+trace.scrollTop=trace.scrollHeight
+$('prev').disabled=!pos;$('next').disabled=pos===frames.length-1
+if($('next').disabled)stop();$('play').textContent=timer?'Ⅱ Pause':$('next').disabled?'↻ Replay':'▶ Play'}
+function stop(){clearTimeout(timer);timer=null;$('play').textContent='▶ Play'}
+function jump(i){stop();inspect=0;pos=Math.max(0,Math.min(frames.length-1,i));draw()}
+function play(){if(timer)return stop();if(pos===frames.length-1)jump(0);inspect=0;function tick(){timer=setTimeout(()=>{pos++;draw();if(timer)tick()},+$('speed').value)}tick();draw()}
+$('range').oninput=e=>jump(+e.target.value)
+document.onkeydown=e=>{if(tracing&&!$('modal').open&&!/INPUT|SELECT/.test(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}}
+function edit(){stop();$('sample').value=sample;$('error').textContent='';$('presets').innerHTML=names.map((t,i)=>'<button onclick="preset('+i+')">'+t+'</button>').join('');$('modal').showModal()}
+function preset(i){$('sample').value=examples[i];$('error').textContent=''}
+function apply(){
+let a=$('sample').value.split(',').map(s=>/^\d+$/.test(s.trim())?Number(s):NaN)
+if(a.length>6||!a.every(t=>Number.isInteger(t)&&t<=999))return $('error').textContent='Enter one to six whole numbers between 0 and 999.'
+sample=a;$('modal').close();build();view(true)}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+build();view(false)
+</script></html>
