@@ -1,0 +1,286 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Marks Analyser · Kuhn Computing</title><link rel="icon" href="/favicon.ico"><link rel="icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box}body{--m:#60efd0;--d:#b5c8df;--b:#2a405b;--o:#ffc07a;color-scheme:dark;margin:auto;max-width:1420px;padding:14px 3%;background:#080f1c;color:#edf6ff;font:15px/1.5 system-ui}header,nav,.row,.between,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header,footer,.between{justify-content:space-between}small{font:bold 12px monospace;letter-spacing:1.4px;color:var(--m)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px}h2{font-size:20px}h3{font-size:16px}p{color:var(--d);margin:7px 0 11px}button,a,input,select,textarea{background:#192a40;color:inherit;text-decoration:none;padding:8px 11px;border:1px solid #38516e;font:600 14px system-ui;border-radius:9px;cursor:pointer}button:hover,a:hover,.sel{border-color:var(--m);color:var(--m);background:#14353d}button:disabled{opacity:.42;cursor:default}.primary{background:var(--m);color:#082338}nav{margin:14px 0}nav button{flex:auto}main{display:grid;grid-template-columns: minmax(335px, .9fr) minmax(0,1.55fr);gap:14px;align-items:start}section,aside,dialog{border:1px solid var(--b);border-radius:16px;background:#101d30;padding:17px;min-width:0}aside{position:sticky;top:8px}b,code,output,.ok{color:var(--m)}.warn{color:var(--o)}footer{margin-top:12px;color:var(--d)}input,textarea{cursor:text;background:#081525;font:15px/1.5 monospace;min-width:0}textarea{width:100%;resize:vertical;tab-size:4}select{max-width:100%;padding:7px;font-size:14px}.card,.call{background:#081525;padding:13px;border-radius:10px;margin:10px 0}.call{border-left:3px solid var(--m);background:#143045}.space{margin:12px 0}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:7px 4px;border-bottom:1px solid var(--b)}th{color:var(--d);font-size:13px}.note{font-size:13px;color:var(--d)}summary{cursor:pointer;color:var(--m)}dialog{width:min(670px,96vw);color:white;max-height:88vh}dialog::backdrop{background:#030912cc}.quote{line-height:2;font-size:16px;margin:10px 0 14px}.phrase{display:inline;border:0;background:#1a2a3f;padding:3px 4px;font:inherit;line-height:1.6;border-radius:5px;color:var(--c,#e1ebfb);border-bottom:2px solid var(--c,#5a7495)}.phrase.focus{outline:2px solid #ffbd73;background:#463326}.chip{color:var(--c);border-color:var(--c);font-size:13px}.chip.sel{background:var(--c);color:#0a192b}.meter{height:6px;border-radius:5px;background:#304157;margin:9px 0}.meter div{height:100%;background:var(--m);border-radius:5px}.choices{display:grid;gap:7px;margin:8px 0 12px}.choices button{text-align:left}.drag{background:#15263d;display:flex;align-items:center;gap:3px;padding:4px;margin:4px 0;border-radius:7px;cursor:grab}.drag span{flex:1;font-size:14px}.drag button{padding:3px 7px}.drag.over{outline:2px solid var(--m)}.scroll{overflow:auto;max-height:345px;position:relative}.line{display:block;white-space:pre;font:14px/1.6 monospace;border:0;background:none;text-align:left;padding:3px 6px;width:max-content;min-width:100%;color:var(--c,#d8e6ff)}.line i{font-style:normal;color:#99aac5;display:inline-block;width:28px}.lit,.lit:hover{background:#58351d;color:#ffddac}.mini{padding:5px 8px;font-size:13px}.vars{display:flex;gap:6px;flex-wrap:wrap}.vars span{background:#102038;padding:6px;border-radius:6px;font:14px monospace}.trace{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}.trace>*{min-width:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.right{float:right}#feedback:empty{display:none}#feedback{margin:10px 0;white-space:pre-line}.field{display:block;margin:10px 0}.field select{display:block;margin-top:5px;width:100%}.marked{border-color:var(--o)}#draft{min-height:320px}input[type=range]{accent-color:var(--m);width:100%;padding:0}#work{overflow-wrap:anywhere}.mono{font:14px monospace}.trace .card{padding:5px}#tools{margin-top:10px}button:focus-visible{outline:2px solid white}
+@media(min-width:1051px){main.testing{grid-template-columns: .78fr 1.8fr}}@media(max-width:1050px){main{grid-template-columns:1fr 1.5fr}.trace{grid-template-columns:1fr}.quote{font-size:15px}}@media(max-width:790px){main{grid-template-columns:1fr}aside{position:static}section,aside{padding:12px}nav button{flex:1 1 22%}.drag button{padding:5px}.quote{line-height:1.7}.drag span{font-size:12px}#draft{font-size:13px}body{padding:10px}button{padding:7px}}
+#tags .space{margin:6px 0}#tags{max-height:255px;overflow:auto}#trace .scroll{max-height:230px}#trace #listing{height:225px}#testOptions summary{padding:7px 0}.testing #work>p{margin:3px 0}.testing #result .call{margin:5px 0;padding:7px}.testing #why .call{margin:6px 0}.testing .quote{font-size:15px;line-height:1.75}#work .drag{min-height:33px}#work .drag button{font-size:12px}#work .drag span{overflow-wrap:normal}#reason{position:sticky;bottom:0}#body{overflow:auto}#work select{min-width:80px}
+@media(min-width:1000px){#draft{min-height:365px}footer{position:sticky;bottom:0;background:#101d30;padding:7px 0}}
+#editor{display:grid;grid-template-columns:46px minmax(0,1fr);background:#081525;border:1px solid #38516e;border-radius:10px;overflow:hidden}
+#editor:focus-within{border-color:var(--m)}
+#numbers,#paint,#draft{font:15px/23px monospace;letter-spacing:normal;font-variant-ligatures:none;padding:10px;margin:0;border:0;border-radius:0;white-space:pre;overflow-wrap:normal;tab-size:4}
+#numbers{background:#102239;text-align:right;color:#9eb8d4;overflow:hidden;user-select:none;height:100%;position:absolute;inset:0}
+#numbers b{color:#ffcb77}
+#numbers .here{background:#27536a;color:white}
+#editor>div{position:relative;min-width:0}
+#draft{background:transparent;color:transparent;caret-color:white;display:block;position:relative;outline:none;width:100%;height:370px;min-height:180px;overflow:auto;-webkit-text-fill-color:transparent}
+#draft::selection{background:#4975a490}
+#paint{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#ebf4ff}
+#paint mark{background:#5b381d;color:#ffcc72;box-shadow:0 0 0 1px #cf8741;border-radius:3px;position:relative;top:-2px;text-shadow:0 -1px #ffcc72}
+@media(forced-colors:active){#paint{display:none}#draft{color:CanvasText;-webkit-text-fill-color:CanvasText}}
+@media(max-width:650px){#editor{grid-template-columns:36px minmax(0,1fr)}#numbers,#draft,#paint{font-size:13px;padding:8px}}
+</style>
+<header><div><small>GCSE / PYTHON PROBLEM SOLVING / 01</small><h1>Student Marks Analyser</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<nav id="tabs"></nav>
+<main><aside><div class="between"><small>THE EXAM QUESTION</small><select aria-label="Support level" id="level"><option>Guided</option><option>Supported</option><option>Independent</option></select></div>
+<div class="quote" id="scenario"></div>
+<div id="context" class="note"></div>
+<div class="between space"><b id="score"></b><button class="mini" id="reset">Start again</button></div><div class="meter"><div id="bar"></div></div>
+<div id="tools" class="row"></div><div id="why"></div></aside>
+<section><small id="stage"></small><div class="between"><h2 id="title"></h2><button class="mini" id="showAnswers" onclick="showAll()">Show all answers</button></div><div id="work"></div><div id="feedback" class="call" role="status"></div><footer><button id="prev">← Back</button><div class="row" id="actions"></div><button id="next">Next →</button></footer></section></main>
+<dialog id="modal"><div class="between"><h2 id="mt"></h2><button onclick="$('modal').close()">Close ×</button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const steps=['Understand','Inputs','Outputs','Variables','Logic','Build','Test'],titles=['Read like a programmer','What enters the program?','What must it produce?','What must you remember?','Plan the order and nesting','Turn the plan into Python','Predict, execute and explain']
+const cats=['Input','Output','Selection','Iteration','Calculation','Storage','Validation'],col=['#82c8ff','#7ef2b4','#ffc07a','#c8aeff','#ffe478','#ffa9d9','#ff9997']
+const phrases=['Ask for the number of students','at least 1','For each student','enter a mark','0 to 100 inclusive','re-enter any invalid value','Calculate the class average','display the average','keep a count','50 or more','display the number who passed']
+const keys=[0,6,3,0,6,6,4,1,5,2,1], reasons=['Read the class size before the loop.','Zero would cause division by zero. Repeat until the count is positive.','Each student needs exactly one accepted mark.','Read a new whole number for each student.','Both 0 and 100 are valid. Reject below 0 or above 100.','A retry stays with the same student. Validation can require a loop too.','Add each accepted mark to a running total. Divide once, after the loop.','Print the mean once, after the last mark.','Start passCount at 0. Increase it only for a pass.','Use >= so a mark of exactly 50 passes.','Print the count, not the last mark.']
+const model=`numberStudents = int(input("Class size: "))
+while numberStudents < 1:
+    numberStudents = int(input("Try again: "))
+total = 0
+passCount = 0
+for student in range(numberStudents):
+    mark = int(input("Mark: "))
+    while mark < 0 or mark > 100:
+        mark = int(input("Try again: "))
+    total = total + mark
+    if mark >= 50:
+        passCount = passCount + 1
+average = total / numberStudents
+print("Average:", average)
+print("Passed:", passCount)`
+const mapping=[0,1,1,6,8,2,3,4,5,6,9,8,6,7,10]
+let idx=0,mode=0,done,answer,tags,brush,order,indent,draft,frames,pos,timer,selected,submitted,caseNo,sequence,pred,trial,proof,codePart,notes
+const shuffled=[0,4,3,1,6,5,2,8,7,10,9]
+function reset(){
+done=new Set();answer={};tags=Array(11).fill(-1);brush=0;order=shuffled.slice();indent=Array(11).fill(0);frames=[];pos=0;submitted=false;caseNo=0;sequence='4, 65, 42, 120, 78, 50';pred=['',''];proof=false;trial=null;codePart=0;notes='';selected=-1
+draft=mode===0?model.replace('numberStudents < 1','numberStudents ___ 1').replace('total = 0','total = ___').replace('range(numberStudents)','range(___)').replace(' or ',' ___ ').replace('total + mark','total + ___').replace('>=','___').replace('passCount + 1','passCount + ___').replace('total / numberStudents','total / ___'):mode===1?'# Read and validate the class size\n\n# Initialise the total and pass counter\n\n# Repeat for each student and validate the mark\n\n# Accumulate and count passes\n\n# Calculate the mean and print both results\n':''
+go(0)}
+function modal(t,b){$('mt').textContent=t;$('body').innerHTML=b;if(!$('modal').open)$('modal').showModal()}
+function feedback(s,good=false){$('feedback').textContent=s;$('feedback').style.color=good?'var(--m)':'#ffd09d'}
+function progress(){
+$('score').textContent=done.size+' / 7 steps complete';$('bar').style.width=done.size/7*100+'%';$('tabs').innerHTML=steps.map((t,i)=>'<button class="'+(idx===i?'sel':'')+'" onclick="go('+i+')">'+(done.has(i)?'✓ ':i+1+' · ')+t+'</button>').join('')
+$('next').textContent=idx===6?'Review →':'Next →';$('prev').disabled=!idx}
+function complete(msg){done.add(idx);progress();feedback('✓ '+msg,true)}
+function changed(){done.delete(idx);progress();feedback('')}
+function scenario(){
+const h=i=>{let k=idx===0?tags[i]:mode!==2||submitted?keys[i]:-1;return '<button class="phrase '+(selected===i?'focus':'')+'" style="--c:'+(col[k]||'#e4edfc')+'" onclick="pick('+i+')" title="'+(cats[k]||'Select clue')+'">'+phrases[i]+'</button>'}
+$('scenario').innerHTML='A teacher wants a summary of one class test. Assume all entries are whole numbers.<br><br>'+h(0)+'. It must be '+h(1)+'. '+h(2)+', '+h(3)+' from '+h(4)+'. Ask the user to '+h(5)+'.<br><br>'+h(6)+' and '+h(7)+'. Also '+h(8)+' of marks of '+h(9)+', then '+h(10)+'.'
+$('context').textContent=idx===0?'Select a category, then click a phrase to label it.':idx===5?'Click a phrase to find the corresponding code.':'Select a phrase to explore the requirement.'
+$('tools').innerHTML=mode!==2||submitted?'<button onclick="patterns(0)">Pattern library</button><button onclick="mistakes()">What if I get it wrong?</button>':'Independent mode · Try the task before opening the answers.'}
+function pick(i){selected=i;if(idx===0){tags[i]=tags[i]===brush?-1:brush;changed();scenario();countTags();return}
+scenario();if(mode===2&&!submitted)return
+$('why').innerHTML='<div class="call"><b>'+cats[keys[i]]+'</b><br>'+esc(reasons[i])+'</div>'
+if(idx===5){let lines=draft.split('\n'),m=lines.map((l,j)=>link(l,j,lines)===i?j:-1).filter(j=>j>=0);if(m.length){$('why').innerHTML+='<div class="note">Related lines · '+m.map(k=>k+1).join(', ')+'</div>';let f=$('draft'),start=lines.slice(0,m[0]).reduce((s,l)=>s+l.length+1,0);f.focus();f.setSelectionRange(start,start+lines[m[0]].length);f.scrollTop=Math.max(0,23*m[0]-80);paintCode()}else $('why').innerHTML+='<p>No matching line recognised in this draft yet.</p>'}}
+function go(n){stop();window.scrollTo(0,0);idx=n;selected=-1;$('why').innerHTML='';$('stage').textContent='STEP 0'+(n+1)+' / 07';$('title').textContent=titles[n];document.querySelector('main').className=idx===6?'testing':'';feedback('');progress();scenario()
+$('actions').innerHTML=n<6?'<button class="primary" onclick="check()">'+(n===5?'Submit code':'Check')+'</button>'+(mode===2&&!submitted?'':'<button onclick="hint()">Hint</button>'):''
+if(n===0)understand();else if(n<4)questions();else if(n===4)logic();else if(n===5)build();else test()
+if(done.has(n))feedback('✓ Step complete.',true)}
+function understand(){$('work').innerHTML='<p>Find the main job of each underlined phrase. Use each category as often as needed. Click a phrase again to remove a label.</p><div id="cats" class="row"></div><div class="card" id="tags"></div><div id="ex"></div>';brushes();countTags()}
+function brushes(){$('cats').innerHTML=cats.map((c,i)=>'<button class="chip '+(i===brush?'sel':'')+'" style="--c:'+col[i]+'" onclick="brush='+i+';brushes()">'+c+'</button>').join('')
+$('ex').innerHTML='<h3>'+cats[brush]+'</h3><p>'+(mode===0?['What information does the teacher supply?','What must the teacher see at the end?','Which comparison decides whether to count a pass?','Which words tell you to repeat for a known number of people?','Which result needs arithmetic?','What needs to be remembered as the program runs?','Which phrases set limits or tell you what to do if they are broken?'][brush]:'Label each phrase with its main purpose.')+'</p>'+(mode===0?'<button onclick="tags=keys.slice();scenario();countTags();check()">Show worked highlighting</button>':'')}
+function countTags(){$('tags').innerHTML='<b>'+tags.filter(k=>k>=0).length+' / 11 labelled</b>'+cats.map((t,i)=>'<div class="space"><span style="color:'+col[i]+'">'+t+'</span> · '+(phrases.filter((_,k)=>tags[k]===i).join(' · ')||'—')+'</div>').join('')}
+const qs=[[],[
+['Which values come from the teacher?',['Class size and each mark','Average and pass count','Every variable'],0,'The average and pass count are calculated.'],
+['What type should both inputs become?',['Boolean','Integer','String'],1,'input() returns text. Convert whole numbers with int().'],
+['Which class sizes should be rejected?',['Only 0','All values below 1','All values below 0'],1,'Zero and negative counts are invalid.'],
+['When must a mark be entered again?',['mark < 0 and mark > 100','mark <= 0 or mark >= 100','mark < 0 or mark > 100'],2,'One invalid boundary is enough. Keep both endpoints.']],
+[['What must the program display?',['The sum and every mark','Average and number passed','Only the average'],1,'There are two requested outputs.'],
+['When should the results appear?',['After all marks are accepted','After each input','Only when a student passes'],0,'Only the final results are requested.'],
+['Which values must be remembered to find the mean?',['Last mark and pass count','Highest and lowest marks','Total and number of students'],2,'The mean uses every accepted mark, including zero.'],
+['Do we need a list here?',['Yes, every loop needs one','No, each mark can be processed immediately'],1,'A second pass over the marks would be useful if asked to print all marks above the mean.']],[ ]]
+const vars=[['numberStudents',0,1,0],['mark',0,2,1],['total',0,0,2],['passCount',0,0,3],['average',1,3,4]]
+const pools=[['Integer','Float','String'],['0 before loop','Class size input','Input in loop','Calculate after loop'],['Loop limit','Current result','Sum of marks','Number passing','Mean mark']]
+vars.forEach(([name,...sol])=>sol.forEach((v,j)=>qs[3].push([name+' · '+['type','initial value','purpose'][j],pools[j],v,['Whole marks can still give a fractional mean.','Only the total and pass counter start at zero.','Separate the running sum from the count.'][j]])))
+function select(k){let [title,options]=qs[idx][k];return '<select id="a'+k+'" aria-label="'+title+'" onchange="answer[\''+idx+'-'+k+'\']=this.value;this.classList.remove(\'marked\');changed()"><option value="">Choose…</option>'+options.map((v,i)=>'<option value="'+i+'" '+(answer[idx+'-'+k]===String(i)?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'}
+function questions(){$('work').innerHTML=idx===3?'<p>Plan the five values used by this solution. Python also creates a loop variable called <code>student</code>.</p><div class="scroll"><table><tr><th>Variable</th><th>Type</th><th>First value</th><th>Purpose</th></tr>'+vars.map(([v],i)=>'<tr><td><code>'+v+'</code></td>'+[0,1,2].map(j=>'<td>'+select(i*3+j)+'</td>').join('')+'</tr>').join('')+'</table></div><p>Reading between the lines · Which two values must survive every repetition?</p>':'<p>Read the brief again. Distinguish the information supplied from the results you calculate.</p>'+qs[idx].map(([q],i)=>'<label class="field">'+esc(q)+select(i)+'</label>').join('')}
+const acts=['Read and validate class size','Set total and pass count to zero','For each student','Read mark','While mark is invalid','Read replacement mark','Add mark to total','If mark is at least 50','Increase pass count','Calculate mean','Display both results'],depth=[0,0,0,1,1,2,1,1,2,0,0]
+let drag
+function logic(){$('work').innerHTML='<p>Put the actions in order. Drag rows or use ↑ ↓. Use → to indent a loop or decision body and ← to move it back. Each dot represents one level.</p><div id="rows"></div><button class="mini" onclick="order=shuffled.slice();indent.fill(0);logic();changed()">Shuffle again</button>';rows()}
+function rows(){$('rows').innerHTML=order.map((k,i)=>'<div class="drag" draggable="true" data-i="'+i+'"><span style="padding-left:'+indent[k]*14+'px"><b>'+('· '.repeat(indent[k]))+'</b>'+acts[k]+'</span>'+['↑','↓','←','→'].map((a,j)=>'<button aria-label="'+['Move up','Move down','Outdent','Indent'][j]+' '+acts[k]+'" onclick="edit('+i+','+j+')" '+([!i,i===10,!indent[k],indent[k]===2][j]?'disabled':'')+'>'+a+'</button>').join('')+'</div>').join('')
+document.querySelectorAll('.drag').forEach((el,i)=>{el.ondragstart=e=>{drag=i;e.dataTransfer.setData('text/plain',i)};el.ondragover=e=>{e.preventDefault();el.classList.add('over')};el.ondragleave=()=>el.classList.remove('over');el.ondrop=e=>{e.preventDefault();if(Number.isInteger(drag))reorder(drag,i);drag=null};el.ondragend=()=>drag=null})}
+function reorder(i,j){order.splice(j,0,...order.splice(i,1));rows();changed()}
+function edit(i,j){if(j<2)return reorder(i,i+(j?1:-1));indent[order[i]]+=j===2?-1:1;rows();changed()}
+function logicError(){let valid=[[0,1],[1,0]].flatMap(start=>[[6,7,8],[7,8,6]].map(p=>[...start,2,3,4,5,...p,9,10]))
+for(let i=0;i<11;i++){valid=valid.filter(v=>v[i]===order[i]);if(!valid.length)return 'Check row '+(i+1)+'. '+(i<2?'Set up before starting the loop.':i<6?'Read and validate one mark before using it.':i<9?'Keep the pass increment with its decision.':'Calculate the average before displaying it.')}
+let k=order.find(v=>indent[v]!==depth[v]);return k===undefined?'':'Check the indentation of “'+acts[k]+'”. '+['It runs once for the class.','It belongs directly inside the student loop.','It belongs inside another block within the student loop.'][depth[k]]}
+function hint(){feedback(['A phrase can suggest more than one idea. Use validation for a retry and iteration for the loop over students.','An invalid mark can break either limit.','A mean needs a total and a count. Can you discard a mark once used?','Use integers for whole inputs and counters. Division with / produces a float.','Keep the average outside the student loop. Indent a retry twice.','Use or for the two invalid ranges. Add each valid mark once.','Predict using accepted marks only.'][idx])}
+function check(){
+if(idx===0){let k=tags.findIndex((v,i)=>v!==keys[i]&&!(i===5&&v===3));if(k!==-1){selected=k;scenario();return feedback('Look again at “'+phrases[k]+'”. '+reasons[k])}return complete('All requirements identified. Re-entry is both validation and repetition.')}
+if(idx<4){let bad=qs[idx].map((q,i)=>{let wrong=answer[idx+'-'+i]!==String(q[2]);$('a'+i).classList.toggle('marked',wrong);return wrong?q[3]:''}).filter(Boolean);if(bad.length)return feedback(bad.length+' left to fix. '+bad[0]);return complete(['','Both inputs and their limits are correct.','Two outputs, calculated once after the loop.','Your variable plan is ready.'][idx])}
+if(idx===4)return logicError()?feedback(logicError()):complete('Your sequence and nesting work. The counter changes only for a pass.')
+submitCode()}
+function link(s,i,ls){
+if(ls.join('\n')===model)return mapping[i]
+let t=s.trim();if(t.startsWith('print'))return /average|mean|avg/i.test(t)?7:10
+if(t.startsWith('while'))return /100/.test(t)?4:1
+if(t.startsWith('for'))return 2
+if(t.startsWith('if'))return 9
+if(t.includes('input(')){let above=ls.slice(0,i).join(' ');if(!/for |100|mark|score/i.test(above+' '+t))return above.includes('while')?1:0;return s.startsWith('        ')?5:3}
+return /count|pass/i.test(t)?8:6}
+function build(){
+$('work').innerHTML='<p>'+['Replace each amber ___ with Python. Work from the first line down.','Write the missing blocks underneath the prompts.','Write a complete program using the question on the left.'][mode]+' Print two numeric results, mean first and pass count second. Labels are optional.</p><div class="row"><button onclick="download()">Save .py ↓</button><button onclick="explainLine()">Why this line?</button></div><div class="space" id="editor"><div><div id="numbers" aria-hidden="true"></div></div><div><pre id="paint" aria-hidden="true"></pre><textarea id="draft" wrap="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Python solution"></textarea></div></div><div class="note">Tab inserts four spaces. The offline tracer supports the Python basics used here. Submit tests your code on several input sets.</div><details><summary>Supported Python</summary><p>Use one assignment, input, print, if, else, for … in range or while per line. Use four spaces per level. Expressions support integers, decimals, quoted labels, int(input()), arithmetic (+ − * /), comparisons and simple and / or conditions. Use print("Average:", average) for labels. Use a Python editor for other syntax such as f-strings, functions, lists or break.</p></details>'
+
+let f=$('draft');f.value=draft;f.onscroll=syncEditor;f.onselect=paintCode;new ResizeObserver(()=>{if(f.isConnected)paintCode();else return}).observe(f);paintCode();f.oninput=()=>{draft=f.value;paintCode();frames=[];trial=null;proof=false;done.delete(6);changed()};f.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();f.setRangeText('    ',f.selectionStart,f.selectionEnd,'end');f.oninput()}}
+f.onclick=()=>explainLine(false);f.onkeyup=()=>explainLine(false)}
+function explainLine(force=true){paintCode();if(mode===2&&!submitted){if(force)feedback('Submit your attempt to unlock explanations.');return}let f=$('draft'),i=f.value.slice(0,f.selectionStart).split('\n').length-1,s=draft.split('\n');if(!s[i].trim()||s[i].trim().startsWith('#'))return;selected=link(s[i],i,s);scenario();$('why').innerHTML='<div class="call"><b>Line '+(i+1)+' · '+cats[keys[selected]]+'</b><br>'+esc(reasons[selected])+'</div>'}
+function solution(){stop();modal('Worked solution','<p>Compare your program with this version. Select an instruction to see the requirement it meets.</p>'+model.split('\n').map((l,i)=>'<button class="line" style="--c:'+col[keys[mapping[i]]]+'" onclick="$(\'reason\').textContent=reasons['+mapping[i]+']">'+'<i>'+(i+1)+'</i>'+esc(l)+'</button>').join('')+'<div class="call" id="reason">Select a line above.</div><button onclick="draft=model;frames=[];trial=null;proof=false;done.delete(5);done.delete(6);$(\'modal\').close();go(5)">Replace draft with model</button>')}
+function syncEditor(){
+let f=$('draft'),p=$('paint'),n=$('numbers')
+p.style.width=f.clientWidth+'px';p.style.height=n.style.height=f.clientHeight+'px'
+p.scrollTop=n.scrollTop=f.scrollTop;p.scrollLeft=f.scrollLeft
+}
+function paintCode(){
+let f=$('draft');if(!f)return
+let a=f.value.split('\n'),line=f.value.slice(0,f.selectionStart).split('\n').length
+$('numbers').innerHTML=a.map((t,i)=>'<span class="'+(line===i+1?'here':'')+'">'+(t.includes('___')?'<b>'+(i+1)+'</b>':i+1)+'</span>').join('\n')
+$('paint').innerHTML=esc(f.value).replace(/_{3,}/g,v=>'<mark>'+v+'</mark>')+'\u200b'
+syncEditor()
+}
+function showAll(){
+stop()
+let body='<p>Compare these answers with your own. Closing this panel keeps your work and progress.</p>'
+if(idx===0)body+=phrases.map((t,i)=>'<div class="card"><strong style="color:'+col[keys[i]]+'">'+cats[keys[i]]+'</strong> · '+esc(t)+'<br>'+esc(reasons[i])+'</div>').join('')
+if(idx===1||idx===2)body+=qs[idx].map(([q,o,k,w])=>'<div class="card">'+esc(q)+'<br><b>'+esc(o[k])+'</b><p>'+esc(w)+'</p></div>').join('')
+if(idx===3)body+=table(['Variable','Type','First value','Purpose'],vars.map(([v,...a])=>[v,...a.map((k,j)=>pools[j][k])]))
+if(idx===4)body+='<p>One valid order is shown below. Indented actions run inside the block above them.</p><pre class="card">'+acts.map((t,i)=>'    '.repeat(depth[i])+esc(t)).join('\n')+'</pre><p>Only a rejected mark triggers another input. Only a passing mark increases the counter. The average is calculated once the loop ends.</p>'
+if(idx===5){solution();$('modal').scrollTop=0;return}
+if(idx===6){
+let t=parse(sequence)
+body+='<h3>Current input queue</h3><pre>'+esc(sequence)+'</pre>'
+body+=t.error?'<p>'+esc(t.error)+'</p>':table(['Student','Mark','Status','Total','Passed'],t.rows)+'<div class="call">Mean = '+t.rows.at(-1)[3]+' ÷ '+t.data[t.data.findIndex(x=>x>0)]+' = <b>'+t.expected[0]+'</b><br>Number passed = <b>'+t.expected[1]+'</b></div>'
+body+='<h3>All six test cases</h3>'+table(['Case','Input queue','Mean','Passes'],tests.map(([name,s])=>[name,s,...parse(s).expected]))+'<p>Ignore non-positive class sizes. A rejected mark changes neither the total nor the pass count. Exactly 50 counts as a pass.</p>'
+}
+modal(steps[idx]+' · All answers',body);$('modal').scrollTop=0
+}
+function download(){let a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(draft);a.download='student_marks.py';a.click()}
+function fail(m){throw Error(m)}
+// Interpret the lesson subset as data. Never evaluate learner text as JavaScript.
+function execute(src,data){
+let env=Object.create(null),out=[],nums=[],trace=[],ip=0,at=0,pc=0,loops={},log=[],pending=null
+let ls=src.split('\n'),rows=[]
+try{
+if(src.length>9000)fail('Shorten the program for this exercise.')
+ls.forEach((s,i)=>{at=i;let t=s.trim();if(!t||t.startsWith('#'))return
+let d=s.length-s.trimStart().length;if(s.includes('\t')||d%4)fail('Use four spaces per level.')
+rows.push({t,d:d/4,i})})
+if(!rows.length)fail('Write some Python first.')
+rows.forEach((r,j)=>{at=r.i;let prev=rows[j-1];if(r.d>(prev?prev.d+(prev.t.endsWith(':')?1:0):0))fail('Unexpected indentation.')
+let k=j+1;while(rows[k]?.d>r.d)k++;r.end=k
+if(r.t.endsWith(':')&&k===j+1)fail('Indent the body of this block.')})
+function expr(s){
+let tokens=s.match(/"[^"]*"|'[^']*'|\d+(?:\.\d+)?|\w+|>=|<=|==|!=|\S/g)||[],i=0
+let eat=t=>tokens[i]===t?(i++,true):false,need=t=>{if(!eat(t))fail('Expected '+t)}
+function atom(){
+if(eat('-'))return -atom()
+if(eat('(')){let v=or();need(')');return v}
+let t=tokens[i++];if(!t)fail('Missing value.')
+if(/^\d/.test(t))return +t
+if(/^["']/.test(t))return t.slice(1,-1)
+if(t==='int'){need('(');let v=or();need(')');if(!Number.isInteger(+v))fail('Expected a whole number.');return +v}
+if(t==='input'){need('(');if(!eat(')')){or();need(')')}if(ip>=data.length)fail('Another input was requested. Check your loop and validation.')
+pending=data[ip++];return String(pending)}
+if(!(t in env))fail('Unknown name '+t+'. Check spelling and initialisation.')
+return env[t]}
+function numeric(v){if(typeof v!=='number')fail('Use int(input()) for whole numbers.');return v}
+function mul(){let v=atom();while(['*','/'].includes(tokens[i])){let op=tokens[i++],b=numeric(atom());if(op==='/'&&!b)fail('Division by zero. Validate the class size.');v=op==='*'?numeric(v)*b:numeric(v)/b}return v}
+function sum(){let v=mul();while(['+','-'].includes(tokens[i])){let op=tokens[i++],b=numeric(mul());v=numeric(v)+(op==='+'?b:-b)}return v}
+function cmp(){let a=sum(),ok=true,seen=false;while(['==','!=','<','>','<=','>='].includes(tokens[i])){let op=tokens[i++],b=sum();numeric(a);numeric(b);ok=ok&&({'==':a===b,'!=':a!==b,'<':a<b,'>':a>b,'<=':a<=b,'>=':a>=b})[op];a=b;seen=true}return seen?ok:a}
+function and(){let v=cmp();while(eat('and')){let b=cmp();v=v&&b}return v}
+function or(){let v=and();while(eat('or')){let b=and();v=v||b}return v}
+let val=or();if(i!==tokens.length)fail('Check this expression near '+tokens[i]+'.');return val}
+function after(from,to){for(let j=from-1;j>=0;j--){let a=rows[j];if(a.end===to&&a.d<rows[from].d&&/^(while|for) /.test(a.t))return j}return to}
+while(pc<rows.length){
+let {i,d,t,end}=rows[pc];at=i;if(trace.length>=750)fail('Trace stopped at 750 steps. Check that the loop can finish.')
+let next=pc+1,m,msg='',branch=null
+if(m=t.match(/^for (\w+) in range\((.*)\):$/)){
+if(!loops[pc]){let args=m[2].split(',').map(expr);if(args.length>2||!args.every(Number.isSafeInteger))fail('Use one or two integer range arguments.');loops[pc]=[args.length===2?args[0]:0,args.at(-1)]}
+let l=loops[pc];branch=l[0]<l[1];if(branch){env[m[1]]=l[0]++;msg='Next iteration · '+m[1]+' = '+env[m[1]]}else{delete loops[pc];next=end;msg='Range exhausted. Leave the loop.'}}
+else if(m=t.match(/^(if|while) (.+):$/)){branch=!!expr(m[2]);msg=m[2]+' → '+(branch?'True':'False');if(!branch){next=end;if(m[1]==='if'&&rows[end]?.t==='else:')next=end+1}}
+else if(t==='else:'){next=end;msg='Skip the other branch.'}
+else if(m=t.match(/^print\((.*)\)$/)){let vs=m[1].split(/,(?=(?:[^"']*["'][^"']*["'])*[^"']*$)/).map(expr);nums.push(...vs.filter(x=>typeof x==='number'));out.push(vs.join(' '));msg='Display '+out.at(-1)}
+else if(m=t.match(/^([A-Za-z_]\w*)\s*(\+=|-=|=)\s*(.+)$/)){
+let name=m[1],v=expr(m[2]==='='?m[3]:name+m[2][0]+'('+m[3]+')')
+if(typeof v==='number'&&!Number.isFinite(v))fail('Number too large.')
+env[name]=v;msg=name+' ← '+v;if(pending!==null){log.push(pending);pending=null}}
+else fail('Check the syntax or the supported Python list.')
+trace.push({i,msg,env:{...env},out:[...out],ip,branch})
+pc=after(pc,next)
+}
+return {trace,nums,ip}
+}catch(e){return {trace,nums,ip,error:'Line '+(at+1)+' · '+e.message}}}
+const tests=[['Mixed marks','4, 65, 42, 120, 78, 50'],['Boundaries','4, 0, 49, 50, 100'],['Retries','0, -2, 2, -1, 0, 101, 100'],['All pass','3, 50, 60, 99'],['None pass','2, 21, 42'],['One student','1, 73']]
+function parse(s){let data=s.split(',').map(t=>/^[+-]?\d+$/.test(t.trim())?Number(t):NaN);if(!data.every(Number.isSafeInteger)||data.length>60)return {error:'Use up to 60 comma-separated whole numbers.'}
+let n=data.findIndex(x=>x>=1);if(n<0)return {error:'Include a positive class size.'}
+let valid=[],rows=[],sum=0,passed=0
+for(let i=n+1;i<data.length;i++){if(valid.length===data[n])return {error:'Extra input after the final valid mark.'}
+let m=data[i],k=valid.length+1,ok=m>=0&&m<=100;if(ok){valid.push(m);sum+=m;if(m>=50)passed++}rows.push([k,m,ok?'Accepted':'Retry',sum,passed])}
+if(valid.length!==data[n])return {error:'Expected '+data[n]+' valid marks. Found '+valid.length+'.'}
+return {data,rows,expected:[sum/valid.length,passed]}}
+function run(s){let t=parse(s);if(t.error)return t;let r=execute(draft,t.data);return {...t,...r,ok:!r.error&&r.ip===t.data.length&&r.nums.length===2&&r.nums.every((v,i)=>Math.abs(v-t.expected[i])<1e-8)}}
+function submitCode(){
+submitted=true;scenario();
+let results=tests.map(t=>run(t[1])),bad=results.findIndex(r=>!r.ok)
+if(bad<0){complete('Your program passed six tests. Open Test to predict a new result and trace your code.');return}
+let r=results[bad];feedback('Passed '+results.filter(v=>v.ok).length+' of 6. '+tests[bad][0]+' · '+tests[bad][1]+'\n'+(r.error||'Expected '+r.expected.join(' and ')+'. Numeric output received: '+(r.nums.join(', ')||'none')+'.')+'\nUse Test to inspect the trace or select Show all answers.');sequence=tests[bad][1];caseNo=bad}
+function test(){
+if(!submitted||!draft.trim()){$('work').innerHTML='<p>Submit a first attempt in Build to unlock tracing.</p><button onclick="go(5)">Open Build</button>';return}
+$('work').innerHTML='<details open id="testOptions"><summary>Test data and predictions</summary><p>The first positive entry is the class size. The remaining entries are marks, including retries. Predict both outputs before you run the program.</p><div class="row">'+tests.map(([t,s],i)=>'<button class="mini '+(sequence===s?'sel':'')+'" onclick="newCase('+i+')">'+t+'</button>').join('')+'</div><label class="field">Input queue <input style="width:100%" id="sequence" value="'+esc(sequence)+'" oninput="sequence=this.value;invalidate()"></label><div class="row"><label>Mean <input id="mean" type="number" step="any" style="width:92px" value="'+esc(pred[0])+'"></label><label>Passes <input id="passes" type="number" style="width:75px" value="'+esc(pred[1])+'"></label><button class="primary" onclick="tryIt()">Check prediction</button></div><p class="note">Round the predicted mean to two decimal places if needed.</p></details><div id="result" role="status"></div><div id="trace"></div>'
+for(let [k,id] of ['mean','passes'].entries())$(id).oninput=()=>{pred[k]=$(id).value;invalidate()}
+if(trial)showTrial()}
+function invalidate(){stop();trial=null;frames=[];pos=0;$('trace').innerHTML='';$('result').innerHTML='';changed()}
+function newCase(i){invalidate();sequence=tests[i][1];pred=['',''];test()}
+function tryIt(){invalidate();if(pred.includes(''))return feedback('Enter both predictions first.')
+trial=run(sequence);frames=trial.trace||[];showTrial()}
+function showTrial(){
+let t=trial;if(!t.expected)return feedback(t.error)
+let right=Math.abs(+pred[0]-t.expected[0])<=0.005001&&+pred[1]===t.expected[1]
+$('result').innerHTML='<div class="call">'+(right?'✓ Prediction correct.':'Compare your prediction with the expected results.')+' Mean <b>'+t.expected[0]+'</b> · Passed <b>'+t.expected[1]+'</b><br>'+esc(t.error|| (t.ok?'Your code matches the expected results.':'Your code printed '+(t.nums.join(', ')||'no numeric results')+'. Review your logic.'))+'</div>'
+if(t.ok&&right&&done.has(5))complete('Correct prediction and working program. Try a different boundary case.')
+else if(!done.has(5))feedback('Return to Build to pass all six tests before completing this step.')
+if(!frames.length)return
+$('testOptions').open=false;
+$('trace').innerHTML='<div class="row"><button onclick="jump(0)">↺ Reset trace</button><button id="back" onclick="jump(pos-1)">←</button><button id="play" onclick="play()">▶ Play</button><button id="step" onclick="jump(pos+1)">→</button><select id="speed" aria-label="Speed"><option value="1400">Slow</option><option selected value="750">Normal</option><option value="230">Fast</option></select><b id="counter"></b></div><input id="range" aria-label="Trace step" type="range" min="0" max="'+(frames.length-1)+'" oninput="jump(+this.value)"><div class="trace"><div id="listing" class="card scroll"></div><div><div class="vars" id="vars"></div><div id="explain" class="call"></div><small>OUTPUT</small><pre id="out"></pre></div></div><details open><summary>Execution trace · most recent first</summary><div id="history" class="scroll"></div></details><details><summary>Expected behaviour after each mark</summary>'+table(['Student','Input','Status','Total','Passed'],t.rows)+'</details>'
+$('listing').innerHTML=draft.split('\n').map((l,i)=>'<button class="line" style="--c:'+col[keys[link(l,i,draft.split('\n'))]]+'" onclick="seekLine('+i+')"><i>'+(i+1)+'</i>'+esc(l)+'</button>').join('')
+draw()}
+function seekLine(i){let j=frames.findIndex((f,k)=>k>pos&&f.i===i);if(j<0)j=frames.findIndex(f=>f.i===i);if(j>=0)jump(j);else feedback('This line did not execute for these inputs.')}
+function table(h,r){return '<table><tr>'+h.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>'}
+function draw(){
+let f=frames[pos],ls=draft.split('\n');selected=link(ls[f.i],f.i,ls);scenario();$('why').innerHTML='<div class="call">'+esc(reasons[selected])+'</div>'
+$('range').value=pos;$('counter').textContent=(pos+1)+' / '+frames.length
+$('back').disabled=!pos;$('step').disabled=pos===frames.length-1
+let b=$('listing');b.querySelector('.lit')?.classList.remove('lit');let l=b.children[f.i];l.classList.add('lit');b.scrollTop=l.offsetTop-b.clientHeight/2
+$('vars').innerHTML=Object.entries(f.env).map(([k,v])=>'<span>'+esc(k)+' <b>'+esc(v)+'</b></span>').join('')
+$('explain').textContent='Line '+(f.i+1)+' · '+f.msg
+$('out').textContent=f.out.join('\n')||'—'
+let h=Object.keys(f.env);$('history').innerHTML=table(['Line','Read',...h],frames.slice(Math.max(0,pos-19),pos+1).map((a,i)=>[a.i+1,a.ip>(frames[frames.indexOf(a)-1]?.ip||0)?trial.data[a.ip-1]:'',...h.map(k=>a.env[k]??'')]).reverse())
+if(pos===frames.length-1)stop()}
+function stop(){clearInterval(timer);timer=null;if($('play'))$('play').textContent='▶ Play'}
+function jump(i){stop();pos=Math.min(frames.length-1,Math.max(0,i));draw()}
+function play(){if(timer)return stop();if(pos===frames.length-1)jump(0);if(frames.length===1)return;$('play').textContent='Ⅱ Pause';function tick(){timer=setTimeout(()=>{pos++;draw();if(timer)tick()},+$('speed').value)}tick()}
+function mistakes(){modal('What if I get it wrong?',`<p>Move the initialisation into the loop and the running total starts over on every student. Compare the two columns.</p><label>Valid marks <input id="demo" value="65,42,78,50" oninput="compare()"></label><div id="compare"></div><h3>Why does validation use or?</h3><p>No number can be below 0 and above 100 at the same time. Try −1, 50 and 101.</p><input type="number" value="101" oninput="gate(+this.value)"><div id="gate" class="call"></div>`);compare();gate(101)}
+function compare(){let t=$('demo').value.split(','),s=0;$('compare').innerHTML=t.length>20||!t.every(v=>/^\s*\d+\s*$/.test(v)&&+v<=100)?'Enter 1–20 marks from 0 to 100.':table(['Mark','Initialise once','Reset each time'],t.map(v=>[+v,s+=+v,+v]))+'<p>Correct mean '+s/t.length+' · Incorrect mean '+Number(t.at(-1))/t.length+'</p>'}
+function gate(v){$('gate').textContent='OR → '+(v<0||v>100?'retry':'accept')+' · AND → accept'}
+const patternsData=[
+['Input','Enter a whole number','mark = int(input())','input() supplies text. Convert it before arithmetic.',n=>n+' becomes an integer.'],
+['Output','Display a value','print(mark)','Print only when the required result is ready.',n=>'Screen → '+n],
+['Counter','Count how many','count = count + 1','Initialise once. Increase by one for each match.',n=>'Count '+n+' → '+(n+1)],
+['Accumulator','Find the total','total = total + mark','Add the value, not just one.',n=>'Starting total 65 → '+(65+n)],
+['Selection','At least 50','if mark >= 50:\n    print("Pass")','Include the boundary.',n=>n>=50?'Pass':'No output'],
+['Counted loop','For each student','for i in range(n):\n    print(i)','The upper limit is excluded.',n=>n>0?'Indices 0 to '+(n-1):'No iterations'],
+['Validation','Reject and re-enter','while mark < 0 or mark > 100:\n    mark = int(input())','Read a replacement or the loop may never stop.',n=>n<0||n>100?'Ask again':'Continue'],
+['Maximum','Find the highest','if mark > highest:\n    highest = mark','Initialise with a real value before comparing.',n=>'Previous highest 65 → '+Math.max(65,n)],
+['Minimum','Find the lowest','if mark < lowest:\n    lowest = mark','Zero is a poor starting minimum for positive data.',n=>'Previous lowest 65 → '+Math.min(65,n)],
+['Traversal','Visit every element','for i in range(len(marks)):\n    print(marks[i])','Use the index to read the value.',n=>'[65, '+n+'] → 65 then '+n],
+['Membership','Already recorded?','if mark in marks:\n    print("Found")','Test the stored values.',n=>[42,50,65].includes(n)?'Found in [42, 50, 65]':'Absent from [42, 50, 65]'],
+['Integer division','Whole minutes','minutes = seconds // 60','Divide into complete groups.',n=>Math.floor(n/60)+' whole minutes'],
+['Remainder','Seconds left','secondsLeft = seconds % 60','Find what remains after whole groups.',n=>((n%60)+60)%60+' seconds left']]
+function patterns(i){let [title,clue,py,tip,calc]=patternsData[i];modal('Programming patterns','<div class="row space">'+patternsData.map(([t],j)=>'<button class="mini '+(i===j?'sel':'')+'" onclick="patterns('+j+')">'+t+'</button>').join('')+'</div><h3>'+title+' · '+clue+'</h3><pre class="card">'+esc(py)+'</pre><p>'+tip+'</p><label>Try a whole number <input type="number" id="sample" value="50" style="width:95px"></label><div class="call" id="sim"></div>');$('sample').oninput=()=>$('sim').textContent=$('sample').value!==''&&$('sample').validity.valid?calc(+$('sample').value):'Enter a whole number.';$('sample').oninput()}
+function review(){modal('Your progress',steps.map((s,i)=>'<div class="space"><button onclick="$(\'modal\').close();go('+i+')">'+(done.has(i)?'✓ ':'○ ')+s+'</button></div>').join('')+(done.size===7?'<p>Extension · How would your plan change if the teacher also wanted to display every mark above the average?</p>':'<p>Select a step to revisit it.</p>'))}
+$('level').onchange=e=>{if(confirm('Changing support level starts a fresh attempt. Continue?')){mode=e.target.selectedIndex;reset()}else e.target.selectedIndex=mode}
+$('reset').onclick=()=>{if(confirm('Clear your answers, code and trace?'))reset()}
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>idx===6?review():go(idx+1)
+document.onkeydown=e=>{if($('modal').open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();let d=e.key==='ArrowRight'?1:-1;if(idx===6&&frames.length)jump(pos+d);else if(idx+d>=0&&idx+d<7)go(idx+d)}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+reset()
+</script></html>
