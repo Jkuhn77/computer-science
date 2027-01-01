@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Digital Sound Lab · Kuhn Computing</title><link rel="icon" href="tavicon.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1260px;padding:20px;background:#080f1c;color:#edf5ff;font:16px/1.5 system-ui;--m:#60efd0;--v:#c5a6ff;--l:#293d56;color-scheme:dark}header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between}small,h3{font:bold 13px monospace;letter-spacing:1px;color:var(--m);text-transform:uppercase}h1,h2,h3,p{margin:5px 0 10px}h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-1.6px}p,label{color:#bfd0e4}button,a,input,select{font:inherit;color:inherit;background:#18283e;border:1px solid #354c67;border-radius:9px;padding:8px 12px;max-width:100%;min-width:0}button,a,select{cursor:pointer;text-decoration:none;font-size:14px;font-weight:600}button:hover,a:hover{border-color:var(--m)}button:disabled{opacity:.45}nav{margin:15px 0}nav button{flex:auto}button.on,.go{background:var(--m);color:#082136}section,article{background:#101d30;border:1px solid var(--l);border-radius:16px;padding:18px;min-width:0}main,.pair{display:grid;grid-template-columns: minmax(265px,1fr) minmax(0,2.4fr);gap:14px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}label{display:block;margin:11px 0}input[type=range],select,progress{width:100%;accent-color:var(--m);padding:3px}select{padding:9px}b,output{color:var(--m)}output{float:right}em{color:var(--v);font-style:normal;font-weight:bold}.box,details{margin-top:12px;background:#091525;padding:13px;border-radius:10px;overflow-wrap:anywhere}summary{cursor:pointer;color:#ffda83}canvas{display:block;width:100%;height:285px;margin:10px 0;cursor:crosshair;touch-action:pan-y}.pair canvas{height:185px}footer{margin-top:15px}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:6px;border-bottom:1px solid var(--l)}td input{width:70px;text-align:center;padding:5px}.scroll{overflow:auto}#status{color:#ffd681}.bad{color:#ffac98}input[type=number]{width:100%} @media(max-width:760px){main,.pair{grid-template-columns:1fr}body{padding:10px}section,article{padding:12px}nav button{padding:6px}canvas{height:235px}}
+</style>
+<header><div><small>Kuhn Computing　/　GCSE　·　Data representation</small><h1>Digital Sound Lab<b>.</b></h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<nav></nav><div id="status" role="status"></div><main></main><footer><button id="prev">← Previous</button><small id="count"></small><button id="next">Next →</button></footer>
+<script>
+const $=id=>document.getElementById(id),main=document.querySelector('main'),names=['Explore','Sampling','Quantisation','Become the ADC','Sound quality','File size','Challenges'],M='#60efd0',V='#c5a6ff',Y='#ffda83',fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:6}),bin=(v,b)=>((v+2**b)%2**b).toString(2).padStart(b,'0'),range=(n,f)=>Array.from({length:n},(_,i)=>f(i)),clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),q=(v,b)=>clamp(Math.round(v*2**(b-1)),-(2**(b-1)),2**(b-1)-1),val=id=>+$(id).value
+let page=0,render=()=>{},timer,ctx,player,clip,recording=false,epoch=0
+const select=(id,label,arr,v)=>'<label>'+label+'<select id="'+id+'">'+arr.map(x=>'<option '+(x==v?'selected':'')+'>'+x+'</option>').join('')+'</select></label>',slider=(id,label,min,max,v)=>`<label>${label}<output id="${id}O"></output><input type="range" id="${id}" min="${min}" max="${max}" value="${v}"></label>`,btn=(id,t,c='')=>`<button id="${id}" class="${c}">${t}</button>`,hint=(t,a)=>`<details><summary>${t}</summary>${a}</details>`,graph=(id='wave')=>`<canvas id="${id}" aria-label="Amplitude against time"></canvas>`,table=(h,r)=>'<div class="scroll"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'
+function panel(a,b,c=''){main.innerHTML='<section>'+a+'</section><article>'+b+'</article>'+(c?'<section class="wide">'+c+'</section>':'')}
+function draw(id,f,n,b,opt={}){
+ const el=$(id),w=el.clientWidth,h=el.clientHeight,d=devicePixelRatio;el.width=w*d;el.height=h*d
+ const c=el.getContext('2d');c.scale(d,d);const X=t=>42+t*(w-58),Z=v=>14+(1-v)*(h-48)/2,L=2**(b-1)
+ function line(a,z,x,y,col,width=1){c.beginPath();c.moveTo(a,z);c.lineTo(x,y);c.strokeStyle=col;c.lineWidth=width;c.stroke()}
+ function dot(x,y,col,r){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ c.font='12px monospace'
+ for(let i=-L;i<=L;i+=Math.max(1,L/4)){let y=Z(i/L);line(42,y,w-16,y,i?'#263951':'#56728d');c.fillStyle='#afc4db';if(i<L&&L<=128)c.fillText(i,4,y+4)}
+ if(opt.answers)for(let k=0;k<n;k++)line(X(k/n),14,X(k/n),h-34,'#3b5270');for(let i=0;i<=4;i++){let x=X(i/4);line(x,14,x,h-34,'#30445b');c.fillStyle='#afc4db';c.fillText(+(i*(opt.time||1)/4).toFixed(3)+(opt.unit||'s'),x-14,h-10)}
+ if(!opt.hide)for(let i=0;i<w;i++)line(X(i/w),Z(f(i/w)),X((i+1)/w),Z(f((i+1)/w)),M,2)
+ if(opt.raw){let x=X(1/n);line(42,8,x,8,Y,2);for(let pos of [42,x])line(pos,4,pos,12,Y,2);c.fillStyle=Y;c.fillText('Interval '+(1/n)+' s',x+6,11)}
+ let last
+ for(let i=0;i<(opt.count??n);i++){
+ let t=i/n,x=X(t),v=f(t),a=opt.answers?opt.answers[i]:opt.stored?opt.stored(t):q(v,b);if(a==null){last=null;continue}
+ let y=Z(a/L),col=i===opt.focus?Y:V
+ if(opt.raw){y=Z(v);line(x,Z(0),x,y,V,2)}
+ else{if(last!=null)line(x,last,x,y,V,1.6);line(x,y,X(Math.min(1,(i+1)/n)),y,V,2);last=y}
+ if(opt.measure&&i===opt.focus){line(x,12,x,h-34,Y);dot(x,Z(v),M,7);continue}
+ if(i===opt.focus){line(x,12,x,h-34,Y);line(x,Z(v),x,y,'#ff836c',5)}
+ if(n<100)dot(x,y,col,i===opt.focus?6:3.6)
+ }
+ el.onclick=e=>opt.pick?.(clamp(Math.round((e.offsetX-42)/(w-58)*n),0,Math.ceil(n)-1),clamp(Math.round((1-2*(e.offsetY-14)/(h-48))*L),-L,L-1))
+}
+
+let active,volume,serial=0
+function stop(){
+ serial++
+ if(active){active.textContent=active.dataset.label;active=null}
+ if(player){player.onended=null;player.stop();player=null}
+ volume=null;$('status').textContent=''
+}
+async function play(id,f,r=48000,b=16,duration=2){
+ let same=active===$(id);stop();if(same)return
+ const token=serial;active=$(id);active.dataset.label=active.textContent;active.textContent='■ Stop'
+ try{
+ ctx??=new AudioContext();await ctx.resume();if(token!==serial)return
+ let buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*duration),ctx.sampleRate),data=buf.getChannelData(0)
+ for(let i=0;i<data.length;i++){let t=i/ctx.sampleRate;data[i]=.32*q(f(Math.floor(t*r)/r),b)/2**(b-1)*Math.min(1,t*80,(duration-t)*80)}
+ volume=ctx.createGain();volume.gain.value=page===0?val('amp')/100:1
+ player=ctx.createBufferSource();player.buffer=buf;player.loop=page===0;player.connect(volume).connect(ctx.destination);player.onended=()=>{if(token===serial)stop()};player.start();if(player.loop)player.stop(ctx.currentTime+10)
+ }catch{stop();$('status').textContent='Audio unavailable. Check your browser audio settings.'}
+}
+async function record(){
+ if(recording)return;recording=true;let stream,token=epoch
+ try{ctx??=new AudioContext();await ctx.resume();stream=await navigator.mediaDevices.getUserMedia({audio:true});if(token!==epoch)return
+ let rec=new MediaRecorder(stream),chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=async()=>{stream.getTracks().forEach(x=>x.stop());try{clip=await ctx.decodeAudioData(await new Blob(chunks).arrayBuffer());if(epoch===token){$('source').value='My voice';$('status').textContent='Saved in this tab only.';render()}}catch{if(epoch===token)$('status').textContent='Could not decode recording.'}}
+ stop();$('status').textContent='Recording for 2 seconds…';rec.start();await new Promise(r=>setTimeout(r,2000));rec.stop()
+ }catch{$('status').textContent='Microphone unavailable. Use HTTPS and allow microphone access, or try a tone.'}finally{recording=false;stream?.getTracks().forEach(x=>x.stop())}
+}
+const tone=(t,h=440)=>Math.sin(2*Math.PI*t*h),complex=t=>.5*tone(t)+.24*tone(t,1760)+.16*tone(t,3300)+.09*tone(t,6100),rates=[2000,4000,8000,16000,22050,44100,48000],bits=[2,3,4,8,12,16,24]
+function explore(){
+ panel('<h3>01 / Sound source</h3>'+select('source','Signal',['Pure tone','Complex wave','My voice'],'Complex wave')+btn('rec','● Record 2 seconds')+slider('hz','Frequency · Hz',100,900,440)+slider('amp','Playback amplitude · %',0,100,80)+select('rate','Sample rate · Hz',rates,8000)+select('bits','Bit depth',bits,4),
+ '<h2>How much sound survives?</h2><p>A microphone converts vibrations into a continuously varying electrical signal. An ADC measures it and stores numbers. Play a 10-second loop and drag amplitude to change the volume live.</p><div class="row">'+btn('ref','▶ Reference','go')+btn('dig','▶ Digitised')+btn('view','Separate graphs')+'</div><p><b>● Reference</b>　<em>■ Stored levels</em>　·　Time in ms</p>'+graph()+ '<div id="extra" hidden>'+graph('second')+'</div><div class="box" id="read"></div>',
+ '<h3>Why does the wave go below zero?</h3><p>Zero represents normal air pressure. A compression raises pressure above normal (+), and a rarefaction lowers it (−). Both make the microphone vibrate. A negative reading means lower pressure, not negative loudness. Larger swings in either direction generally sound louder.</p><h3>Try it</h3>Choose a pure tone. Change its frequency to hear pitch, then its amplitude to hear loudness. Now reduce bit depth to 2.'+hint('What does the staircase show?','Each step holds one sample until the next. This model uses a digital reference and simple sample holding without anti-alias filtering. Real playback uses a DAC and filtering to smooth the signal.')+hint('How does this connect to bitmaps?',table(['Bitmap','Sound'],[['Pixel','Sample'],['Colour depth','Bit depth'],['Width × height','Rate × duration per channel'],['More colours','More amplitude levels']]))+hint('Follow a recording from microphone to speaker','Microphone → analogue signal → ADC (sample, quantise and encode) → binary storage → DAC → analogue signal → loudspeaker.'))
+ let separate=false,f,raw
+ $('rec').onclick=record;$('ref').onclick=()=>play('ref',raw);$('dig').onclick=()=>play('dig',raw,val('rate'),val('bits'));$('view').onclick=()=>{separate=!separate;render()}
+ render=()=>{let s=$('source').value,r=val('rate'),b=val('bits'),a=val('amp')/100,h=val('hz')
+ if(s==='My voice'&&!clip){$('source').value=s='Pure tone';$('status').textContent='Record your voice first.'}
+ $('hz').disabled=s!=='Pure tone';$('hzO').value=s==='Pure tone'?h:'—';$('ampO').value=Math.round(a*100)+'%'
+ raw=t=>(s==='Pure tone'?tone(t,h):s==='Complex wave'?complex(t):clip.getChannelData(0)[Math.floor(t*clip.sampleRate)]||0)
+ f=t=>a*raw(t)
+ let start=s==='My voice'?Math.floor(clip.getChannelData(0).reduce((j,v,i,x)=>Math.abs(v)>Math.abs(x[j])?i:j,0)/clip.sampleRate*r)/r:0,g=t=>f(start+t*.01)
+ $('extra').hidden=!separate;$('view').textContent=separate?'Overlay':'Separate graphs';let stored=t=>a*q(raw(start+t*.01),b);draw('wave',g,r/100,b,{stored,time:10,unit:'ms',count:separate?0:r/100});if(separate)draw('second',g,r/100,b,{stored,time:10,unit:'ms',hide:true})
+ $('read').innerHTML=`<b>Signed scale</b> · ${fmt(-(2**(b-1)))} to +${fmt(2**(b-1)-1)}. For example, a 4-bit wave can peak at +6 even though +7 is available. The amplitude slider scales both signals after encoding.<br>In 10 ms we store <b>${r/100} samples</b>. Each uses <em>${b} bits</em>, giving ${fmt(2**b)} possible levels. Vertical axis shows signed levels where space permits.`}
+}
+const slow=t=>.68*tone(t,1)+.21*tone(t,3),adc=t=>.75*tone(t,1)
+function sample(){
+ let i=0
+ panel('<h3>02 / Sampling</h3>'+select('rate','Samples per second',[5,8,10,20,50,100],10)+'<div class="row">'+btn('reset','↺')+btn('back','←')+btn('run','Play','go')+btn('step','Next →')+'</div><div class="box" id="math"></div><p>Use ← and → to take one reading at a time. Playback is slowed down.</p>',
+ '<h2>When do we measure?</h2><p>One second of a slow demonstration wave. The first reading is at 0 s. The next second starts at 1 s.</p>'+graph()+'<div class="scroll" style="max-height:155px" id="rows"></div>',
+ 'Predict what happens to the interval if you double the rate.'+hint('Reveal answer','The interval halves. At 10 Hz it is 0.1 s. At 20 Hz it is 0.05 s. The wave itself stays the same.'))
+ function pause(){clearInterval(timer);timer=null;$('run').textContent='Play'}
+ function move(x){i=clamp(x,0,val('rate'));if(i===val('rate'))pause();render()}
+ $('rate').onchange=$('reset').onclick=()=>{pause();move(0)};$('back').onclick=()=>{pause();move(i-1)};$('step').onclick=()=>{pause();move(i+1)};$('run').onclick=()=>{if(timer)return pause();if(i===val('rate'))move(0);timer=setInterval(()=>move(i+1),400);$('run').textContent='Pause'}
+ render=()=>{let n=val('rate');draw('wave',slow,n,10,{raw:true,count:Math.min(i,n),focus:i-1});$('math').innerHTML=`Interval = 1 ÷ ${n}<br><b>${1/n} s</b> = ${1000/n} ms<br>Samples taken <em>${i} / ${n}</em>`;$('rows').innerHTML=table(['Sample','Time (s)','Amplitude (relative)'],range(i,j=>[j+1,j/n,slow(j/n).toFixed(3)]));$('rows').scrollTop=9999;$('back').disabled=!i;$('step').disabled=i===n}
+}
+
+function quant(){
+ panel('<h3>03 / Quantisation</h3><h2>Which level wins?</h2><p>We already know when to sample. Now we need a number we can store.</p>'+slider('depth','Bits per sample',2,8,3)+slider('which','Sample',1,10,2)+'<div class="box" id="inspect"></div>',
+ '<h3>1 · Measure at the yellow line</h3><p>Click any sample to inspect it. Each dot is a reading before rounding.</p>'+graph()+'<h3>2 · Zoom in between two levels</h3><div id="zoom"></div>',
+ '<h3>3 · Store the nearest level in binary</h3><div id="store"></div>'+hint('Why does adding bits help?', 'Each extra bit doubles the number of levels within the same amplitude range. Compare the error as a percentage of full scale, because the size of one level changes.'+table(['Bits','Levels','Signed range'],[2,3,4,8,16,24].map(b=>[b,fmt(2**b),fmt(-(2**(b-1)))+' to '+fmt(2**(b-1)-1)])))+hint('How do we store −3 in eight bits?','Invert 00000011 and add one to get 11111101 in two’s complement.'))
+ $('wave').style.height='180px'
+ render=()=>{
+ let i=val('which')-1,b=val('depth'),L=2**(b-1),v=slow(i/10)*L
+ if(Math.abs(v-Math.round(v))<1e-8)v=Math.round(v)
+ let a=q(slow(i/10),b),err=Math.abs(v-a),lo=Math.floor(v),hi=lo+1,p=(v-lo)*100,end=(a-lo)*100
+ $('depthO').value=b;$('whichO').value=i+1
+ draw('wave',slow,10,b,{raw:true,count:10,focus:i,measure:true,pick:j=>{$('which').value=j+1;render()}})
+ $('inspect').innerHTML=`<b>${2*L} levels</b> from ${-L} to ${L-1}<p>At ${i/10} s the reading is <b>${fmt(v)}</b> in level units.</p>Round to <em>${a}</em>.<br>Absolute error = <strong style="color:#ff958a">${fmt(err)}</strong><br>${fmt(err/L*100)}% of full scale.`
+ $('zoom').innerHTML=`<div style="background:#081424;padding:12px 36px 36px;border-radius:10px"><div style="position:relative;margin:35px 0 0;height:10px;background:#425575"><b style="position:absolute;left:${clamp(p,12,88)}%;transform:translateX(-50%);bottom:17px">${fmt(v)}</b><div style="position:absolute;left:${Math.min(p,end)}%;width:${Math.abs(p-end)}%;background:#ff7166;height:100%"></div><span style="position:absolute;left:${p}%;transform:translateX(-50%);top:-7px;background:#60efd0;width:4px;height:24px"></span>${[lo,hi].map((x,k)=>`<span style="position:absolute;top:14px;left:${100*k}%;transform:translateX(-50%);color:${x===a?V:'#bfd0e4'}">${x>=L?'×':x}</span>`).join('')}</div></div><p>${!err?'Exact match. No rounding error.':hi>=L?'The upper level is unavailable. Use the highest signed value.':`Distance to ${lo} = ${fmt(v-lo)}　·　Distance to ${hi} = ${fmt(hi-v)}`} </p>`
+ $('store').innerHTML=`<b>${fmt(v)}</b> → <em>${a}</em> → <strong style="color:#ffda83;font: bold 22px monospace">${bin(a,b)}</strong><p>The red bar shows the rounding error. Its scale spans one level, so it magnifies smaller steps at higher bit depths. Try sample 2 at 3 bits, then increase to 6 bits and compare the percentage error.</p>`
+ }
+}
+function challenge(){
+ let saved={},previous='',last='',rate=[4,8,16,32,64]
+ panel('<h3>04 / Become the ADC</h3><h2>Trace the wave</h2><p>Start with four samples. Tap each vertical line close to the green curve. Your reading snaps to an allowed level. Tap again to correct it.</p>'+slider('rate','Sample rate',0,4,0)+slider('depth','Bit depth',2,8,2)+'<div class="row">'+btn('auto','Plot nearest levels','go')+btn('fresh','Clear')+'</div><div class="box" id="info"></div>',
+ '<h2>How much detail survives?</h2><b>Original wave</b>　<em>Your stored samples</em><p>One second · Each purple step holds its value until the next sample.</p>'+graph()+'<div id="result" class="box" aria-live="polite"></div>',
+ '<h3>Try three experiments</h3><p>Plot the nearest levels at 4 Hz and 2 bits. Increase only the rate to 64 Hz, then raise the depth to 8 bits. Watch the steps become narrower, then more precise.</p>'+btn('low','1 · 4 Hz / 2 bits')+' '+btn('more','2 · 64 Hz / 2 bits')+' '+btn('fine','3 · 64 Hz / 8 bits')+hint('Why does the shape change?','Sample rate controls when we measure. Bit depth controls how many heights we can choose. Bit rate is the storage cost per second. The error here averages the absolute gap between the green curve and the held levels at 1,024 points, as a percentage of full scale.'))
+ let automatic=false
+ function preset(r,b){$('rate').value=r;$('depth').value=b;automatic=true;render()}
+ $('low').onclick=()=>preset(0,2);$('more').onclick=()=>preset(4,2);$('fine').onclick=()=>preset(4,8)
+ $('fresh').onclick=()=>{automatic=false;saved={};previous=last='';render()}
+ $('auto').onclick=()=>{automatic=true;render()}
+ render=()=>{
+ let n=rate[val('rate')],b=val('depth'),L=2**(b-1),key=n+' Hz / '+b+' bits'
+ let arr=saved[key]??=Array(n).fill(null)
+ if(automatic)arr=saved[key]=range(n,j=>q(slow(j/n),b))
+ $('rateO').value=n+' Hz';$('depthO').value=b+' bits'
+ $('info').innerHTML=`${n} readings · ${2*L} levels<br>Interval = ${1/n} s<br><b>Mono bit rate = ${n*b} bits/s</b><br>${automatic?'Auto plotting on. Tap to edit.':'Manual plotting'}`
+ draw('wave',slow,n,b,{answers:arr,pick:(i,v)=>{automatic=false;arr[i]=v;render()}})
+ let done=arr.filter(x=>x!=null).length
+ let text=`<em>${done} / ${n}</em> plotted. `
+ if(done===n){let e=range(1024,i=>Math.abs(slow(i/1024)-arr[Math.floor(i*n/1024)]/L)).reduce((x,y)=>x+y)/1024*100
+ let current=key+' · '+e.toFixed(2)+'%'
+ if(current!==last){previous=last;last=current}
+ text+='<b>Average gap</b> '+current+'<br>Smaller is closer.'+(previous?'<br>Previous attempt · '+previous:'')
+ }else text+='Complete the wave to measure the average gap.'
+ $('result').innerHTML=text
+ }
+}
+function quality(){
+ let blind=0
+ main.innerHTML='<section class="wide"><h2>Can you hear the difference?</h2><p>Both recordings use the same complex wave. Change one setting at a time. The graph shows 10 ms and playback lasts 2 seconds.</p><div class="row">'+btn('rtest','Compare rates')+btn('btest','Compare depths')+btn('mystery','▶ Mystery clip','go')+btn('guessA','Guess A')+btn('guessB','Guess B')+'</div><div id="answer" role="status"></div></section><div class="pair wide">'+['A','B'].map((k,i)=>'<article><h3>Recording '+k+'</h3>'+select('r'+k,'Sample rate · Hz',rates,i?44100:8000)+select('b'+k,'Bits per sample',bits,16)+graph('g'+k)+btn('play'+k,'▶ Listen to '+k)+' <span id="info'+k+'"></span></article>').join('')+'</div><section class="wide">Higher sample rates can capture higher frequencies. More bits reduce rounding error. Both increase storage.'+hint('Does a bigger file always sound better?','No. The microphone, headphones, background noise and your hearing all affect perceived fidelity. A higher rate or depth cannot restore detail already lost.')+'</section>'
+ function listen(k,id='play'+k){play(id,complex,val('r'+k),val('b'+k))}
+ function reset(){blind=0;$('answer').textContent=''}
+ main.oninput=()=>{stop();reset();render()}
+ for(let k of ['A','B']){$('play'+k).onclick=()=>listen(k);$('guess'+k).onclick=()=>{if(blind)$('answer').textContent=(blind===k?'Correct! ':'Try listening again. ')+'The clip was '+blind+'.';else $('answer').textContent='Play a mystery clip first.'}}
+ $('mystery').onclick=()=>{if(val('rA')===val('rB')&&val('bA')===val('bB'))return $('answer').textContent='Choose different settings first.';if(active===$('mystery'))return stop();blind=Math.random()<.5?'A':'B';listen(blind,'mystery');$('answer').textContent='Which recording did you hear?'}
+ $('rtest').onclick=()=>go(4);$('btest').onclick=()=>{stop();reset();$('rA').value=44100;$('bA').value=3;$('rB').value=44100;$('bB').value=16;render()}
+ render=()=>{for(let k of ['A','B']){let r=val('r'+k),b=val('b'+k);draw('g'+k,t=>complex(t*.01),r/100,b,{time:10,unit:'ms'});$('info'+k).textContent=fmt(r*b*2/8)+' bytes · mono'}}
+}
+const jobs=[['School podcast',30,50,16000,12,1,'Keep speech clear. Mono is fine.'],['School concert',5,55,44100,16,2,'Preserve detail and stereo positioning.'],['Telephone call',10,5,8000,8,1,'Keep voices intelligible.'],['Game effect',.1,0.3,22050,12,1,'Save a short effect with a sharp attack.'],['Audiobook',60,120,16000,16,1,'Keep the narrator clear over an hour.']]
+function size(task){
+ panel((task?select('job','Recording brief',jobs.map(j=>j[0]),jobs[0][0])+'<div class="box" id="brief"></div>':'<h3>06 / Uncompressed audio</h3>')+select('r','Sample rate · Hz',rates,44100)+select('b','Bits per sample',bits,16)+select('ch','Channels',['Mono','Stereo'],task?'Stereo':'Mono')+(task?'':'<label>Duration<input type="number" id="dur" min="0.001" max="86400" step="any" value="60"></label>'+select('unit','Time unit',['Seconds','Minutes'],'Seconds'))+btn('default','Reset'),
+ '<h2>'+(task?'Can you meet the brief?':'How much storage?')+'</h2><p><strong style="display:block;color:#60efd0;background:#082635;padding:14px;border-radius:10px;font-size:1.15rem">File size (bits) = sample rate (Hz) × bit depth (bits per sample) × duration (seconds) × number of channels</strong></p><div id="work"></div><p>Uncompressed PCM payload only. Assume tightly packed samples, without headers or padding. MB uses 1,000,000 bytes. MiB uses 1,048,576 bytes.</p>',
+ task?'<h3>Defend your choice</h3>Which setting did you change first? Explain what you saved and what listeners might notice.'+hint('Hint','For a single speaker, changing stereo to mono halves storage. If stereo is required, check the rate and bit depth instead.'):'<h3>Find the missing value</h3>'+select('problem','Choose a question',['Duration in seconds','Sample rate in Hz','Bit depth'],'Duration in seconds')+'<p id="question"></p><input aria-label="Your answer" id="response" type="number">'+btn('mark','Check','go')+' <span id="score"></span><div id="solution"></div>')
+ $('default').onclick=()=>go(page)
+ if(!task){let questions=[['2,646,000 bytes · 44.1 kHz · 16-bit mono',30,'2,646,000 × 8 ÷ (44,100 × 16 × 1)'],['320,000 bytes · 10 seconds · 16-bit mono',16000,'320,000 × 8 ÷ (10 × 16 × 1)'],['960,000 bytes · 5 seconds · 48 kHz stereo',16,'960,000 × 8 ÷ (5 × 48,000 × 2)']]
+ function ask(){let [s,a,e]=questions[$('problem').selectedIndex];$('question').textContent=s;$('response').value='';$('score').textContent='';$('solution').innerHTML=hint('Show working',e+' = '+fmt(a));$('mark').onclick=()=>$('score').textContent=val('response')===a?'Correct!':'Try converting bytes to bits first.'}
+ $('problem').onchange=ask;ask()}
+ render=()=>{let r=val('r'),b=val('b'),c=$('ch').selectedIndex+1,j=task&&jobs[$('job').selectedIndex],t=task?j[1]*60:val('dur')*($('unit').selectedIndex?60:1),n=Math.round(r*t),bytes=n*b*c/8,mb=bytes/1e6
+ if(!task&&(!$('dur').validity.valid||!n||Math.abs(n-r*t)>.00001)){ $('work').textContent='Choose a positive duration giving a whole number of samples per channel.';return}
+ let top=''
+ if(task){let ok=mb<=j[2]&&r>=j[3]&&b>=j[4]&&c>=j[5];$('brief').innerHTML=j[6]+'<br>'+t+' s · maximum <b>'+j[2]+' MB</b><br>Target at least '+fmt(j[3])+' Hz, '+j[4]+' bits, '+j[5]+' channel(s).'
+ top=`<progress value="${Math.min(mb,j[2])}" max="${j[2]}"></progress><b class="${ok?'':'bad'}">${fmt(mb)} / ${j[2]} MB · ${ok?'Brief met!':mb>j[2]?'Over budget':'Check the minimum settings'}</b>`+hint('Show one solution',fmt(j[3])+' Hz × '+j[4]+' bits × '+t+' s × '+j[5]+' = '+fmt(j[3]*j[4]*t*j[5]/8e6)+' MB')}
+ $('work').innerHTML=top+`<div class="box"><h3>1 / Count samples per channel</h3>${r/1000} kHz = ${fmt(r)} Hz<br>${fmt(r)} × ${fmt(t)} s = <b>${fmt(n)}</b></div><div class="box"><h3>2 / Count bits</h3>${fmt(n)} × ${b} × ${c} = <em>${fmt(bytes*8)} bits</em><br>Bit rate = ${fmt(r*b*c)} bits/s</div><div class="box"><h3>3 / Convert units</h3>${fmt(bytes*8)} ÷ 8 = ${fmt(bytes)} bytes<br><b>${fmt(mb)} MB</b>　·　<em>${fmt(bytes/1048576)} MiB</em></div>`}
+}
+function go(i){
+ stop();epoch++;clearInterval(timer);timer=null;page=i;main.oninput=e=>{if(e.target.id==='amp'){volume?.gain.setTargetAtTime(val('amp')/100,ctx.currentTime,.015)}else stop();render()}
+ document.querySelectorAll('nav button').forEach((el,k)=>el.setAttribute('aria-pressed',el.classList.toggle('on',i===k)))
+ $('count').textContent='Section '+(i+1)+' / 7';$('prev').disabled=!i;$('next').textContent=i===6?'Start again ↺':'Next →'
+ ;[explore,sample,quant,challenge,quality,()=>size(false),()=>size(true)][i]();render()
+}
+document.querySelector('nav').innerHTML=names.map((n,i)=>btn('tab'+i,'0'+(i+1)+'  '+n)).join('')
+names.forEach((_,i)=>$('tab'+i).onclick=()=>go(i));$('prev').onclick=()=>go(page-1);$('next').onclick=()=>go((page+1)%7)
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+window.onresize=()=>render();document.onkeydown=e=>{if(e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();let right=e.key==='ArrowRight';if(page===1)$(right?'step':'back').click();else if(page+(right?1:-1)===clamp(page+(right?1:-1),0,6))go(page+(right?1:-1))}}
+go(0)
+</script></html>
