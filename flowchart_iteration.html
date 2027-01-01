@@ -1,0 +1,227 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iteration · Kuhn Computing</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box}body{--m:#60efd0;--d:#b4c6de;--b:#2b405b;--o:#ffb36b;margin:auto;max-width:1340px;padding:18px 3%;background:#080f1c;color:#eef6ff;font:16px/1.45 system-ui}header,footer,.row,.tools,.tile,.pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}small{font:700 12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-1.3px;line-height:1.2}h2{font-size:22px}p,label{color:var(--d)}p{margin:7px 0}button,a,input,select{background:#15263c;border:1px solid #354c68;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;color:inherit;text-decoration:none;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled,a:hover,.over{border-color:var(--m)!important}:focus-visible{outline:3px solid var(--o)}.primary{background:var(--m);font-weight:bold;color:#081526}nav,.grid,.pick,.metrics{display:grid;gap:10px}nav{grid-template-columns:repeat(6,1fr);margin:18px 0 12px}nav button{padding:10px 5px;text-align:left}nav b{display:inline-block;width:23px;margin:0 6px;text-align:center;border-radius:50%;background:#091526;color:var(--d)}nav .complete b{background:var(--m);color:#082132}button[aria-pressed=true],nav [aria-current=step]{border-color:var(--m);color:var(--m);background:#12333d}
+section,footer,.panel{background:#101d30;border:1px solid var(--b);border-radius:16px;min-width:0;padding:16px}footer{margin-top:12px;padding:10px 14px}.grid{grid-template-columns:1fr 1.65fr}.tile{width:100%;margin-top:7px;text-align:left;font-size:16px;flex-wrap:nowrap}.tile span{margin-left:auto;color:var(--m)}svg{display:block;max-width:100%;height:auto}.tile svg{width:86px}.art{background:radial-gradient(#29405b 1px,transparent 1px) 0 0/19px 19px,#091525;border-radius:12px;margin:12px 0;display:grid;place-items:center;padding:12px}.art svg{width:min(100%,385px)}.call,pre,.note{border-radius:9px;background:#091525;padding:12px;margin:10px 0;overflow:auto}.call{border-left:3px solid var(--m);background:#142c40}pre{font:16px/1.6 monospace;color:#c6a9ff}#feedback{color:#ffda8a;margin-top:8px}#feedback:empty{display:none}.good{color:var(--m)!important}.bad{border-color:#ff8c90!important}.pick{grid-template-columns:repeat(5,1fr);margin:14px 0}.pick button{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;padding:8px}.pick svg{width:130px}.drop{border:2px dashed #48617e;background:#0b1727;min-height:110px}.token{cursor:grab}.token[aria-pressed=true]{border-color:var(--o);color:var(--o)}.pair{justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b)}.pair select{width:200px}option{background:#102038}input{width:72px;cursor:text}code{color:#e2d5ff}.build{display:grid;grid-template-columns:1fr 1fr;gap:20px}.build>div{min-width:0}.slot{display:block;margin:auto;width:min(100%,310px);padding:3px;min-height:48px}.slot svg{width:210px;margin:auto}.down{text-align:center;color:#8daac6;line-height:20px}.run{display:grid;grid-template-columns:32% 1fr;gap:16px}.chart{display:grid;place-items:center;background:#091525;border-radius:12px;padding:6px}.chart svg{width:min(100%,278px);max-height:450px}.run>div{min-width:0}.metrics{grid-template-columns:repeat(3,1fr)}.metrics div{background:#091525;color:var(--d);padding:8px 12px;border-radius:9px}.metrics b{display:block;color:white;font:700 21px monospace}.on{background:#543623!important;color:#ffd2a5!important}.scroll{overflow:auto}table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}td,th{padding:5px;border-bottom:1px solid var(--b)}th{color:var(--d)}pre span{display:block;padding:1px 5px}progress{accent-color:var(--m);width:100px}#status{font-size:14px;color:var(--d)}.muted{font-size:14px;color:var(--d)}
+@media(max-width:850px){nav{grid-template-columns:repeat(3,1fr)}.grid,.run{grid-template-columns:1fr}.grid aside{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tile{font-size:12px;display:grid;justify-items:center;padding:5px;min-width:0;gap:3px;text-align:center}.tile span{margin:auto}.tile svg{width:58px}.pick{grid-template-columns:repeat(2,1fr)}.chart svg{max-height:360px}.run .tools{margin:6px 0}}
+@media(max-width:570px){body{padding:12px 2%;font-size:14px}section,footer{padding:10px}nav{gap:4px}nav button{font-size:12px}nav b{margin:0 2px;width:18px}.grid aside{grid-template-columns:repeat(3,1fr)}.build{gap:8px}.slot{font-size:12px}.pair select{width:100%}.metrics div{padding:6px}button,a{padding:7px 9px}.run pre{font-size:13px}.tile{display:flex;flex-direction:column}.tile svg{width:55px}.tile span{display:none}}
+[hidden]{display:none!important}.build .token{padding:3px}.build .token svg{width:205px;margin:auto}.build .line{margin:6px 0;gap:5px}.build .slot{min-height:44px}.build .slot svg{width:205px}.build .down{line-height:16px}
+@media(min-width:851px) and (max-height:850px){body{padding-block:7px}nav{margin:8px 0}nav button{padding-block:6px}h1{font-size:28px}section,footer{padding:9px 14px}footer{margin-top:7px}#task{margin:3px 0 7px}.chart svg{max-height:391px}pre{padding:6px;margin:6px 0;font-size:15px;line-height:1.35}.metrics div{padding:5px 10px}.call{padding:7px;margin:6px 0}td,th{padding:3px}.pair{padding:6px 0}.build .slot svg,.build .token svg{width:175px}.build .slot{min-height:44px}.build .down{line-height:15px}.art{margin:6px 0}.tile{padding:7px}.grid .panel{padding:10px}.pick{margin:8px 0}}
+#layout{display:grid;grid-template-columns:30% 1fr;gap:12px}#chart{display:flex;flex-direction:column;align-items:center;background:#0a1525;border-radius:12px;padding:8px}#flow{width:100%;height:clamp(380px,calc(100vh - 322px),575px)}#side{min-width:0}#bar{margin:12px 0}.metrics{grid-template-columns:repeat(4,1fr)}.metrics div{min-width:0;padding:7px}.metrics b{font-size:18px}.metrics div:last-child{border:1px solid #695893}#sheet input{width:100%;min-width:0;padding:5px;text-align:center;border-radius:5px}#sheet{table-layout:fixed}#sheet th,#sheet td{padding:4px}#sheet th:first-child{width:12%}#sheet td{height:28px}#sheet .future{color:var(--d)}#sheet .ready{background:#143041}#ask{margin-top:9px}#ask button{padding:6px 9px}#answer{width:95px}.tools label{font-size:14px}.call{padding:9px}#feed{color:#ffd078}#rail button{padding:6px 10px}#rail{gap:4px}#code{font-size:15px;line-height:1.35}#note{min-height:44px}#status{font-size:13px}details{margin-top:10px;color:var(--d)}summary{cursor:pointer;color:var(--m)}.current{color:var(--o)}#sheet input.bad{background:#552c36}#flow text{font-size:16px}
+@media(min-width:851px) and (max-height:810px){#bar{margin:6px 0}#flow{height:392px}#sheet td,#sheet th{padding:2px;height:24px}#sheet input{padding:3px}#code{font-size:14px;line-height:1.2}#side .call{margin:5px 0}#ask{margin-top:5px}#layout{gap:10px}}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#flow{height:345px}.metrics{grid-template-columns:repeat(2,1fr)}#sheet th{font-size:12px}#side{scroll-margin:10px}#sheet th,#sheet td{padding:2px}#sheet input{padding:5px 0;font-size:12px}#code{font-size:13px}}
+@media(min-width:1050px){
+#layout{grid-template-columns:26% 1fr}#side{display:grid;grid-template-columns:42% 1fr;gap:14px}
+#source,#record{min-width:0}#record{border-left:1px solid var(--b);padding-left:12px}
+#flow{height:clamp(370px,calc(100dvh - 321px),550px)}
+.metrics{grid-template-columns:1fr 1fr}#sheet th,#sheet td{font-size:13px;padding:3px}#sheet input{font-size:13px;padding:5px 1px}
+#code{font-size:14px}#ask{gap:5px}#ask label{width:100%}#feed{font-size:14px}#ask button{font-size:13px}#task{font-size:14px}
+}
+@media(min-width:1050px) and (max-height:780px){#note{font-size:14px}#flow{height:410px}.metrics div{font-size:14px;padding:4px 8px}#code{padding:5px}#record .row{gap:2px}}
+footer{position:sticky;bottom:2px;z-index:2}
+@media(max-width:850px){footer{position:static}}
+#layout{grid-template-columns:39% 1fr}#side{display:block}#record{border:0;padding:0}#trace td,#trace th{padding:5px}#trace select{max-width:100%;padding:5px}#feed{margin:5px 0}#feed:empty{display:none}#inputs button{padding:5px 10px}#inputs input[type=range]{width:115px;padding:0;accent-color:var(--m)}.tools button[aria-pressed=true]{color:var(--m)}#task{margin:5px 0 10px}#work{background:#0b1728;border-radius:12px;padding:12px}#work p{margin:3px 0 8px}#buttons{margin-top:8px}#flow{height:clamp(385px,calc(100dvh - 328px),545px)}#trace{margin:6px 0}#code{font-size:15px;line-height:1.35}.metrics{grid-template-columns:1fr 1.4fr 1fr}.metrics b{font-size:16px}#task,#status,.muted{font-size:14px}#work button{padding:6px 10px}#flow text{font-size:17px;font-weight:600}#flow .tag{font-size:15px}#flow .branch{transition:opacity .25s}#work label{display:flex;justify-content:space-between;margin:6px 0;align-items:center}#note{min-height:0}#work tr.highlight{background:#173846}
+@media(min-width:851px) and (max-height:800px){#flow{height:390px}#code{margin:5px 0;line-height:1.14;font-size:14px}#work{padding:8px}#note{margin:6px 0;padding:6px 10px}#trace td,#trace th{padding:3px}#task{margin:3px 0 6px}#bar{margin:5px 0}#work p{font-size:14px}}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#flow{height:345px}#rail{gap:4px}#rail button{font-size:12px;padding:7px}#trace select{font-size:12px}#inputs{gap:5px}#inputs input[type=range]{width:87px}#work{padding:7px}.metrics b{font-size:14px}#chart{padding:3px}}
+#layout{grid-template-columns:45% 1fr}#side{display:block}#record{border:0;padding:0}#trace td,#trace th{padding:5px}#trace select{max-width:100%;padding:5px 3px}#feed{margin:5px 0}#feed:empty{display:none}#inputs button{padding:5px 10px}#inputs input[type=range]{width:75px}#task{margin:3px 0 7px}#work{background:#0b1728;border-radius:12px;padding:9px}#work p{margin:3px 0 8px}#buttons{margin-top:6px}#flow{height:clamp(420px,calc(100dvh - 295px),600px)}#code{font-size:14px;line-height:1.23;padding:6px;margin:6px 0}#note{min-height:0;margin:6px 0}#flow text{font:600 16px system-ui}#work .path{display:flex;justify-content:space-between;margin:5px 0;align-items:center}#buttons{gap:4px}.skip{opacity:.52}#feed{font-size:14px}#metrics b{font-size:15px}#metrics div{font-size:13px}#metrics{grid-template-columns:1fr 1fr 1.2fr}
+@media(min-width:851px) and (max-height:800px){#flow{height:421px}#code{line-height:1.1;font-size:13px}#note,#work{font-size:14px}#buttons button{padding:5px 8px}#trace td,#trace th{padding:2px}#bar{margin:5px 0}}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#flow{height:auto;max-height:440px;width:100%}#code{font-size:13px}#trace td,#trace th{padding:3px 0}#work select{font-size:12px}#work{padding:6px}#metrics b{font-size:13px}#rail button{padding:5px}#rail{gap:3px}#trace{font-size:12px}}
+#layout{grid-template-columns:34% 31% minmax(0,1fr);gap:14px}#side,#record{min-width:0}#record{border-left:1px solid var(--b);padding-left:12px}#settings{margin-bottom:8px}#settings input{width:63px}#settings button,#settings input,#settings select{padding:5px 8px}#settings label{font-size:14px}#flow{height:clamp(390px,calc(100dvh - 337px),555px)}#flow text{font:600 16px system-ui}#metrics{grid-template-columns:1fr 1fr}#metrics b{font-size:18px}#code{font-size:14px;line-height:1.45;overflow:auto}#screen{max-height:93px;overflow:auto;color:var(--m);word-break:normal}#log{max-height:212px;overflow:auto;background:#091525;border-radius:10px}#trace{margin:0}#trace th{position:sticky;top:0;background:#17283f}#trace td,#trace th{font-size:13px;padding:4px}#work{margin-top:9px}#work:empty{display:none}#work label{display:flex;align-items:center;justify-content:space-between;margin:5px 0}#work input{width:89px}#work select{min-width:102px}#buttons{gap:4px}#buttons button{padding:6px 8px}#note{line-height:1.4}#feed{color:#ffd078}#num{font-size:12px}.warn{color:#ffabb2}#rail button{padding:7px 10px}
+@media(min-width:851px) and (max-height:810px){#bar{margin:5px 0}#settings{margin-bottom:5px}#flow{height:391px}#code{font-size:13px;line-height:1.27}#note,#work,#feed{font-size:14px}#log{max-height:192px}#trace td,#trace th{padding:3px}#task{margin:2px 0 6px}#work input,#work select{padding:4px}#work label{margin:2px 0}#work{margin-top:6px;padding:7px}}
+@media(max-width:1050px){#layout{grid-template-columns:45% minmax(0,1fr)}#record{grid-column:1/-1;border:none;padding:0}#side{display:block}#log{max-height:180px}}
+@media(max-width:650px){#layout{grid-template-columns:1fr}#flow{height:358px}#rail button{padding:6px 8px}#settings{gap:5px}#settings input{width:58px}#settings label{font-size:13px}#record{grid-column:auto}#log{max-height:212px}#code{font-size:14px}}
+</style>
+<header><div><small>GCSE　/　Flowcharts　/　Lesson 05</small><h1>Iteration</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+
+<div id="bar" class="row"><div id="rail" class="tools"><button>Watch</button><button>Predict</button><button>Trace</button><button>Debug</button></div><div class="tools"><select id="example" aria-label="Scenario"><option>Count up</option><option>Countdown</option><option>Running total</option></select></div></div>
+<div class="tools" id="settings"><label>Start <input type="number" id="start" min="-10" max="20" required></label><label>Test <select id="op"><option>≤</option><option>&lt;</option><option>≥</option><option>&gt;</option></select></label><label>Limit <input type="number" id="limit" min="-10" max="20" required></label><label>Step <input type="number" id="inc" min="-5" max="5" required></label><button id="omit">Remove update</button><button id="preset">Restore example</button></div>
+<section><div class="row"><h2 id="title"></h2><span id="status"></span></div><p id="task"></p>
+<div id="layout"><div id="chart"><small id="stage"></small><svg id="flow" viewBox="0 0 414 492" role="img" aria-label="Loop with a True return path and False exit"></svg></div>
+<div id="side"><div class="row"><small>Python</small><button id="toggle">Hide Python</button></div><pre id="code"></pre>
+<div class="metrics" id="metrics"></div><div id="note" class="call"></div>
+<div class="call" id="screen"></div></div><div id="record"><div class="row"><small>Condition history</small><span class="muted" id="num"></span></div><div id="log"><table id="trace"></table></div><div id="work"></div>
+<div class="tools" id="buttons"><button id="check" class="primary">Check</button><button id="hint">Hint</button><button id="answer">Show answer</button><button id="retry">Retry</button></div><p id="feed" role="status"></p></div></div></section>
+<footer><div class="tools"><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play" class="primary">▶ Play</button><button id="next">Next →</button><select id="speed" aria-label="Speed"><option value="2400">Slow</option><option value="1500" selected>Normal</option><option value="850">Fast</option></select></div><div class="tools"><span id="progressText"></span><button id="continue">Try Predict →</button></div></footer>
+<details class="panel"><summary>Revision · Why is there an extra check?</summary><p>A WHILE loop checks its condition before the body runs. True enters the body. False exits. A normally terminating loop here checks once for each iteration and once more to leave. If the first test is False, there are zero iterations and one check.</p>
+<p>With counter starting at 1 and increasing by 1, counter ≤ 5 displays 1 to 5. The final counter is 6. Changing ≤ to &lt; leaves out 5. Try starting above the limit too.</p>
+<p>The counter controls repetition. A running total is an accumulator that holds the sum so far. Initialise it before the loop and display it afterwards. Resetting it inside the loop loses the earlier values.</p>
+<p>For these fixed steps, a True condition stays True forever when the counter stands still or moves away from the exit. The simulator pauses after three completed iterations in that case. Real Python would keep running.</p></details>
+<p><a href="flowchart_nested_selection.html">← Lesson 4 · Nested selection</a></p>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('<','&lt;').replaceAll('>','&gt;')
+const presets=[[1,0,5,1],[5,2,1,-1],[1,0,5,1]],bugs=[[1,0,5,1],[5,2,1,1],[1,1,5,1]]
+const titles=['Count up','Countdown','Running total']
+const goals=['Display 1, 2, 3, 4, 5 and stop. Restore the missing counter update.','Display 5, 4, 3, 2, 1 and stop. Repair the direction of the step.','Display 15 by adding 1 through 5. Repair the comparison so 5 is included.']
+const hints=['Use Restore update. Each pass should increase counter by one.','The condition is counter ≥ 1. Which step moves towards zero?','The last value must be included. Which comparison includes equality?']
+const modes=['Watch','Predict','Trace','Debug'],ops=['≤','<','≥','>'],pyOps=['<=','<','>=','>']
+let id=0,mode=0,omit=false,timer=null,frames=[],rounds=[],pos=0,valid,looping,code,labels,paths,help=false,solved=new Set(),done=new Set(),hide=false,config,checked=false
+const test=(x,o,l)=>[x<=l,x<l,x>=l,x>l][o]
+function simulate(){
+ const [start,o,limit,inc]=config,sum=id===2
+ const expr='counter '+ops[o]+' '+limit,update='counter '+(inc<0?'-':'+')+' '+Math.abs(inc)
+ code=['counter = '+start,...(sum?['total = 0']:[]),'while counter '+pyOps[o]+' '+limit+':','    '+(sum?'total = total + counter':'print(counter)'),...(!omit?['    counter = '+update]:[]),...(sum?['print(total)']:[])]
+ labels={start:'START',init:'counter ← '+start,zero:'total ← 0',test:expr+'?',body:sum?'total ← total + counter':'OUTPUT counter',update:'counter ← '+update,print:'OUTPUT total',end:'END'}
+ let x=null,total=null,checks=0,it=0,out=[],idx=sum?2:1
+ frames=[];rounds=[]
+ looping=test(start,o,limit)&&(omit||(o<2?inc<=0:inc>=0))
+ function add(key,line,note,path='',patch={}){frames.push({key,line,note,path,x,total,checks,it,out:[...out],...patch})}
+ add('start',-1,'Follow the arrows. How many times will the body run?')
+ x=start;add('init',0,'Set counter to '+x+'. This instruction runs only once.','init')
+ if(sum){total=0;add('zero',1,'Initialise total before entering the loop.','zero')}
+ for(;;){
+ const ok=test(x,o,limit),calc=x+' '+ops[o]+' '+limit
+ const round={x,ok,calc,before:total,after:ok&&sum?total+x:total,next:ok&&!omit?x+inc:x,output:sum?(ok?null:total):(ok?x:null)}
+ rounds.push(round)
+ add('test',idx,'Evaluate '+calc+'.',checks?'return':'test',{ask:true,r:round})
+ checks++
+ add('test',idx,calc+' is '+(ok?'True. Enter the loop body.':'False. Exit the loop.'),'',{r:round,result:ok})
+ if(!ok)break
+ it++
+ if(sum)total+=x;else out.push(x)
+ add('body',idx+1,sum?round.before+' + '+x+' = '+total+'. Keep the sum for the next iteration.':'Display '+x+'. The counter has not changed yet.','body')
+ if(!omit){x+=inc;add('update',idx+2,'Update counter to '+x+'. Return to the diamond, not the initialisation.','update')}
+ if(looping&&it===3){
+ add('pause',idx,'Safety pause after 3 iterations. '+(omit||inc===0?'The counter never changes.':'The counter moves away from the exit.')+' The loop would continue forever.','return');return
+ }
+ }
+ if(sum){out.push(total);add('print',code.length-1,'The loop has finished. Display the running total once.','print')}
+ add('end',-1,'Finished. '+it+' iteration'+(it===1?'':'s')+' and '+checks+' condition check'+(checks===1?'':'s')+'. '+(it?'The last check is False.':'The first test was False, so the body never ran.'),'end')
+}
+const mint='#60efd0',blue='#83ccff',violet='#c6a9ff',gold='#ffdb78',red='#ff949c',orange='#ffb36b',grey='#98aec9'
+function graph(f,motion){
+ const sum=id===2
+ const node=(key,x,y,w,c,type='rect')=>{
+ const on=f.key===key||key==='test'&&f.key==='pause',ink=on?orange:c
+ const p=type==='rect'?'<rect x="'+(-w)+'" y="-19" width="'+(w*2)+'" height="38"/>':type==='round'?'<ellipse rx="64" ry="18"/>':type==='io'?'<path d="M-'+(w-18)+' -20H'+w+'L'+(w-18)+' 20H-'+w+'Z"/>':'<path d="M-114 0L0 -39L114 0L0 39Z"/>'
+ return '<g transform="translate('+x+' '+y+')"><g fill="'+ink+'" fill-opacity=".14" stroke="'+ink+'" stroke-width="'+(on?3:2)+'">'+p+'</g><text y="6" text-anchor="middle" fill="'+ink+'">'+esc(labels[key])+'</text></g>'
+ }
+ const wire=(p,c=grey)=>'<path d="'+p+'" stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linejoin="round"/>'
+ const tip=(x,y,c=grey)=>'<path d="M'+x+' '+y+'l-6 -9h12Z" fill="'+c+'"/>'
+ const low=omit?341:411,join=sum?173:144
+ paths={init:'M164 43V65',zero:'M164 103V122',test:'M164 '+(sum?160:103)+'V190',body:'M164 268V302',update:'M164 342V373',return:'M164 '+low+'V435H19V'+join+'H164V190',print:'M278 229H339V305',end:sum?'M339 345V444':'M278 229H339V444'}
+ const active=f.result
+ const tc=active===false?'#53657a':mint,fc=active===true?'#53657a':red
+ let z=wire(paths.init)+tip(164,65)+wire(paths.test)+tip(164,190)+wire(paths.body,tc)+tip(164,302,tc)+wire('M164 '+low+'V435H19V'+join+'H164',mint)+wire('M154 '+(join-6)+'l10 6 -10 6',mint)+wire(paths.end,fc)+tip(339,444,fc)
+ if(sum)z+=wire(paths.zero)+tip(164,122)+wire(paths.print,fc)+tip(339,305,fc)+node('zero',164,141,96,blue)+node('print',339,325,73,violet,'io')
+ if(!omit)z+=wire(paths.update)+tip(164,373)+node('update',164,392,105,blue)
+ z+=node('start',164,25,64,mint,'round')+node('init',164,84,96,blue)+node('test',164,229,114,gold,'diamond')+node('body',164,322,102,sum?blue:violet,sum?'rect':'io')+node('end',339,462,64,mint,'round')
+ z+='<text x="180" y="289" fill="'+tc+'">True</text><text x="294" y="216" fill="'+fc+'">False</text><text x="34" y="461" fill="'+mint+'">Test again</text>'
+ if(motion&&f.path&&!matchMedia('(prefers-reduced-motion: reduce)').matches)z+='<circle id="dot" r="6" fill="'+orange+'"><animateMotion path="'+paths[f.path]+'" dur="'+(f.path==='return'?'.69':'.38')+'s" fill="freeze"/></circle>'
+ $('flow').innerHTML=z
+ const dot=$('dot');if(dot){dot.firstChild.beginElement();setTimeout(()=>dot.remove(),720)}
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function say(text='',ok=false){$('feed').className=ok?'good':'';$('feed').textContent=text}
+function score(){
+ Array.from($('rail').children).forEach((el,j)=>{el.setAttribute('aria-pressed',mode===j);el.textContent=(done.has(id+'-'+j)?'✓ ':'')+modes[j]})
+ $('progressText').textContent=done.size+' / 12 complete'
+}
+const gate=()=>valid&&frames[pos].ask&&(mode===1||mode===2)&&!solved.has(pos)
+function fields(r){
+ const a=[['Condition',r.ok?'True':'False']]
+ if(mode===2){
+ a.push(['Counter after this pass',String(r.next)])
+ if(id===2)a.push(['Total after this pass',String(r.after)])
+ else a.push(['Output',r.ok?String(r.output):'None'])
+ }
+ return a
+}
+function render(motion=false){
+ const f=frames[pos],end=pos===frames.length-1,debug=mode===3
+ say()
+ if(valid&&end&&!debug&&!looping&&!help)done.add(id+'-'+mode)
+ score()
+ $('title').textContent=debug?'Repair the loop':['Count up','Countdown','Running total'][id]
+ $('status').textContent='Start and limit −10 to 20 · Step −5 to 5'
+ $('task').textContent=debug?goals[id]:['Follow the arrow back to the condition. Compare the number of checks with the number of iterations.','Predict True or False each time the counter reaches the diamond.','Predict one pass at a time. If the test is False, keep the current values and skip the body.'][mode]
+ $('omit').textContent=omit?'Restore update':'Remove update';$('omit').setAttribute('aria-pressed',omit)
+ $('inc').disabled=omit||debug&&id!==1
+ $('start').disabled=$('limit').disabled=debug;$('op').disabled=debug&&id!==2;$('omit').disabled=debug&&id!==0
+ $('preset').textContent=debug?'Restore fault':'Restore example'
+ $('back').disabled=!valid||!pos;$('next').disabled=!valid||end||gate()
+ $('play').disabled=!valid||gate();$('play').textContent=timer?'Ⅱ Pause':end?'↻ Replay':'▶ Play'
+ $('next').textContent='Next →'
+ $('continue').textContent=debug?(id===2?'First example ↺':'Next example →'):'Try '+modes[mode+1]+' →'
+ $('buttons').hidden=!valid||!(gate()||debug)
+ $('check').textContent=debug?'Test repair':'Check'
+ $('code').hidden=hide;$('toggle').textContent=hide?'Show Python':'Hide Python'
+ if(!valid){$('note').textContent='Use whole numbers within the ranges above.';for(const k of ['code','stage','flow','metrics','screen','trace','work','num'])$(k).innerHTML='';return}
+ graph(f,motion)
+ $('stage').textContent='Step '+(pos+1)+' / '+frames.length
+ $('code').innerHTML=code.map((l,i)=>'<span class="'+(i===f.line?'on':'')+'">'+(i+1)+'  '+esc(l)+'</span>').join('')
+ $('metrics').innerHTML=[['counter',f.x??'—'],id===2?['total',f.total??'—']:['Last test',f.checks?(rounds[f.checks-1].ok?'True':'False'):'—'],['Iterations',f.it],['Checks',f.checks]].map(([l,v])=>'<div>'+l+'<b>'+v+'</b></div>').join('')
+ $('note').textContent=f.note;$('note').style.borderColor=f.key==='pause'?red:mint
+ $('screen').innerHTML='<small>Screen output</small><br>'+(f.out.length?f.out.join('　'):'—');$('screen').scrollTop=$('screen').scrollHeight
+ $('num').textContent=f.checks+' checked'
+ $('trace').innerHTML='<thead><tr><th>#</th><th>counter</th><th>Test</th><th>Result</th></tr></thead><tbody>'+rounds.slice(0,f.checks).map((r,j)=>'<tr class="'+(j===f.checks-1?'on':'')+'"><td>'+(j+1)+'</td><td>'+r.x+'</td><td>'+esc(r.calc)+'</td><td style="color:'+(r.ok?mint:red)+'">'+(r.ok?'True':'False')+'</td></tr>').join('')+(f.ask?'<tr><td>'+(f.checks+1)+'</td><td>'+f.x+'</td><td>'+esc(f.r.calc)+'</td><td>?</td></tr>':'')+'</tbody>'
+ $('log').scrollTop=$('log').scrollHeight
+ if(debug)$('work').innerHTML='<b>Debug task</b><p>Play the faulty version. Change the enabled setting above, then press Test repair. The simulator pauses endless loops after three iterations.</p>'
+ else if(gate())$('work').innerHTML='<b>Check '+(f.checks+1)+' · '+esc(f.r.calc)+'</b>'+fields(f.r).map(([label],j)=>'<label>'+label+(j===0?'<select class="entry"><option value="">Choose…</option><option>True</option><option>False</option></select>':label==='Output'?'<select class="entry"><option value="">Choose…</option><option>None</option>'+[...new Set([f.x,f.x+incValue(),f.x-1,f.x+1])].sort((a,b)=>a-b).map(n=>'<option>'+n+'</option>').join('')+'</select>':'<input class="entry" type="number" step="1">')+'</label>').join('')
+ else $('work').innerHTML=end?(looping?'<b class="warn">No exit reached</b><p>Change the step or comparison so the condition can become False.</p>':'<b>Checks = iterations + 1</b><p>'+f.checks+' = '+f.it+' + 1. '+(help?'Reset for an independent attempt.':'Try a different starting value.')+'</p>'):'<p>Green returns to the test. Red leaves the loop. The final False check does not run the body.</p>'
+}
+function incValue(){return omit?0:config[3]}
+function reset(preserve=false){
+ stop();solved.clear();if(!preserve)help=false;pos=0
+ valid=['start','limit','inc'].every(k=>k==='inc'&&omit||$(k).validity.valid)
+ config=[+$('start').value,$('op').selectedIndex,+$('limit').value,+$('inc').value]
+ if(valid)simulate()
+ render()
+}
+function setup(){
+ const p=(mode===3?bugs:presets)[id]
+ $('start').value=p[0];$('op').selectedIndex=p[1];$('limit').value=p[2];$('inc').value=p[3];omit=mode===3&&id===0
+ reset()
+}
+function advance(){
+ if(!valid||gate()||pos>=frames.length-1)return stop()
+ pos++;if(gate()||pos===frames.length-1)stop()
+ render(true)
+}
+function play(){
+ if(timer)return stop()
+ if(pos===frames.length-1)reset()
+ timer=setInterval(advance,+$('speed').value);advance()
+}
+function back(){stop();if(valid&&pos){pos--;solved.delete(pos);render()}}
+function check(show){
+ stop()
+ if(mode===3){
+ if(show){
+ const p=presets[id];$('op').selectedIndex=p[1];$('inc').value=p[3];omit=false;reset();help=true
+ }
+ const final=frames.at(-1),ok=!looping&&final.it===5&&final.out.join(',')===['1,2,3,4,5','5,4,3,2,1','15'][id]
+ pos=frames.length-1
+ if(ok&&!help)done.add(id+'-3')
+ render()
+ say(ok?(help?'Worked repair. Restore the fault to try independently.':'Fixed! Five iterations, six checks and the expected output.'):(looping?'The condition stays True. ':'The program stops with the wrong output. ')+hints[id],ok)
+ return
+ }
+ if(!gate())return
+ const r=frames[pos].r,a=fields(r),els=[...document.querySelectorAll('.entry')]
+ if(show){help=true;els.forEach((e,j)=>e.value=a[j][1]);say('Worked answer. Press Check to continue. Reset to try independently.');return}
+ const bad=els.findIndex((e,j)=>e.value!==a[j][1])
+ if(bad>=0){els[bad].classList.add('bad');say(bad===0?'Compare '+r.calc+' carefully. Check whether equality is allowed.':!r.ok?'False skips the body. Keep existing values and choose None for output.':bad===1?omit?'There is no counter update.':'Apply the step once to the current counter.':id===2?'Add the current counter before updating it.':'Display the counter before changing it.');return}
+ solved.add(pos);advance()
+ say(r.ok?'True. Follow the body with Next or Play.':'False. Follow the exit with Next.',true)
+}
+$('rail').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const was=mode;mode=Array.from($('rail').children).indexOf(e.target);if(mode===3||was===3)setup();else reset()}
+$('example').onchange=()=>{id=$('example').selectedIndex;setup()}
+for(const k of ['start','limit','inc','op'])$(k).oninput=()=>reset()
+$('omit').onclick=()=>{omit=!omit;reset()}
+$('preset').onclick=setup
+$('toggle').onclick=()=>{hide=!hide;$('code').hidden=hide;$('toggle').textContent=hide?'Show Python':'Hide Python'}
+$('check').onclick=()=>check(false);$('answer').onclick=()=>check(true)
+$('hint').onclick=()=>say(mode===3?hints[id]:'Test the current value first. '+(id===2?'Add it to total only if True.':'Only True displays the counter.')+' Then apply the update if present.')
+$('retry').onclick=()=>mode===3?setup():render()
+$('reset').onclick=()=>mode===3?setup():reset()
+$('back').onclick=back;$('next').onclick=()=>{stop();advance()};$('play').onclick=play
+$('speed').onchange=()=>{if(timer){clearInterval(timer);timer=setInterval(advance,+$('speed').value)}}
+$('continue').onclick=()=>{if(mode===3){mode=0;id=(id+1)%3;$('example').selectedIndex=id;setup()}else{mode++;if(mode===3)setup();else reset()}}
+document.onkeydown=e=>{
+ if(e.key==='Enter'&&e.target.classList.contains('entry')){e.preventDefault();check(false);return}
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault();stop();if(e.key==='ArrowLeft')back();else advance()
+}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+setup()
+</script></html>

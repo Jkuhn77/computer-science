@@ -1,0 +1,308 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flowcharts and Python · Kuhn Computing</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box}body{--m:#60efd0;--d:#b4c6de;--b:#2b405b;--o:#ffb36b;margin:auto;max-width:1340px;padding:18px 3%;background:#080f1c;color:#eef6ff;font:16px/1.45 system-ui}header,footer,.row,.tools,.tile,.pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}small{font:700 12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-1.3px;line-height:1.2}h2{font-size:22px}p,label{color:var(--d)}p{margin:7px 0}button,a,input,select{background:#15263c;border:1px solid #354c68;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;color:inherit;text-decoration:none;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled,a:hover,.over{border-color:var(--m)!important}:focus-visible{outline:3px solid var(--o)}.primary{background:var(--m);font-weight:bold;color:#081526}nav,.grid,.pick,.metrics{display:grid;gap:10px}nav{grid-template-columns:repeat(6,1fr);margin:18px 0 12px}nav button{padding:10px 5px;text-align:left}nav b{display:inline-block;width:23px;margin:0 6px;text-align:center;border-radius:50%;background:#091526;color:var(--d)}nav .complete b{background:var(--m);color:#082132}button[aria-pressed=true],nav [aria-current=step]{border-color:var(--m);color:var(--m);background:#12333d}
+section,footer,.panel{background:#101d30;border:1px solid var(--b);border-radius:16px;min-width:0;padding:16px}footer{margin-top:12px;padding:10px 14px}.grid{grid-template-columns:1fr 1.65fr}.tile{width:100%;margin-top:7px;text-align:left;font-size:16px;flex-wrap:nowrap}.tile span{margin-left:auto;color:var(--m)}svg{display:block;max-width:100%;height:auto}.tile svg{width:86px}.art{background:radial-gradient(#29405b 1px,transparent 1px) 0 0/19px 19px,#091525;border-radius:12px;margin:12px 0;display:grid;place-items:center;padding:12px}.art svg{width:min(100%,385px)}.call,pre,.note{border-radius:9px;background:#091525;padding:12px;margin:10px 0;overflow:auto}.call{border-left:3px solid var(--m);background:#142c40}pre{font:16px/1.6 monospace;color:#c6a9ff}#feedback{color:#ffda8a;margin-top:8px}#feedback:empty{display:none}.good{color:var(--m)!important}.bad{border-color:#ff8c90!important}.pick{grid-template-columns:repeat(5,1fr);margin:14px 0}.pick button{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;padding:8px}.pick svg{width:130px}.drop{border:2px dashed #48617e;background:#0b1727;min-height:110px}.token{cursor:grab}.token[aria-pressed=true]{border-color:var(--o);color:var(--o)}.pair{justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b)}.pair select{width:200px}option{background:#102038}input{width:72px;cursor:text}code{color:#e2d5ff}.build{display:grid;grid-template-columns:1fr 1fr;gap:20px}.build>div{min-width:0}.slot{display:block;margin:auto;width:min(100%,310px);padding:3px;min-height:48px}.slot svg{width:210px;margin:auto}.down{text-align:center;color:#8daac6;line-height:20px}.run{display:grid;grid-template-columns:32% 1fr;gap:16px}.chart{display:grid;place-items:center;background:#091525;border-radius:12px;padding:6px}.chart svg{width:min(100%,278px);max-height:450px}.run>div{min-width:0}.metrics{grid-template-columns:repeat(3,1fr)}.metrics div{background:#091525;color:var(--d);padding:8px 12px;border-radius:9px}.metrics b{display:block;color:white;font:700 21px monospace}.on{background:#543623!important;color:#ffd2a5!important}.scroll{overflow:auto}table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}td,th{padding:5px;border-bottom:1px solid var(--b)}th{color:var(--d)}pre span{display:block;padding:1px 5px}progress{accent-color:var(--m);width:100px}#status{font-size:14px;color:var(--d)}.muted{font-size:14px;color:var(--d)}
+@media(max-width:850px){nav{grid-template-columns:repeat(3,1fr)}.grid,.run{grid-template-columns:1fr}.grid aside{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tile{font-size:12px;display:grid;justify-items:center;padding:5px;min-width:0;gap:3px;text-align:center}.tile span{margin:auto}.tile svg{width:58px}.pick{grid-template-columns:repeat(2,1fr)}.chart svg{max-height:360px}.run .tools{margin:6px 0}}
+@media(max-width:570px){body{padding:12px 2%;font-size:14px}section,footer{padding:10px}nav{gap:4px}nav button{font-size:12px}nav b{margin:0 2px;width:18px}.grid aside{grid-template-columns:repeat(3,1fr)}.build{gap:8px}.slot{font-size:12px}.pair select{width:100%}.metrics div{padding:6px}button,a{padding:7px 9px}.run pre{font-size:13px}.tile{display:flex;flex-direction:column}.tile svg{width:55px}.tile span{display:none}}
+[hidden]{display:none!important}.build .token{padding:3px}.build .token svg{width:205px;margin:auto}.build .line{margin:6px 0;gap:5px}.build .slot{min-height:44px}.build .slot svg{width:205px}.build .down{line-height:16px}
+@media(min-width:851px) and (max-height:850px){body{padding-block:7px}nav{margin:8px 0}nav button{padding-block:6px}h1{font-size:28px}section,footer{padding:9px 14px}footer{margin-top:7px}#task{margin:3px 0 7px}.chart svg{max-height:391px}pre{padding:6px;margin:6px 0;font-size:15px;line-height:1.35}.metrics div{padding:5px 10px}.call{padding:7px;margin:6px 0}td,th{padding:3px}.pair{padding:6px 0}.build .slot svg,.build .token svg{width:175px}.build .slot{min-height:44px}.build .down{line-height:15px}.art{margin:6px 0}.tile{padding:7px}.grid .panel{padding:10px}.pick{margin:8px 0}}
+#top{margin:12px 0}#modes button{padding:7px 10px}#layout{display:grid;grid-template-columns:44% minmax(0,1fr);gap:15px}#diagram{background:radial-gradient(#25374b 1px, transparent 1px) 0 0/19px 19px,#091525;border-radius:12px;padding:8px}#map{width:100%;height:clamp(395px,calc(100dvh - 337px),560px)}#map text{font:600 16px system-ui}#map .hit{cursor:pointer}#map .hit:hover path,#map .hit:focus path{stroke:white;stroke-width:3}#right{min-width:0}#lines{background:#091525;padding:8px;border-radius:11px;margin:8px 0}#lines .line{display:flex;flex-wrap:nowrap;gap:7px;width:100%;border:1px solid transparent;border-radius:6px;background:transparent;padding:4px 6px;margin:2px 0;text-align:left}#lines button.line:hover{background:#183149}#lines code{font:15px/1.35 monospace;white-space:pre;color:#e4daff;overflow:auto;flex:1}#lines .line.on code{color:#ffd2a5}#lines .line b{color:#93adc9;font:13px monospace;min-width:16px}#lines .line.ok{background:#113936}#lines .line.ok b{color:var(--m)}#lines .drag{background:#15263c;cursor:grab}#lines .drag button{padding:3px 7px;font:14px monospace}#lines .drag.over{outline:2px solid var(--m)}#lines .line.bad{border-color:#ff8c90!important}#desc{font-size:15px}#helper{margin-top:8px}#feedback{font-size:14px}#stats{display:flex;gap:6px;flex-wrap:wrap}#stats div{flex:1;background:#091525;color:var(--d);padding:8px;border-radius:8px}#stats b{display:block;color:white;font:18px monospace}#answers{display:grid;gap:6px;margin:8px 0}#answers button{text-align:left}#history{max-height:154px;overflow:auto;margin-top:8px}#history th{background:#17273a;position:sticky;top:0}#history td,#history th{padding:4px}#inputs{gap:5px}#inputs input{width:63px}details{margin-top:12px}summary{cursor:pointer;color:var(--m)}#question{font-size:15px}.call{margin:7px 0;padding:9px}#foot{margin-bottom:18px}#chartKey{font-size:13px;text-align:center;color:var(--d)}#help button{padding:6px 10px}#progress{width:86px}#lines .line i{font-style:normal;color:var(--m)}#modes .done:before{content:'✓ ';color:var(--m)}
+@media(max-height:810px) and (min-width:851px){#top{margin:7px 0}#lines .line{padding:2px 5px}#map{height:393px}#lines code{font-size:14px}#history{max-height:124px}#task{margin:4px 0}#lines{margin:4px 0}#history td,#history th{padding:2px}#helper{margin:4px 0}#stats div{padding:5px 8px}#desc{font-size:14px}}
+@media(max-width:1050px){#layout{grid-template-columns:40% minmax(0,1fr)}#lines code{font-size:13px}}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#map{height:340px}#modes{gap:4px}#modes button{padding:6px 7px;font-size:12px}#lines{padding:5px}#lines .drag button{padding:4px}#lines .line{gap:4px;padding:4px 2px}#lines code{font-size:12px}#lines .drag code{white-space:pre-wrap;overflow-wrap:anywhere}#map text{font-size:17px}#progress{width:60px}}
+</style>
+<header><div><small>GCSE　/　Flowcharts　/　Lesson 06</small><h1>Flowcharts and Python</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<div id="top" class="row"><div class="tools" id="modes"><button>Match</button><button>Build Python</button><button>Fill the chart</button><button>Run</button></div><select id="example" aria-label="Program"><option>1 · Sequence</option><option>2 · Selection</option><option>3 · Nested selection</option><option>4 · Iteration</option></select></div>
+<section><div class="row"><h2 id="title"></h2><div class="tools"><span id="status"></span><progress id="progress" max="16" value="0"></progress></div></div><p id="task"></p>
+<div id="layout"><div id="diagram"><svg id="map" viewBox="0 0 490 465" aria-label="Flowchart"></svg><div id="chartKey"></div></div>
+<div id="right"><div class="row"><small id="heading">Python</small><div class="tools" id="inputs"></div></div>
+<div id="lines"></div><div id="desc" class="call"></div><div id="stats"></div><div id="history"></div>
+<div id="question"></div><div id="answers"></div>
+<div id="help" class="tools"><button id="check" class="primary">Check</button><button id="hint">Hint</button><button id="answer">Show answer</button><button id="retry">Retry</button></div>
+<div id="feedback" role="status"></div></div></div></section>
+<footer id="foot"><div class="tools" id="controls"><button id="reset">↺ Reset trace</button><button id="back">← Back</button><button id="play" class="primary">▶ Play</button><button id="step">Step →</button><select id="speed" aria-label="Playback speed"><option value="2400">Slow</option><option selected value="1500">Normal</option><option value="850">Fast</option></select></div><div class="tools" id="other"><button id="restart">↺ Reset lesson</button><span class="muted">Ticks show completed activities</span></div><div class="tools"><button id="prev">← Previous</button><button id="next" class="primary">Next →</button></div></footer>
+<details class="panel"><summary>Revision · How do the symbols translate?</summary>
+<p>START and END mark the limits of these programs. They do not need Python statements. An input parallelogram can become <code>int(input())</code> for a whole number. An output parallelogram becomes <code>print()</code>.</p>
+<p>A rectangle such as <code>total ← total + 1</code> becomes <code>total = total + 1</code>. Python evaluates the right side before replacing the value on the left. To test equality, use <code>==</code>.</p>
+<p>Look at the arrows leaving a diamond. If two paths split and rejoin, use selection. If a path returns to the test, a <code>while</code> loop can represent it. An <code>else:</code> labels the False alternative and lines up with its matching <code>if</code>. It does not need another diamond.</p>
+<p>In these activities one indentation level means four spaces. A line inside two decisions needs two levels. Moving a line back to the left can change when it runs.</p></details>
+<p><a href="flowchart_iteration.html">← Lesson 5 · Iteration</a></p>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const teal='#60efd0',red='#ff989e',gold='#ffdb78',violet='#c6a9ff',orange='#ffb36b',grey='#98aec9',blue='#83ccff'
+const modes=['Match','Build Python','Fill the chart','Run']
+const examples=[
+ {title:'Calculate the area',vars:['length','width','area'],start:[8,5],max:99,
+ lines:['length = int(input())','width = int(input())','area = length * width','print(area)'],indent:[0,0,0,0],order:[3,1,0,2],
+ labels:['INPUT length','INPUT width','area ← length × width','OUTPUT area'],
+ hints:['Read length first and convert it to an integer.','Read width into a separate variable.','The assignment arrow becomes = and multiplication becomes *.','Print the result after calculating it.'],
+ holes:[[0,'INPUT width','OUTPUT length'],[2,'area ← length + width','area ← length ÷ width'],[3,'INPUT area','OUTPUT width']]},
+ {title:'Check a pass mark',vars:['mark'],start:[50],max:100,
+ lines:['mark = int(input())','if mark >= 50:','print("Pass")','else:','print("Fail")'],indent:[0,0,1,0,1],order:[1,4,0,3,2],
+ labels:['INPUT mark','mark ≥ 50?','OUTPUT “Pass”',null,'OUTPUT “Fail”'],
+ hints:['Read the mark before testing it.','Include the boundary mark of 50.','Indent the True action beneath if.','The False arrow corresponds to else, aligned with if.','Indent this output under else.'],
+ holes:[[1,'mark > 50?','mark < 50?'],[2,'OUTPUT “Fail”','OUTPUT mark'],[4,'OUTPUT “Pass”','INPUT mark']]},
+ {title:'Choose a grade',vars:['mark'],start:[64],max:100,
+ lines:['mark = int(input())','if mark >= 50:','if mark >= 75:','print("Distinction")','else:','print("Pass")','else:','print("Fail")'],indent:[0,0,1,2,1,2,0,1],order:[5,1,7,0,6,3,4,2],
+ labels:['INPUT mark','mark ≥ 50?','mark ≥ 75?','OUTPUT “Distinction”',null,'OUTPUT “Pass”',null,'OUTPUT “Fail”'],
+ hints:['Read the value before either decision.','The first decision tests the pass mark.','Test 75 only if the first test succeeds.','This output sits inside both decisions.','The inner else lines up with the test for 75.','A mark from 50 to 74 follows the inner False path.','The outer else lines up with the test for 50.','A mark below 50 skips the second decision.'],
+ holes:[[1,'mark > 50?','mark ≥ 75?'],[2,'mark > 75?','mark < 50?'],[5,'OUTPUT “Fail”','OUTPUT “Distinction”']]},
+ {title:'Count up to a limit',vars:['limit','counter'],start:[5],max:12,
+ lines:['limit = int(input())','counter = 1','while counter <= limit:','print(counter)','counter = counter + 1'],indent:[0,0,0,1,1],order:[2,4,0,3,1],
+ labels:['INPUT limit','counter ← 1','counter ≤ limit?','OUTPUT counter','counter ← counter + 1'],
+ hints:['Read the limit first.','Initialise once before the loop.','The return arrow means this condition is checked again.','Print the current value before increasing it.','The update belongs inside the loop, after the output.'],
+ holes:[[1,'counter ← 0','limit ← 1'],[2,'counter < limit?','counter ≥ limit?'],[4,'counter ← counter − 1','limit ← limit + 1']]}
+]
+let id=0,mode=0,states,done,timer=null,pos=0,frames=[],valid=true,drag=null
+const E=()=>examples[id],key=()=>id*4+mode,S=()=>states[key()]
+function fresh(k){
+ const e=examples[Math.floor(k/4)]
+ return {matched:new Set(),order:e.order.slice(),depth:e.lines.map(()=>0),hole:0,shown:false,wrong:-1,values:e.start.slice()}
+}
+function feedback(t='',ok=false){$('feedback').textContent=t;$('feedback').className=ok?'good':''}
+function progress(){
+ Array.from($('modes').children).forEach((el,j)=>{el.setAttribute('aria-pressed',j===mode);el.className=done.has(id*4+j)?'done':''})
+ $('status').textContent=done.size+' / 16 complete';$('progress').value=done.size
+}
+function finish(){if(!S().shown)done.add(key());progress()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function chart(active=-99,from=null,route=null){
+ const e=E(),s=S()
+ let body='',wires='',nodes={},edges={}
+ const hidden=j=>mode===2&&e.holes.slice(s.hole).some(a=>a[0]===j)
+ function node(j,x,y,t){
+ const [c,d]=[
+ [teal,'M-49 -18H49A18 18 0 0 1 49 18H-49A18 18 0 0 1 -49 -18Z'],
+ [blue,'M-116 -21H116V21H-116Z'],
+ [violet,'M-84 -22H104L84 22H-104Z'],
+ [gold,'M-110 0L0 -39L110 0L0 39Z']][t]
+ const on=j===active,ink=on?orange:c,label=j===-1?'START':j===-2?'END':hidden(j)?(on?'?':'· · ·'):e.labels[j]
+ const clickable=false
+ nodes[j]=[x,y]
+ body+='<g transform="translate('+x+' '+y+')" '+(clickable?'class="hit" role="button" tabindex="0" aria-label="'+esc(label)+'" data-node="'+j+'"':'')+'><path d="'+d+'" stroke="'+ink+'" fill="'+ink+'" fill-opacity="'+(on?.23:.12)+'" stroke-width="'+(on?3.5:2)+'"/><text text-anchor="middle" y="6" fill="'+ink+'">'+esc(label)+'</text></g>'
+ }
+ function edge(a,b,d,c=grey,x,y,label,alt){
+ const lit=active===alt&&alt!=null||mode===3&&a===from&&b===active
+ const ink=lit?orange:c
+ edges[a+','+b]=d
+ wires+='<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="'+(lit?3.6:2.2)+'" marker-end="url(#arr)"/>'
+ if(label)wires+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+ink+'">'+label+'</text>'
+ }
+ const X=id===2?158:id===3?191:245
+ node(-1,X,23,0);node(0,X,89,2);edge(-1,0,'M'+X+' 41V66')
+ if(id===0){
+ node(1,X,177,2);node(2,X,265,1);node(3,X,353,2);node(-2,X,438,0)
+ edge(0,1,'M245 111V154');edge(1,2,'M245 199V243');edge(2,3,'M245 286V330');edge(3,-2,'M245 375V419')
+ }else if(id===1){
+ node(1,X,195,3);node(2,119,318,2);node(4,371,318,2);node(-2,245,436,0)
+ edge(0,1,'M245 111V155');edge(1,2,'M135 195H119V295',teal,85,244,'True');edge(1,4,'M355 195H371V295',red,408,244,'False',3)
+ edge(2,-2,'M119 340V383H245V417');edge(4,-2,'M371 340V383H245V417')
+ }else if(id===2){
+ node(1,X,169,3);node(2,X,265,3);node(3,110,377,2);node(5,353,377,2);node(7,378,234,2);node(-2,245,442,0)
+ edge(0,1,'M158 111V129');edge(1,2,'M158 208V225',teal,118,221,'True')
+ edge(1,7,'M268 169H378V211',red,335,158,'False',6)
+ edge(2,3,'M48 265H24V326H110V354',teal,62,307,'True')
+ edge(2,5,'M268 265H353V354',red,316,291,'False',4)
+ edge(7,-2,'M378 256H474V412H245V423');edge(3,-2,'M110 399V412H245V423');edge(5,-2,'M353 399V412H245V423')
+ }else{
+ node(1,X,157,1);node(2,X,249,3);node(3,X,337,2);node(4,X,419,1);node(-2,408,419,0)
+ edge(0,1,'M191 111V135');edge(1,2,'M191 178V209');edge(2,3,'M191 288V314',teal,228,306,'True')
+ edge(3,4,'M191 359V397');edge(4,2,'M191 440V457H31V194H191V209',teal,71,268,'Repeat')
+ edge(2,-2,'M301 249H408V400',red,359,237,'False')
+ }
+ const path=edges[from+','+active]
+ $('map').innerHTML='<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#c6d6ee"/></marker></defs>'+wires+body+(path&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'<circle id="dot" r="6" fill="'+orange+'"><animateMotion dur=".55s" path="'+path+'" fill="freeze"/></circle>':'')
+ const dot=$('dot');if(dot){dot.firstChild.beginElement();setTimeout(()=>dot.remove(),580)}
+ $('chartKey').textContent=mode===0?'Select a Python line to see its symbol or branch.':mode===2?'Fill the orange gap using the highlighted Python.':id===3?'Follow the return arrow to test again.':'Follow the arrows from START to END.'
+}
+function lineList(active=-99){
+ const e=E(),s=S()
+ $('lines').innerHTML=(mode===1?s.order:e.lines.map((_,j)=>j)).map((j,i)=>{
+ const indent=mode===1?s.depth[j]:e.indent[j],tag=mode===0?'button':'div'
+ const arrow=(action,text,label,disabled)=>'<button data-op="'+action+'" aria-label="'+label+' line '+(i+1)+'" '+(disabled?'disabled':'')+'>'+text+'</button>'
+ const controls=mode!==1?'':arrow('up','↑','Move up',!i)+arrow('down','↓','Move down',i===e.lines.length-1)+arrow('left','←','Unindent',!indent)+arrow('right','→','Indent',indent===2)
+ return '<'+tag+' class="line '+(j===active?'on ':'')+(mode===1?'drag ':'')+(mode===0&&s.matched.has(j)?'ok ':'')+(s.wrong===i?'bad':'')+'" data-index="'+i+'" '+(mode===1?'draggable="true"':'')+'><b>'+(i+1)+'</b><code>'+'    '.repeat(indent)+esc(e.lines[j])+'</code>'+controls+(mode===0&&s.matched.has(j)?'<i>✓</i>':'')+'</'+tag+'>'
+ }).join('')
+}
+function match(){
+ const e=E(),s=S(),target=s.target=e.order.find(j=>!s.matched.has(j))??-1
+ if(target<0){
+ chart();lineList();finish();$('desc').textContent='Every Python line is matched. START and END need no Python instruction.'
+ feedback(s.shown?'Worked example. Retry to earn the tick.':'All lines matched. Now assemble the Python yourself.',!s.shown);return
+ }
+ chart(target);lineList()
+ $('chartKey').textContent='Select the matching Python line on the right.'
+ $('desc').textContent='Match '+(s.matched.size+1)+' of '+e.lines.length+' · '+(e.labels[target]?'Which line represents '+e.labels[target]+'?':'Which else matches the orange False arrow? Look at the indentation.')
+}
+function chooseLine(i){
+ const s=S()
+ if(s.target<0)return
+ if(i!==s.target){s.wrong=i;lineList();feedback('Look again. '+E().hints[s.target]);return}
+ const note=E().hints[i];s.matched.add(i);s.wrong=-1;feedback('Correct. '+note,true);match()
+}
+function build(){
+ chart();lineList()
+ $('desc').textContent='Drag a line or use ↑ and ↓ to move it. Use ← and → to change indentation by four spaces. Follow the chart in the exact order shown.'
+}
+function edit(from,to,delta=0){
+ const s=S(),j=s.order[from]
+ if(to<0||to>=s.order.length)return
+ s.order.splice(from,1);s.order.splice(to,0,j);s.depth[j]=Math.max(0,Math.min(2,s.depth[j]+delta))
+ done.delete(key());s.wrong=-1;progress();lineList();feedback()
+}
+function problem(){
+ const e=E(),s=S()
+ return s.order.findIndex((j,i)=>e.lines[j]!==e.lines[i]||s.depth[j]!==e.indent[i])
+}
+function validate(){
+ const i=problem(),s=S(),e=E();s.wrong=i;lineList()
+ if(i===-1){
+ finish();chart();feedback(s.shown?'Worked solution. Retry for an independent attempt.':'Correct order and indentation. You can now run this program.',!s.shown);return
+ }
+ const j=s.order[i];chart(i)
+ feedback('Line '+(i+1)+' · '+(e.lines[j]!==e.lines[i]?e.hints[i]:'The instruction is correct. '+(s.depth[j]>e.indent[i]?'Reduce':'Increase')+' its indentation. '+e.hints[i]))
+}
+function fill(){
+ const e=E(),s=S(),h=e.holes[s.hole]
+ $('answers').innerHTML=''
+ if(!h){chart();lineList();finish();$('desc').textContent='All three gaps are filled. Compare the completed chart with Python.';feedback(s.shown?'Worked example. Retry to earn the tick.':'Chart complete. Run it to see the executed path.',!s.shown);return}
+ const [j,a,b]=h
+ chart(j);lineList(j)
+ $('desc').textContent='Gap '+(s.hole+1)+' of 3 · Translate Python line '+(j+1)+' into the orange symbol.'
+ const choices=[a,b];choices.splice((id+s.hole+1)%3,0,e.labels[j])
+ choices.forEach((v,k)=>{
+ const el=document.createElement('button');el.textContent=String.fromCharCode(65+k)+'　'+v
+ el.onclick=()=>{if(v!==e.labels[j]){el.classList.add('bad');feedback(e.hints[j]);return}
+ s.hole++;feedback('Correct. '+e.hints[j],true);fill()}
+ $('answers').append(el)
+ })
+}
+function answer(){
+ const s=S(),e=E();if(done.has(key()))return feedback('Already complete. Select Retry for another attempt.',true)
+ s.shown=true
+ if(mode===0){chooseLine(s.target);feedback('Worked match. Retry this activity for a tick.')}
+ if(mode===1){s.order=e.lines.map((_,i)=>i);s.depth=e.indent.slice();validate()}
+ if(mode===2){s.hole=e.holes.length;fill()}
+}
+function trace(){
+ const e=E(),values=S().values,[x,y]=values,vars={},out=[]
+ frames=[]
+ function step(j,note,write,value){
+ if(write==='Output')out.push(value);else if(write)vars[write]=value
+ frames.push({j,note,write,value,vars:{...vars},out:[...out]})
+ }
+ step(-1,'START has no Python line. Follow the arrow to the first input.')
+ step(0,'Read '+x+' into '+e.vars[0]+'.',e.vars[0],x)
+ if(id===0){
+ step(1,'Read '+y+' into width.','width',y)
+ step(2,x+' × '+y+' = '+x*y+'. Store the result in area.','area',x*y)
+ step(3,'Print area. The value in the variable stays the same.','Output',x*y)
+ }else if(id===3){
+ step(1,'Initialise counter once, before the loop.','counter',1)
+ for(let c=1;c<=x+1;c++){
+ step(2,c+' ≤ '+x+' is '+(c<=x?'True. Enter the loop.':'False. Exit the loop.'),'Test',c<=x?'True':'False')
+ if(c>x)break
+ step(3,'Display the current counter.','Output',c)
+ step(4,'Increase counter to '+(c+1)+'. Follow the return arrow to while.','counter',c+1)
+ }
+ }else{
+ step(1,x+' ≥ 50 is '+(x>=50?'True.':'False. Take the outer else branch.'),'Test',x>=50?'True':'False')
+ if(id===2&&x>=50)step(2,x+' ≥ 75 is '+(x>=75?'True.':'False. Take the inner else branch.'),'Test',x>=75?'True':'False')
+ const j=id===1?x>=50?2:4:x<50?7:x>=75?3:5
+ const result=e.lines[j].split('"')[1]
+ step(j,(id===2&&x<50?'The inner test was skipped. ':'')+'Display “'+result+'”.','Output',result)
+ }
+ step(-2,id===3?'END · '+out.length+' iterations and '+(out.length+1)+' checks.':'END · Only the executed instructions appear in the trace.')
+}
+function paint(from=null){
+ const f=frames[pos],end=pos===frames.length-1
+ if(end){stop();finish()}
+ chart(f.j,from);lineList(f.j)
+ if((id===1&&f.j===4)||(id===2&&[5,7].includes(f.j))){
+ document.querySelectorAll('#lines .line')[f.j-1].classList.add('on')
+ }
+ $('desc').textContent=f.note
+ $('stats').innerHTML=[...E().vars,'Output'].map(v=>'<div>'+v+'<b>'+(v==='Output'?f.out.join(', ')||'—':f.vars[v]??'—')+'</b></div>').join('')
+ $('history').innerHTML='<table><thead><tr><th>Line</th><th>Action</th><th>Value</th></tr></thead><tbody>'+frames.slice(1,pos+1).filter(t=>t.write).map(t=>'<tr class="'+(t===f?'on':'')+'"><td>'+(t.j+1)+'</td><td>'+t.write+'</td><td>'+t.value+'</td></tr>').join('')+'</tbody></table>'
+ $('history').scrollTop=$('history').scrollHeight
+ $('back').disabled=!pos;$('step').disabled=end;$('play').disabled=false
+ $('play').textContent=timer?'Ⅱ Pause':end?'↻ Replay':'▶ Play'
+ $('chartKey').textContent='Step '+(pos+1)+' / '+frames.length+' · Use ← and → to step through the trace.'
+}
+function resetTrace(){
+ stop();pos=0;feedback()
+ const inputs=Array.from($('inputs').querySelectorAll('input'))
+ valid=inputs.every(el=>el.validity.valid)
+ if(!valid){
+ $('desc').textContent='Enter whole numbers between '+(id===0?1:0)+' and '+E().max+'.'
+ $('back').disabled=$('step').disabled=$('play').disabled=true
+ $('stats').innerHTML=$('history').innerHTML='';chart();lineList();return
+ }
+ S().values=inputs.map(el=>+el.value);trace();paint()
+}
+function run(){
+ const e=E(),presets=[[],[49,50,51],[49,50,75],[0,1,5]][id]
+ $('inputs').innerHTML=S().values.map((n,j)=>'<label>'+e.vars[j]+' <input type="number" min="'+(id===0?1:0)+'" max="'+e.max+'" required value="'+n+'"></label>').join('')+presets.map(v=>'<button data-v="'+v+'">'+v+'</button>').join('')
+ resetTrace()
+}
+function advance(){
+ if(valid&&pos<frames.length-1){const prev=frames[pos++].j;paint(prev)}else stop()
+}
+function play(){
+ if(timer)return stop()
+ if(!valid)return
+ if(pos===frames.length-1)pos=0
+ timer=setInterval(advance,+$('speed').value);advance()
+}
+function go(k){
+ stop();drag=null;id=Math.floor(k/4);mode=k%4;$('example').selectedIndex=id
+ $('title').textContent=E().title;$('heading').textContent=mode===1?'Python · arrange the lines':'Python'
+ $('task').textContent=['Match each highlighted symbol or branch to a line of Python.','Rebuild the program from the flowchart. Check both the order and indentation.','Read the Python and choose the missing flowchart instructions.','Run the correct translation. Change the inputs to try a different path.'][mode]
+ for(const el of ['answers','feedback','stats','history','inputs'])$(el).innerHTML=''
+ $('controls').hidden=mode!==3;$('other').hidden=$('help').hidden=mode===3
+ $('check').hidden=mode!==1;$('prev').disabled=!k
+ $('next').textContent=k===15?'Review progress':mode===3?'Next example →':modes[mode+1]+' →'
+ progress();[match,build,fill,run][mode]()
+ if(S().shown)feedback('Worked answer used. Select Retry to earn the tick.')
+}
+$('lines').onclick=ev=>{
+ const line=ev.target.closest('[data-index]');if(!line)return
+ const i=+line.dataset.index
+ if(mode===0)return chooseLine(i)
+ if(mode!==1)return
+ const op=ev.target.dataset.op;if(!op)return
+ const to=i+(op==='up'?-1:op==='down'?1:0)
+ edit(i,to,op==='left'?-1:op==='right'?1:0)
+ const row=$('lines').children[to];(row.querySelector('[data-op="'+op+'"]:enabled')||row.querySelector('button:enabled')).focus({preventScroll:true})
+}
+$('lines').ondragstart=ev=>{const line=ev.target.closest('.drag');if(!line)return;drag=+line.dataset.index;ev.dataTransfer.setData('text/plain',String(drag))}
+$('lines').ondragover=ev=>{const row=ev.target.closest('.drag');if(row&&drag!==null){ev.preventDefault();row.classList.add('over')}}
+$('lines').ondragleave=ev=>ev.target.closest('.drag')?.classList.remove('over')
+$('lines').ondrop=ev=>{ev.preventDefault();const row=ev.target.closest('.drag');if(row&&drag!==null)edit(drag,+row.dataset.index);drag=null}
+$('lines').ondragend=()=>{drag=null;document.querySelectorAll('.over').forEach(e=>e.classList.remove('over'))}
+$('check').onclick=validate;$('answer').onclick=answer
+$('hint').onclick=()=>{
+ const e=E(),s=S(),j=mode===0?s.target:mode===1?problem():e.holes[s.hole]?.[0]
+ if(j==null||j<0)return feedback('All instructions are in place.',true)
+ if(mode===1)chart(j)
+ feedback(e.hints[j])
+}
+$('retry').onclick=()=>{states[key()]=fresh(key());done.delete(key());go(key())}
+$('modes').onclick=e=>{if(e.target.tagName==='BUTTON')go(id*4+Array.from($('modes').children).indexOf(e.target))}
+$('example').onchange=()=>go($('example').selectedIndex*4+mode)
+$('next').onclick=()=>{if(key()<15)go(key()+1);else{stop();feedback(done.size===16?'All 16 activities complete.':'Next unfinished activity · '+Array.from({length:16},(_,i)=>i).filter(i=>!done.has(i)).map(i=>examples[Math.floor(i/4)].title+' / '+modes[i%4])[0],done.size===16)}}
+$('prev').onclick=()=>go(Math.max(0,key()-1))
+$('inputs').oninput=resetTrace
+$('inputs').onclick=e=>{if(e.target.dataset.v!=null){$('inputs').querySelector('input').value=e.target.dataset.v;resetTrace()}}
+$('reset').onclick=resetTrace;$('play').onclick=play;$('back').onclick=()=>{stop();if(valid&&pos){pos--;paint()}}
+$('step').onclick=()=>{stop();advance()}
+$('speed').onchange=()=>{if(timer){clearInterval(timer);timer=setInterval(advance,+$('speed').value)}}
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault();$(mode===3?(e.key==='ArrowLeft'?'back':'step'):(e.key==='ArrowLeft'?'prev':'next')).click()
+}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+$('restart').onclick=()=>{states=Array.from({length:16},(_,k)=>fresh(k));done=new Set();go(0)}
+$('restart').click()
+</script></html>

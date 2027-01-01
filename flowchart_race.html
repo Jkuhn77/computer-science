@@ -1,0 +1,177 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Championship race · Kuhn Computing</title><link rel="icon" href="/favicon.ico"><link rel="icon" href="/favicon.png" type="image/png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1540px;padding:12px 2%;background:#080f1c;color:#eef6ff;font:15px/1.45 system-ui;--m:#60efd0;--d:#b7c9e2;--b:#293f59;--o:#ffbf78}header,nav,.row,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header,footer,.between{justify-content:space-between}small{font:bold 12px monospace;letter-spacing:1.4px;color:var(--m)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px}h2{font-size:19px}h3{font-size:16px}p,li{color:var(--d);margin:7px 0}button,a,input,select{background:#192a40;color:inherit;text-decoration:none;padding:8px 11px;border:1px solid #38516e;font:600 14px system-ui;border-radius:9px;cursor:pointer}button:hover,a:hover,.sel{border-color:var(--m);color:var(--m);background:#14353d}button:disabled{opacity:.42;cursor:default}.primary{background:var(--m);color:#082338}nav{margin:12px 0}nav button{flex:auto}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}section{border:1px solid var(--b);border-radius:16px;background:#101d30;padding:16px;min-width:0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px;border-bottom:1px solid var(--b)}th{color:var(--d);font-size:13px}b,code{color:var(--m)}.card{background:#091524;padding:14px;border-radius:10px;margin:10px 0}.call{border-left:3px solid var(--m);background:#153044;padding:12px;border-radius:6px;margin:12px 0}footer{margin-top:10px}.tickets{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.ticket{border:1px dashed #516682;background:#0b1828;border-radius:8px;min-width:54px;text-align:center;padding:5px;font:13px monospace}.ticket strong{display:block;font:700 19px system-ui}.done{background:#143d40;color:var(--m)}.active{color:var(--o);border:2px solid var(--o)}.lab{grid-template-columns:1.15fr 1.12fr 1fr;gap:9px}.lab section{padding:10px}.scroll{height:clamp(330px,55vh,630px);overflow:auto;position:relative;background:#081525;border-radius:9px;margin-top:8px}.lab .scroll{height:clamp(295px,48vh,610px)}.line{display:block;border:none;background:none;width:max-content;min-width:100%;text-align:left;white-space:pre;padding:4px 6px;font:14px/1.45 monospace;color:#e8efff;border-radius:4px}.line span{display:inline-block;width:29px;color:#8da9c9}.line em{color:#c6abff;font-style:normal}.lit,.lit:hover{background:#55351f;color:#ffd69d}.chart{background:radial-gradient(#253b53 1px,transparent 1px) 0 0/15px 15px #091524}svg{display:block;width:100%;min-width:440px}svg text{fill:white;text-anchor:middle;font:bold 15px monospace}g[role]{cursor:pointer}g[role]:hover path,g:focus path{stroke:white}#explain{min-height:62px;padding:10px 13px;margin:8px 0}#live{padding:8px}#live td,#live th{font-size:13px;padding:4px}#live table{text-align:center}.vars{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.vars div{background:#15263c;padding:5px 8px;color:var(--d);font-size:13px;border-radius:7px}.vars b{display:block;font:700 17px monospace;margin-top:3px}input[type=text]{cursor:text;background:#081525;width:100%;margin:5px 0 10px}input{accent-color:var(--m)}dialog{width:min(510px,96vw);background:#101d30;color:white;border:1px solid #38516e;border-radius:16px;padding:20px}dialog::backdrop{background:#030912cc}#error,#feedback{color:var(--o)}#out{white-space:pre-wrap;color:var(--m);font:14px/1.55 monospace}#quiz{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#quiz:empty{display:none}.muted{color:var(--d);font-size:13px}#whole{width:100%;height:78vh}#whole svg{width:100%;max-width:760px;margin:auto}details{margin-top:12px}summary{cursor:pointer;color:var(--m)}@media(max-width:1050px){.lab{grid-template-columns:1fr 1fr}.lab section:last-child{grid-column:1/-1}.lab #live{height:auto}.vars{grid-template-columns:repeat(4,1fr)}}@media(max-width:730px){.grid{grid-template-columns:1fr}.scroll,.lab .scroll{height:340px}nav button{flex:1 1 30%}.vars{grid-template-columns:repeat(2,1fr)}section{padding:12px}.lab .scroll:not(#live){height:275px}.line{font-size:13px}}
+ .strip{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0}.runner{text-align:center;border:1px solid #38516e;border-radius:7px;background:#102239;padding:3px;font:12px monospace;color:#b7c9e2}.runner strong{font-size:17px;color:white;margin:0 6px}.runner div{display:inline-block;min-width:32px;font:bold 13px monospace}.runner i{color:#ff919a;font-style:normal}.runner em{color:#ffdc75;font-style:normal}.current{background:#154f84;outline:2px solid #71cfff}.lab .scroll{height:clamp(265px,42vh,580px)}.line{font-size:13px}.line:first-child{white-space:pre-wrap;width:100%;overflow-wrap:anywhere}#out{margin:5px 0}.chart svg{min-width:410px}section .strip .runner strong{display:block;margin:4px auto}section .runner span{display:block}#live table{font-variant-numeric:tabular-nums} @media(max-width:1150px){.runner strong{display:block;margin:auto}.runner div{display:block}}@media(max-width:670px){.strip{grid-template-columns:repeat(5,1fr)}.runner strong{display:inline;font-size:14px}.runner span{display:block}}</style>
+<header><div><small>GCSE / FLOWCHARTS / LESSON 11</small><h1>Championship race</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<nav id="tabs"></nav>
+<div id="page"></div>
+<dialog id="edit"><h2>Change the race times</h2><p>Enter ten positive times in seconds, up to 99.9, with at most one decimal place each. Separate them with commas.</p><label>Times in athlete order<input id="times" type="text"></label>
+<div class="row"><button onclick="preset(0)">Original</button><button onclick="preset(1)">All equal</button><button onclick="preset(2)">Qualifying boundary</button><button onclick="preset(3)">Late winner</button></div><p id="error" role="alert"></p><div class="row"><button onclick="$('edit').close()">Cancel</button><button class="primary" onclick="apply()">Start new trace</button></div></dialog>
+<dialog id="whole"><div class="row between"><h2>Complete flowchart</h2><button onclick="$('whole').close()">Close ×</button></div><p>Select a shape to see its Python instruction.</p><div id="map"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const examples=[[14.2,12.8,15.1,13.4,12.8,16.3,11.9,14.7,11.9,13.2],Array(10).fill(13.5),[13.4,13.5,13.6,13.5,13.7,13.3,13.5,13.5,13.4,13.6],[12,14,12,15,12,13,16,14,13,11.8]]
+let times=examples[0],source,lines,tab=0,line=1,pos=0,frames=[],timer=null,predict=false,answered=false,speed=1300
+function preset(n){$('times').value=examples[n].join(', ');$('error').textContent=''}
+function settings(){stop();$('times').value=times.join(', ');$('error').textContent='';$('edit').showModal()}
+function apply(){
+let a=$('times').value.split(',').map(s=>s.trim())
+if(a.length!==10||a.some(s=>!/^\d+(\.\d)?$/.test(s)||+s<=0||+s>99.9))return $('error').textContent='Check for ten times between 0.1 and 99.9, using at most one decimal place.'
+times=a.map(Number);$('edit').close();build();go(4)}
+const fmt=t=>t.toFixed(1),list=a=>'['+a.join(', ')+']'
+function build(){
+source=`times = ${list(times.map(fmt))}
+total = 0
+fastest = times[0]
+slowest = times[0]
+qualified = 0
+for index in range(len(times)):
+    time = times[index]
+    total = round(total + time, 1)
+    if time < fastest:
+        fastest = time
+    if time > slowest:
+        slowest = time
+    if time <= 13.5:
+        qualified = qualified + 1
+average = round(total / len(times), 2)
+winners = []
+faster = 0
+for index in range(len(times)):
+    time = times[index]
+    if time == fastest:
+        winners.append(index + 1)
+    if time < average:
+        faster = faster + 1
+print("Total:", total)
+print("Fastest:", fastest)
+print("Slowest:", slowest)
+print(f"Average: {average:.2f}")
+print("Qualified:", qualified)
+print("Winners:", winners)
+print("Faster than average:", faster)`
+lines=['',...source.split('\n')];pos=0;answered=false;frames=[]
+let v={},out=[],rows=[],pass=0,active=-1
+function step(n,msg,answer){frames.push({n,msg,answer,pass,active,v:{...v},out:[...out],rows:[...rows]})}
+step(1,'Store ten times. Athlete 1 is at index 0.')
+v.total=0;step(2,'Start the running sum at zero.')
+v.fastest=times[0];step(3,'Use a real time as the first minimum.')
+v.slowest=times[0];step(4,'The same time is also the first maximum.')
+v.qualified=0;step(5,'Nobody has been tested yet.')
+for(pass=1;pass<=2;pass++){
+let start=pass===1?6:18;rows=[]
+for(let j=0;j<10;j++){
+active=v.index=j;step(start,'Does range(10) supply index '+j+'?',true)
+let t=v.time=times[j];step(start+1,'Read times['+j+'] for athlete '+(j+1)+' → '+fmt(t)+' s.')
+if(pass===1){
+let prev=v.total;v.total=Math.round((prev+t)*10)/10;step(8,fmt(prev)+' + '+fmt(t)+' = '+fmt(v.total)+' s.')
+step(9,t+' < '+v.fastest+'?',t<v.fastest)
+if(t<v.fastest){v.fastest=t;step(10,'New fastest time so far.')}
+step(11,t+' > '+v.slowest+'?',t>v.slowest)
+if(t>v.slowest){v.slowest=t;step(12,'New slowest time so far.')}
+step(13,t+' ≤ 13.5?',t<=13.5)
+if(t<=13.5){v.qualified++;step(14,'Count athlete '+(j+1)+' as a qualifier.')}
+rows.push([j,t,v.total,v.fastest,v.slowest,v.qualified])
+}else{
+step(20,t+' = '+v.fastest+'?',t===v.fastest)
+if(t===v.fastest){v.winners=[...v.winners,j+1];step(21,'Append athlete '+(j+1)+' and keep any previous winners.')}
+step(22,t+' < '+v.average+'?',t<v.average)
+if(t<v.average){v.faster++;step(23,'One more athlete beat the mean time.')}
+rows.push([j,t,t===v.fastest?'Yes':'No',t<v.average?'Yes':'No',v.faster])
+}
+frames.at(-1).rows=[...rows]
+}
+active=-1;step(start,'Does range(10) supply index 10?',false)
+if(pass===1){v.average=Math.round(v.total*10)/100;step(15,fmt(v.total)+' ÷ 10 = '+v.average.toFixed(2)+' s. The mean is now fixed.')
+v.winners=[];step(16,'Prepare an empty list for all joint winners.');v.faster=0;step(17,'Reset the count for the second question.')}
+}
+pass=3
+;['Total: '+fmt(v.total),'Fastest: '+fmt(v.fastest),'Slowest: '+fmt(v.slowest),'Average: '+v.average.toFixed(2),'Qualified: '+v.qualified,'Winners: '+list(v.winners),'Faster than average: '+v.faster].forEach((s,k)=>{out.push(s);step(24+k,'Display '+s+'.')})
+step(31,'Race analysis complete. Compare the number of qualifiers with the number faster than average.')}
+const labels=['START','Store times list','total ← 0','fastest ← times[0]','slowest ← times[0]','qualified ← 0','Next index?','time ← times[index]','total ← total + time','time < fastest?','fastest ← time','time > slowest?','slowest ← time','time ≤ 13.5?','qualified ← qualified + 1','average ← total ÷ 10','winners ← [ ]','faster ← 0','Next index?','time ← times[index]','time = fastest?','Append index + 1','time < average?','faster ← faster + 1','OUTPUT total','OUTPUT fastest','OUTPUT slowest','OUTPUT average','OUTPUT qualified','OUTPUT winners','OUTPUT faster','END']
+const notes=['Start.','The list stores the ten results in athlete order. Change the data through Edit times.','An accumulator keeps the sum.','A time of zero would make it impossible for a positive time to beat the initial minimum.','Use the first result as the starting maximum.','This counter changes only when a time qualifies.','The first loop visits indices 0 to 9, then exits to calculate the mean.','The index is a position. The time is the value at that position.','Add each time once. Rounding to tenths removes floating-point noise.','Smaller times are faster. An equal time leaves the minimum unchanged.','Replace the previous minimum.','This is a separate test. Check it even if the previous comparison was true.','Replace the previous maximum.','Equality counts. A new fastest time can also qualify, so use an independent if.','Increase the qualifying count by one.','Divide only after the first pass. Ten times measured in tenths give a mean accurate to hundredths.','The list can hold several winners.','Count athletes strictly faster than the mean.','The second loop starts at zero again. The fastest time and mean are now known.','Read the time at the new index before comparing.','Equality finds every joint winner, even if they are far apart in the list.','Convert the zero-based index to a one-based athlete number.','A time equal to the mean is not faster.','Count a faster athlete independently of whether they won.','Print the sum in seconds.','The minimum is the quickest time.','The maximum is the slowest time.','Display two decimal places.','Report the inclusive threshold count.','Print athlete numbers, not indices.','Compare this count with the qualifying count.','Finish.']
+const side=[10,12,14,21,23],tests=[6,9,11,13,18,20,22],ys=labels.map((_,k)=>34+119*(k-side.filter(m=>m<=k).length)),height=ys[31]+38
+function diagram(n,branch){
+let s='<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6Z" fill="#acc6dc"/></marker></defs>'
+function edge(d,hot){s+='<path d="'+d+'" stroke="'+(hot?'#ffbf78':'#93aac3')+'" stroke-width="'+(hot?4:2)+'" fill="none" marker-end="url(#tip)"/>'}
+function text(x,y,t,col='white',size=17){s+='<text x="'+x+'" y="'+(y+5)+'" style="fill:'+col+';font-size:'+size+'px">'+esc(t)+'</text>'}
+let spine=labels.map((_,k)=>k).filter(k=>!side.includes(k))
+for(let z=0;z<spine.length-1;z++){
+let k=spine[z],y=ys[k],m=spine[z+1],dec=tests.includes(k),loop=k===6||k===18,last=k===13||k===22
+if(last)edge('M177 '+(y+48)+'v12H22V'+(ys[k===13?6:18]-60)+'H177',n===k&&branch===false)
+else edge('M177 '+(y+(dec?48:24))+'V'+(ys[m]-(tests.includes(m)?48:24)),dec&&n===k&&branch===loop)
+if(dec){
+text(242,y+39,loop?'True':'False',loop?'#60efd0':'#ffb48c',15)
+text(323,y-24,loop?'False':'True',loop?'#ffb48c':'#60efd0',15)
+if(loop)edge('M309 '+y+'H598V'+(ys[k===6?15:24]-40)+'H177',n===k&&branch===false)
+else{edge('M309 '+y+'H339',n===k&&branch===true);edge('M461 '+(y+24)+'V'+(y+60)+'H177',n===k+1)}
+}}
+labels.forEach((v,k)=>{
+let x=side.includes(k)?461:177,y=ys[k],dec=tests.includes(k),io=k>=24&&k<=30,end=k===0||k===31
+s+='<g data-node="'+k+'" role="button" tabindex="0" onclick="pick('+k+')" onkeydown="if(event.key===\'Enter\')pick('+k+')" transform="translate('+x+' '+y+')" stroke="'+(n===k?'#ffbf78':dec?'#ffdc82':io?'#c3abff':end?'#60efd0':'#7ecbff')+'" stroke-width="'+(n===k?4:2)+'" fill="'+(n===k?'#674019':dec?'#44371f':io?'#30294d':end?'#143b40':'#133451')+'">'
+s+=end?'<rect x="-68" y="-24" width="136" height="48" rx="24"/>':'<path d="'+(dec?'M0 -48L132 0L0 48L-132 0Z':io?'M-100 -24H122L100 24H-122Z':'M-122 -24H122V24H-122Z')+'"/>'
+s+='<g stroke="none">';text(0,0,v,'white',v.length>22?15:17);s+='</g></g>'})
+return '<svg viewBox="0 0 620 '+height+'" aria-label="Two-pass race analysis">'+s+'</svg>'}
+function pick(k){$('whole').close();line=Math.max(1,Math.min(30,k));if(tab!==3)go(3);else focusLine()}
+function mapAll(){stop();$('map').innerHTML=diagram(tab===4?frames[pos].n:line);$('whole').showModal();$('whole').scrollTop=0}
+function code(){return '<div class="scroll" id="code">'+lines.slice(1).map((l,k)=>'<button class="line" onclick="pick('+(k+1)+')"><span>'+String(k+1).padStart(2,'0')+'</span>'+esc(l).replace(/\b(while|for|in|range|elif|if|else|or|print|input|int)\b/g,'<em>$1</em>')+'</button>').join('')+'</div>'}
+function centre(box,node){box.scrollTop=node.offsetTop-box.clientHeight/2+node.offsetHeight/2}
+function highlight(n,branch){
+let box=$('code');box.querySelectorAll('.lit').forEach(el=>el.classList.remove('lit'))
+let el=box.children[n-1];if(el){el.classList.add('lit');centre(box,el);box.scrollLeft=0}
+if($('chart')){let b=$('chart');b.innerHTML=diagram(n,branch);let svg=b.firstChild;b.scrollTop=ys[n]*svg.clientHeight/height-b.clientHeight/2;b.scrollLeft=side.includes(n)?b.scrollWidth:0}}
+function focusLine(){highlight(line);$('explain').innerHTML='<b>Line '+line+' · '+esc(labels[line])+'</b>　'+notes[line];if($('description'))$('description').textContent=notes[line];$('prev').disabled=line===1;$('next').disabled=line===30}
+function table(head,rows){return '<table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const titles=['The problem','Decomposition','Python code','Flowchart','Live simulation']
+function strip(a,f){
+return '<div class="strip">'+a.map((t,j)=>{
+let seen=f&&(f.pass>1||f.rows.length>j||j===0&&f.v.fastest!==undefined||f.active===j&&f.n>=8)
+let fast=seen&&t===f.v.fastest,slow=seen&&t===f.v.slowest,qual=f&&(f.pass>1||f.rows.length>j)&&t<=13.5
+return '<div class="runner '+(f?.active===j?'current':'')+'"><span>i '+j+'</span><strong>'+fmt(t)+'</strong><span>#'+(j+1)+'</span>'+(f?'<div>'+(fast?'<b>F</b>':'')+(slow?'<i>S</i>':'')+(qual?'<em>Q</em>':'')+'</div>':'')+'</div>'}).join('')+'</div>'}
+const problem=`<div class="grid"><section><small>THE BRIEF / 100 METRES</small><h2>Who won the school championship?</h2>
+<p>Ten athletes each run 100 metres. Their times in seconds are stored in a one-dimensional list called <code>times</code>. Athlete 1 is at index 0. A time of 13.5 seconds or less qualifies for the next round.</p>
+<h3>Write a Python program that makes two passes through the list.</h3>
+<ol><li>Calculate the total, fastest and slowest times. Count the qualifiers.</li><li>Calculate the mean time once every result has been processed.</li><li>Traverse the list again. Record the athlete numbers of everyone who shares the fastest time. Count the athletes who ran strictly faster than the mean.</li></ol>
+<p>Display all seven results. Show the mean to two decimal places. Keep the original order of the times.</p><div class="call">Use loops and comparisons. Do not use min(), max(), sum() or sort().</div></section>
+<section><small>BEFORE YOU CODE</small><h2>Read the results</h2><p>Each column shows the index, time in seconds and athlete number.</p>`+strip(examples[0])+`<div class="card"><h3>Predict the winners</h3><p>Which two indices contain the lowest time? What numbers should appear on the medals?</p><details><summary>Check the race results</summary><p>Indices 6 and 8 both contain 11.9 seconds. Athletes 7 and 9 share first place.</p><b>Total 136.3 s · Mean 13.63 s · Slowest 16.3 s</b><p>Six qualify and six beat the mean. These counts need not be equal.</p></details></div><p>What would happen if every athlete ran exactly 13.5 seconds? Try the All equal preset in the simulation.</p><button class="primary" onclick="go(1)">Break down the problem →</button></section></div>`
+const plan=`<div class="grid"><section><small>DATA / VARIABLES</small><h2>What needs to be remembered?</h2>`+table(['Name','Purpose'],[['times','Ten race times in athlete order'],['index','Current position, from 0 to 9'],['time','Value read from times[index]'],['total','Running sum in seconds'],['fastest, slowest','Smallest and largest times seen'],['qualified','Count of times ≤ 13.5'],['average','Total divided by the number of athletes'],['winners','List of athlete numbers, including ties'],['faster','Count of times below the mean']])+`<div class="call">The index starts at 0. The number on the athlete’s vest starts at 1. Add 1 only when recording the athlete number.</div></section><section><small>PLAN / TWO TRAVERSALS</small><h2>When do we know enough?</h2>`+[[1,'Initialise','Set both extremes to the first actual time. Start the total and qualifying count at zero.'],[6,'First pass','Add each time once. Check the minimum, maximum and qualifying standard independently.'],[15,'Calculate the mean','Only now are the final fastest time and average known.'],[18,'Second pass','Start again at index 0. Collect every tie and count times below the mean.'],[24,'Report','Display the statistics and the list of winning athlete numbers.']].map(([n,t,d],k)=>'<div class="card"><button onclick="line='+n+';go(2)">'+(k+1)+' · '+t+' ↗</button><p>'+d+'</p></div>').join('')+'</section></div>'
+const chartBox='<section><div class="row between"><h3>Flowchart</h3><button onclick="mapAll()">Full diagram ↗</button></div><div class="scroll chart" id="chart"></div></section>'
+function go(n){
+stop();tab=n;$('tabs').innerHTML=titles.map((t,k)=>'<button onclick="go('+k+')" class="'+(k===n?'sel':'')+'">'+(k+1)+' · '+t+'</button>').join('')
+if(n<2){$('page').innerHTML=(n?plan:problem)+(n?'<footer><button onclick="go(0)">← Brief</button><button class="primary" onclick="go(2)">Explore Python →</button></footer>':'');return}
+let live=n===4
+$('page').innerHTML=(live?'<div class="row between"><div class="row"><button onclick="settings()">Edit times</button><span id="booking"></span></div><label><input id="predict" type="checkbox" '+(predict?'checked':'')+'> Predict each decision</label></div><div id="runners"></div>':'<p>Select a Python line '+(n===3?'or a flowchart shape ':'')+'to explore its role. Use ← and → to move through the source.</p>')+
+'<div class="grid '+(live?'lab':'')+'"><section><div class="row between"><h3>Python</h3><a download="race.py" href="data:text/plain;charset=utf-8,'+encodeURIComponent(source)+'">Save .py ↓</a></div>'+code()+'</section>'+
+(n===2?'<section><small>READ THE CODE</small><h2>Trace the two passes</h2><div class="call" id="description"></div><p>Choose a section to inspect its first line.</p>'+[[1,'List'],[3,'Extremes'],[6,'First loop'],[13,'Qualifying test'],[15,'Mean'],[18,'Second loop'],[21,'Ties'],[24,'Output']].map(([k,t])=>'<button style="margin:5px" onclick="line='+k+';focusLine()">'+k+' · '+t+'</button>').join('')+'<div class="card">Why are the tests on lines 9, 11 and 13 independent?<details><summary>Show explanation</summary><p>A new fastest time can also be a qualifier. Using elif would skip the qualifying test whenever an earlier condition was true.</p></details></div></section>':chartBox)+
+(live?'<section><div class="row between"><h3>Race trace</h3><small id="step"></small></div><div id="live" class="scroll"></div></section>':'')+'</div><div class="call" id="explain" aria-live="polite"></div><div id="quiz"></div><footer><div class="row">'+(live?'<button onclick="jump(0)">↺ Reset</button>':'')+'<button id="prev" onclick="move(-1)">← Back</button>'+(live?'<button class="primary" id="play" onclick="play()">▶ Play</button>':'')+'<button id="next" onclick="move(1)">Next →</button></div>'+(live?'<select id="speed" aria-label="Playback speed"><option value="2400">Slow</option><option value="1300">Normal</option><option value="550">Fast</option></select><span class="muted">Select a code line to open the translation view.</span>':'<button class="primary" onclick="go('+(n+1)+')">'+titles[n+1]+' →</button>')+'</footer>'
+if(!live)return focusLine()
+$('predict').onchange=e=>{stop();predict=e.target.checked;answered=false;render()}
+$('speed').value=speed;$('speed').onchange=e=>{speed=+e.target.value;if(timer){stop();play()}}
+$('booking').innerHTML='<span class="muted">i index · # athlete · Blue = current · <b>F</b> fastest · <span style="color:#ff919a">S</span> slowest · <span style="color:#ffdc75">Q</span> qualified</span>'
+render()}
+function waiting(){return predict&&!answered&&frames[pos].answer!==undefined}
+function render(){
+let f=frames[pos],v=f.v,last=pos===frames.length-1,lock=waiting()
+if(last||lock)stop()
+highlight(f.n,lock?undefined:f.answer)
+$('step').textContent=(pos+1)+' / '+frames.length
+$('prev').disabled=!pos;$('next').disabled=last||lock;$('play').disabled=lock
+$('play').textContent=timer?'Ⅱ Pause':last?'↻ Replay':'▶ Play'
+$('runners').innerHTML=strip(times,f)
+$('explain').innerHTML='<b>'+(last?'END':'Line '+f.n)+'</b>　'+f.msg+(f.answer===undefined||lock?'':' <b>'+ (f.answer?'True':'False')+'</b> · '+notes[f.n])
+$('quiz').innerHTML=lock?'<b>Which path comes next?</b><button onclick="guess(true)">True</button><button onclick="guess(false)">False</button><span id="feedback" role="status"></span>':''
+$('step').textContent=(f.pass===0?'Setup':f.pass===3?'Results':'Pass '+f.pass)+' · '+(pos+1)+'/'+frames.length
+let keys=['index','time','total','fastest','slowest','qualified','average','faster']
+$('live').innerHTML=(f.out.length?'<small>OUTPUT</small><div id="out">'+f.out.join('\n')+'</div>':'')+'<div class="vars">'+keys.map(k=>'<div>'+k+'<b>'+(v[k]===undefined?'—':k==='average'?v[k].toFixed(2):['total','time','fastest','slowest'].includes(k)?fmt(v[k]):v[k])+'</b></div>').join('')+'</div><p>Winners <b>'+(v.winners?list(v.winners):'—')+'</b></p><small>COMPLETED ROWS · NEWEST FIRST</small>'+table(f.pass<2?['i','Time','Sum','Min','Max','Q']:['i','Time','Win','Below','Count'],[...f.rows].reverse())
+$('live').scrollTop=0}
+function guess(a){if(a!==frames[pos].answer){$('feedback').textContent='Try again. '+notes[frames[pos].n];return}answered=true;render();$('quiz').innerHTML='<b>Correct. Press Next or Play to follow that branch.</b>'}
+function stop(){clearInterval(timer);timer=null;if($('play'))$('play').textContent='▶ Play'}
+function jump(k){stop();pos=k;answered=false;render()}
+function move(d){if(tab<2)return;if(tab<4){line=Math.max(1,Math.min(30,line+d));focusLine();return}
+if(d>0&&waiting())return;jump(Math.max(0,Math.min(frames.length-1,pos+d)))}
+function play(){if(timer)return stop();if(waiting())return;if(pos===frames.length-1)jump(0);$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{pos++;answered=false;render()},speed)}
+document.onkeydown=e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT/.test(e.target.tagName)||tab<2)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+build();go(0)
+</script></html>

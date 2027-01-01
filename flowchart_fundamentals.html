@@ -1,0 +1,150 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flowchart fundamentals · Kuhn Computing</title><link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}body{--m:#60efd0;--d:#b4c6de;--b:#2b405b;--o:#ffb36b;margin:auto;max-width:1340px;padding:18px 3%;background:#080f1c;color:#eef6ff;font:16px/1.45 system-ui}header,footer,.row,.tools,.tile,.pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}small{font:700 12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-1.3px;line-height:1.2}h2{font-size:22px}p,label{color:var(--d)}p{margin:7px 0}button,a,input,select{background:#15263c;border:1px solid #354c68;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;color:inherit;text-decoration:none;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled,a:hover,.over{border-color:var(--m)!important}:focus-visible{outline:3px solid var(--o)}.primary{background:var(--m);font-weight:bold;color:#081526}nav,.grid,.pick,.metrics{display:grid;gap:10px}nav{grid-template-columns:repeat(6,1fr);margin:18px 0 12px}nav button{padding:10px 5px;text-align:left}nav b{display:inline-block;width:23px;margin:0 6px;text-align:center;border-radius:50%;background:#091526;color:var(--d)}nav .complete b{background:var(--m);color:#082132}button[aria-pressed=true],nav [aria-current=step]{border-color:var(--m);color:var(--m);background:#12333d}
+section,footer,.panel{background:#101d30;border:1px solid var(--b);border-radius:16px;min-width:0;padding:16px}footer{margin-top:12px;padding:10px 14px}.grid{grid-template-columns:1fr 1.65fr}.tile{width:100%;margin-top:7px;text-align:left;font-size:16px;flex-wrap:nowrap}.tile span{margin-left:auto;color:var(--m)}svg{display:block;max-width:100%;height:auto}.tile svg{width:86px}.art{background:radial-gradient(#29405b 1px,transparent 1px) 0 0/19px 19px,#091525;border-radius:12px;margin:12px 0;display:grid;place-items:center;padding:12px}.art svg{width:min(100%,385px)}.call,pre,.note{border-radius:9px;background:#091525;padding:12px;margin:10px 0;overflow:auto}.call{border-left:3px solid var(--m);background:#142c40}pre{font:16px/1.6 monospace;color:#c6a9ff}#feedback{color:#ffda8a;margin-top:8px}#feedback:empty{display:none}.good{color:var(--m)!important}.bad{border-color:#ff8c90!important}.pick{grid-template-columns:repeat(5,1fr);margin:14px 0}.pick button{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;padding:8px}.pick svg{width:130px}.drop{border:2px dashed #48617e;background:#0b1727;min-height:110px}.token{cursor:grab}.token[aria-pressed=true]{border-color:var(--o);color:var(--o)}.pair{justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b)}.pair select{width:200px}option{background:#102038}input{width:72px;cursor:text}code{color:#e2d5ff}.build{display:grid;grid-template-columns:1fr 1fr;gap:20px}.build>div{min-width:0}.slot{display:block;margin:auto;width:min(100%,310px);padding:3px;min-height:48px}.slot svg{width:210px;margin:auto}.down{text-align:center;color:#8daac6;line-height:20px}.run{display:grid;grid-template-columns:32% 1fr;gap:16px}.chart{display:grid;place-items:center;background:#091525;border-radius:12px;padding:6px}.chart svg{width:min(100%,278px);max-height:450px}.run>div{min-width:0}.metrics{grid-template-columns:repeat(3,1fr)}.metrics div{background:#091525;color:var(--d);padding:8px 12px;border-radius:9px}.metrics b{display:block;color:white;font:700 21px monospace}.on{background:#543623!important;color:#ffd2a5!important}.scroll{overflow:auto}table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}td,th{padding:5px;border-bottom:1px solid var(--b)}th{color:var(--d)}pre span{display:block;padding:1px 5px}progress{accent-color:var(--m);width:100px}#status{font-size:14px;color:var(--d)}.muted{font-size:14px;color:var(--d)}
+@media(max-width:850px){nav{grid-template-columns:repeat(3,1fr)}.grid,.run{grid-template-columns:1fr}.grid aside{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tile{font-size:12px;display:grid;justify-items:center;padding:5px;min-width:0;gap:3px;text-align:center}.tile span{margin:auto}.tile svg{width:58px}.pick{grid-template-columns:repeat(2,1fr)}.chart svg{max-height:360px}.run .tools{margin:6px 0}}
+@media(max-width:570px){body{padding:12px 2%;font-size:14px}section,footer{padding:10px}nav{gap:4px}nav button{font-size:12px}nav b{margin:0 2px;width:18px}.grid aside{grid-template-columns:repeat(3,1fr)}.build{gap:8px}.slot{font-size:12px}.pair select{width:100%}.metrics div{padding:6px}button,a{padding:7px 9px}.run pre{font-size:13px}.tile{display:flex;flex-direction:column}.tile svg{width:55px}.tile span{display:none}}
+[hidden]{display:none!important}.build .token{padding:3px}.build .token svg{width:205px;margin:auto}.build .line{margin:6px 0;gap:5px}.build .slot{min-height:44px}.build .slot svg{width:205px}.build .down{line-height:16px}
+@media(min-width:851px) and (max-height:850px){body{padding-block:7px}nav{margin:8px 0}nav button{padding-block:6px}h1{font-size:28px}section,footer{padding:9px 14px}footer{margin-top:7px}#task{margin:3px 0 7px}.chart svg{max-height:391px}pre{padding:6px;margin:6px 0;font-size:15px;line-height:1.35}.metrics div{padding:5px 10px}.call{padding:7px;margin:6px 0}td,th{padding:3px}.pair{padding:6px 0}.build .slot svg,.build .token svg{width:175px}.build .slot{min-height:44px}.build .down{line-height:15px}.art{margin:6px 0}.tile{padding:7px}.grid .panel{padding:10px}.pick{margin:8px 0}}
+</style>
+<header><div><small>GCSE　/　Flowcharts　/　Lesson 01</small><h1>Flowchart fundamentals</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<nav id="tabs" aria-label="Progress checklist"></nav>
+<section><div class="row"><h2 id="title"></h2><div class="tools" id="status"><span id="count"></span><progress id="progress" max="6"></progress></div></div><p id="task"></p><div id="view"></div><div class="tools" id="help"><button id="check" class="primary">Check answer</button><button id="hint">Hint</button><button id="answer">Show answer</button><button id="retry">Retry</button></div><div id="feedback" role="status"></div></section>
+<footer><button id="reset">↺ Reset lesson</button><span class="muted" id="tip"></span><div class="tools"><button id="back">← Back</button><button id="next" class="primary">Next →</button></div></footer>
+<script>
+const $=id=>document.getElementById(id)
+const names=['Start / End','Process','Input / Output','Decision','Flow line'],col=['#60efd0','#83ccff','#c6a9ff','#ffdb78','#b4c6de']
+const info=[
+ ['Oval','Marks where the algorithm starts or finishes. Begin at START and follow the arrows until you reach END.','START','# Execution begins at the first line','Python normally starts at the top and finishes after the last instruction.'],
+ ['Rectangle','Carries out an action such as a calculation or assignment. Work out the expression on the right, then store the result on the left.','area ← length × width','area = length * width','With length 8 and width 5, area becomes 40. The arrow inside the box means assignment.'],
+ ['Parallelogram','Receives a value from the user or sends a result to the screen. Both actions use the same shape.','INPUT length','length = int(input())\nprint(area)','The first line reads a whole number. The second shows how to output area after it has been calculated.'],
+ ['Diamond','Tests a condition and follows one labelled branch. Try marks 49 and 50.','mark ≥ 50?','if mark >= 50:\n    print("Pass")\nelse:\n    print("Fail")','The equals sign includes the boundary value of 50.'],
+ ['Arrow','Connects symbols and shows which instruction comes next. In a sequence, follow one arrow at a time.','','area = length * width\nprint(area)','Calculate the area before displaying it. The connecting arrow shows the order of execution.']]
+const steps=['START','INPUT length','INPUT width','area ← length × width','OUTPUT area','END'],types=[0,2,2,1,2,0]
+const python=['length = int(input())','width = int(input())','area = length * width','print(area)']
+const tabs=['Explore','Match','Choose','Build','Run','Quiz']
+const titles=['Meet the five symbols','Match the instructions','Which symbol would you use?','Build an area calculator','Trace your flowchart','Quick assessment']
+const tasks=['Select each symbol to see its job and its Python equivalent.','Drag each card onto its symbol, or select a card and then a destination. Select two filled slots to swap cards.','Read each task and choose the symbol that represents it.','Use each card once. Read length first, then width. Calculate and display the area before finishing. Drag or tap to place a card.','Enter two positive whole numbers. Step through the chart and compare the highlighted shape with the Python and trace table.','Answer all five questions, then check your score.']
+const choose=[['Store the result of price × quantity',1],['Ask the user for their age',2],['Test whether stock is zero',3],['Show the total on screen',2],['Finish the algorithm',0]]
+const quiz=[['Which symbol tests a condition?',names,3,'A decision chooses between branches.'],['Which instruction uses a rectangle?',['OUTPUT total','total ← 0','INPUT total'],1,'Assigning a value is a process.'],['What does a connecting arrow show?',['The next step','A calculation','A variable'],0,'Follow the arrow to the next symbol.'],['What does INPUT width do?',['Displays width','Calculates width','Reads a value into width'],2,'Input receives data.'],['What is displayed for length 7 and width 6?',['13','42','76','36'],1,'Area is length multiplied by width.']]
+let page,seen,done,shown,answers,selected,symbolIndex,timer,at,L,W,rate,hide,mark,review
+function shape(t,label='',active=false){
+ const c=active?'#ffad60':col[t],g=['<ellipse cx="130" cy="30" rx="86" ry="27"/>','<rect x="7" y="4" width="246" height="52"/>','<path d="M37 4H254L223 56H6Z"/>','<path d="M130 2L255 30L130 58L5 30Z"/>','<path d="M25 30H232M213 15L232 30L213 45" fill="none" stroke-width="5"/>'][t]
+ return '<g stroke="'+c+'" stroke-width="'+(active?4:2.4)+'" fill="'+c+'" fill-opacity=".14">'+g+'</g><text x="130" y="31" dominant-baseline="middle" text-anchor="middle" fill="'+c+'" font-size="17" font-weight="650">'+label+'</text>'
+}
+function svg(t,label=''){return '<svg viewBox="0 0 260 60" aria-hidden="true">'+shape(t,label)+'</svg>'}
+function progress(){
+ $('tabs').innerHTML=tabs.map((v,i)=>'<button data-tab="'+i+'" aria-current="'+(page===i?'step':'false')+'" class="'+(done.has(i)?'complete':'')+'"><b>'+(done.has(i)?'✓':i+1)+'</b>'+v+'</button>').join('')
+ $('count').textContent=done.size+' / 6 complete';$('progress').value=done.size
+}
+function say(t='',good=false){$('feedback').className=good?'good':'';$('feedback').textContent=t}
+function stop(){clearInterval(timer);timer=null;if($('play'))$('play').textContent='▶ Play'}
+function go(i){
+ window.scrollTo(0,0);stop();page=i;selected=null;say();progress()
+ $('title').textContent=titles[i];$('task').textContent=tasks[i]
+ $('back').disabled=!i;$('next').textContent=i===5?'Review progress':'Next →'
+ $('help').hidden=i===0||i===4
+ $('tip').textContent=i===4?'← and → step through the flowchart':'← and → move between activities'
+ if(i===0)explore()
+ else if(i===1||i===3)board()
+ else if(i===4)run()
+ else questions()
+ if(shown.has(i))say('Worked answer shown. Select Retry to earn the tick.')
+}
+function explore(){
+ const [name,meaning,label,code,why]=info[symbolIndex]
+ $('view').innerHTML='<div class="grid"><aside>'+names.map((n,j)=>'<button class="tile" data-symbol="'+j+'" aria-pressed="'+(j===symbolIndex)+'">'+svg(j)+n+'<span>'+(seen.has(j)?'✓':'')+'</span></button>').join('')+'</aside><div class="panel"><div class="row"><h3>'+name+' · '+names[symbolIndex]+'</h3><small>'+seen.size+' / 5 viewed</small></div><p>'+meaning+'</p><div class="art">'+(symbolIndex===4?svg(1,steps[3])+'<div style="font-size:24px">↓</div>'+svg(2,steps[4]):svg(symbolIndex,label))+'</div>'+(symbolIndex===3?'<label>Mark <input id="mark" type="number" min="0" max="100" value="'+mark+'"></label> <b id="branch"></b><br>':'')+'<small>Python</small><pre>'+code+'</pre><p>'+why+'</p></div></div>'
+ if(symbolIndex===3){$('mark').oninput=()=>{let e=$('mark');$('branch').textContent=e.value&&e.validity.valid?(mark=+e.value,mark>=50?'True → Pass':'False → Fail'):'Enter 0–100'};$('mark').oninput()}
+ if(seen.size===5){done.add(0);progress();say('All five symbols explored. Try matching instructions next.',true)}
+}
+const cards=['START','count ← count + 1','OUTPUT total','age ≥ 16?','Go to the next step']
+function board(){
+ const build=page===3,a=answers[page],items=build?steps:cards,order=build?[4,2,5,0,3,1]:[2,4,0,3,1]
+ const token=j=>'<button class="token" draggable="true" data-card="'+j+'" aria-pressed="'+(selected===j)+'">'+(build?svg(types[j],items[j]):items[j])+'</button>'
+ const tray=order.filter(j=>!a.includes(j)).map(token).join('')||'<p>All cards placed. Check your answer or select a card to move it.</p>'
+ const slots=a.map((j,k)=>'<button data-slot="'+k+'" aria-label="Position '+(k+1)+' · '+(build?'':names[k])+' '+(j===null?'empty':items[j])+'" class="'+(build?'slot':'drop')+'" '+(j===null?'':'draggable="true"')+' aria-pressed="'+(j!==null&&selected===j)+'">'+(build?(j===null?k+1+' · Place a step':svg(types[j],items[j])):svg(k)+'<b>'+names[k]+'</b><span>'+(j===null?'Drop here':items[j])+'</span>')+'</button>').join(build?'<div class="down">↓</div>':'')
+ $('view').innerHTML=build?'<div class="build"><div><small>Instruction cards</small><div class="line" style="display:grid">'+tray+'</div><p class="muted">Select two placed cards to swap them. The arrows show the order.</p></div><div>'+slots+'</div></div>':'<div class="pick">'+tray+'</div><div class="pick">'+slots+'</div>'
+}
+function place(k){
+ let a=answers[page]
+ if(selected===null){selected=a[k];board();return}
+ let old=a.indexOf(selected)
+ if(old===k){a[k]=null;done.delete(page);progress();say()}else{if(old>=0)a[old]=a[k];a[k]=selected;done.delete(page);progress();say()}
+ selected=null;board()
+}
+function questions(){
+ const qs=page===2?choose.map(([t,j])=>[t,names,j]):quiz
+ $('view').innerHTML=(page===2?'<div class="pick">'+names.map((n,i)=>'<div style="text-align:center">'+svg(i)+n+'</div>').join('')+'</div>':'')+qs.map(([t,opts],j)=>'<label class="pair">'+(j+1)+'. '+t+'<select data-q="'+j+'"><option value="">Choose…</option>'+opts.map((v,k)=>'<option value="'+k+'" '+(answers[page][j]===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label>').join('')+'<br>'
+}
+function run(){
+ const built=done.has(3)
+ $('view').innerHTML='<div class="row"><div class="tools"><label>Length <input id="length" type="number" min="1" max="999" required value="'+L+'"></label><label>Width <input id="width" type="number" min="1" max="999" required value="'+W+'"></label></div><div class="tools"><button id="restart">↺ Reset trace</button><button id="prev">← Step</button><button id="play" class="primary">▶ Play</button><button id="step">Step →</button><select id="speed" aria-label="Speed"><option value="2400">Slow</option><option value="1500">Normal</option><option value="800">Fast</option></select></div></div><div class="run"><div class="chart"><small>'+(built?'Your sequence':'Worked example')+'</small><svg id="flow" viewBox="0 0 260 460" role="img" aria-label="Area calculation flowchart"></svg></div><div><div class="row"><small>Python</small><button id="toggle"></button></div><pre id="code"></pre><div class="metrics" id="vars"></div><div class="call" role="status" id="note"></div><small>Trace · changes only</small><div class="scroll"><table><thead><tr><th>Step</th><th>length</th><th>width</th><th>area</th><th>Output</th></tr></thead><tbody id="trace"></tbody></table></div></div></div>'
+ $('speed').value=rate
+ $('speed').onchange=()=>{rate=+$('speed').value;if(timer){stop();play()}}
+ $('toggle').onclick=()=>{hide=!hide;draw()}
+ $('prev').onclick=()=>move(-1);$('step').onclick=()=>move(1);$('play').onclick=play;$('restart').onclick=()=>{stop();at=0;draw()}
+ $('length').oninput=$('width').oninput=()=>{stop();at=0;if(valid()){L=+$('length').value;W=+$('width').value}draw()}
+ draw()
+}
+function valid(){return $('length').validity.valid&&$('width').validity.valid}
+function draw(from=at){
+ const ok=valid(),area=L*W
+ if(at===5){stop();done.add(4);progress()}
+ $('prev').disabled=!ok||!at;$('step').disabled=!ok||at===5;$('play').disabled=!ok
+ $('play').textContent=timer?'Ⅱ Pause':at===5?'↻ Replay':'▶ Play'
+ $('code').hidden=hide;$('toggle').textContent=hide?'Show Python':'Hide Python'
+ $('code').innerHTML=python.map((s,i)=>'<span class="'+(at===i+1?'on':'')+'">'+(i+1)+'   '+s+'</span>').join('')
+ const sequence=done.has(3)?answers[3]:[0,1,2,3,4,5]
+ $('flow').innerHTML=sequence.map((j,k)=>'<g transform="translate(0 '+80*k+')">'+shape(types[j],steps[j],k===at)+(k<5?'<path d="M130 58V81 M124 74L130 81L136 74" stroke="#90adc9" stroke-width="2" fill="none"/>':'')+'</g>').join('')+'<circle id="dot" cx="130" cy="'+(80*at+30)+'" r="6" fill="#ffb36b" visibility="hidden"/>'
+ if(from!==at&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const d=$('dot'),dir=Math.sign(at-from),start=performance.now()
+ function animate(t){if(!d.isConnected)return;let p=Math.min(1,Math.max(0,(t-start)/420));d.setAttribute('visibility',p<1?'visible':'hidden');d.setAttribute('cy',80*from+30+dir*(26+28*p));if(p<1)requestAnimationFrame(animate)}
+ requestAnimationFrame(animate)
+ }
+ const vals=[L,W,area,area]
+ $('vars').innerHTML=['length','width','area'].map((v,j)=>'<div class="'+(at===j+1?'on':'')+'">'+v+'<b>'+(at>j?vals[j]:'—')+'</b></div>').join('')
+ $('trace').innerHTML=['Input length','Input width','Calculate','Display'].slice(0,at).map((v,j)=>'<tr class="'+(at===j+1?'on':'')+'"><td>'+v+'</td>'+vals.map((n,k)=>'<td>'+(k===j?n:'')+'</td>').join('')+'</tr>').join('')
+ $('note').textContent=ok?['START · Predict the output, then press Play or Step →.','Read '+L+' and store it in length.','Read '+W+' and store it in width.',L+' × '+W+' = '+area+'. Store this value in area.','Screen output · '+area+'. Displaying area leaves its value unchanged.','END · The rectangle covers '+area+' square units. Change a dimension to try again.'][at]:'Enter whole numbers between 1 and 999.'
+}
+function move(d){stop();if(!valid())return;const old=at;at=Math.max(0,Math.min(5,at+d));draw(old)}
+function play(){if(timer)return stop();if(!valid())return;if(at===5)at=0;timer=setInterval(()=>{let old=at;at++;draw(old)},rate);draw()}
+function assess(mode){
+ const a=answers[page],expected=a.map((_,j)=>page===2?choose[j][1]:page===5?quiz[j][2]:j)
+ let wrong=expected.map((v,j)=>v===a[j]?-1:j).filter(j=>j>=0)
+ if(mode==='show'){
+ answers[page]=expected;shown.add(page);done.delete(page);go(page)
+ if(page===5)say(quiz.map((q,i)=>(i+1)+'. '+q[3]).join(' ')+' Retry for a scored attempt.')
+ return
+ }
+ if(!wrong.length){
+ if(shown.has(page))return say('Worked answer shown. Retry to complete it independently.')
+ done.add(page);progress();say(a.length+' / '+a.length+' correct. '+(page===3?'Choose Run to trace your flowchart.':page===5?'Use Review progress to revisit any unfinished skills.':'Ready for the next activity.'),true);return
+ }
+ const j=wrong[0]
+ const help=page===1?info[j][1]:page===2?['A calculation changes a value.','Which shape receives a value?','The answer can be true or false.','Input and output share a symbol.','Look for the terminator.'][j]:page===3?['Begin with the entry point.','Read length before width.','You still need the second measurement.','Both measurements are ready. Calculate now.','Display the calculated value.','Finish after displaying the answer.'][j]:quiz[j][3]
+ if(mode==='check')document.querySelectorAll('[data-slot],[data-q]').forEach((el,k)=>el.classList.toggle('bad',wrong.includes(k)))
+ say((mode==='check'?(a.length-wrong.length)+' / '+a.length+' correct. ':'')+'Review '+(page===1?names[j]:'item '+(j+1))+'. '+help)
+}
+$('view').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if(d.symbol!=null){symbolIndex=+d.symbol;seen.add(symbolIndex);explore();document.querySelector('[data-symbol="'+symbolIndex+'"]').focus({preventScroll:true})}
+ if(d.card!=null){selected=selected===+d.card?null:+d.card;board()}
+ if(d.slot!=null)place(+d.slot)
+}
+$('view').onchange=e=>{if(e.target.dataset.q!=null){answers[page][+e.target.dataset.q]=e.target.value===''?null:+e.target.value;done.delete(page);progress();say();e.target.classList.remove('bad')}}
+$('view').ondragstart=e=>{const el=e.target.closest('[draggable=true]');if(!el)return;selected=el.dataset.card!=null?+el.dataset.card:answers[page][+el.dataset.slot];e.dataTransfer.setData('text/plain',String(selected))}
+$('view').ondragover=e=>{const b=e.target.closest('[data-slot]');if(b&&selected!==null){e.preventDefault();b.classList.add('over')}}
+$('view').ondragleave=e=>e.target.closest('[data-slot]')?.classList.remove('over')
+$('view').ondrop=e=>{e.preventDefault();const b=e.target.closest('[data-slot]');if(b&&selected!==null)place(+b.dataset.slot)}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.tab)}
+$('hint').onclick=()=>assess('hint');$('check').onclick=()=>assess('check');$('answer').onclick=()=>assess('show')
+$('retry').onclick=()=>{answers[page].fill(null);shown.delete(page);done.delete(page);go(page)}
+$('next').onclick=()=>{if(page<5)go(page+1);else{let missing=tabs.filter((_,i)=>!done.has(i));say(missing.length?'Still to complete · '+missing.join(', '):'All six skills complete. You can now read, build and trace a sequence.',!missing.length)}}
+$('back').onclick=()=>go(Math.max(0,page-1))
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select')||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const d=e.key==='ArrowRight'?1:-1;if(page===4)move(d);else if(page+d>=0&&page+d<=5)go(page+d)}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+$('reset').onclick=()=>{seen=new Set([0]);done=new Set();shown=new Set();answers=tabs.map((_,i)=>Array(i===3?6:5).fill(null));symbolIndex=at=0;mark=49;L=8;W=5;rate=1500;hide=false;go(0)}
+$('reset').click()
+</script></html>

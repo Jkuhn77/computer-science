@@ -1,0 +1,188 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selection · Kuhn Computing</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box}body{--m:#60efd0;--d:#b4c6de;--b:#2b405b;--o:#ffb36b;margin:auto;max-width:1340px;padding:18px 3%;background:#080f1c;color:#eef6ff;font:16px/1.45 system-ui}header,footer,.row,.tools,.tile,.pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}small{font:700 12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-1.3px;line-height:1.2}h2{font-size:22px}p,label{color:var(--d)}p{margin:7px 0}button,a,input,select{background:#15263c;border:1px solid #354c68;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;color:inherit;text-decoration:none;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled,a:hover,.over{border-color:var(--m)!important}:focus-visible{outline:3px solid var(--o)}.primary{background:var(--m);font-weight:bold;color:#081526}nav,.grid,.pick,.metrics{display:grid;gap:10px}nav{grid-template-columns:repeat(6,1fr);margin:18px 0 12px}nav button{padding:10px 5px;text-align:left}nav b{display:inline-block;width:23px;margin:0 6px;text-align:center;border-radius:50%;background:#091526;color:var(--d)}nav .complete b{background:var(--m);color:#082132}button[aria-pressed=true],nav [aria-current=step]{border-color:var(--m);color:var(--m);background:#12333d}
+section,footer,.panel{background:#101d30;border:1px solid var(--b);border-radius:16px;min-width:0;padding:16px}footer{margin-top:12px;padding:10px 14px}.grid{grid-template-columns:1fr 1.65fr}.tile{width:100%;margin-top:7px;text-align:left;font-size:16px;flex-wrap:nowrap}.tile span{margin-left:auto;color:var(--m)}svg{display:block;max-width:100%;height:auto}.tile svg{width:86px}.art{background:radial-gradient(#29405b 1px,transparent 1px) 0 0/19px 19px,#091525;border-radius:12px;margin:12px 0;display:grid;place-items:center;padding:12px}.art svg{width:min(100%,385px)}.call,pre,.note{border-radius:9px;background:#091525;padding:12px;margin:10px 0;overflow:auto}.call{border-left:3px solid var(--m);background:#142c40}pre{font:16px/1.6 monospace;color:#c6a9ff}#feedback{color:#ffda8a;margin-top:8px}#feedback:empty{display:none}.good{color:var(--m)!important}.bad{border-color:#ff8c90!important}.pick{grid-template-columns:repeat(5,1fr);margin:14px 0}.pick button{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;padding:8px}.pick svg{width:130px}.drop{border:2px dashed #48617e;background:#0b1727;min-height:110px}.token{cursor:grab}.token[aria-pressed=true]{border-color:var(--o);color:var(--o)}.pair{justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b)}.pair select{width:200px}option{background:#102038}input{width:72px;cursor:text}code{color:#e2d5ff}.build{display:grid;grid-template-columns:1fr 1fr;gap:20px}.build>div{min-width:0}.slot{display:block;margin:auto;width:min(100%,310px);padding:3px;min-height:48px}.slot svg{width:210px;margin:auto}.down{text-align:center;color:#8daac6;line-height:20px}.run{display:grid;grid-template-columns:32% 1fr;gap:16px}.chart{display:grid;place-items:center;background:#091525;border-radius:12px;padding:6px}.chart svg{width:min(100%,278px);max-height:450px}.run>div{min-width:0}.metrics{grid-template-columns:repeat(3,1fr)}.metrics div{background:#091525;color:var(--d);padding:8px 12px;border-radius:9px}.metrics b{display:block;color:white;font:700 21px monospace}.on{background:#543623!important;color:#ffd2a5!important}.scroll{overflow:auto}table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}td,th{padding:5px;border-bottom:1px solid var(--b)}th{color:var(--d)}pre span{display:block;padding:1px 5px}progress{accent-color:var(--m);width:100px}#status{font-size:14px;color:var(--d)}.muted{font-size:14px;color:var(--d)}
+@media(max-width:850px){nav{grid-template-columns:repeat(3,1fr)}.grid,.run{grid-template-columns:1fr}.grid aside{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tile{font-size:12px;display:grid;justify-items:center;padding:5px;min-width:0;gap:3px;text-align:center}.tile span{margin:auto}.tile svg{width:58px}.pick{grid-template-columns:repeat(2,1fr)}.chart svg{max-height:360px}.run .tools{margin:6px 0}}
+@media(max-width:570px){body{padding:12px 2%;font-size:14px}section,footer{padding:10px}nav{gap:4px}nav button{font-size:12px}nav b{margin:0 2px;width:18px}.grid aside{grid-template-columns:repeat(3,1fr)}.build{gap:8px}.slot{font-size:12px}.pair select{width:100%}.metrics div{padding:6px}button,a{padding:7px 9px}.run pre{font-size:13px}.tile{display:flex;flex-direction:column}.tile svg{width:55px}.tile span{display:none}}
+[hidden]{display:none!important}.build .token{padding:3px}.build .token svg{width:205px;margin:auto}.build .line{margin:6px 0;gap:5px}.build .slot{min-height:44px}.build .slot svg{width:205px}.build .down{line-height:16px}
+@media(min-width:851px) and (max-height:850px){body{padding-block:7px}nav{margin:8px 0}nav button{padding-block:6px}h1{font-size:28px}section,footer{padding:9px 14px}footer{margin-top:7px}#task{margin:3px 0 7px}.chart svg{max-height:391px}pre{padding:6px;margin:6px 0;font-size:15px;line-height:1.35}.metrics div{padding:5px 10px}.call{padding:7px;margin:6px 0}td,th{padding:3px}.pair{padding:6px 0}.build .slot svg,.build .token svg{width:175px}.build .slot{min-height:44px}.build .down{line-height:15px}.art{margin:6px 0}.tile{padding:7px}.grid .panel{padding:10px}.pick{margin:8px 0}}
+#layout{display:grid;grid-template-columns:30% 1fr;gap:12px}#chart{display:flex;flex-direction:column;align-items:center;background:#0a1525;border-radius:12px;padding:8px}#flow{width:100%;height:clamp(380px,calc(100vh - 322px),575px)}#side{min-width:0}#bar{margin:12px 0}.metrics{grid-template-columns:repeat(4,1fr)}.metrics div{min-width:0;padding:7px}.metrics b{font-size:18px}.metrics div:last-child{border:1px solid #695893}#sheet input{width:100%;min-width:0;padding:5px;text-align:center;border-radius:5px}#sheet{table-layout:fixed}#sheet th,#sheet td{padding:4px}#sheet th:first-child{width:12%}#sheet td{height:28px}#sheet .future{color:var(--d)}#sheet .ready{background:#143041}#ask{margin-top:9px}#ask button{padding:6px 9px}#answer{width:95px}.tools label{font-size:14px}.call{padding:9px}#feed{color:#ffd078}#rail button{padding:6px 10px}#rail{gap:4px}#code{font-size:15px;line-height:1.35}#note{min-height:44px}#status{font-size:13px}details{margin-top:10px;color:var(--d)}summary{cursor:pointer;color:var(--m)}.current{color:var(--o)}#sheet input.bad{background:#552c36}#flow text{font-size:16px}
+@media(min-width:851px) and (max-height:810px){#bar{margin:6px 0}#flow{height:392px}#sheet td,#sheet th{padding:2px;height:24px}#sheet input{padding:3px}#code{font-size:14px;line-height:1.2}#side .call{margin:5px 0}#ask{margin-top:5px}#layout{gap:10px}}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#flow{height:345px}.metrics{grid-template-columns:repeat(2,1fr)}#sheet th{font-size:12px}#side{scroll-margin:10px}#sheet th,#sheet td{padding:2px}#sheet input{padding:5px 0;font-size:12px}#code{font-size:13px}}
+@media(min-width:1050px){
+#layout{grid-template-columns:26% 1fr}#side{display:grid;grid-template-columns:42% 1fr;gap:14px}
+#source,#record{min-width:0}#record{border-left:1px solid var(--b);padding-left:12px}
+#flow{height:clamp(370px,calc(100dvh - 321px),550px)}
+.metrics{grid-template-columns:1fr 1fr}#sheet th,#sheet td{font-size:13px;padding:3px}#sheet input{font-size:13px;padding:5px 1px}
+#code{font-size:14px}#ask{gap:5px}#ask label{width:100%}#feed{font-size:14px}#ask button{font-size:13px}#task{font-size:14px}
+}
+@media(min-width:1050px) and (max-height:780px){#note{font-size:14px}#flow{height:410px}.metrics div{font-size:14px;padding:4px 8px}#code{padding:5px}#record .row{gap:2px}}
+footer{position:sticky;bottom:2px;z-index:2}
+@media(max-width:850px){footer{position:static}}
+#layout{grid-template-columns:39% 1fr}#side{display:block}#record{border:0;padding:0}#trace td,#trace th{padding:5px}#trace select{max-width:100%;padding:5px}#feed{margin:5px 0}#feed:empty{display:none}#inputs button{padding:5px 10px}#inputs input[type=range]{width:115px;padding:0;accent-color:var(--m)}.tools button[aria-pressed=true]{color:var(--m)}#task{margin:5px 0 10px}#work{background:#0b1728;border-radius:12px;padding:12px}#work p{margin:3px 0 8px}#buttons{margin-top:8px}#flow{height:clamp(385px,calc(100dvh - 328px),545px)}#trace{margin:6px 0}#code{font-size:15px;line-height:1.35}.metrics{grid-template-columns:1fr 1.4fr 1fr}.metrics b{font-size:16px}#task,#status,.muted{font-size:14px}#work button{padding:6px 10px}#flow text{font-size:17px;font-weight:600}#flow .tag{font-size:15px}#flow .branch{transition:opacity .25s}#work label{display:flex;justify-content:space-between;margin:6px 0;align-items:center}#note{min-height:0}#work tr.highlight{background:#173846}
+@media(min-width:851px) and (max-height:800px){#flow{height:390px}#code{margin:5px 0;line-height:1.14;font-size:14px}#work{padding:8px}#note{margin:6px 0;padding:6px 10px}#trace td,#trace th{padding:3px}#task{margin:3px 0 6px}#bar{margin:5px 0}#work p{font-size:14px}}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#flow{height:345px}#rail{gap:4px}#rail button{font-size:12px;padding:7px}#trace select{font-size:12px}#inputs{gap:5px}#inputs input[type=range]{width:87px}#work{padding:7px}.metrics b{font-size:14px}#chart{padding:3px}}
+</style>
+<header><div><small>GCSE　/　Flowcharts　/　Lesson 03</small><h1>Selection</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+
+<div id="bar" class="row"><div id="rail" class="tools"><button>Watch</button><button>Predict</button><button>Trace</button><button>Boundary lab</button></div><div class="tools"><select id="example" aria-label="Scenario"><option>Exam result</option><option>Bus fare</option><option>Guessing game</option></select><div id="inputs" class="tools"><label><span id="var"></span> <input type="number" min="0" required id="num"></label><input id="slider" type="range" min="0" aria-label="Input value"><span class="tools" id="quick"></span><button id="random">Random</button></div></div></div>
+<section><div class="row"><h2 id="title"></h2><span id="status"></span></div><p id="task"></p>
+<div id="layout"><div id="chart"><small id="stage"></small><svg id="flow" viewBox="0 0 452 413" role="img" aria-label="Decision flowchart with True and False branches"></svg></div>
+<div id="side"><div class="row"><small>Python</small><button id="toggle">Hide Python</button></div><pre id="code"></pre>
+<div class="metrics" id="metrics"></div><div id="note" class="call"></div>
+<div id="work"></div>
+<div class="tools" id="buttons"><button id="check" class="primary">Check</button><button id="hint">Hint</button><button id="answer">Show answer</button><button id="retry">Retry</button></div><p id="feed" role="status"></p></div></div></section>
+<footer><div class="tools"><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play" class="primary">▶ Play</button><button id="next">Next →</button><select id="speed" aria-label="Speed"><option value="2400">Slow</option><option value="1500" selected>Normal</option><option value="850">Fast</option></select></div><div class="tools"><span id="progressText"></span><button id="continue">Try Predict →</button></div></footer>
+<details class="panel"><summary>Revision · Selection, comparisons and boundary tests</summary>
+<p>Selection chooses a path. A diamond asks a question with a Boolean result. When the result is True, Python runs the indented IF block. When it is False, Python runs the ELSE block. In these examples exactly one output runs before the paths rejoin.</p>
+<p>In Python, &gt;= means greater than or equal to, &lt; means strictly less than, and == tests for equality. A single = assigns a value. The flowchart uses mathematical symbols for these comparisons.</p>
+<p>For a whole-number boundary, try one value below, the boundary itself and one above. If the pass mark is 50, both &gt; and &gt;= give the same answer for 49 and 51. Testing 50 reveals the difference.</p>
+</details><p><a href="flowchart_sequence.html">← Lesson 2 · Sequence</a></p>
+<script>
+const $=id=>document.getElementById(id)
+const tasks=[
+ ['mark',50,100,'≥','>=','Pass','Fail','A mark of 50 or more is a pass.','Include the pass mark itself.','>','>'],
+ ['age',16,100,'<','<','Child','Adult','Passengers under 16 pay the child fare. Everyone else pays the adult fare.','Under 16 means strictly younger than 16.','≤','<='],
+ ['guess',7,20,'=','==','Correct','Try again','The secret number is 7. Only an exact match wins.','Compare for equality. In Python, == checks whether two values match.','≠','!=']]
+const modes=['Watch','Predict','Trace','Boundary lab'],green='#60efd0',red='#ff939c',orange='#ffb36b',grey='#98aec9',yellow='#ffdb78',purple='#c6a9ff'
+let mode=0,id=0,n=49,pos=0,timer=null,hide=false,shown=false,choice='',done=new Set(),locked=false,variant=0,valid=true
+const cfg=()=>tasks[id],test=(x,alt=0)=>{let b=cfg()[1];return [x>=b,x<b,x===b][id]!==Boolean(alt)}
+const truth=b=>b?'True':'False',output=b=>cfg()[b?5:6],values=()=>[-1,0,1].map(d=>cfg()[1]+d)
+const expr=(v,alt=variant)=>v+' '+cfg()[alt?9:3]+' '+cfg()[1]
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function graph(old){
+ const e=cfg(),result=test(n,variant),active=pos===3||pos===4
+ function node(k,x,y,d,label,c,on=pos===k){
+ const ink=on?orange:c
+ return '<g transform="translate('+x+' '+y+')"><path d="'+d+'" stroke="'+ink+'" fill="'+ink+'" fill-opacity="'+(on?.23:.1)+'" stroke-width="'+(on?3:2)+'"/><text text-anchor="middle" y="6" fill="'+ink+'">'+esc(label)+'</text></g>'
+ }
+ const pill='M-52 -21H52A21 21 0 0 1 52 21H-52A21 21 0 0 1 -52 -21Z',io='M-77 -22H98L77 22H-98Z'
+ let routes=['','M226 49V81','M226 125V149','M226 195H'+(result?108:344)+'V277','M'+(result?108:344)+' 321V345H226V365']
+ const wire=(d,c=grey)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/>'
+ const tip=(x,y,c=grey)=>'<path d="M'+x+' '+y+'l-6 -9h12Z" fill="'+c+'"/>'
+ let z=wire('M226 49V81 M226 125V149 M226 345V365')+tip(226,81)+tip(226,149)+tip(226,365)
+ for(const yes of [true,false]){
+ const x=yes?108:344,c=yes?green:red,selected=active&&yes===result
+ z+='<g class="branch" opacity="'+(active&&!selected?.33:1)+'">'+wire('M'+(yes?117:335)+' 195H'+x+'V277 M'+x+' 321V345H226',c)+tip(x,277,c)+'<text x="'+(yes?72:382)+'" y="232" fill="'+c+'" text-anchor="middle">'+truth(yes)+'</text>'+node(3,x,299,io,'OUTPUT “'+output(yes)+'”',purple,selected&&pos===3)+'</g>'
+ }
+ z+=node(0,226,28,pill,'START',green)+node(1,226,103,io,'INPUT '+e[0],purple)+node(2,226,195,'M-109 0L0 -46L109 0L0 46Z',expr(e[0])+'?',yellow)+node(4,226,386,pill,'END',green)
+ if(old===pos-1&&pos&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let route=routes[pos];if(pos===3)route='M'+(result?117:335)+' 195H'+(result?108:344)+'V277'
+ z+='<circle id="dot" r="6" fill="'+orange+'"><animateMotion path="'+route+'" dur=".55s" fill="freeze"/></circle>'
+ }
+ $('flow').innerHTML=z
+ const dot=$('dot');if(dot){dot.firstChild.beginElement();setTimeout(()=>dot.remove(),560)}
+}
+function say(s='',good=false){$('feed').textContent=s;$('feed').className=good?'good':''}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function score(){
+ Array.from($('rail').children).forEach((el,j)=>{el.setAttribute('aria-pressed',mode===j);el.textContent=(done.has(id+'-'+j)?'✓ ':'')+modes[j]})
+ $('progressText').textContent=done.size+' / 12 complete'
+}
+function select(label,opts){return '<select class="entry" aria-label="'+label+'"><option value="">?</option>'+opts.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select>'}
+const gate=()=>mode>0&&mode<3&&pos===2&&!locked
+function render(old){
+ const e=cfg(),b=test(n,variant),result=truth(b),out=output(b),answered=pos>=3,op=e[variant?10:4],lab=mode===3
+ if(pos===4&&!shown&&!lab)done.add(id+'-'+mode)
+ score();say()
+ $('title').textContent=['Will the student pass?','Which fare applies?','Did you guess correctly?'][id]
+ $('task').textContent=e[7]+' '+['Follow the orange highlight to see which output runs.','At the diamond, predict the branch before continuing.','At the diamond, complete the trace before running the output.','Compare two conditions. Which one follows the rule for all three inputs?'][mode]
+ $('status').textContent='Whole numbers · 0 to '+e[2]
+ $('stage').textContent=lab?'Test a boundary':[ 'Start','Read the input','Test the condition','Follow '+result,'End'][pos]
+ $('back').disabled=!valid||!pos;$('next').disabled=!valid||pos===4||gate()
+ $('next').textContent=pos===3?'Finish →':'Next →'
+ for(let k of ['play','speed','back','next'])$(k).hidden=lab
+ $('play').disabled=!valid||gate();$('play').textContent=timer?'Ⅱ Pause':pos===4?'↻ Replay':'▶ Play'
+ $('continue').textContent=lab?(id===2?'First example ↺':'Next example →'):'Try '+modes[mode+1]+' →'
+ $('buttons').hidden=!valid||!(gate()||lab&&!locked)
+ $('code').hidden=hide;$('toggle').textContent=hide?'Show Python':'Hide Python'
+ $('random').hidden=lab;$('slider').disabled=$('num').disabled=lab
+ $('quick').innerHTML=values().map(x=>'<button data-value="'+x+'" aria-pressed="'+(x===n&&valid)+'">'+x+'</button>').join('')
+ if(!valid){$('note').textContent='Enter a whole number between 0 and '+e[2]+'.';for(const k of ['code','flow','metrics','work'])$(k).innerHTML='';return}
+ graph(old)
+ const lines=[e[0]+' = int(input())','if '+e[0]+' '+op+' '+e[1]+':','    print("'+e[5]+'")','else:','    print("'+e[6]+'")']
+ $('code').innerHTML=lines.map((l,i)=>'<span class="'+((pos===1&&i===0||pos===2&&i===1||pos===3&&(b?i===2:i>=3))?'on':'')+'">'+(i+1)+'   '+esc(l)+'</span>').join('')
+ $('metrics').innerHTML=[ [e[0],pos?n:'—'],['Condition',answered?result:pos===2?'?':'—'],['Output',answered?out:'—'] ].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')
+ $('note').textContent=['START · Press Next or Play. Only one branch will run.','Store '+n+' in '+e[0]+'. No output has been produced.',expr(n)+'  →  ?   '+(gate()?'Make your prediction below.':'Evaluate this comparison.'),expr(n)+' is '+result+'. '+(b?'Run the IF block.':'Run the ELSE block.')+' Display “'+out+'”.','END · The branches rejoin. The only output was “'+out+'”.'][pos]
+ const head='<table id="trace"><thead><tr><th>'+e[0]+'</th><th>'+esc(expr(e[0]))+'</th><th>Output</th></tr></thead>'
+ const opts=['True','False'],outs=[e[6],e[5]]
+ if(lab){
+ $('note').textContent='Select A or B to preview it on the chart. Use the three input buttons to compare each boundary value.'
+ $('work').innerHTML='<div class="tools">'+(id===1?[1,0]:[0,1]).map(j=>'<button data-variant="'+j+'" aria-pressed="'+(variant===j)+'">'+(j===(id===1?1:0)?'A':'B')+' · '+esc(expr(e[0],j))+'</button>').join('')+'</div><table id="trace"><tr><th>Input</th><th>A output</th><th>B output</th></tr>'+values().map(v=>'<tr class="'+(n===v?'highlight':'')+'"><td>'+v+'</td><td>'+output(test(v,id===1?1:0))+'</td><td>'+output(test(v,id===1?0:1))+'</td></tr>').join('')+'</table><label>Which rule matches? '+select('Correct condition',['A','B'])+'</label><label>Result at '+e[1]+' under the correct rule '+select('Boundary result',outs)+'</label>'
+ if(locked){fill();say((shown?'Worked answer · ':'Correct rule · ')+expected()[0]+'. At '+e[1]+', '+expr(e[1],0)+' is '+truth(test(e[1]))+'. '+e[8],true)}
+ }else if(gate()&&mode===1){
+ $('work').innerHTML='<p>Which branch will the program follow?</p><div class="tools">'+opts.map(t=>'<button data-choice="'+t+'" aria-pressed="'+(choice===t)+'">'+t+'</button>').join('')+'</div>'
+ }else{
+ $('work').innerHTML='<small>Trace table · one run</small>'+head+'<tr><td>'+(pos?n:'—')+'</td><td>'+(answered?result:gate()?select('Condition result',opts):'—')+'</td><td>'+(answered?out:gate()?select('Output',outs):'—')+'</td></tr></table>'
+ }
+ if(shown&&!lab)say('Worked example. Reset for an independent attempt.')
+}
+function expected(){return mode===3?[id===1?'B':'A',output(test(cfg()[1]))]:[truth(test(n)),output(test(n))]}
+function fill(){document.querySelectorAll('.entry').forEach((el,i)=>{el.value=expected()[i];el.disabled=true})}
+function check(show){
+ const ans=expected(),inputs=mode===1?[choice]:Array.from(document.querySelectorAll('.entry'),el=>el.value)
+ if(!show){
+ if(inputs.includes(''))return say('Choose an answer for each question first.')
+ if(inputs[0]!==ans[0])return say((mode===3?'Check the outputs against the rule. ':'Recheck '+expr(n)+'. ')+cfg()[8])
+ if(inputs.length>1&&inputs[1]!==ans[1])return say('Your first choice is correct. Follow that path to its OUTPUT symbol.')
+ }
+ shown=show;locked=true
+ if(mode===3){variant=0;n=cfg()[1];sync();if(!show)done.add(id+'-3');render();if(show)say('Worked answer · '+ans.join(' → ')+'. '+cfg()[8]+' Reset to try again.')}
+ else{pos=3;render(2);say((show?'Worked answer. ':'Correct. ')+cfg()[8]+' Press Finish to reach END.',!show)}
+}
+function preview(){
+ const entries=Array.from(document.querySelectorAll('.entry'),el=>el.value)
+ sync();render()
+ if(!locked)document.querySelectorAll('.entry').forEach((el,i)=>el.value=entries[i])
+}
+function sync(){$('num').value=$('slider').value=n}
+function reset(){
+ stop();choice='';shown=locked=false;variant=0;valid=true
+ if(mode===3)n=cfg()[1]
+ pos=mode===3?3:mode===0?0:2
+ sync();render()
+}
+function setup(){
+ const e=cfg();$('var').textContent=e[0];$('num').max=$('slider').max=e[2];n=e[1]-1;reset()
+}
+function move(d){
+ if(!valid||mode===3||d>0&&gate())return
+ const old=pos
+ pos=Math.max(0,Math.min(4,pos+d))
+ if(pos<=2){locked=false;choice=''}
+ if(pos===4||gate())stop()
+ render(old)
+}
+function play(){
+ if(timer)return stop()
+ if(pos===4){pos=0;choice='';shown=locked=false}
+ timer=setInterval(()=>move(1),+$('speed').value);move(1)
+}
+$('rail').onclick=e=>{if(e.target.tagName==='BUTTON'){mode=Array.from($('rail').children).indexOf(e.target);reset()}}
+$('example').onchange=()=>{id=$('example').selectedIndex;setup()}
+$('num').oninput=e=>{stop();valid=e.target.validity.valid;if(!valid)return render();n=+e.target.value;$('slider').value=n;pos=mode?2:0;shown=locked=false;choice='';render()}
+$('slider').oninput=e=>{n=+e.target.value;reset()}
+$('quick').onclick=e=>{if(e.target.dataset.value!=null){n=+e.target.dataset.value;if(mode===3)preview();else reset()}}
+$('random').onclick=()=>{n=Math.floor(Math.random()*(cfg()[2]+1));reset()}
+$('work').onclick=e=>{
+ const d=e.target.dataset
+ if(d.choice){choice=d.choice;render()}
+ if(d.variant!=null){variant=+d.variant;preview()}
+}
+$('toggle').onclick=()=>{hide=!hide;$('code').hidden=hide;$('toggle').textContent=hide?'Show Python':'Hide Python'}
+$('check').onclick=()=>check(false);$('answer').onclick=()=>check(true)
+$('hint').onclick=()=>say(cfg()[8]);$('retry').onclick=reset;$('reset').onclick=reset
+$('back').onclick=()=>{stop();move(-1)};$('next').onclick=()=>{stop();move(1)};$('play').onclick=play
+$('speed').onchange=()=>{if(timer){clearInterval(timer);timer=setInterval(()=>move(1),+$('speed').value)}}
+$('continue').onclick=()=>{if(mode===3){mode=0;id=(id+1)%3;$('example').selectedIndex=id;setup()}else{mode++;reset()}}
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault();stop()
+ const d=e.key==='ArrowRight'?1:-1
+ if(mode===3){n=values()[(values().indexOf(n)+3+d)%3];preview()}
+ else move(d)
+}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+setup()
+</script></html>

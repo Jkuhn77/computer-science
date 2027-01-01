@@ -1,0 +1,69 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Debugging flowcharts · Kuhn Computing</title><link rel="icon" href="/favicon.ico"><link rel="icon" href="/favicon.png" type="image/png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:16px 3%;background:#080f1c;color:#edf5ff;font:16px/1.45 system-ui;--m:#60efd0;--b:#293f59;--d:#b2c7df;--o:#ffbe72}
+header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between}small{font:bold 12px monospace;letter-spacing:1.6px;color:var(--m)}h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px}h2{font-size:19px}p{color:var(--d);margin:6px 0 12px}
+button,a{background:#192a40;color:inherit;text-decoration:none;padding:8px 13px;border:1px solid #38516e;font:600 14px system-ui;border-radius:9px;cursor:pointer}button:hover,a:hover,.sel{border-color:var(--m);color:var(--m);background:#14353d}button:disabled{opacity:.42;cursor:default}.primary{background:var(--m);color:#082338}nav{margin:14px 0}nav button{flex:auto}main{display:grid;grid-template-columns:1fr 1.12fr;gap:14px}section{border:1px solid var(--b);border-radius:16px;background:#101d30;padding:16px;min-width:0}svg{display:block;width:100%;height:clamp(320px,53vh,480px);background:radial-gradient(#253b53 1px,transparent 1px) 0 0/16px 16px;border-radius:12px;background-color:#091524;margin:10px 0}text{fill:white;font:bold 16px monospace;text-anchor:middle}.on{stroke:#ffbc65;stroke-width:3;fill:#60391b}#note{min-height:54px;color:var(--o);padding:4px}#tests{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#tests button{padding:7px 2px;font:700 17px monospace}hr{border:none;border-top:1px solid var(--b);margin:14px 0}#answers{display:flex;flex-direction:column;gap:6px}#answers button{text-align:left;font:15px monospace}#msg{padding:10px;background:#0a1626;border-left:3px solid var(--m);margin-top:12px}footer{margin-top:12px;color:var(--d);font-size:14px}b{color:var(--m)}#results{margin:10px 0;color:var(--d)}.fail{color:var(--o)}@media(max-width:800px){main{grid-template-columns:1fr}section{padding:12px}svg{height:auto}button,a{padding:8px}nav button{flex:1 1 43%}}
+</style>
+<header><div><small>GCSE / FLOWCHARTS / LESSON 07</small><h1>Debugging flowcharts</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<nav id="tabs"></nav>
+<main><section><div class="row" style="justify-content:space-between"><h2 id="version"></h2><small id="step"></small></div>
+<svg viewBox="0 0 480 410" role="img" aria-label="Flowchart with a decision and two output paths"><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#9db7d0" d="M0 0L6 3L0 6Z"/></marker></defs>
+<g fill="none" stroke="#9db7d0" stroke-width="2" marker-end="url(#tip)"><path d="M240 48V76"/><path d="M240 120V148"/><path id="yes" d="M95 204H82V273"/><path id="no" d="M385 204H398V273"/><path id="left" d="M82 317V338H240V362"/><path id="right" d="M398 317V338H240V362"/></g>
+<g fill="#14373c" stroke="#60efd0" stroke-width="1.6"><rect id="n0" x="182" y="10" width="116" height="38" rx="19"/><rect id="n4" x="182" y="362" width="116" height="38" rx="19"/></g>
+<g fill="#282748" stroke="#bcabff" stroke-width="1.6"><path id="n1" d="M151 76H347L329 120H133Z"/><path id="nt" d="M23 273H161L141 317H3Z"/><path id="nf" d="M339 273H477L457 317H319Z"/></g>
+<path id="n2" d="M240 148L385 204L240 260L95 204Z" stroke="#ffda83" fill="#433522" stroke-width="2"/>
+<text x="240" y="35">START</text><text id="input" x="240" y="104"></text><text id="condition" x="240" y="210"></text><text x="47" y="232" style="fill:#60efd0">True</text><text x="435" y="232" style="fill:#ffb36b">False</text><text x="82" y="291">OUTPUT</text><text x="398" y="291">OUTPUT</text><text id="a" x="82" y="310"></text><text id="b" x="398" y="310"></text><text x="240" y="387">END</text></svg>
+<div id="note" aria-live="polite"></div><div class="row"><button id="reset">↺ Trace</button><button id="prev">← Back</button><button id="play">▶ Play</button><button class="primary" id="next">Next →</button></div></section>
+<section><small id="count"></small><h2 id="title"></h2><p id="brief"></p>
+<h2>1 · Predict the output</h2><p>Choose an input. Follow the diamond as written. Predict the original output before tracing.</p><div id="tests"></div><div class="row" id="guess" style="margin-top:9px"></div><div id="results"></div>
+<hr><h2>2 · Repair the decision</h2><p>Find an input where the program breaks the rule. Then choose a replacement and run all five tests.</p><div id="answers"></div>
+<div class="row" style="margin-top:10px"><button class="primary" id="check">Run tests</button><button id="hint">Hint</button><button id="undo">Restart case</button></div>
+<div id="msg" role="status"></div></section></main>
+<footer><span>← → Step through the trace · Orange marks the current symbol.</span><button id="forward">Next case →</button></footer>
+<script>
+const $=id=>document.getElementById(id)
+const cases=[
+['Exam result','A mark of 50 or more earns a pass.','mark',[49,50,51,75,0],'Pass','Fail',['> 50','≥ 51','≥ 50','≤ 50'],2,'Does a mark of exactly 50 pass the test?'],
+['Free delivery','Orders over £25 qualify for free delivery. Use whole pounds.','cost',[24,25,26,0,45],'Free','Paid',['≥ 25','> 25','< 25','= 25'],1,'Over £25 excludes £25 itself.'],
+['Valid score','A score is valid from 1 to 10 inclusive. Both limits must hold.','score',[0,1,6,10,11],'Valid','Invalid',['≥ 1 OR score ≤ 10','> 1 AND score < 10','≥ 1 AND score < 10','≥ 1 AND score ≤ 10'],3,'Try 0. One true comparison makes OR true.'],
+['Outside hours','The desk is closed before 9 and from 17 onwards. Use whole hours on a 24-hour clock.','hour',[8,9,13,16,17],'Closed','Open',['< 9 AND hour ≥ 17','< 9 OR hour ≥ 17','≤ 9 OR hour ≥ 17','< 9 OR hour > 17'],1,'Can one hour be both before 9 and at least 17?']]
+let c,x,k,i,timer,unlocked,report,done=new Set()
+const test=(v,j)=>[[v>50,v>=51,v>=50,v<=50],[v>=25,v>25,v<25,v===25],[v>=1||v<=10,v>1&&v<10,v>=1&&v<10,v>=1&&v<=10],[v<9&&v>=17,v<9||v>=17,v<=9||v>=17,v<9||v>17]][c][j]
+const output=(v,j)=>cases[c][test(v,j)?4:5]
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function load(n){c=n;x=cases[c][3][0];k=i=0;unlocked=report=false;stop();$('msg').textContent='Start with a prediction or press Next to trace the original flowchart.';draw()}
+function buttons(id,items,fn,selected){$(id).replaceChildren(...items.map((s,j)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>fn(j);b.classList.toggle('sel',selected===j);return b}))}
+function draw(){
+let [name,rule,v,vals,a,b,opts,key]=cases[c]
+buttons('tabs',cases.map(([s],j)=>(done.has(j)?'✓ ':'')+(j+1)+' · '+s),load,c)
+$('count').textContent=done.size+' / 4 CASES SOLVED';$('title').textContent=name;$('brief').textContent=rule
+$('input').textContent='INPUT '+v;$('condition').textContent=v+' '+opts[k]+'?';$('condition').style.fontSize=c>=2?'13px':'17px'
+$('a').textContent=a;$('b').textContent=b;$('version').textContent=k?'Your revised flowchart':'Original flowchart'
+buttons('tests',vals.map(y=>y+(report?(test(y,k)===test(y,key)?' ✓':' ×'):'')),j=>{stop();x=vals[j];i=0;$('msg').textContent=k?'Trace your change for this input.':'Predict the output for '+v+' = '+x+'.';draw()},vals.indexOf(x))
+buttons('guess',[a,b],j=>{let ok=[a,b][j]===output(x,0);stop();i=4;draw();$('msg').textContent=(ok?'Correct prediction. ':'Follow the '+test(x,0)+' branch. ')+(unlocked?'You can now repair the decision.':'Try another input to expose the fault.')})
+$('guess').hidden=!!k;$('guess').style.display=k?'none':'flex'
+let yes=test(x,k),actual=output(x,k),expected=output(x,key)
+if(i>=3&&actual!==expected)unlocked=true
+$('results').innerHTML='Expected <b>'+expected+'</b>　 Actual <b class="'+(actual!==expected?'fail':'')+'">'+(i>=3||report?actual:'—')+'</b>'+(i>=3||report?(actual===expected?' · Match':' · Fault found'):'')
+buttons('answers',opts.slice(1).map(s=>v+' '+s),j=>{stop();k=j+1;i=0;report=false;$('msg').textContent='The diamond has changed. Run the tests to check every input.';draw()},k-1)
+for(let el of $('answers').children)el.disabled=!unlocked
+$('check').disabled=!k
+$('step').textContent='STEP '+(i+1)+' / 5'
+document.querySelectorAll('svg .on').forEach(el=>el.classList.remove('on'))
+$('n'+[0,1,2,yes?'t':'f',4][i]).classList.add('on')
+for(let id of ['yes','no','left','right'])$(id).style.stroke=(i>=2&&id===(yes?'yes':'no')||i>=4&&id===(yes?'left':'right'))?'#ffbe72':''
+$('note').textContent=['Start with '+v+' = '+x+'.','Read '+x+' into '+v+'.',x+' '+opts[k].replace(v,x)+' is '+yes+'. Follow the '+(yes?'True':'False')+' arrow.','Display “'+actual+'”. The rule requires “'+expected+'”.',actual===expected?'This input passes. Check the other inputs too.':'This input exposes the error. Compare the condition with the rule.'][i]
+$('prev').disabled=!i;$('next').disabled=i===4;if(i===4)stop()
+}
+function move(d){stop();i=Math.max(0,Math.min(4,i+d));draw()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reset').onclick=()=>move(-4)
+$('play').onclick=()=>{if(timer)return stop();if(i===4)move(-4);$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{i++;draw()},1300)}
+$('check').onclick=()=>{stop();report=true;let e=cases[c],bad=e[3].filter(y=>test(y,k)!==test(y,e[7]));if(!bad.length)done.add(c);else x=bad[0];i=4;draw();$('msg').textContent=bad.length?(5-bad.length)+'/5 passed. Trace '+x+' to see why it failed. Try another condition.':'5/5 passed. '+e[1]+' '+(done.size===4?'All four cases solved!':'Move on to the next case.')}
+$('hint').onclick=()=>$('msg').textContent=cases[c][8]
+$('undo').onclick=()=>{done.delete(c);load(c)}
+$('forward').onclick=()=>load((c+1)%4)
+document.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+load(0)
+</script></html>

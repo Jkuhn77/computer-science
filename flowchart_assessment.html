@@ -1,0 +1,109 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flowchart assessment · Kuhn Computing</title><link rel="icon" href="/favicon.ico"><link rel="icon" href="/favicon.png" type="image/png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:16px 3%;background:#080f1c;color:#edf5ff;font:16px/1.45 system-ui;--m:#60efd0;--b:#293f59;--d:#b2c7df;--o:#ffbe72}
+header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between}small{font:bold 12px monospace;letter-spacing:1.6px;color:var(--m)}h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px}h2{font-size:19px}p{color:var(--d);margin:6px 0 12px}
+button,a{background:#192a40;color:inherit;text-decoration:none;padding:8px 13px;border:1px solid #38516e;font:600 14px system-ui;border-radius:9px;cursor:pointer}button:hover,a:hover,.sel{border-color:var(--m);color:var(--m);background:#14353d}button:disabled{opacity:.42;cursor:default}.primary{background:var(--m);color:#082338}nav{margin:14px 0}nav button{flex:auto}main{display:grid;grid-template-columns:1fr 1.12fr;gap:14px}section{border:1px solid var(--b);border-radius:16px;background:#101d30;padding:16px;min-width:0}svg{display:block;width:100%;height:clamp(320px,53vh,480px);background:radial-gradient(#253b53 1px,transparent 1px) 0 0/16px 16px;border-radius:12px;background-color:#091524;margin:10px 0}text{fill:white;font:bold 16px monospace;text-anchor:middle}.on{stroke:#ffbc65;stroke-width:3;fill:#60391b}#note{min-height:54px;color:var(--o);padding:4px}#tests{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#tests button{padding:7px 2px;font:700 17px monospace}hr{border:none;border-top:1px solid var(--b);margin:14px 0}#answers{display:flex;flex-direction:column;gap:6px}#answers button{text-align:left;font:15px monospace}#msg{padding:10px;background:#0a1626;border-left:3px solid var(--m);margin-top:12px}footer{margin-top:12px;color:var(--d);font-size:14px}b{color:var(--m)}#results{margin:10px 0;color:var(--d)}.fail{color:var(--o)}@media(max-width:800px){main{grid-template-columns:1fr}section{padding:12px}svg{height:auto}button,a{padding:8px}nav button{flex:1 1 43%}}
+@media(min-width:801px){body{padding-block:8px}nav{margin:7px 0}section{padding:12px}p{margin:4px 0 7px}#msg{min-height:54px;margin:7px 0;padding:7px}#choices{margin:5px 0}#choices button{padding:6px}#numbered{margin:7px 0}svg{height:clamp(345px,51vh,510px)}#note{min-height:44px}footer{margin-top:7px}}main{grid-template-columns:1fr 1fr}nav button{flex:1;padding:9px 4px}nav button.sel{box-shadow:inset 0 -3px var(--m)}svg{height:auto;max-height:465px}input,select{width:100%;padding:10px;background:#081525;color:white;border:1px solid #465d79;border-radius:8px;font:16px monospace}label{display:block;margin:13px 0 6px}label span{color:var(--d);float:right}progress{accent-color:var(--m);height:10px;width:175px}#summary{margin-top:12px}#summary button{display:flex;width:100%;justify-content:space-between;margin-top:6px}#summary p{margin:8px 0}.good{color:var(--m)}.bad{color:#ffbc83}#review{margin-top:14px;background:#112e37;border-radius:10px;padding:13px}#review p{color:#e1edf9;margin:6px 0}#answers{display:block}#answers button{font:600 14px system-ui}pre{background:#081525;padding:12px;font-size:15px;line-height:1.55;border-radius:10px}dialog{background:#101d30;color:white;padding:22px;border:1px solid var(--b);border-radius:16px;max-width:min(420px,95vw)}dialog::backdrop{background:#030912cc}#score{font-size:30px;color:var(--m)}@media(max-width:800px){main{grid-template-columns:1fr}nav button{flex:1 1 20%}svg{max-height:355px}footer{gap:12px}progress{width:100px}}
+@media(min-width:801px){svg{max-height:clamp(295px,calc(100vh - 368px),465px)}#intro{margin:4px 0}nav{margin:7px 0}#review{font-size:15px}label{margin-top:9px}}input:disabled,select:disabled{opacity:1;color:#e5f1ff}</style>
+<header><div><small>GCSE / FLOWCHARTS / LESSON 09</small><h1>Flowchart assessment</h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<article><p id="intro">8 questions · 20 marks · Each answer is worth one mark. You can revisit any question before submitting.</p><progress max="20" value="0"></progress></article>
+<nav id="tabs"></nav>
+<section id="summary" hidden></section>
+<main><section><small id="topic"></small><h2 id="heading"></h2><p id="brief"></p><div id="chart"></div></section>
+<section><article><h2 id="q"></h2><small id="marks"></small></article><div id="answers"></div><div id="review" hidden></div></section></main>
+<footer><div class="row"><button id="prev">← Back</button><button id="next" class="primary">Next →</button></div><span id="status" aria-live="polite"></span><button id="finish">Submit assessment</button></footer>
+<dialog><h2 id="ask"></h2><p id="warning"></p><div class="row"><button id="cancel">Cancel</button><button class="primary" id="confirm">Submit</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const shapes=['Terminator','Input / output','Decision','Process'],yn=['True','False']
+const qs=[
+['Symbols','Identify the operations','A sensor supplies a temperature. The two labelled shapes perform different jobs.',
+['s','A · INPUT temp','B · temp ← temp + 1','OUTPUT temp'],
+[['What type of symbol is A?',shapes,1],['What type of symbol is B?',shapes,3]],
+'The parallelogram reads a value from the sensor. The rectangle performs a calculation and stores the result. The final parallelogram displays it.'],
+['Sequence','Track the assignments','Trace the chart with x = 4. Use the latest value of each variable.',
+['s','INPUT x','y ← x + 3','x ← y × 2','OUTPUT x + y'],
+[['What is y after the first calculation?',null,7],['What number is displayed?',null,21]],
+'First y becomes 4 + 3 = 7. The next assignment replaces x with 7 × 2 = 14. The output is 14 + 7 = 21.'],
+['Selection','Check a boundary','A delivery service bases its charge on the order value in whole pounds.',
+['d','INPUT cost','cost ≥ 30?','OUTPUT 0','OUTPUT 4'],
+[['Which branch is taken for cost = 30?',yn,0],['What charge is displayed for cost = 29?',null,4]],
+'The ≥ symbol includes equality, so 30 takes the True path and delivery is free. At 29 the condition is false, so the charge is £4.'],
+['Nested selection','Award a medal','Trace both decisions. Some inputs reach only the first diamond.',
+['n','INPUT score','score ≥ 50?','score ≥ 80?','Gold','Silver','Bronze'],
+[['Which medal is awarded at 80?',['Silver','Gold','Bronze'],1],['Which medal is awarded at 50?',['Gold','Bronze','Silver'],2],['How many decisions are checked at 49?',null,1]],
+'At 80 both tests are true, giving Gold. At 50 the first test is true and the second false, giving Silver. At 49 the first test fails and the chart goes straight to Bronze.'],
+['Iteration','Count the checks','Trace the loop from START. Count every visit to the diamond, including the final visit.',
+['l','n ← 2','n < 11?','n ← n + 3','OUTPUT n'],
+[['How many times does the rectangle inside the loop run?',null,3],['How many times is the condition tested?',null,4],['What is the output?',null,11]],
+'The diamond sees 2, 5, 8 and 11. Only the first three values are below 11, so the addition runs three times. The fourth check exits the loop with n = 11.'],
+['Python','Translate a loop','Complete the Python equivalent. The indentation shows which instruction repeats.',
+['l','x ← 10','x > 0?','x ← x − 2','OUTPUT x'],
+[['Choose line A.',['if x > 0:','while x >= 0:','while x > 0:'],2],['Choose line B.',['x = x - 2','x - 2','x = 2 - x'],0]],
+'The return arrow means the condition must be checked again, so use while x > 0:. Store the subtraction with x = x - 2. At zero the loop ends and print(x) runs once.'],
+['Debugging','Repair the entry test','A competition accepts ages 12 to 16 inclusive. The chart contains a logic error. Trace the faulty version first.',
+['d','INPUT age','age ≥ 12 OR age ≤ 16?','OUTPUT Accept','OUTPUT Reject'],
+[['What does the faulty chart display for age 17?',['Reject','Accept'],1],['Which input exposes the fault?',['12','15','11'],2],['Which condition fixes the chart?',['age > 12 AND age < 16','age ≥ 12 AND age ≤ 16','age ≤ 12 OR age ≥ 16'],1]],
+'At 17 the first comparison is true. At 11 the second is true. OR therefore accepts both invalid inputs. AND requires both limits to hold, and ≥ and ≤ keep 12 and 16 valid.'],
+['Design','Reach a savings goal','Start with £0. Save £4 each week until you have at least £18. Display the amount saved. Complete the three gaps.',
+['l','A','B ?','C','OUTPUT saved'],
+[['A · Initialise the balance.',['saved ← 4','saved ← 18','saved ← 0'],2],['B · Repeat while below the goal.',['saved < 18','saved ≥ 18','saved = 18'],0],['C · Update the balance.',['saved ← 4','saved ← saved + 4','saved ← saved + 18'],1]],
+'Initialise saved to 0. While saved < 18, add 4 to the previous balance. The balances are 0, 4, 8, 12, 16 and 20. The final output is £20 because the last deposit takes the total past £18.']]
+let answers,idx,marked
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function chart([kind,...a]){
+let s='<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#aec5dc" d="M0 0L5 3L0 6Z"/></marker></defs>'
+function line(d){s+='<path d="'+d+'" stroke="#aec5dc" stroke-width="2" fill="none" marker-end="url(#tip)"/>'}
+function text(x,y,v,size=15){s+='<text x="'+x+'" y="'+(y+5)+'" style="font-size:'+size+'px">'+esc(v)+'</text>'}
+function box(x,y,v,t='io',w=115){let [fill,col]=({io:['#30294d','#c3abff'],p:['#163653','#77ccff'],d:['#45371f','#ffd478'],e:['#14373c','#60efd0']})[t]
+let d=t==='d'?'M0 -46L'+w+' 0L0 46L-'+w+' 0Z':t==='p'?'M-'+w+' -22H'+w+'V22H-'+w+'Z':'M-'+(w-15)+' -22H'+w+'L'+(w-15)+' 22H-'+w+'Z'
+s+='<g transform="translate('+x+' '+y+')" stroke="'+col+'" fill="'+fill+'" stroke-width="1.7">'+(t==='e'?'<rect x="-55" y="-17" width="110" height="34" rx="17"/>':'<path d="'+d+'"/>')+'</g>';text(x,y,v,Math.min(16,(2*w-22)/(v.length*.62)))}
+box(240,24,'START','e');line('M240 41V68');let end=410
+if(kind==='s'){a.forEach((v,k)=>{let y=90+78*k;box(240,y,v,k===0||k===a.length-1?'io':'p',143);line('M240 '+(y+22)+'v'+(k===a.length-1?39:34))});end=90+78*a.length}
+else{
+box(240,90,a[0],kind==='l'?'p':'io');line('M240 112V149');box(240,195,a[1],'d',145)
+if(kind==='l'){line('M240 241V278');text(275,258,'True');box(240,300,a[2],'p');line('M125 300H42V130H240');line('M385 195H435V339H240V355');text(414,175,'False');box(240,377,a[3]);line('M240 399V418');end=435}
+if(kind==='d'){line('M95 195H50V250H118V278');line('M385 195H430V250H362V278');text(82,222,'True');text(394,222,'False');for(let k=0;k<2;k++){let x=118+244*k;box(x,300,a[2+k],'io',104);line('M'+x+' 322V355H240V393')}}
+if(kind==='n'){line('M95 195H49V248H158V260');text(74,225,'True');line('M385 195H405V375');text(438,237,'False');box(158,306,a[2],'d',99);line('M59 306H35V354H77V375');line('M257 306H285V354H238V375');text(64,333,'True');text(250,333,'False');for(let k=0;k<3;k++){let x=[77,238,405][k];box(x,397,'OUT '+a[3+k],'io',72);line('M'+x+' 419V438H238V457')}end=474}}
+box(240,end,'END','e');return '<svg viewBox="0 0 480 '+(end+25)+'" role="img" aria-label="'+esc(a.join(', '))+'">'+s+'</svg>'}
+const correct=(n,k)=>{let [_,opts,key]=qs[n][4][k],v=answers[n][k];return v!==''&&(opts?+v===key:/^[+-]?\d+(\.0+)?$/.test(v)&&Number(v)===key)}
+const points=n=>qs[n][4].filter((_,k)=>correct(n,k)).length
+function update(){
+let total=answers.flat().filter(Boolean).length,score=qs.reduce((s,_,n)=>s+points(n),0)
+$('status').textContent=marked?score+' / 20 marks':total+' / 20 answered'
+document.querySelector('progress').value=marked?score:total
+qs.forEach((t,n)=>{let b=$('tabs').children[n];b.textContent='Q'+(n+1)+(marked?' · '+points(n)+'/'+t[4].length:answers[n].every(Boolean)?' ✓':'');b.className=n===idx?'sel':''})
+}
+function show(n){
+idx=n;let [topic,title,brief,diagram,parts,why]=qs[n]
+$('summary').hidden=true;document.querySelector('main').hidden=false;document.querySelector('main').style.display='grid'
+$('topic').textContent=topic.toUpperCase();$('heading').textContent=title;$('brief').textContent=brief;$('chart').innerHTML=chart(diagram)
+$('q').textContent='Question '+(n+1);$('marks').textContent=(marked?points(n)+' / ':'')+parts.length+' MARKS'
+$('answers').innerHTML=n===5?'<pre>x = 10\n[A]\n    [B]\nprint(x)</pre>':''
+parts.forEach(([prompt,opts,key],k)=>{
+let id='field'+k,lab=document.createElement('label');lab.htmlFor=id;lab.textContent='abc'[k]+') '+prompt;$('answers').append(lab)
+let field=document.createElement(opts?'select':'input');field.id=id
+if(opts){field.add(new Option('Choose an answer',''));opts.forEach((v,m)=>field.add(new Option(v,m)))}else{field.placeholder='Enter a number';field.inputMode='numeric'}
+field.value=answers[n][k];field.disabled=marked;field.oninput=()=>{answers[n][k]=field.value.trim();update()};$('answers').append(field)
+if(marked){let r=document.createElement('div'),ok=correct(n,k);r.className=ok?'good':'bad';r.textContent=ok?'✓ Correct · 1 mark':(answers[n][k]?'Incorrect':'Unanswered')+' · 0 marks. Answer: '+(opts?opts[key]:key);$('answers').append(r)}})
+$('review').hidden=!marked;$('review').textContent=marked?why:''
+$('prev').disabled=n===0;$('next').textContent=n===7?(marked?'Results':'Submit'):'Next →';$('finish').textContent=marked?'Results':'Submit assessment';update()
+}
+function results(){
+idx=8;document.querySelector('main').style.display='none';$('summary').hidden=false;$('summary').innerHTML='<small>ASSESSMENT COMPLETE</small><h2 id="score">'+qs.reduce((s,_,n)=>s+points(n),0)+' / 20</h2><p>Choose a question to see your answers and the worked solution.</p>'
+qs.forEach((t,n)=>{let b=document.createElement('button');b.innerHTML='<span>Q'+(n+1)+' · '+t[0]+'</span><span class="'+(points(n)===t[4].length?'good':'bad')+'">'+points(n)+' / '+t[4].length+'</span>';b.onclick=()=>show(n);$('summary').append(b)})
+$('prev').disabled=false;$('next').textContent='Review Q1';$('finish').textContent='Retry assessment';update()}
+function start(){marked=false;answers=qs.map(t=>t[4].map(()=>''));$('intro').textContent='8 questions · 20 marks · Each answer is worth one mark. Revisit any question before submitting.';show(0)}
+const dialog=document.querySelector('dialog')
+function ask(){let left=answers.flat().filter(v=>!v).length
+$('ask').textContent=marked?'Start again?':'Submit your answers?';$('warning').textContent=marked?'This clears your answers and marks.':(left?left+' unanswered out of 20. Blank answers score zero. ':'All 20 answers entered. ')+'Your answers will be locked for review.'
+$('confirm').textContent=marked?'Start again':'Submit';dialog.showModal()}
+$('cancel').onclick=()=>dialog.close();$('confirm').onclick=()=>{dialog.close();if(marked)return start();marked=true;$('intro').textContent='Review your answers · Select Results to return to the mark breakdown.';results()}
+qs.forEach((t,n)=>{let b=document.createElement('button');b.onclick=()=>show(n);$('tabs').append(b)})
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>idx===8?show(0):idx<7?show(idx+1):marked?results():ask()
+$('finish').onclick=()=>marked&&idx!==8?results():ask()
+document.onkeydown=e=>{if(dialog.open||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft'&&idx>0)show(idx-1);if(e.key==='ArrowRight'&&idx<7)show(idx+1)}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+start()
+</script></html>

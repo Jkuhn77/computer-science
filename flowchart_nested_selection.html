@@ -1,0 +1,234 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nested selection · Kuhn Computing</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box}body{--m:#60efd0;--d:#b4c6de;--b:#2b405b;--o:#ffb36b;margin:auto;max-width:1340px;padding:18px 3%;background:#080f1c;color:#eef6ff;font:16px/1.45 system-ui}header,footer,.row,.tools,.tile,.pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}small{font:700 12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-1.3px;line-height:1.2}h2{font-size:22px}p,label{color:var(--d)}p{margin:7px 0}button,a,input,select{background:#15263c;border:1px solid #354c68;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;color:inherit;text-decoration:none;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled,a:hover,.over{border-color:var(--m)!important}:focus-visible{outline:3px solid var(--o)}.primary{background:var(--m);font-weight:bold;color:#081526}nav,.grid,.pick,.metrics{display:grid;gap:10px}nav{grid-template-columns:repeat(6,1fr);margin:18px 0 12px}nav button{padding:10px 5px;text-align:left}nav b{display:inline-block;width:23px;margin:0 6px;text-align:center;border-radius:50%;background:#091526;color:var(--d)}nav .complete b{background:var(--m);color:#082132}button[aria-pressed=true],nav [aria-current=step]{border-color:var(--m);color:var(--m);background:#12333d}
+section,footer,.panel{background:#101d30;border:1px solid var(--b);border-radius:16px;min-width:0;padding:16px}footer{margin-top:12px;padding:10px 14px}.grid{grid-template-columns:1fr 1.65fr}.tile{width:100%;margin-top:7px;text-align:left;font-size:16px;flex-wrap:nowrap}.tile span{margin-left:auto;color:var(--m)}svg{display:block;max-width:100%;height:auto}.tile svg{width:86px}.art{background:radial-gradient(#29405b 1px,transparent 1px) 0 0/19px 19px,#091525;border-radius:12px;margin:12px 0;display:grid;place-items:center;padding:12px}.art svg{width:min(100%,385px)}.call,pre,.note{border-radius:9px;background:#091525;padding:12px;margin:10px 0;overflow:auto}.call{border-left:3px solid var(--m);background:#142c40}pre{font:16px/1.6 monospace;color:#c6a9ff}#feedback{color:#ffda8a;margin-top:8px}#feedback:empty{display:none}.good{color:var(--m)!important}.bad{border-color:#ff8c90!important}.pick{grid-template-columns:repeat(5,1fr);margin:14px 0}.pick button{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;padding:8px}.pick svg{width:130px}.drop{border:2px dashed #48617e;background:#0b1727;min-height:110px}.token{cursor:grab}.token[aria-pressed=true]{border-color:var(--o);color:var(--o)}.pair{justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b)}.pair select{width:200px}option{background:#102038}input{width:72px;cursor:text}code{color:#e2d5ff}.build{display:grid;grid-template-columns:1fr 1fr;gap:20px}.build>div{min-width:0}.slot{display:block;margin:auto;width:min(100%,310px);padding:3px;min-height:48px}.slot svg{width:210px;margin:auto}.down{text-align:center;color:#8daac6;line-height:20px}.run{display:grid;grid-template-columns:32% 1fr;gap:16px}.chart{display:grid;place-items:center;background:#091525;border-radius:12px;padding:6px}.chart svg{width:min(100%,278px);max-height:450px}.run>div{min-width:0}.metrics{grid-template-columns:repeat(3,1fr)}.metrics div{background:#091525;color:var(--d);padding:8px 12px;border-radius:9px}.metrics b{display:block;color:white;font:700 21px monospace}.on{background:#543623!important;color:#ffd2a5!important}.scroll{overflow:auto}table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}td,th{padding:5px;border-bottom:1px solid var(--b)}th{color:var(--d)}pre span{display:block;padding:1px 5px}progress{accent-color:var(--m);width:100px}#status{font-size:14px;color:var(--d)}.muted{font-size:14px;color:var(--d)}
+@media(max-width:850px){nav{grid-template-columns:repeat(3,1fr)}.grid,.run{grid-template-columns:1fr}.grid aside{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tile{font-size:12px;display:grid;justify-items:center;padding:5px;min-width:0;gap:3px;text-align:center}.tile span{margin:auto}.tile svg{width:58px}.pick{grid-template-columns:repeat(2,1fr)}.chart svg{max-height:360px}.run .tools{margin:6px 0}}
+@media(max-width:570px){body{padding:12px 2%;font-size:14px}section,footer{padding:10px}nav{gap:4px}nav button{font-size:12px}nav b{margin:0 2px;width:18px}.grid aside{grid-template-columns:repeat(3,1fr)}.build{gap:8px}.slot{font-size:12px}.pair select{width:100%}.metrics div{padding:6px}button,a{padding:7px 9px}.run pre{font-size:13px}.tile{display:flex;flex-direction:column}.tile svg{width:55px}.tile span{display:none}}
+[hidden]{display:none!important}.build .token{padding:3px}.build .token svg{width:205px;margin:auto}.build .line{margin:6px 0;gap:5px}.build .slot{min-height:44px}.build .slot svg{width:205px}.build .down{line-height:16px}
+@media(min-width:851px) and (max-height:850px){body{padding-block:7px}nav{margin:8px 0}nav button{padding-block:6px}h1{font-size:28px}section,footer{padding:9px 14px}footer{margin-top:7px}#task{margin:3px 0 7px}.chart svg{max-height:391px}pre{padding:6px;margin:6px 0;font-size:15px;line-height:1.35}.metrics div{padding:5px 10px}.call{padding:7px;margin:6px 0}td,th{padding:3px}.pair{padding:6px 0}.build .slot svg,.build .token svg{width:175px}.build .slot{min-height:44px}.build .down{line-height:15px}.art{margin:6px 0}.tile{padding:7px}.grid .panel{padding:10px}.pick{margin:8px 0}}
+#layout{display:grid;grid-template-columns:30% 1fr;gap:12px}#chart{display:flex;flex-direction:column;align-items:center;background:#0a1525;border-radius:12px;padding:8px}#flow{width:100%;height:clamp(380px,calc(100vh - 322px),575px)}#side{min-width:0}#bar{margin:12px 0}.metrics{grid-template-columns:repeat(4,1fr)}.metrics div{min-width:0;padding:7px}.metrics b{font-size:18px}.metrics div:last-child{border:1px solid #695893}#sheet input{width:100%;min-width:0;padding:5px;text-align:center;border-radius:5px}#sheet{table-layout:fixed}#sheet th,#sheet td{padding:4px}#sheet th:first-child{width:12%}#sheet td{height:28px}#sheet .future{color:var(--d)}#sheet .ready{background:#143041}#ask{margin-top:9px}#ask button{padding:6px 9px}#answer{width:95px}.tools label{font-size:14px}.call{padding:9px}#feed{color:#ffd078}#rail button{padding:6px 10px}#rail{gap:4px}#code{font-size:15px;line-height:1.35}#note{min-height:44px}#status{font-size:13px}details{margin-top:10px;color:var(--d)}summary{cursor:pointer;color:var(--m)}.current{color:var(--o)}#sheet input.bad{background:#552c36}#flow text{font-size:16px}
+@media(min-width:851px) and (max-height:810px){#bar{margin:6px 0}#flow{height:392px}#sheet td,#sheet th{padding:2px;height:24px}#sheet input{padding:3px}#code{font-size:14px;line-height:1.2}#side .call{margin:5px 0}#ask{margin-top:5px}#layout{gap:10px}}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#flow{height:345px}.metrics{grid-template-columns:repeat(2,1fr)}#sheet th{font-size:12px}#side{scroll-margin:10px}#sheet th,#sheet td{padding:2px}#sheet input{padding:5px 0;font-size:12px}#code{font-size:13px}}
+@media(min-width:1050px){
+#layout{grid-template-columns:26% 1fr}#side{display:grid;grid-template-columns:42% 1fr;gap:14px}
+#source,#record{min-width:0}#record{border-left:1px solid var(--b);padding-left:12px}
+#flow{height:clamp(370px,calc(100dvh - 321px),550px)}
+.metrics{grid-template-columns:1fr 1fr}#sheet th,#sheet td{font-size:13px;padding:3px}#sheet input{font-size:13px;padding:5px 1px}
+#code{font-size:14px}#ask{gap:5px}#ask label{width:100%}#feed{font-size:14px}#ask button{font-size:13px}#task{font-size:14px}
+}
+@media(min-width:1050px) and (max-height:780px){#note{font-size:14px}#flow{height:410px}.metrics div{font-size:14px;padding:4px 8px}#code{padding:5px}#record .row{gap:2px}}
+footer{position:sticky;bottom:2px;z-index:2}
+@media(max-width:850px){footer{position:static}}
+#layout{grid-template-columns:39% 1fr}#side{display:block}#record{border:0;padding:0}#trace td,#trace th{padding:5px}#trace select{max-width:100%;padding:5px}#feed{margin:5px 0}#feed:empty{display:none}#inputs button{padding:5px 10px}#inputs input[type=range]{width:115px;padding:0;accent-color:var(--m)}.tools button[aria-pressed=true]{color:var(--m)}#task{margin:5px 0 10px}#work{background:#0b1728;border-radius:12px;padding:12px}#work p{margin:3px 0 8px}#buttons{margin-top:8px}#flow{height:clamp(385px,calc(100dvh - 328px),545px)}#trace{margin:6px 0}#code{font-size:15px;line-height:1.35}.metrics{grid-template-columns:1fr 1.4fr 1fr}.metrics b{font-size:16px}#task,#status,.muted{font-size:14px}#work button{padding:6px 10px}#flow text{font-size:17px;font-weight:600}#flow .tag{font-size:15px}#flow .branch{transition:opacity .25s}#work label{display:flex;justify-content:space-between;margin:6px 0;align-items:center}#note{min-height:0}#work tr.highlight{background:#173846}
+@media(min-width:851px) and (max-height:800px){#flow{height:390px}#code{margin:5px 0;line-height:1.14;font-size:14px}#work{padding:8px}#note{margin:6px 0;padding:6px 10px}#trace td,#trace th{padding:3px}#task{margin:3px 0 6px}#bar{margin:5px 0}#work p{font-size:14px}}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#flow{height:345px}#rail{gap:4px}#rail button{font-size:12px;padding:7px}#trace select{font-size:12px}#inputs{gap:5px}#inputs input[type=range]{width:87px}#work{padding:7px}.metrics b{font-size:14px}#chart{padding:3px}}
+#layout{grid-template-columns:45% 1fr}#side{display:block}#record{border:0;padding:0}#trace td,#trace th{padding:5px}#trace select{max-width:100%;padding:5px 3px}#feed{margin:5px 0}#feed:empty{display:none}#inputs button{padding:5px 10px}#inputs input[type=range]{width:75px}#task{margin:3px 0 7px}#work{background:#0b1728;border-radius:12px;padding:9px}#work p{margin:3px 0 8px}#buttons{margin-top:6px}#flow{height:clamp(420px,calc(100dvh - 295px),600px)}#code{font-size:14px;line-height:1.23;padding:6px;margin:6px 0}#note{min-height:0;margin:6px 0}#flow text{font:600 16px system-ui}#work .path{display:flex;justify-content:space-between;margin:5px 0;align-items:center}#buttons{gap:4px}.skip{opacity:.52}#feed{font-size:14px}#metrics b{font-size:15px}#metrics div{font-size:13px}#metrics{grid-template-columns:1fr 1fr 1.2fr}
+@media(min-width:851px) and (max-height:800px){#flow{height:421px}#code{line-height:1.1;font-size:13px}#note,#work{font-size:14px}#buttons button{padding:5px 8px}#trace td,#trace th{padding:2px}#bar{margin:5px 0}}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#flow{height:auto;max-height:440px;width:100%}#code{font-size:13px}#trace td,#trace th{padding:3px 0}#work select{font-size:12px}#work{padding:6px}#metrics b{font-size:13px}#rail button{padding:5px}#rail{gap:3px}#trace{font-size:12px}}
+</style>
+<header><div><small>GCSE　/　Flowcharts　/　Lesson 04</small><h1>Nested selection</h1></div><div class="tools"><a href="index.html">⌂ Home</a><a href="gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+
+<div id="bar" class="row"><div id="rail" class="tools"><button>Watch</button><button>Predict</button><button>Trace</button><button>Path challenge</button></div><div class="tools"><select id="example" aria-label="Scenario"><option>Exam result</option><option>Bus fare</option><option>Ride entry</option></select><div id="inputs" class="tools"><label><span id="var"></span> <input type="number" min="0" required id="num"></label><input id="slider" type="range" min="0" aria-label="Input value"><label id="ticket">Ticket <select id="pass"><option>Yes</option><option>No</option></select></label><span class="tools" id="quick"></span><button id="random">Random</button></div></div></div>
+<section><div class="row"><h2 id="title"></h2><span id="status"></span></div><p id="task"></p>
+<div id="layout"><div id="chart"><small id="stage"></small><svg id="flow" viewBox="0 0 510 480" role="img" aria-label="Nested selection with two decisions and three possible paths"></svg></div>
+<div id="side"><div class="row"><small>Python</small><button id="toggle">Hide Python</button></div><pre id="code"></pre>
+<div class="metrics" id="metrics"></div><div id="note" class="call"></div>
+<div id="work"></div>
+<div class="tools" id="buttons"><button id="check" class="primary">Check</button><button id="hint">Hint</button><button id="answer">Show answer</button><button id="retry">Retry</button></div><p id="feed" role="status"></p></div></div></section>
+<footer><div class="tools"><button id="reset">↺ Reset</button><button id="back">← Back</button><button id="play" class="primary">▶ Play</button><button id="next">Next →</button><select id="speed" aria-label="Speed"><option value="2400">Slow</option><option value="1500" selected>Normal</option><option value="850">Fast</option></select></div><div class="tools"><span id="progressText"></span><button id="continue">Try Predict →</button></div></footer>
+<details class="panel"><summary>Revision · What does “skipped” mean?</summary>
+<p>A nested decision sits inside one branch of another decision. Follow the first arrow before testing the second condition. A skipped condition has no True or False result because the program never evaluates it.</p>
+<p>For a mark of 49, the first test fails. The program goes straight to Fail. For 50, it checks the second condition and gets False. Both cases miss Distinction, but only one evaluates both conditions.</p>
+<p>Match each ELSE to the IF at the same indentation. In the fare example, anyone under 12 gets the child fare immediately. Only passengers aged 12 or more reach the second IF.</p>
+<p>To test every path, choose inputs that reach each output. Also test just below and exactly at each threshold. For the ride, change the ticket while keeping the height below 120 cm. Why does the output stay the same?</p></details>
+<p><a href="flowchart_selection.html">← Lesson 3 · Selection</a></p>
+<script>
+const $=id=>document.getElementById(id)
+const tasks=[
+ ['mark',100,64,[49,50,74,75],true,['Distinction','Pass','Fail'],'Exam grades','A mark of 50 earns a pass. At 75 or above the grade is Distinction.','mark >= 50','mark >= 75'],
+ ['age',110,14,[11,12,17,18],false,['Teen','Adult','Child'],'Bus fares','Under 12s pay the child fare. Ages 12–17 pay the teen fare. Adults pay the full fare.','age < 12','age < 18'],
+ ['height',220,120,[119,120,121],true,['Ride','Buy ticket','Too short'],'Ride entry','Riders must be at least 120 cm tall. Only then does the program check their ticket.','height >= 120','ticket == "Yes"']]
+const modes=['Watch','Predict','Trace','Path challenge'],esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),tf=b=>b?'True':'False'
+let id=0,mode=0,n=64,yes=true,pos=0,timer=null,valid=true,hide=false,help=false,solved=new Set(),done=new Set(),paths=[new Map(),new Map(),new Map()],target=0
+function model(){
+ const [v,max,start,presets,nested,outs,title,rule,c1,c2]=tasks[id]
+ const first=[n>=50,n<12,n>=120][id],inside=first===nested,second=inside?[n>=75,n<18,yes][id]:null
+ const result=inside?(second?0:1):2,out=outs[result],ticket=yes?'Yes':'No',input=id===2?n+' cm, '+ticket:n
+ const labels=[c1,c2].map(t=>t.replace('>=','≥').replace('==','=')),tests=[labels[0].replace(v,n),labels[1].replace(v,n).replace('ticket','“'+ticket+'”')]
+ const print=j=>'print("'+outs[j]+'")'
+ const lines=[v+' = int(input())',...(id===2?['ticket = input()']:[])]
+ const offset=lines.length
+ lines.push('if '+c1+':')
+ const inner=['    if '+c2+':','        '+print(0),'    else:','        '+print(1)]
+ lines.push(...(nested?[...inner,'else:','    '+print(2)]:['    '+print(2),'else:',...inner]))
+ const innerLine=offset+(nested?1:3),outputLine=result===2?offset+(nested?6:1):innerLine+(second?1:3)
+ const route=['start','input','outer',...(inside?['inner']:[]),'output','end']
+ return {v,max,start,presets,nested,outs,title,rule,first,inside,second,result,out,input,labels,tests,lines,offset,innerLine,outputLine,route}
+}
+function diagram(m,old){
+ const {labels,nested,first,inside,second,result,outs,route,v}=m
+ const node=route[pos],resolved=pos>2,known=['output','end'].includes(node)
+ const green='#60efd0',red='#ff989e',gold='#ffdb78',violet='#c6a9ff',orange='#ffb36b',grey='#98aec9'
+ function box(key,x,y,path,text,c,dim=false){
+ const active=key===node
+ if(active)c=orange
+ return '<g transform="translate('+x+' '+y+')" opacity="'+(dim?.34:1)+'"><path d="'+path+'" stroke="'+c+'" stroke-width="'+(active?3.5:2)+'" fill="'+c+'" fill-opacity="'+(active?.22:.1)+'"/><text text-anchor="middle" y="6" fill="'+c+'">'+esc(text)+'</text></g>'
+ }
+ const shape='M-81 0L0 -37L81 0L0 37Z',pill='M-44 -18H44A18 18 0 0 1 44 18H-44A18 18 0 0 1 -44 -18Z',io='M-59 -23H77L59 23H-77Z'
+ const wire=(p,c=grey)=>'<path d="'+p+'" stroke="'+c+'" stroke-width="2.5" fill="none"/>'
+ const tip=(x,y,c=grey)=>'<path d="M'+x+' '+y+'l-6 -9h12Z" fill="'+c+'"/>'
+ const X=nested?171:339,short=nested?425:85,outer=255
+ const ends=[X-85,X+85,short]
+ const upper=['M255 41V62','M255 104V127']
+ const enter='M'+(255+(nested?-81:81))+' 164H'+X+'V226'
+ const direct='M'+(255+(nested?81:-81))+' 164H'+short+'V340'
+ const branches=[0,1].map(j=>'M'+(X+(j?81:-81))+' 263H'+ends[j]+'V340')
+ const join=ends.map(x=>'M'+x+' 386V414H255V437')
+ let z=wire(upper[0])+tip(255,62)+wire(upper[1])+tip(255,127)
+ function branch(path,x,y,b,dim,tx,ty){
+ const c=b?green:red
+ return '<g opacity="'+(dim?.3:1)+'">'+wire(path,c)+tip(x,y,c)+'<text x="'+tx+'" y="'+ty+'" fill="'+c+'" text-anchor="middle">'+tf(b)+'</text></g>'
+ }
+ z+=branch(enter,X,226,nested,resolved&&!inside,X+(nested?-34:34),197)
+ z+=branch(direct,short,340,!nested,resolved&&inside,short+(nested?32:-32),197)
+ for(let j=0;j<2;j++)z+=branch(branches[j],ends[j],340,!j,resolved&&!inside||known&&result!==j,ends[j]+(j?32:-32),306)
+ for(let j=0;j<3;j++)z+=wire(join[j],known&&result===j?orange:'#405778')
+ z+=tip(255,437)+box('start',255,23,pill,'START',green)+box('input',255,83,'M-99 -21H117L99 21H-117Z','INPUT '+(id===2?'height, ticket':v),violet)+box('outer',outer,164,shape,labels[0]+'?',gold)+box('inner',X,263,shape,labels[1]+'?',gold,resolved&&!inside)
+ if(resolved&&!inside)z+='<text x="'+X+'" y="318" text-anchor="middle" fill="'+grey+'">Skipped</text>'
+ for(let j=0;j<3;j++)z+=box(j===result?'output':'other',ends[j],363,io,'“'+outs[j]+'”',violet,known?result!==j:resolved&&(inside?j===2:j!==2))
+ z+=box('end',255,455,pill,'END',green)
+ if(old===pos-1&&pos&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const path=[...upper,...(inside?[enter,branches[result]]:[direct]),join[result]][pos-1]
+ z+='<circle id="dot" r="6" fill="'+orange+'"><animateMotion path="'+path+'" dur=".55s" fill="freeze"/></circle>'
+ }
+ $('flow').innerHTML=z
+ const dot=$('dot');if(dot){dot.firstChild.beginElement();setTimeout(()=>dot.remove(),560)}
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function say(text='',ok=false){$('feed').className=ok?'good':'';$('feed').textContent=text}
+function score(){
+ Array.from($('rail').children).forEach((el,j)=>{el.setAttribute('aria-pressed',j===mode);el.textContent=(done.has(id+'-'+j)?'✓ ':'')+modes[j]})
+ $('progressText').textContent=done.size+' / 12 complete'
+}
+function select(label,opts){return '<select class="entry" aria-label="'+label+'"><option value="">?</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>'}
+function gate(){
+ return mode===3?target<3:mode===2?pos===2:mode===1&&['outer','inner'].includes(model().route[pos])
+}
+function render(old){
+ const m=model(),node=m.route[pos],end=node==='end',known=end||node==='output',outer=pos>2,lab=mode===3
+ say()
+ if(end&&mode!==3&&!help)done.add(id+'-'+mode)
+ score()
+ $('title').textContent=m.title
+ $('status').textContent='Whole numbers · 0–'+m.max
+ $('task').textContent=m.rule+' '+['Follow the orange marker. Watch which decision runs.','Predict what happens after each highlighted test.','Fill in the whole run. Choose Skipped if the second test never runs.','Find one input for each output. Change the inputs above, then press Test path.'][mode]
+ $('quick').innerHTML=m.presets.map(x=>'<button data-value="'+x+'" aria-pressed="'+(valid&&n===x)+'">'+x+'</button>').join('')
+ $('ticket').hidden=id!==2
+ $('buttons').hidden=!valid||!gate()
+ $('back').disabled=!valid||!pos
+ $('play').disabled=!valid||gate()
+ $('next').disabled=!valid||end||gate()
+ $('next').textContent=node==='output'?'Finish →':'Next →'
+ $('play').textContent=timer?'Ⅱ Pause':end?'↻ Replay':'▶ Play'
+ for(const k of ['play','speed','back','next'])$(k).hidden=lab
+ $('check').textContent=lab?'Test path':'Check'
+ $('reset').textContent=lab?'↺ Reset paths':'↺ Reset'
+ $('continue').textContent=lab?(id===2?'First example ↺':'Next example →'):'Try '+modes[mode+1]+' →'
+ if(!valid){$('note').textContent='Enter a whole number from 0 to '+m.max+'.';for(const k of ['stage','flow','code','metrics','work'])$(k).innerHTML='';return}
+ $('stage').textContent=({start:'Start',input:'Read input',outer:'Decision 1',inner:'Decision 2',output:'Output',end:'End'})[node]
+ diagram(m,old)
+ $('code').hidden=hide;$('toggle').textContent=hide?'Show Python':'Hide Python'
+ $('code').innerHTML=m.lines.map((l,i)=>{
+ let lit=node==='input'&&i<m.offset||node==='outer'&&i===m.offset||node==='inner'&&i===m.innerLine||node==='output'&&i===m.outputLine
+ let skip=outer&&!m.inside&&i>=m.innerLine&&i<=m.innerLine+3
+ return '<span class="'+(lit?'on':skip?'skip':'')+'">'+(i+1)+'  '+esc(l)+'</span>'
+ }).join('')
+ let a=outer?tf(m.first):pos===2?'?':'—',b=known?m.inside?tf(m.second):'Skipped':node==='inner'?'?':'—',o=known?m.out:'—'
+ $('metrics').innerHTML=['Decision 1','Decision 2','Output'].map((l,i)=>'<div>'+l+'<b>'+[a,b,o][i]+'</b></div>').join('')
+ $('note').textContent=({start:'Press Next or Play. A decision inside another branch is called nested selection.',input:'Read '+m.input+'. The first condition is checked next.',outer:m.tests[0]+' → ? Follow the matching arrow.',inner:m.tests[0]+' is '+a+'. Now test '+m.tests[1]+'.',output:m.inside?m.tests[1]+' is '+b+'. Display “'+o+'”.':m.tests[0]+' is '+a+'. The second condition is skipped. Display “'+o+'”.',end:'END · '+(m.inside?'Two decisions ran.':'Only one decision ran. Skipped is different from False.')+' Output “'+o+'”.'})[node]
+ if(lab){
+ $('work').innerHTML='<small>Paths found · '+target+' / 3</small>'+m.outs.map((o,i)=>'<div class="path"><b class="'+(i===target?'current':'')+'">'+(i<target?'✓ ':i===target?'→ ':'')+o+'</b><span>'+esc(paths[id].get(i)??(i===target?'Find this path':'—'))+'</span></div>').join('')
+ if(target===3)$('note').textContent='All three paths covered. Reset paths to try again.';else if(!known&&target<3)$('note').textContent='Can you reach “'+m.outs[target]+'”? Choose your input above.'
+ }else if(mode===1&&gate()){
+ const opts=node==='outer'?['Test decision 2','Output '+m.outs[2]]:['Output '+m.outs[0],'Output '+m.outs[1]]
+ $('work').innerHTML='<label>Condition result '+select('Condition result',['True','False'])+'</label><label>Next action '+select('Next action',opts)+'</label>'
+ }else{
+ const edit=mode===2&&gate()
+ $('work').innerHTML='<small>Trace table · one run</small><table id="trace"><tr><th>Input</th><th>'+esc(m.labels[0])+'</th><th>'+esc(m.labels[1])+'</th><th>Output</th></tr><tr><td>'+(pos?m.input:'—')+'</td><td>'+(edit?select('Decision 1',['True','False']):a)+'</td><td>'+(edit?select('Decision 2',['True','False','Skipped']):b)+'</td><td>'+(edit?select('Output',m.outs):o)+'</td></tr></table>'
+ }
+ if(help&&!lab)say('Worked example. Reset to try independently.')
+}
+function sync(){$('num').value=$('slider').value=n;$('pass').selectedIndex=yes?0:1}
+function reset(){
+ stop();valid=true;help=false;target=paths[id].size;pos=mode===0?0:mode===3?1:2;sync();render()
+}
+function setup(){
+ const m=model();$('var').textContent=m.v;$('num').max=$('slider').max=m.max;n=m.start;yes=true;reset()
+}
+function advance(){
+ const m=model()
+ if(!valid||gate()||pos>=m.route.length-1)return
+ const old=pos++
+ if(gate()||pos===m.route.length-1)stop()
+ render(old)
+}
+function play(){
+ if(timer)return stop()
+ if(pos===model().route.length-1){pos=0;help=false}
+ timer=setInterval(advance,+$('speed').value);advance()
+}
+function back(){stop();if(pos){pos--;render()}}
+const revealed=new Set()
+function check(show){
+ stop()
+ let m=model()
+ if(mode===3){
+ if(show){
+ n=[[75,50,11],[13,18,8],[120,120,119]][id][target];yes=target!==1;sync();m=model();pos=m.route.length-2;render()
+ revealed.add(id+'|'+target+'|'+m.input);return say('Example input · '+m.input+'. Try a different input for this output. This example earns no tick.')
+ }
+ pos=m.route.length-2
+ if(m.result!==target){render();return say('That gives '+m.out+'. Try an input for '+m.outs[target]+'.')}
+ if(revealed.has(id+'|'+target+'|'+m.input)){render();return say('That was the worked example. Find another input for the same path.')}
+ paths[id].set(target++,m.input)
+ if(target===3)done.add(id+'-3')
+ render();say(target===3?'All three paths covered. Compare the inputs above.':'Correct. Now find a different path for '+m.outs[target]+'.',true)
+ return
+ }
+ const outer=pos===2
+ const expected=mode===2?[tf(m.first),m.inside?tf(m.second):'Skipped',m.out]:[tf(outer?m.first:m.second),outer&&m.inside?'Test decision 2':'Output '+m.out]
+ const inputs=[...document.querySelectorAll('.entry')]
+ const bad=inputs.findIndex((e,j)=>e.value!==expected[j])
+ if(!show&&bad>=0){
+ inputs[bad].classList.add('bad')
+ return say(!inputs[bad].value?'Complete each choice before checking.':bad===0?'Recheck '+m.tests[outer?0:1]+'.':mode===2&&bad===1?'Does the first branch reach the second diamond? Only evaluate it if reached.':'Follow the arrow from the last decision that ran.')
+ }
+ if(show)help=true
+ const old=pos
+ pos=mode===2?m.route.length-2:pos+1
+ render(old)
+ say((show?'Worked answer · ':'Correct · ')+expected.join(' → ')+(show?' · Reset for independent practice.':''),!show)
+}
+$('rail').onclick=e=>{if(e.target.tagName==='BUTTON'){mode=Array.from($('rail').children).indexOf(e.target);reset()}}
+$('example').onchange=()=>{id=$('example').selectedIndex;setup()}
+$('num').oninput=e=>{stop();valid=e.target.validity.valid;if(!valid)return render();n=+e.target.value;$('slider').value=n;pos=mode===0?0:mode===3?1:2;help=false;render()}
+$('slider').oninput=e=>{n=+e.target.value;reset()}
+$('pass').onchange=e=>{yes=!e.target.selectedIndex;reset()}
+$('quick').onclick=e=>{if(e.target.dataset.value!=null){n=+e.target.dataset.value;reset()}}
+$('random').onclick=()=>{n=Math.floor(Math.random()*(model().max+1));yes=Math.random()<.5;reset()}
+$('toggle').onclick=()=>{hide=!hide;$('code').hidden=hide;$('toggle').textContent=hide?'Show Python':'Hide Python'}
+$('check').onclick=()=>check(false);$('answer').onclick=()=>check(true)
+$('hint').onclick=()=>{const m=model();say(mode===3?(target===2?'Choose an input that bypasses decision 2.':'Reach decision 2 by making the first result '+tf(m.nested)+'. Then aim for '+tf(!target)+'.'):pos===3?'Only use the second condition now. '+m.tests[1]+'?':'Decision 2 is inside the '+tf(m.nested)+' branch of decision 1. Follow the indentation in Python.')}
+$('retry').onclick=()=>{if(mode===3)reset();else render()}
+$('reset').onclick=()=>{if(mode===3){paths[id].clear();done.delete(id+'-3')}reset()}
+$('back').onclick=back;$('next').onclick=()=>{stop();advance()};$('play').onclick=play
+$('speed').onchange=()=>{if(timer){clearInterval(timer);timer=setInterval(advance,+$('speed').value)}}
+$('continue').onclick=()=>{if(mode===3){mode=0;id=(id+1)%3;$('example').selectedIndex=id;setup()}else{mode++;reset()}}
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select')||!['ArrowLeft','ArrowRight'].includes(e.key)||mode===3)return
+ e.preventDefault();stop();if(e.key==='ArrowLeft')back();else advance()
+}
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+setup()
+</script></html>
