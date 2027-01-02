@@ -1,0 +1,277 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.1 · Operating systems | Kuhn Computing</title><link rel="icon" href="tavicon.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:1340px;background:#080f1c;color:#edf5ff;font:16px/1.53 system-ui;--m:#60efd0;--v:#c8afff;--l:#2a405a;color-scheme:dark}header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between}small,h3{font:bold 12px monospace;letter-spacing:1.35px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-1.6px}h2{font-size:25px;line-height:1.2}p,li{color:#c3d2e6}button,a,textarea{font:inherit;color:inherit;background:#18283e;border:1px solid #354c67;border-radius:9px;padding:8px 12px;max-width:100%;min-width:0}button,a{cursor:pointer;text-decoration:none;font-size:14px;font-weight:600}button:hover,a:hover{border-color:var(--m)}button:disabled{opacity:.45}nav{margin:14px 0}nav button{flex:auto}button.on,.go{background:var(--m);color:#082136}section,aside{background:#101d30;border:1px solid var(--l);border-radius:16px;padding:18px;min-width:0}main{display:grid;grid-template-columns:215px minmax(0,1.08fr) minmax(0,1fr);gap:12px}aside{padding:10px}aside button{display:block;width:100%;margin:3px 0;text-align:left;background:transparent;border-color:transparent;padding:7px}b,strong{color:var(--m)}em{color:var(--v);font-style:normal;font-weight:bold}.box,details,pre,textarea{margin:12px 0;background:#081424;padding:13px;border-radius:10px;overflow-wrap:anywhere}pre,textarea{font:15px/1.6 monospace;white-space:pre-wrap;tab-size:2}textarea{width:100%;min-height:180px;resize:vertical;color:#e3f2ff}summary{cursor:pointer;color:#ffda83}footer{margin-top:15px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--l);white-space:nowrap}th{background:#1b3049;color:#b9daf7}tr:hover{background:#1b3746}.scroll{overflow:auto;max-height:340px;margin:9px 0 16px}.tip{border-left:3px solid #ffda83;padding:9px 14px;background:#273042;border-radius:4px;margin:14px 0}.bad{color:#ffb19b}ol{padding-left:22px}li{margin-bottom:9px}mark{background:#20495c;color:#fff}progress{accent-color:var(--m);max-width:100%}#msg{overflow-wrap:anywhere} @media(max-width:980px){main{grid-template-columns:repeat(2,minmax(0,1fr))}aside{grid-column:1/-1;display:flex;overflow:auto}aside button{width:auto;white-space:nowrap}aside small{display:none}}@media(max-width:690px){main{grid-template-columns:1fr}body{padding:10px}section{padding:12px}nav button{padding:6px}pre{font-size:14px}}
+aside.tree details{padding:6px;margin:6px 0}aside.tree summary{color:#60efd0;padding:4px}aside.tree button{padding:5px;font-size:13px;white-space:normal}.sub{color:#b89aff;font:bold 11px monospace;letter-spacing:1px;text-transform:uppercase;margin:9px 4px 3px}aside.tree details:last-child summary{color:#d5baff}@media(max-width:980px){aside.tree{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:6px}aside.tree>button{grid-column:1/-1}aside.tree button{width:100%}aside.tree details{min-width:0;margin:0}aside.tree summary{font-size:14px}} </style>
+<header><div><small>Kuhn Computing　/　Cambridge 9618　·　5.1　/　Lesson 1</small><h1>Operating systems<b>.</b></h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+<style>
+h1{font-size:clamp(23px,3vw,34px)}#visual{background:linear-gradient(145deg,#13243b,#0d192a)}.screen{background:#071423;border:1px solid #33516b;padding:15px;border-radius:12px;margin:12px 0}.screen strong{font: bold 21px monospace;display:block;margin:10px 0}.screen p{margin:5px 0}.tag{display:inline-block;background:#213953;color:#a8dbff;border-radius:6px;padding:4px 9px;font: bold 13px monospace}.good{color:var(--m)}.options button{display:block;width:100%;margin:7px 0;text-align:left}.options button.on{background:#433862;color:white;border-color:#c8afff}.wide{grid-column:2/-1}input[type=checkbox]{width:21px;height:21px;accent-color:var(--m);vertical-align:middle;cursor:pointer}select{font:inherit;padding:7px;background:#102840;color:white;border-radius:6px}td label{display:block;padding:6px;cursor:pointer}td:has(label),th{text-align:center}.matrix th{white-space:normal}.matrix th:first-child{text-align:left}.matrix td,.matrix th{padding:5px}.matrix td:first-child{position:sticky;left:0;background:#11243a}.matrix{max-height:none}.matrix td.err{background:#693345}.matrix td.ok{background:#124439}button[aria-pressed=true]{border-color:#60efd0}.route{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.route span{border:1px solid #486683;border-radius:9px;padding:10px;color:#dcceff}.flight{animation:appear .35s ease-out}@keyframes appear{from{transform:translateY(-5px);opacity:.2}}textarea{min-height:110px}.answer{border-left:3px solid var(--m);padding-left:12px}.muted{color:#b4cadf;font-size:14px}#count{letter-spacing:.5px}a{display:inline-block}aside button{font-size:13px}#visual h2{font-size:21px}summary{font-weight:bold} @media(max-width:980px){.wide{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.flight{animation:none}}
+</style>
+<style>.guideStatus{margin:10px 0;padding:10px 12px;border-left:3px solid var(--m);background:#091729;min-height:110px;border-radius:6px}.look{outline:2px solid #ffdc81}.meters{margin-top:9px}progress{max-width:48%}button.go{background:#60efd0;color:#061726}.scene p{margin:6px 0}.meter{font-size:13px}</style><nav></nav><main><aside></aside><section id="lesson"></section><section id="visual"></section></main>
+<footer><button id="prev">← Previous</button><small id="count"></small><button class="go" id="next">Next →</button></footer>
+<details><summary>Teacher notes and further study</summary><p>Cambridge 9618 section 5.1 · Start with the five management tasks. Open Writer and step through a save and print request. Ask which manager acts at each stage. The order illustrates one possible route. Real operating systems interleave tasks. The single-core dashboard uses illustrative resource estimates, one process per app and a fixed RAM limit without paging. It cannot change your computer. Progress and fictional files last until reload.</p><a href="round_robin.html">16.1 · Round Robin</a> <a href="security_lab.html">6.1 · Data security</a> <a href="https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=23">9618 syllabus</a></details>
+<script>
+const $=id=>document.getElementById(id),L=$('lesson'),V=$('visual'),btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',hint=(t,x)=>'<details><summary>'+t+'</summary><p>'+x+'</p></details>',panel=(title,body)=>'<div class="screen flight"><strong>'+title+'</strong>'+body+'</div>',route=(...a)=>'<div class="route">'+a.map(x=>'<span>'+x+'</span>').join(' → ')+'</div>'
+</script>
+<style>
+.screen{overflow-wrap:anywhere}.screen strong{font-size:18px}.scene{background:radial-gradient(ellipse at 70% 0%,#224967,transparent 85%),#081524;border:1px solid #39536e;padding:14px;border-radius:12px;margin:10px 0}.scene button{background:#0d2038}.scene button.running{box-shadow:inset 0 -3px var(--m)}.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.apps button{padding:8px 2px}.apps em{display:block;font:24px monospace;margin-bottom:5px}.apps span{display:block;font-size:12px;color:#bfd0e4}.meters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.meter{background:#081424;padding:10px;border-radius:10px;font-size:14px}.meter strong{display:block;font: bold 18px monospace;margin:5px 0}.bar{height:8px;display:flex;overflow:hidden;border-radius:6px;background:#30465f}.bar span{transition:width .25s}.unit{background:#0c1a2a;border:1px solid #354f69;border-radius:7px;padding:4px 8px;font-size:13px}.unit.hot{background:#60efd0;color:#061726;font-weight:bold}.event{min-height:110px}.letters{display:flex;flex-wrap:wrap;gap:5px;font:bold 20px monospace;margin:10px 0}.letters span{min-width:30px;text-align:center;border-radius:6px;padding:7px 4px;background:#263a54}.letters .filled{background:#c8afff;color:#091422}.letters .leadbit{background:#60efd0;color:#091422}.letters .lost{background:#ffb19b;color:#091422}label{display:block;margin:10px 0}input[type=range],input[type=text]{width:100%;accent-color:var(--m)}input[type=text]{padding:10px;border-radius:8px;border:1px solid #415772;background:#081424;color:white;font:16px monospace}output{color:var(--m);float:right}button{margin:2px 0}li{margin-bottom:5px}main{grid-template-columns:210px minmax(0,1fr) minmax(0,1fr)}aside.tree summary{color:#60efd0!important}.sub{color:#c8afff}.screen code{color:#ffdc81}summary{cursor:pointer}@media(max-width:980px){main{grid-template-columns:repeat(2,minmax(0,1fr))}aside.tree{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:690px){main{grid-template-columns:1fr}aside.tree{display:block}aside.tree details{margin-bottom:4px}.meter strong{font-size:15px}}
+</style>
+<script>
+const lessons=[
+['Why an OS?','What happens when you press Print?','A school wants every application to work with a new printer. Should every developer have to write separate control code for each printer model?','Operating system|System software that manages hardware resources and provides common services for applications. It also provides ways for users to interact with the computer.','Abstraction|An application can request printing through a standard interface. The OS and driver handle device-specific details. Developers can focus on the document itself.','Resource sharing|Several programs may want the printer at once. The OS coordinates access so that jobs do not interfere with each other.','Print a report','Writer|Requests one copy of the report.','Operating system|Checks access and queues the job.','Printer driver|Provides device-specific instructions so the printer can produce the report.','Could a computer run without an operating system?','Yes. A dedicated program can control hardware directly. A general-purpose OS supplies shared services that applications would otherwise need to provide themselves.'],
+['Software layers','Which software is doing the work?','A student edits a document and saves it to a USB drive.','Application software|Writer lets the student compose, edit and format text. It requests a save operation.','System software|The OS checks permissions and the file system determines where the data belongs. A driver communicates with the storage device.','Hardware|The USB device stores the data. The OS reports whether the request succeeded so the application can update its display.','Save a document','Application|Chooses content and requests a file name.','System software|Checks the path and directs the write.','Hardware|Stores the bytes and reports completion.','Is a device driver an application?','It is system software. It allows the OS to control a particular device.'],
+['GUI & CLI','Two ways to ask for the same task','A graphical user interface (GUI) and a command-line interface (CLI) both let users request operating system services.','GUI|Windows, icons and menus let the user discover available actions. Visual feedback helps occasional users recognise files and folders.','CLI|A shell accepts typed commands. Exact spelling and syntax matter. Repeated tasks can be scripted, making a CLI useful for administrators.','Choice|Consider the user and task. Creating one folder may be convenient in a GUI. Creating a folder for every class each term may justify a script.','Create a Reports folder','GUI|Open the parent folder, choose New Folder and type Reports.','CLI|In a typical Unix shell, enter mkdir Reports in the parent directory.','Outcome|The same file system creates the directory, subject to permissions.','Why might a technician choose the CLI?','A tested script can repeat the same operations on many machines with less manual work.'],
+['Starting up','How does the OS reach RAM?','RAM normally loses its contents when power is removed. How does a computer start without an operating system already running?','Firmware|The CPU starts by running firmware held in non-volatile memory. Firmware such as UEFI initialises essential hardware and selects a boot option.','Boot loader|A typical boot loader loads the kernel, the core of the OS, from storage into memory and transfers control to it.','Initialisation|The kernel sets up memory and device management. The system starts required services and presents a login screen or other interface. More components can load on demand.','Typical boot sequence','Firmware|Initialise hardware and find a boot option.','Boot loader|Bring the kernel into RAM.','Kernel and services|Prepare resources and start the user environment.','Why does the whole OS not need to be resident in memory?','Components that are not immediately needed can be loaded later, leaving more RAM available.'],
+['Memory management','Where can an application run?','The computer has 8 GB of RAM. The OS uses 2 GB and the browser uses another 2 GB. Writer requests 1 GB.','Allocate|The OS tracks free and occupied memory, assigns space to a process and records the allocation.','Protect|Separate address spaces help prevent one process from accidentally changing another’s data. Controlled sharing can still be permitted.','Release|When a process ends, its private memory can be reclaimed. Some systems also move less-used pages to secondary storage to relieve pressure, at a performance cost.','RAM in use','Before launch|4 GB used and 4 GB available.','Open Writer|Allocate 1 GB. Now 5 GB is used and 3 GB is available.','Close Writer|Reclaim its allocation. The saved document remains on storage.','Does closing a program delete the application from the SSD?','No. Closing releases working memory. An installed program and saved files persist on storage.'],
+['Process management','Why does the music keep playing?','A process is an instance of a program in execution. On a single CPU core, several runnable processes can take turns so quickly that they appear to run together.','Schedule|A scheduler selects a ready process for CPU time. A process waiting for a device does not need to occupy the CPU.','Switch|When changing processes, the OS saves execution state such as the program counter and registers, then restores the selected process’s state.','Coordinate|The OS supports controlled communication and synchronisation when processes exchange data or share resources.','One CPU core','Running|Writer executes instructions until it needs input.','Waiting|Writer waits for a key. The scheduler lets the browser run.','Ready|Input arrives. Writer becomes eligible to run again.','Does ready mean running?','No. A ready process can run as soon as the scheduler selects it.'],
+['Hardware management','Why does the printer need a driver?','The school replaces a printer with a different model. Applications can continue to use a common print service.','Communication|The OS uses a driver to issue device-specific requests and obtain status information.','Coordination|The OS manages competing requests. A spooler can hold complete print jobs while a smaller buffer holds data being transferred.','Completion|A device can signal completion using an interrupt. The OS handles the event and updates the job status or wakes a waiting process.','Printer busy','Submit|Two classes request a printout.','Queue|One job is printed while the other waits.','Complete|The next job is released when the printer becomes available.','What does the queue prevent?','It keeps pending jobs organised so that two documents are not accidentally interleaved.'],
+['File management','How does the OS find a saved report?','A file name is only part of its identity. Reports/June.txt and Archive/June.txt can refer to different files.','Organise|Directories and paths organise files. File system metadata can record names, sizes, timestamps, owners and where data is held.','Operate|The OS supplies operations to create, open, read, write, move, rename, copy, close and delete files. It manages free storage blocks.','Control|The OS enforces permissions. File locking can coordinate simultaneous edits. File systems such as FAT and NTFS organise the underlying storage differently.','Save as June.txt','Check|Resolve the folder path and check write access.','Write|Allocate storage if necessary and arrange the transfer.','Update|Record the new file size and modification time.','Why might a file fail to save despite free disk space?','The user may lack write permission or the file may be locked by another process.'],
+['Security management','Why can a student read but not edit?','A student successfully signs in and opens a published report. The same account is refused permission to change the report.','Authenticate|The OS checks evidence of identity, such as a password or a registered security key.','Authorise|The OS uses the user identity, groups and permissions to decide whether an operation is permitted. Grant only the rights needed.','Maintain|Security updates, logging, firewall settings and protection tools help reduce risks. Logs support investigation of attempted or completed actions.','Student account','Sign in|Identity verified.','Read published report|Read permission granted.','Edit report|Write permission denied. The shared file is unchanged.','Which check failed when the edit was denied?','Authorisation. The user had already authenticated successfully.'],
+['Device drivers','What changes when a USB drive connects?','A driver is software that lets the OS communicate with a device or family of devices.','Detect|The OS identifies connected hardware and looks for a compatible driver. A standard driver can support many devices.','Translate|The driver maps a general OS request to operations understood by the controller. It returns data or status information.','Make available|For a usable storage device, the OS can mount a recognised file system and make its files accessible, subject to permissions.','USB connection','Detect|A storage device is connected.','Driver|Use a compatible storage driver.','Mount|Expose the file system through a path or drive letter.','Does detection guarantee access to the files?','No. The device may lack a compatible driver, a readable file system or the required permissions.'],
+['Buffers & queues','What if typing is faster than processing?','A buffer is temporary storage. A queue describes the order in which waiting items are served. A keyboard buffer can operate as a first-in, first-out queue.','Arrival|A character enters the back of the queue. The front holds the oldest unread character.','Removal|When the application is ready, it reads the front item. The space it occupied can be reused.','Overflow|A finite buffer absorbs short bursts. Sustained arrivals faster than consumption can fill it. This simulation drops new arrivals when full. Other systems may respond differently.','Capacity · two characters','Type A then B|Front → A B ← Back. Both places are occupied.','Type C before a read|The buffer is full. C is dropped in this model.','Process one character|A is delivered first. B remains and one place is free.','Will doubling capacity always prevent overflow?','No. It buys time. A sustained rate difference can eventually fill the larger buffer.'],
+['Interrupts','How does the CPU notice an event?','An interrupt signals an event requiring attention. It reduces the need to check every device repeatedly.','Request|A device signals an event such as input becoming available. The processor checks for pending interrupts at an appropriate point.','Service|When the interrupt is accepted, the necessary execution state is preserved. An interrupt service routine handles the event.','Resume|The saved state allows execution to continue. Depending on scheduling, a different ready process may run next.','Keyboard input','Key pressed|The controller signals that input is available.','Service routine|Input is collected and made available to software.','Continue|The processor can resume work while the character waits to be read.','Why use an interrupt instead of continuous polling?','The CPU can do useful work between events instead of repeatedly checking a device that may have nothing ready.']]
+const tasks=[['Desktop simulator'],['Keyboard buffer'],['Identify the task']],modes=['01 · Learn','02 · OS simulator','03 · Exam practice'],done=new Set(),answers={},scores={}
+let mode=0,i=0,timer=null
+function teachingMenu(){
+ let entry=k=>btn((done.has('0-'+k)?'✓ ':String(k+1).padStart(2,'0')+'　')+lessons[k][0],'go(0,'+k+')',i===k?'on':'')
+ return '<small>Teaching sequence</small>'+[['Introduction',0,4],['OS management',4,9],['Device communication',9,12]].map(([title,a,b])=>'<details '+(i>=a&&i<b?'open':'')+'><summary>'+title+'</summary>'+lessons.slice(a,b).map((_,j)=>entry(a+j)).join('')+'</details>').join('')
+}
+function teach(){
+ let [t,title,p,...a]=lessons[i]
+ L.innerHTML='<small>Teaching · '+(i+1)+' / 12'+([3,9,10,11].includes(i)?' · Context':'')+'</small><h2>'+title+'</h2><p>'+p+'</p>'+a.slice(0,3).map(x=>{let [k,v]=x.split('|');return '<p><b>'+k+'</b><br>'+v+'</p>'}).join('')
+ V.innerHTML='<small>Worked example</small><h2>'+a[3]+'</h2><div id="steps"></div><div class="tip">'+a[7]+hint('Reveal explanation',a[8])+'</div><br>'+btn('Try the simulator →','go(1,'+(i===10?1:0)+')')+' '
+ example(0)
+}
+function example(k){
+ let a=lessons[i].slice(7,10).map(x=>x.split('|'))
+ $('steps').innerHTML='<div class="options">'+a.map(([name],j)=>btn((j+1)+' · '+name,'example('+j+')',j===k?'on':'')).join('')+panel(a[k][0],a[k][1])+'</div>'
+}
+const managers=['File','Security','Memory','Process','Hardware'],apps=['Browser','Writer','Game'],sizes=[2,1,4],loads=[18,8,62],colours=['#60efd0','#c8afff','#ffda83','#7ccaff']
+const initial=()=>({open:[],mem:[],jobs:[],printed:0,saved:false,usb:false,flags:[],title:'Ready',msg:'Select Writer to begin. Step through its launch, save a document, print it and complete the job.',manager:-1})
+let frames=[initial()],at=0
+function pause(){clearInterval(timer);timer=null}
+function tick(){return mode===1&&i===0?at:bp}
+function end(){return i===0?frames.length-1:timeline.length-1}
+function move(n){
+ let pos=Math.max(0,Math.min(end(),tick()+n))
+ if(i===0)at=pos;else bp=pos
+ if(pos===end())pause()
+ if(i===0)desktop();else bufferLab()
+}
+function play(){if(end()===0)return;
+ if(timer){pause();move(0);return}
+ if(tick()===end()){if(i===0)at=0;else bp=0}
+ timer=setInterval(()=>move(1),i===0?1400:550)
+ move(0)
+}
+const controls=()=>end()===0?'<p class="muted">Choose an action or enter text to start a trace.</p>':'<div class="row">'+btn('← Step','pause();move(-1)')+btn(timer?'Ⅱ Pause':tick()===end()?'↻ Replay':'▶ Play','play()','go')+btn('Step →','pause();move(1)')+'<span class="muted">'+tick()+' / '+end()+'</span></div>'
+const used=s=>2+s.mem.reduce((a,j)=>a+sizes[j],0)
+function act(k,setup=false){
+ if(at!==frames.length-1)return
+ pause()
+ let s=structuredClone(frames[at])
+ function add(manager,title,msg,flag){
+ Object.assign(s,{manager,title,msg})
+ if(flag&&!s.flags.includes(flag))s.flags.push(flag)
+ frames.push(structuredClone(s))
+ }
+ if(k<3){
+ let name=apps[k]
+ if(s.open.includes(k)){
+ s.open=s.open.filter(x=>x!==k);add(3,'Close '+name,'End the process and remove it from scheduling. The OS can now reclaim its memory.')
+ s.mem=s.mem.filter(x=>x!==k);add(2,'Release '+sizes[k]+' GB','The private allocation returns to the free pool. Saved files and queued print jobs remain.','close')
+ }else{
+ add(0,'Locate '+name,'Find the installed program on the SSD using its path and file system metadata.')
+ add(1,'Check permissions','The student account has permission to run '+name+'.')
+ if(used(s)+sizes[k]>8)add(2,'Insufficient RAM',name+' needs '+sizes[k]+' GB but only '+(8-used(s))+' GB is free. Close an application and try again. This model has no virtual memory.','full')
+ else{
+ s.mem.push(k);add(2,'Allocate '+sizes[k]+' GB','Reserve working space for '+name+'. The installed program stays on storage.')
+ s.open.push(k);add(3,'Create a process','The OS records the execution state of '+name+' and makes it eligible for CPU time.')
+ add(3,'Schedule CPU time','The scheduler selects '+name+' to execute instructions. Other runnable processes still receive turns.')
+ add(4,'Display '+name,'The graphics driver helps draw the window. Input devices can now send events to the application.',k===1?'writer':null)
+ }
+ }
+ }else if(k===3){
+ if(!s.open.includes(1))return
+ add(1,'Check write permission','The student can save in Documents.')
+ add(0,'Prepare Report.txt',s.saved?'The same file will be overwritten without increasing its size.':'The file system assigns 2 MB of storage for the new document.')
+ add(4,'Write to the SSD','The storage driver passes the write request to the device.')
+ s.saved=true;add(0,'Save complete','The file system records the file size and location. Closing Writer will leave Report.txt on the SSD.','save')
+ }else if(k===4){
+ if(!s.open.includes(1))return
+ add(3,'Submit a print request','Writer passes a copy of the document to the print service. Writer can continue while the job waits.')
+ s.jobs.push(s.printed+s.jobs.length+1);add(4,'Queue the document','The spooler holds the job. The printer handles the oldest job first in this model.','queue')
+ }else if(k===5){
+ if(!s.jobs.length)return
+ add(4,'Print job '+s.jobs[0],'The driver provides device-specific instructions. The printer signals completion.')
+ s.jobs.shift();s.printed++;add(4,'Remove completed job','The OS handles the completion event. '+(s.jobs.length?'The next job is ready.':'The queue is empty.'),'print')
+ }else if(k===6){
+ if(s.usb){s.usb=false;add(0,'Eject USB','Pending writes finish and the file system is unmounted.')}
+ else{add(4,'Detect USB drive','Identify the connected device and load a compatible storage driver.');s.usb=true;add(0,'Mount the drive','Make the USB file system available to the user. The internal SSD capacity stays the same.','usb')}
+ }else{
+ add(0,'Open Staff/Marks','Resolve the requested path and identify the restricted folder.')
+ add(1,'Access denied','The signed-in student lacks permission to read this folder. The contents remain hidden.','deny')
+ }
+ if(!setup)move(1)
+}
+function meter(t,v,p,c){return '<div class="meter">'+t+'<strong style="color:'+c+'">'+v+'</strong><div class="bar"><span style="background:'+c+';width:'+p+'%"></span></div></div>'}
+const missions=[
+[1,'Open Writer','Watch RAM and Processes. Which changes first?','RAM rose from 2 to 3 GB before the process count rose from 4 to 5. The installed program stayed on the SSD.'],
+[3,'Save the report','Watch SSD usage and the file name below the RAM bar.','The SSD gained 2 MB. Report.txt is now stored even after Writer closes.'],
+[4,'Send to printer','Watch the queue. Has the printer finished when Writer submits the job?','Job #1 is waiting. The spooler holds the job so Writer can carry on.'],
+[5,'Finish printing','Watch job #1 leave the queue. Does the saved file disappear?','The printer signalled completion. The queue is empty and Report.txt is still on the SSD.'],
+[0,'Open Browser','Keep Writer open. Check how much of the 8 GB remains free.','The OS, Writer and Browser use 5 GB together. Only 3 GB remains.'],
+[2,'Try opening Game','The game needs 4 GB. Predict whether the process count will increase.','The game cannot start with only 3 GB free in this model. No new process is created.'],
+[1,'Close Writer','Watch Processes and RAM. Check whether Report.txt survives.','Closing Writer freed 1 GB. The report stayed on disk. Now 4 GB is free.'],
+[2,'Try Game again','Compare the RAM bar with your first attempt.','The game now fits exactly. The OS has allocated all 8 GB in this simplified model.'],
+[6,'Connect a USB drive','Watch Hardware and File light up. Does the internal SSD grow?','The driver allows communication. Mounting makes the drive accessible separately from the internal SSD.'],
+[7,'Open the Staff folder','You signed in as a student. Watch which manager makes the decision.','Security management denied access. Signing in proves identity but does not grant permission to every folder.']]
+const trials=[
+[5,2,4,'Spot the overflow','Watch the purple waiting slots. What happens when another letter arrives while all four are full?','The reader fell behind. I and G arrived when all four slots were occupied, leaving COMPUTN.'],
+[5,7,4,'Speed up the reader','Keep four slots and the same typing speed. Only the reader is faster. Predict what Writer will receive.','The reader kept up. Writer received COMPUTING in order without losing a letter.'],
+[5,2,8,'Give the buffer more space','Return to the original slow reader. Compare this with run 1. Will eight slots be enough?','All nine letters arrived because some were read while others waited. More space absorbs this short burst. It does not speed up the reader.']]
+let guided=[true,true],number=[0,0],completed=[new Set(),new Set()],prepared=false,freePC=null,freeKB=null,savePC=null,saveKB=null
+function pcState(){return {frames,at}}
+function kbState(){return {text,rate,speed,cap,timeline,bp}}
+function switchView(){
+ pause()
+ if(i===0){
+ if(guided[0]){savePC=pcState();({frames,at}=freePC||{frames:[initial()],at:0})}
+ else{freePC=pcState();({frames,at}=savePC)}
+ }else{
+ if(guided[1]){saveKB=kbState();({text,rate,speed,cap,timeline,bp}=freeKB||{text:'COMPUTING',rate:5,speed:2,cap:4,timeline:[],bp:0})}
+ else{freeKB=kbState();({text,rate,speed,cap,timeline,bp}=saveKB)}
+ }
+ guided[i]=!guided[i];move(0)
+}
+function preparePC(){
+ const start=number[0]===0?initial():frames.at(-1)
+ frames=[start];at=0;act(missions[number[0]][0],true);prepared=true
+}
+function newRun(reset=false){
+ pause()
+ if(reset){number[i]=0;completed[i].clear();done.delete('1-'+i)}
+ else number[i]++
+ if(!i){preparePC();desktop()}
+ else{let [a,b,c]=trials[number[1]];preset(a,b,c)}
+}
+function switchButton(){return btn(guided[i]?'Explore freely':'← Back to guide','switchView()')}
+function guide(){
+ const d=i===0,k=number[i],list=d?missions:trials,cur=list[k],title=cur.at(-3),watch=cur.at(-2),result=cur.at(-1),last=k===list.length-1,finish=tick()===end(),first=tick()===0
+ if(finish)completed[i].add(k)
+ if(completed[i].size===list.length)done.add('1-'+i)
+ const lab=d?'Desktop':'Keyboard buffer',unit=d?'Task':'Run'
+ L.innerHTML='<div class="row"><small>'+lab+' · Guided</small>'+switchButton()+'</div><h2>'+(d?'Run a school computer':'Can Writer keep up?')+'</h2><p>'+(d?'Save and print a report, then find out why a game cannot start. Follow the highlighted OS manager as each action happens.':'Send COMPUTING three times. Find two ways to avoid losing letters. The settings change for you between runs.')+'</p><div class="scene"><small>'+unit+' '+(k+1)+' of '+list.length+'</small><h2>'+title+'</h2>'+(d?'':'<div class="row"><span class="unit">Type '+rate+'/s</span><span class="unit">Read '+speed+'/s</span><span class="unit">'+cap+' slots</span></div>')+'<p><b>Watch</b> · '+watch+'</p></div>'+
+ (d?'<p class="muted">RAM holds working data. SSD stores saved files. CPU shows estimated demand. Processes counts running and waiting programs in this model.</p>':'<p class="muted">New letters join the back. Writer takes the oldest letter from the front. A red letter was dropped before it could enter.</p>')+
+ '<progress max="'+list.length+'" value="'+completed[i].size+'"></progress> '+completed[i].size+' / '+list.length+' complete<br>'+btn('Restart guide','newRun(true)')+hint('How do the controls work?','Play runs just this '+unit.toLowerCase()+' and stops. Step advances one event. Use the left and right arrow keys to rewind or advance. Explore freely lets you choose actions or settings without losing your guided progress.')
+ let s=d?frames[at]:timeline[bp]
+ let status=finish?'✓ '+(last?'Guide complete':unit+' complete'):first?'Ready to start':(timer?'Playing':'Paused')+' · '+tick()+' of '+end()
+ let body=finish?result:first?(d?'Press Play to '+title.toLowerCase()+'.':'Press Play to start typing. Each step is one arrival or one read.'):d?s.msg:s.msg
+ let actions=(finish?(last?btn(d?'Start keyboard buffer →':'Identify the task →','go(1,'+(i+1)+')','go'):btn('Next '+unit.toLowerCase()+' →','newRun()','go')):'')+btn(timer?'Ⅱ Pause':finish?'↺ Replay':first?'▶ Play':'▶ Resume','play()',!timer&&!finish?'go':'')+(first?'':btn('← Back','pause();move(-1)'))+(finish?'':btn('Step →','pause();move(1)'))
+ V.insertAdjacentHTML('afterbegin','<div class="row">'+actions+'</div><div class="guideStatus" aria-live="polite"><small>'+status+'</small><div><b>'+(d&&!first?s.title:!d?'Time '+s.t.toFixed(2)+' s':title)+'</b> · '+body+'</div></div>')
+ if(d){
+ const bar=V.querySelector('.meters'),labels=V.querySelector('.unit').parentElement
+ bar.before(labels)
+ if(!first){let j=[2,-1,0,1,3][s.manager];if(j>=0)bar.children[j].classList.add('look')}
+ }
+ if(!d&&finish)V.insertAdjacentHTML('beforeend','<div class="box"><h3>Compare your results</h3>'+trials.slice(0,k+1).map((a,j)=>'<div>'+ (j+1)+' · '+a[3]+'　<b>'+(j?'COMPUTING':'COMPUTN')+'</b></div>').join('')+'</div>')
+}
+function desktop(){
+ if(guided[0]&&!prepared)preparePC()
+ let s=frames[at],busy=at<frames.length-1,ram=used(s),cpu=6+s.open.reduce((a,j)=>a+loads[j],0),space=156000+(s.saved?2:0),writer=s.open.includes(1)
+ let job=(k,t,off=false,c='')=>'<button class="'+c+'" '+(busy||off?'disabled':'')+' onclick="act('+k+')">'+t+'</button>'
+ L.innerHTML='<small>School PC · Student account</small><h2>Desktop simulator</h2><div class="scene"><div class="apps">'+apps.map((name,j)=>job(j,'<em>'+['◎','W','◆'][j]+'</em>'+name+'<span>'+(s.open.includes(j)?'Close':'Open')+' · '+sizes[j]+' GB</span>',false,s.open.includes(j)?'running':'')).join('')+'</div><p class="muted">'+(busy?'Finish the current trace to enable desktop actions.':writer?'Writer is open. Save or print a report.':'Open Writer to enable Save and Print.')+'</p><div class="row">'+job(3,'Save report',!writer)+job(4,'Print',!writer)+job(5,'Finish print',!s.jobs.length)+job(6,s.usb?'Eject USB':'Connect USB')+job(7,'Staff folder')+'</div></div><div class="row">'+btn('Reset PC','pause();frames=[initial()];at=0;desktop()')+(busy?btn('Finish trace →','pause();move(end())'):'')+'</div><div class="box"><h3>Desktop challenge</h3>'+['Open Writer','Save Report.txt','Queue a job','Finish printing','Close an app','Connect USB','Try Staff folder','Reach RAM limit'].map((t,j)=>'<span class="'+(s.flags.includes(['writer','save','queue','print','close','usb','deny','full'][j])?'good':'muted')+'">'+(s.flags.includes(['writer','save','queue','print','close','usb','deny','full'][j])?'✓ ':'○ ')+t+'</span>').join('　')+'</div>'+hint('How can I reach the RAM limit?','Open Browser and Writer, then try the Game. You need 4 GB but only 3 GB remains. Close Writer and try the Game again.')
+ V.innerHTML='<small>Live dashboard · illustrative values</small><div class="meters">'+meter('RAM · 8 GB',ram+' GB used',ram/8*100,colours[0])+meter('CPU load',cpu+'%',cpu,colours[1])+meter('SSD · 512 GB',space.toLocaleString('en-GB')+' MB',space/5120,colours[2])+'<div class="meter">Processes incl. OS<strong>'+(4+s.open.length)+'</strong><span class="muted">'+s.jobs.length+' print jobs waiting</span></div></div><div class="box"><div class="bar" style="height:16px">'+[-1,...s.mem].map(j=>'<span style="width:'+(j<0?2:sizes[j])*12.5+'%;background:'+colours[j+1]+'"></span>').join('')+'</div><div class="muted">'+[-1,...s.mem].map(j=>'<span style="color:'+colours[j+1]+'">'+(j<0?'OS 2':apps[j]+' '+sizes[j])+' GB</span>').join(' · ')+' · Free '+(8-ram)+' GB</div><div>Queue · '+(s.jobs.map(n=>'#'+n).join(' → ')||'Empty')+'</div><div class="muted">'+(s.saved?'Documents/Report.txt · 2 MB':'No report saved')+(s.usb?' · USB mounted':'')+'</div></div><div class="row">'+managers.map((x,j)=>'<span class="unit '+(s.manager===j?'hot':'')+'">'+x+'</span>').join('')+'</div><div class="event" aria-live="polite">'+panel(s.title,s.msg)+'</div>'+controls()+'<p class="muted">Use ← and → to revisit the trace. Play at the end replays the whole session.</p>'
+ if(guided[0]){
+ V.querySelector('.event').remove()
+ while(V.lastElementChild.className!=='row'||!V.lastElementChild.querySelector('.unit'))V.lastElementChild.remove()
+ guide()
+ }else{
+ L.insertAdjacentHTML('afterbegin',switchButton()+'<p>Choose an app or device, then use Play or Step to finish the action before choosing another.</p>')
+ if(s.flags.length===8)done.add('1-0')
+ }
+ side()
+}
+let text='COMPUTING',rate=5,speed=2,cap=4,timeline=[],bp=0,experiments=new Set()
+function build(){
+ pause();bp=0;timeline=[]
+ let q=[],out='',lost='',sent=0,read=0,t=0
+ function snap(msg){timeline.push({q:[...q],out,lost,sent,t,msg})}
+ snap('Press Step or Play. The first character enters after one typing interval.')
+ while(sent<text.length||q.length){
+ if(sent<text.length&&(sent+1)*speed<=(read+1)*rate){
+ t=++sent/rate;let x=text[sent-1]
+ if(q.length===cap){lost+=x;snap('Full buffer. The new character '+x+' is dropped.')}else{q.push(x);snap(x+' joins the back of the queue.')}
+ }else{
+ t=++read/speed
+ if(q.length){let x=q.shift();out+=x;snap(x+' leaves the front and appears in the document.')}
+ }
+ }
+}
+function settings(){text=$('word').value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,24);$('word').value=text;rate=+$('type').value;speed=+$('process').value;cap=+$('cap').value;build();paint()}
+function bufferLab(){
+ if(!timeline.length)build()
+ L.innerHTML='<small>Hardware management · FIFO</small><h2>Can the computer keep up?</h2><p>The keyboard supplies characters. Writer reads the oldest waiting character at each processing interval.</p><label>Text · letters, digits and spaces<input id="word" type="text" maxlength="24" oninput="settings()" value="'+text+'"></label>'+[['type','Typing · characters/s',rate],['process','Processing · characters/s',speed],['cap','Buffer capacity',cap]].map(([id,t,v])=>'<label>'+t+'<output id="'+id+'O"></output><input type="range" min="1" max="10" id="'+id+'" value="'+v+'" oninput="settings()"></label>').join('')+'<div class="row">'+btn('Overflow example','preset(5,2,4)')+btn('Faster reader','preset(5,7,4)')+btn('Larger buffer','preset(5,2,8)')+'</div><p class="muted">A setting change restarts the trace. Arrivals are handled first when times coincide. Playback slows down events for teaching.</p>'
+ if(!guided[1])L.insertAdjacentHTML('afterbegin',switchButton())
+ paint()
+}
+function preset(a,b,c){text='COMPUTING';rate=a;speed=b;cap=c;build();bufferLab()}
+function cells(arr,qty,cl){return '<div class="letters">'+Array.from({length:qty},(_,j)=>'<span class="'+(j<arr.length?(cl==='filled'&&!j?'leadbit':cl):'')+'">'+(arr[j]===' '?'␣':arr[j]||'·')+'</span>').join('')+'</div>'}
+function paint(){
+ let s=timeline[bp]
+ $('typeO').value=rate;$('processO').value=speed;$('capO').value=cap
+ if(!guided[1]&&bp===timeline.length-1&&text.length)experiments.add(s.lost?'loss':'safe')
+ if(!guided[1]&&experiments.size===2)done.add('1-1')
+ V.innerHTML='<small>Time · '+s.t.toFixed(2)+' s</small><p>Still to type · '+(text.slice(s.sent)||'—')+'</p><h3>Front → waiting characters → back</h3>'+cells(s.q,cap,'filled')+'<div class="muted">'+s.q.length+' / '+cap+' places occupied · ␣ represents a space</div>'+panel('Writer · '+(s.out.replaceAll(' ','␣')||'—'),s.msg)+'<h3>Dropped · '+s.lost.length+'</h3>'+cells(s.lost,s.lost.length,'lost')+controls()+btn('↺ Restart','pause();bp=0;bufferLab()')+'<div class="tip">Complete two traces. '+(experiments.has('loss')?'✓':'○')+' Lose a character. '+(experiments.has('safe')?'✓':'○')+' Keep every character.'+hint('What does a larger buffer change?','It holds a longer burst of input. It does not increase processing speed. If input is faster for long enough, any finite buffer can fill.')+'</div>'
+ if(guided[1]){
+ V.innerHTML='<p>Still to type · <b>'+(text.slice(s.sent)||'None')+'</b></p><h3>Buffer · front on the left</h3>'+cells(s.q,cap,'filled')+'<p>'+s.q.length+' of '+cap+' slots full · '+(cap-s.q.length)+' free</p><div class="box"><small>Writer has received</small>'+cells(s.out,s.out.length,'leadbit')+(s.out?'':'Waiting for the first read')+'</div><div><small style="color:#ffb19b">Dropped · '+s.lost.length+'</small>'+cells(s.lost,s.lost.length,'lost')+'</div>'
+ guide()
+ }
+ side()
+}
+const cases=[['A teacher renames a folder and moves it into Archive.',0,'The file system updates directory entries and paths.'],['A student cannot overwrite a read-only class handout.',1,'The deciding factor is the student’s write permission. File management and security overlap here.'],['An application closes and 2 GB becomes available to other programs.',2,'The OS reclaims the process’s private allocation.'],['A spreadsheet stops running while another ready program receives CPU time.',3,'Scheduling decides which ready process gets CPU time.'],['The printer reports that it has finished a job.',4,'The OS handles the device event and coordinates the next request.'],['A graphics editor requests space for another image in RAM.',2,'The OS tracks available RAM and allocates working space.'],['A user signs in with a password and a registered security key.',1,'Authentication checks evidence of identity.'],['A program waiting for keyboard input becomes eligible for CPU time.',3,'Hardware supplied the event. Changing a process from waiting to ready is process management.']]
+let picks={},current=0
+function challenge(){
+ let [t,key,why]=cases[current],a=picks[current],n=cases.filter((x,j)=>picks[j]===x[1]).length
+ L.innerHTML='<small>Case '+(current+1)+' / 8</small><h2>Which task is central?</h2>'+panel('School PC',t)+'<p>Several services may be involved. Choose the one most directly responsible for the action described.</p><div class="options">'+managers.map((m,j)=>btn(m+' management','picks[current]='+j+';challenge()',a===j?'on':'')).join('')+'</div>'
+ V.innerHTML='<h3>'+n+' / 8 solved</h3><div class="row">'+cases.map((x,j)=>btn((picks[j]===x[1]?'✓ ':'')+(j+1),'current='+j+';challenge()',j===current?'on':'')).join('')+'</div>'+panel(a==null?'Make a prediction':a===key?'Correct':'Try again',a==null?'Identify what changed. Was it storage, access, RAM, CPU time or a device?':a===key?why:'You chose '+managers[a]+'. '+['Think about the folder structure.','Look at who has permission.','Which resource became free?','Who chooses the next process?','Which peripheral signalled completion?','Where will the image be held?','Consider the identity check.','Focus on the change of process state.'][current])+btn('Next case →','current=(current+1)%8;challenge()','go')+btn('Reset cases','picks={};current=0;challenge()')+hint('Model answer',managers[key]+' management. '+why)
+ if(n===8)done.add('1-2');else done.delete('1-2');side()
+}
+const exam=[
+['Explain','A school runs several applications on shared PCs. Explain two reasons why an operating system is useful.', ['Identify a shared service such as device access.','Explain how a common interface saves applications from controlling hardware directly.','Identify management of a shared resource such as CPU time.','Link scheduling to several applications making progress.'],'The OS supplies a common print service, so each application can print without its own device-specific code. It schedules ready processes so several applications can make progress while sharing the CPU.'],
+['Describe','Describe how the operating system manages memory when a word processor starts, runs alongside a browser and closes.', ['Track free and allocated memory.','Allocate working space for the word processor.','Protect the browser’s memory from unauthorised access by the other process.','Release private memory when the process ends.'],'The OS tracks occupied and free memory and allocates space for Writer. It keeps the processes’ address spaces separate so Writer cannot accidentally overwrite the browser’s private data. It reclaims Writer’s private allocation when Writer closes.'],
+['Apply','Two pupils send documents to the same printer. Explain how the OS manages these requests while allowing the pupils to continue working.', ['A print service accepts jobs from applications.','A spool holds pending jobs.','A queue determines their order.','The driver communicates with the printer.','A completion signal allows the OS to release the next job while applications continue independently.'],'The print service accepts the documents and stores waiting jobs in a spool, allowing the applications to continue. The queue determines which job is sent next. A driver issues device-specific instructions. After the printer signals completion the next job can proceed.'],
+['Explain','A pupil types faster than a word processor reads characters. Explain how a keyboard buffer helps and describe one limitation.', ['Characters are held temporarily.','Each new character joins the rear.','The application removes characters from the front in FIFO order.','A finite buffer can fill if input remains faster than processing, so input may be lost.'],'A buffer temporarily stores incoming characters at the rear of a queue. The application reads them from the front, preserving the order typed. Short bursts can be absorbed but sustained fast input may fill the buffer and cause characters to be lost.'],
+['Distinguish','A pupil signs in successfully and finds a report in a directory but cannot replace it. Distinguish the file and security management tasks involved.', ['File management maintains the directory structure.','It resolves the name or path to locate the report.','Authentication identifies the signed-in user.','Authorisation refuses replacement when write permission is absent.'],'File management organises directories and resolves the path to the report. Security management authenticates the user and checks permissions. The pupil can be authenticated successfully but lack the write permission needed to replace the file.']]
+const groups=[lessons,tasks,exam]
+const guidance=['Give two reasons and explain the benefit of each to the school.','Describe what changes before, during and after execution.','Connect each technical term to the two pupils’ print jobs.','Explain how a short burst differs from a sustained rate difference.','Separate locating a file from permission to change it.']
+function paper(){
+ let [t,q,points,example]=exam[i];scores[i]??=points.map(()=>false)
+ L.innerHTML='<small>Original practice · '+points.length+' marks</small><h2>'+t+'</h2><p>'+q+'</p><label for="draft">Write your answer before revealing the mark scheme.</label><textarea id="draft" rows="8"></textarea><p class="muted">Your answer stays in this tab while you move between questions.</p>'
+ L.insertAdjacentHTML('beforeend',hint('Hint · '+t,guidance[i]))
+ $('draft').value=answers[i]||'';$('draft').oninput=e=>answers[i]=e.target.value
+ V.innerHTML='<h3>Self-assessment</h3><div id="score"></div><details><summary>Reveal marking points</summary><p>Tick each point you covered. Accept equivalent wording.</p>'+points.map((x,j)=>'<p><label><input type="checkbox" '+(scores[i][j]?'checked':'')+' onchange="scores[i]['+j+']=this.checked;mark()"> '+x+'</label></p>').join('')+'</details>'+hint('Reveal model answer',example)
+ mark()
+}
+function mark(){let n=scores[i].filter(Boolean).length;$('score').textContent=n+' / '+scores[i].length+' marks awarded · Total '+Object.values(scores).flat().filter(Boolean).length+' / 21';if(n===scores[i].length)done.add('2-'+i);else done.delete('2-'+i);side()}
+function side(){
+ let list=groups[mode],count=list.filter((_,k)=>done.has(mode+'-'+k)).length
+ document.querySelector('aside').classList.toggle('tree',mode===0);document.querySelector('aside').innerHTML=mode===0?teachingMenu():'<small>'+['Teaching sequence','Practical tasks','Written questions'][mode]+'</small>'+list.map(([name],k)=>btn((done.has(mode+'-'+k)?'✓ ':k+1+'　')+name,'go('+mode+','+k+')',i===k?'on':'')).join('')
+ $('count').textContent=count+' / '+list.length+[' reviewed',' solved',' full marks'][mode]
+ const el=document.querySelector('aside .on');el.parentElement.scrollLeft=el.offsetLeft-25
+}
+function go(m,k){
+ pause();mode=m;i=k;document.querySelector('nav').innerHTML=modes.map((x,j)=>btn(x,'go('+j+',0)',mode===j?'on':'')).join('')
+ 
+ if(!mode){teach();V.insertAdjacentHTML('beforeend',btn(done.has('0-'+windowCurrent())?'✓ Reviewed':'Mark as reviewed','review(this)'))}
+ else if(mode===1){[desktop,bufferLab,challenge][i]()}else paper()
+ side();$('prev').disabled=!mode&&!i;$('next').textContent=i===groups[mode].length-1?['Open OS lab →','Exam practice →','Back to teaching ↺'][mode]:'Next →';window.scrollTo(0,0)
+}
+function windowCurrent(){return i}
+function review(el){let id='0-'+i;if(done.has(id))done.delete(id);else done.add(id);el.textContent=done.has(id)?'✓ Reviewed':'Mark as reviewed';side()}
+$('prev').onclick=()=>i?go(mode,i-1):go(mode-1,groups[mode-1].length-1)
+$('next').onclick=()=>i+1<groups[mode].length?go(mode,i+1):go((mode+1)%3,0)
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+document.onkeydown=e=>{if(e.target.matches('textarea,input,select')||e.altKey||e.metaKey||e.ctrlKey)return;if(mode===1&&i<2&&['ArrowRight','ArrowLeft'].includes(e.key)){pause();move(e.key==='ArrowRight'?1:-1);e.preventDefault();return}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()}
+go(0,0)
+</script></html>
