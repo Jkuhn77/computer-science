@@ -4,13 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Level Computer Science · Jaco Kuhn</title>
-<!-- ========================================= -->
-<!-- KUHN COMPUTING - WEBSITE FAVICON          -->
-<!-- ========================================= -->
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08111f;color:#f4f8ff;font:16px/1.5 system-ui,sans-serif;--mint:#63efcf;--line:#24364b;--muted:#a8bbd1}button,input{font:inherit;color:inherit;background:none;border:0}button,a{cursor:pointer}button{padding:0}a{text-decoration:none;color:inherit}button:hover,a:hover{color:var(--mint)}:focus-visible{outline:3px solid #67e8ff;outline-offset:3px}main,nav,footer{width:min(1140px,91%);margin:auto}header{border-bottom:1px solid var(--line)}nav,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{height:74px;font-size:15px;font-weight:600}nav strong{margin-right:auto;letter-spacing:-.4px;font-size:18px}nav b{background:var(--mint);color:#082132;padding:7px;border-radius:10px;font:900 19px monospace}nav button{height:100%;margin-left:14px;border-bottom:2px solid transparent;color:var(--muted)}nav [aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
 .hero{display:grid;grid-template-columns:55% 45%;align-items:center;margin:32px 0 42px;border:1px solid #264359;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 82% 45%,#10434c,transparent 55%),linear-gradient(115deg,#11233b,#0d192e)}
@@ -392,6 +385,7 @@ dbTab.textContent='Databases'
 document.querySelector('.tabs').append(dbTab)
 lessons.push(['normalisation.html','Normalisation lab','Turn school reports into linked tables. Explore keys, dependencies and database anomalies.','8.1 database concepts UNF 1NF 2NF 3NF keys relationships','#63efcf',
 '<path d="M75 48H245V125H75" fill="none" stroke="#63efcf" stroke-width="3"/><g transform="translate(15 16)"><rect width="124" height="62" rx="8" fill="#15283c" stroke="#63efcf"/><text x="62" y="21" text-anchor="middle" fill="#63efcf" font-family="monospace" font-size="14">STUDENT</text><path d="M12 33H112M12 46H112M50 28V55" stroke="#506c87"/></g><g transform="translate(181 16)"><rect width="124" height="62" rx="8" fill="#15283c" stroke="#ffce7f"/><text x="62" y="21" text-anchor="middle" fill="#ffce7f" font-family="monospace" font-size="14">ENROLMENT</text><path d="M12 33H112M12 46H112M50 28V55" stroke="#506c87"/></g><g transform="translate(15 92)"><rect width="124" height="62" rx="8" fill="#15283c" stroke="#c7adff"/><text x="62" y="21" text-anchor="middle" fill="#c7adff" font-family="monospace" font-size="14">TEACHER</text><path d="M12 33H112M12 46H112M50 28V55" stroke="#506c87"/></g><g transform="translate(181 92)"><rect width="124" height="62" rx="8" fill="#15283c" stroke="#80cbff"/><text x="62" y="21" text-anchor="middle" fill="#80cbff" font-family="monospace" font-size="14">SUBJECT</text><path d="M12 33H112M12 46H112M50 28V55" stroke="#506c87"/></g>',document.querySelectorAll('.tabs button').length-1])
+lessons.push(['sql_lab.html','SQL lab · DDL and DML','Build an athletics database, trace two-table queries and write SQL against live records.','8.3 Data Definition Language Data Manipulation Language databases SQL SELECT JOIN','#60efd0','<rect x="28" y="24" width="264" height="122" rx="10" fill="#0b192c" stroke="#315675"/><g style="text-anchor:start;font: bold 15px monospace" fill="#60efd0"><text x="44" y="54">SELECT Name, Seconds</text><text x="44" y="79">FROM Athlete</text><text x="44" y="104" fill="#c6a9ff">INNER JOIN Result</text><text x="44" y="129" fill="#ffda80">ON ...</text></g>',document.querySelectorAll('.tabs button').length-1])
 const cpuTab=document.createElement('button')
 cpuTab.textContent='CPU architecture'
 document.querySelector('.tabs').append(cpuTab)
@@ -537,6 +531,7 @@ const topics = {
 // ADD LESSONS HERE. Use a topic number followed by pairs of lesson titles and filenames.
 // Example: '1.1': [['Binary conversions','binary.html']],
 const resources={
+ '8.3':[['SQL lab · DDL and DML','sql_lab.html']],
  '8.1':[['Normalisation lab','normalisation.html']],
  '4.1':[['Fetch–decode–execute','fetch_decode_execute.html']],
  '4.3':[['Bit manipulation lab','bit_manipulation.html']],
