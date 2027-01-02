@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.2 · Validation and verification | Kuhn Computing</title><link rel="icon" href="tavicon.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:1340px;background:#080f1c;color:#edf5ff;font:16px/1.53 system-ui;--m:#60efd0;--v:#c8afff;--l:#2a405a;color-scheme:dark}header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between}small,h3{font:bold 12px monospace;letter-spacing:1.35px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-1.6px}h2{font-size:25px;line-height:1.2}p,li{color:#c3d2e6}button,a,textarea{font:inherit;color:inherit;background:#18283e;border:1px solid #354c67;border-radius:9px;padding:8px 12px;max-width:100%;min-width:0}button,a{cursor:pointer;text-decoration:none;font-size:14px;font-weight:600}button:hover,a:hover{border-color:var(--m)}button:disabled{opacity:.45}nav{margin:14px 0}nav button{flex:auto}button.on,.go{background:var(--m);color:#082136}section,aside{background:#101d30;border:1px solid var(--l);border-radius:16px;padding:18px;min-width:0}main{display:grid;grid-template-columns:215px minmax(0,1.08fr) minmax(0,1fr);gap:12px}aside{padding:10px}aside button{display:block;width:100%;margin:3px 0;text-align:left;background:transparent;border-color:transparent;padding:7px}b,strong{color:var(--m)}em{color:var(--v);font-style:normal;font-weight:bold}.box,details,pre,textarea{margin:12px 0;background:#081424;padding:13px;border-radius:10px;overflow-wrap:anywhere}pre,textarea{font:15px/1.6 monospace;white-space:pre-wrap;tab-size:2}textarea{width:100%;min-height:180px;resize:vertical;color:#e3f2ff}summary{cursor:pointer;color:#ffda83}footer{margin-top:15px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--l);white-space:nowrap}th{background:#1b3049;color:#b9daf7}tr:hover{background:#1b3746}.scroll{overflow:auto;max-height:340px;margin:9px 0 16px}.tip{border-left:3px solid #ffda83;padding:9px 14px;background:#273042;border-radius:4px;margin:14px 0}.bad{color:#ffb19b}ol{padding-left:22px}li{margin-bottom:9px}mark{background:#20495c;color:#fff}progress{accent-color:var(--m);max-width:100%}#msg{overflow-wrap:anywhere} @media(max-width:980px){main{grid-template-columns:repeat(2,minmax(0,1fr))}aside{grid-column:1/-1;display:flex;overflow:auto}aside button{width:auto;white-space:nowrap}aside small{display:none}}@media(max-width:690px){main{grid-template-columns:1fr}body{padding:10px}section{padding:12px}nav button{padding:6px}pre{font-size:14px}}
+aside.tree details{padding:6px;margin:6px 0}aside.tree summary{color:#60efd0;padding:4px}aside.tree button{padding:5px;font-size:13px;white-space:normal}.sub{color:#b89aff;font:bold 11px monospace;letter-spacing:1px;text-transform:uppercase;margin:9px 4px 3px}aside.tree details:last-child summary{color:#d5baff}@media(max-width:980px){aside.tree{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:6px}aside.tree>button{grid-column:1/-1}aside.tree button{width:100%}aside.tree details{min-width:0;margin:0}aside.tree summary{font-size:14px}} </style>
+<header><div><small>Kuhn Computing　/　Cambridge 9618　·　6.2　/　Lesson 3</small><h1>Validation &amp; verification<b>.</b></h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+<style>
+h1{font-size:clamp(23px,3vw,34px)}#visual{background:linear-gradient(145deg,#13243b,#0d192a)}.screen{background:#071423;border:1px solid #33516b;padding:15px;border-radius:12px;margin:12px 0}.screen strong{font: bold 21px monospace;display:block;margin:10px 0}.screen p{margin:5px 0}.tag{display:inline-block;background:#213953;color:#a8dbff;border-radius:6px;padding:4px 9px;font: bold 13px monospace}.good{color:var(--m)}.options button{display:block;width:100%;margin:7px 0;text-align:left}.options button.on{background:#433862;color:white;border-color:#c8afff}.wide{grid-column:2/-1}input[type=checkbox]{width:21px;height:21px;accent-color:var(--m);vertical-align:middle;cursor:pointer}select{font:inherit;padding:7px;background:#102840;color:white;border-radius:6px}td label{display:block;padding:6px;cursor:pointer}td:has(label),th{text-align:center}.matrix th{white-space:normal}.matrix th:first-child{text-align:left}.matrix td,.matrix th{padding:5px}.matrix td:first-child{position:sticky;left:0;background:#11243a}.matrix{max-height:none}.matrix td.err{background:#693345}.matrix td.ok{background:#124439}button[aria-pressed=true]{border-color:#60efd0}.route{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.route span{border:1px solid #486683;border-radius:9px;padding:10px;color:#dcceff}.flight{animation:appear .35s ease-out}@keyframes appear{from{transform:translateY(-5px);opacity:.2}}textarea{min-height:110px}.answer{border-left:3px solid var(--m);padding-left:12px}.muted{color:#b4cadf;font-size:14px}#count{letter-spacing:.5px}a{display:inline-block}aside button{font-size:13px}#visual h2{font-size:21px}summary{font-weight:bold} @media(max-width:980px){.wide{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.flight{animation:none}}
+</style>
+<nav></nav><main><aside></aside><section id="lesson"></section><section id="visual"></section></main>
+<footer><button id="prev">← Previous</button><small id="count"></small><button class="go" id="next">Next →</button></footer>
+<details><summary>Teacher notes · Cambridge 9618 section 6.2</summary><p>Start by entering 62 instead of 26. Ask whether passing a rule proves that a value is accurate. The seven named validation checks include the check digit. Type, consistency and uniqueness are additional examples. Verification here covers manual entry. Transfer checks belong to Lesson 4. The seven-digit weighted example is a classroom rule. ISBN-10 uses different weights. All records and exam tasks are fictional. Progress lasts until reload.</p><a href="security_lab.html">Lesson 1</a> <a href="threats_lab.html">Lesson 2</a> <a href="https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=24">9618 syllabus · p.24</a></details>
+<style>input:not([type=checkbox]){width:100%;padding:9px;background:#081424;color:white;border:1px solid #486683;border-radius:8px;font:16px monospace}select{max-width:100%}label{display:block;margin:9px 0;color:#ccdaef}.screen{overflow-wrap:anywhere}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}.focus{background:#3b385f;color:#ffdc81}.screen strong{font-size:18px}td{text-align:center}.scroll th:first-child{position:sticky;left:0}.scroll td{min-width:32px}.screen code{color:#ffdc81}button{margin:2px 0}#digits{letter-spacing:3px}input:invalid{border-color:#ffb19b}</style>
+<script>
+const $=id=>document.getElementById(id),L=$('lesson'),V=$('visual'),btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',hint=(t,x)=>'<details><summary>'+t+'</summary><p>'+x+'</p></details>',panel=(title,body)=>'<div class="screen flight"><strong>'+title+'</strong>'+body+'</div>',route=(...a)=>'<div class="route">'+a.map(x=>'<span>'+x+'</span>').join(' → ')+'</div>'
+const lessons=[
+['Integrity','Can a valid age be wrong?','The source form says 26. The operator types 62. The system accepts ages from 0 to 120.','Integrity|We want records to remain accurate, complete and consistent. Entry errors can threaten integrity even when only authorised people use the system.','Validation|Test the value against defined rules. Both 26 and 62 are plausible ages. A range check alone accepts either.','Verification|Compare the entered value with its source. A match shows the value was copied faithfully. The source itself could still be wrong.','Age on source · 26','62','Would double entry always catch the mistake?','No. Both entries could contain the same mistake.'],
+['Presence & length','Is there enough information?','Every entrant needs a candidate number of exactly four digits. The number 0042 is legitimate.','Presence|Reject a missing value in a required field. Treat a box containing only spaces as empty. A value of zero is still a value.','Length|Count characters. Four characters are required here. Store the number as text so the two leading zeros survive.','Combine checks|ABCD passes both presence and length. A format rule is needed to require digits. This demonstration reports the checks separately.','Candidate number','ABCD','Does 0000 have to identify a real candidate?','No. Look it up in the candidate register to check existence.'],
+['Range & limit','One boundary or two?','A test mark must be between 0 and 100 inclusive. A separate distinction rule asks whether the mark is at least 80.','Range check|Compare against both a lower and an upper bound. The condition is mark ≥ 0 AND mark ≤ 100.','Limit check|Compare against one boundary. Here the distinction threshold checks mark ≥ 80. A limit can also be an upper bound.','Order matters|101 passes the lower limit of 80 but is an impossible mark. Validate the mark before deciding whether to award a distinction.','Mark','101','Does 80 pass the limit?','Yes. At least includes the boundary. More than would exclude it.'],
+['Format & existence','Does this course actually exist?','A course code consists of two capital letters followed by two digits. The school offers CS12, MA11 and PH10.','Format|Check the pattern of characters. CS99 has the right shape. C123 has the wrong shape, even though its length is four.','Existence|Look up the code in an authoritative list. CS99 is absent, so the system should reject it.','Presence is different|A non-empty box passes a presence test. Existence asks whether the referenced item can be found.','Course code','CS99','Could a pupil still choose the wrong course?','Yes. They could enter MA11 instead of CS12. Both exist. Compare with the original choice.'],
+['More checks','What can other fields tell us?','An event organiser records the start and end day of a visit in the same month.','Type|Check that the value can be interpreted as the required type, such as a whole number for a day.','Consistency|Compare related values. The end day cannot be earlier than the start day for this visit.','Uniqueness|Reject a proposed identifier if it already belongs to another record. An existence check may require a match, whereas uniqueness often requires no match.','End day · starts on day 15 of June','12','Would a range check of 1 to 30 detect this error?','No. The value 12 is possible in June. Only comparison with the start day reveals the conflict.'],
+['Visual verification','What did the form actually say?','A clerk copies a registration form into a database. The software checks the structure, but the clerk must also check the copy.','Compare|Place the source beside the entered record. Work one field at a time, checking every character, including leading zeros.','Correct|If the two differ, return to the source before correcting the database. Repeat the check.','Limitation|Visual checking depends on attention. Similar digits and swapped characters are easy to overlook.','Copy the source code · CS12','CS21','Why could a code pass a format check yet fail verification?','CS21 has the expected two letters and two digits. It differs from CS12 on the source.'],
+['Double entry','What if both people agree?','Two operators independently enter the same candidate number. The system compares the entries character by character.','First entry|Save the first value. Hide it during the second entry to reduce copying of the first mistake.','Second entry|Compare the values. A mismatch flags a possible transcription error. Refer back to the original to find the correct value.','Limitation|Equal entries demonstrate agreement. Both people could have misread the same handwriting.','First entry · 0148. Type the second entry','0184','Which entry should the system trust when they differ?','Neither automatically. Check the original document and re-enter the correct value.'],
+['Check digits','Why add one more character?','An identifier includes a check digit calculated from its other digits. The receiving system can check the relationship without the source form.','Generate|Apply the agreed algorithm to the data digits. Append the resulting check digit to the right of the identifier.','Validate|Recalculate from the entered data digits and compare with the supplied check digit. A mismatch means the code fails the rule.','Limitation|Some errors leave the same check digit. A completely different valid code can also pass. This is validation under 9618.','Full classroom code · try 41576103','41576104','Would a valid check digit prove the ID is registered?','No. That needs a separate existence check.'],
+['Modulus 11','Where does the 3 come from?','Use the seven data digits 4157610. For this classroom algorithm, multiply from the left by weights 7 down to 1.','Multiply and sum|4×7 + 1×6 + 5×5 + 7×4 + 6×3 + 1×2 + 0×1 = 107. A digit’s position affects its contribution.','Find the remainder|107 = 9 × 11 + 8. Therefore 107 MOD 11 = 8. MOD gives the remainder after whole-number division.','Calculate the check digit|11 − 8 = 3. Append 3 to give 41576103. Use 0 for a zero remainder and X if the calculated digit is 10.','Enter seven digits to recalculate','4157610','Which input demonstrates X?','0000001 gives a total of 1. Subtracting 1 from 11 gives 10, represented by X.'],
+['ISBN-10','Why change the weights?','ISBN-10 uses nine data digits plus one check character. Use the specified algorithm for the identifier.','Weighting|Multiply the first nine digits by 10 down to 2. The check digit has weight 1. Preserve leading zeros.','Worked example|030640615 gives a weighted sum of 130. The remainder is 9. Adding 2 brings the total to 132, a multiple of 11.','Validate the complete ISBN|The weighted sum including the last character must be divisible by 11. Count X as ten in the final position. This rule is specific to ISBN-10.','ISBN-10 without hyphens','0306406152','What happens if the last digit becomes 3?','The total becomes 133, which leaves remainder 1. The ISBN fails validation.']]
+const courses=['CS12','MA11','PH10'],integer=s=>/^-?\d+$/.test(s),calc=(s,isbn=false)=>{
+ let w=Array.from(s,(_,j)=>(isbn?10:7)-j),p=w.map((v,j)=>v*Number(s[j])),total=p.reduce((a,b)=>a+b,0),rem=total%11,n=(11-rem)%11
+ return {w,p,total,rem,d:n===10?'X':String(n)}
+}
+const stamp=(ok,t)=>'<p class="'+(ok?'good':'bad')+'">'+(ok?'✓ ':'✗ ')+t+'</p>'
+const sequence=['integrity',0,1,2,3,4,7,8,9,'verify',5,6,'parity','sum','arq']
+const extra={
+integrity:['Integrity','Can we trust this record?','An authorised clerk copies a candidate’s details. The account is secure, but an entry error can still damage data integrity. Integrity means keeping records accurate, complete and consistent.','Accurate|A mark of 78 on the signed sheet should appear as 78 in the database. A plausible value such as 87 can still be wrong.','Complete|Every required part of the record should be present. A missing mark must not automatically be treated as zero.','Consistent|The results portal and the report should agree on the same mark for the same assessment. If both copies say 87, they agree but can still be inaccurate.','Can a record be complete and consistent yet wrong?','Yes. Both copies could contain the same incorrect mark. Validation and verification help protect integrity in different ways.'],
+verify:['Verification','Was the data copied faithfully?','Verification checks that the entered or transferred data matches its source. Return to the age example. The paper form says 26. The operator typed 62.','During entry|A visual check compares the copy with the original. Double entry compares two independently entered copies and flags differences.','During transfer|Parity and checksums help the receiver detect changes to the transmitted bits. Some patterns of errors can escape these checks.','What a match tells us|A copy can agree with a source that was wrong to begin with. Agreement alone cannot establish that the source is accurate.','Why is a check digit under Validation?','The entered identifier is tested against a mathematical rule. Visual verification instead compares the identifier with an independent source.'],
+parity:['Parity checks','Did any bits change?','Sender and receiver agree to use even or odd parity before a transfer.','Byte parity|Add one bit so the total number of ones follows the rule. For even parity, the total must be even.','Block parity|Add a parity bit to each row and a parity row to check the columns. For a single error, the failing row and column identify its location.','Limitation|Two flips in one byte preserve its parity. A passing check means no error was detected.','Can byte parity tell us which bit changed?','No. It flags a broken rule. Block parity supplies extra information about location.'],
+sum:['Checksums','Does the check value match?','A checksum summarises a block of data. Both sides must use the same calculation.','Send|For this example add the byte values and keep the remainder after division by 256. Send the resulting check byte with the data.','Receive|Recalculate using the received bytes. Compare that value with the received checksum. A mismatch flags an error.','Limitation|Two changes can cancel each other. A matching checksum does not guarantee an identical copy.','How is this different from a check digit?','Here we check a block during transmission. A check digit tests whether an entered identifier follows its coding rule.'],
+arq:['Error-control protocol','What happens after an error?','Automatic Repeat reQuest (ARQ) is an extension. It uses error detection and a response from the receiver to recover from failed transfers.','Send and wait|In stop-and-wait ARQ, the sender keeps a copy of a numbered frame and starts a timer.','Acknowledge|The receiver checks the frame. If it passes, the receiver sends an acknowledgement (ACK). In this example it sends a negative acknowledgement (NAK) for a damaged frame.','Repeat|A NAK or timeout causes retransmission. The sequence number helps the receiver recognise a duplicate if an ACK was lost.','Does a timeout prove the frame was damaged?','No. The original frame or its acknowledgement may have been lost or delayed.']}
+lessons[0]=['Validation','Does the value obey the rules?','Validation is an automatic check against specified rules. The school accepts whole-number ages between 0 and 120. The original form says 26.','Define the rule|The age must be a whole number. It must also be at least 0 and at most 120.','Apply the rule|A value of 126 fails the range check. The form can flag it and ask the operator to check the entry.','Know the limitation|62 passes every rule here, even though it differs from 26. To detect the copying error, compare the entry with the original.','Age entered · source says 26','62','Would adding a two-character length check catch 62?','No. Both 26 and 62 have two digits. Verification can catch the transposition.']
+const topics=sequence.map(j=>typeof j==='number'?lessons[j]:extra[j])
+const cases={
+integrity:[['Portal 78 · Report 78','Both match the source mark of 78.'],['Portal 87 · Report 87','Consistent but inaccurate. Both copies contain the same mistake.'],['Portal 78 · Report blank','Incomplete. The report is missing a required mark.'],['Portal 78 · Report 87','Inconsistent. Check both records against the signed sheet.']],
+parity:[['0 flips · 01011001','Four ones. Even parity passes.'],['1 flip · 01011000','Three ones. The receiver detects a change.'],['2 flips · 01011010','Four ones again. The byte changed but the parity test passes.']],
+sum:[['20 + 30','50 · Matches the sent checksum.'],['21 + 30','51 · Mismatch. Request a fresh copy.'],['21 + 29','50 · A match despite two changes.']],
+arq:[['Frame arrives intact','Receiver sends ACK. Sender can move to the next frame.'],['Frame fails its check','Receiver sends NAK. Sender repeats the frame.'],['ACK is lost','The timer expires. The sender repeats the frame. The receiver recognises its number and acknowledges it again without delivering it twice.']]}
+const prompts={integrity:'The signed sheet says 78. Choose a pair of records to investigate.',parity:'The sender transmits 01011001 using even parity. Compare the received bytes.',sum:'The sender transmits 20 and 30 with a checksum of 50. Try these received values.',arq:'Frame 0 has been sent. Choose what happens next.'}
+function scenario(k){
+ let key=sequence[i]
+ $('choices').innerHTML=cases[key].map(([t],j)=>btn(t,'scenario('+j+')',j===k?'on':'')).join('')
+ $('msg').innerHTML=panel('What this tells us',cases[key][k][1])
+}
+function teach(){
+ let key=sequence[i],[t,title,p,...a]=topics[i],live=typeof key==='number'||key==='verify'
+ L.innerHTML='<small>'+(i===0?'Shared foundation':i<9?'Validation':'Verification')+' · '+(i+1)+' / '+topics.length+([4,'arq'].includes(key)?' · Extension':'')+'</small><h2>'+title+'</h2><p>'+p+'</p>'+a.slice(0,3).map(x=>{let [k,v]=x.split('|');return '<p><b>'+k+'</b><br>'+v+'</p>'}).join('')
+ let activity=live?'<label>'+(key==='verify'?'Copy the age · source says 26':a[3])+'<input id="try" maxlength="24" oninput="trial()"></label>':'<p>'+prompts[key]+'</p><div id="choices" class="options"></div>'
+ V.innerHTML='<small>Interactive example</small><h2>'+t+'</h2>'+activity+'<div id="msg" aria-live="polite"></div><div class="tip">'+a.at(-2)+hint('Reveal explanation',a.at(-1))+'</div><br>'+(i>=12?'<a href="transmission_lab.html">Explore in Lesson 4 →</a> ':'')
+ if(live){$('try').value=key==='verify'?'62':a[4];trial()}else scenario(0)
+}
+function trial(){
+ let s=$('try').value,n=Number(s),z=integer(s),out=''
+ let key=sequence[i]
+ switch(key){
+ case 'verify':out=stamp(s==='26','Verification · '+(s==='26'?'exact match':'does not match the source'))+stamp(z&&n>=0&&n<=120,'Validation · whole number from 0 to 120');break
+ case 0:out=stamp(z&&n>=0&&n<=120,'Validation · whole number from 0 to 120');break
+ case 1:out=stamp(!!s.trim(),'Present')+stamp(s.length===4,'Length · '+s.length+' of 4')+stamp(/^\d{4}$/.test(s),'Format · four digits');break
+ case 2:out=stamp(z&&n>=0&&n<=100,'Range · 0 to 100')+stamp(z&&n>=80,'Lower limit · at least 80');break
+ case 3:out=stamp(!!s.trim(),'Present')+stamp(/^[A-Z]{2}\d{2}$/.test(s),'Format · AA99')+stamp(courses.includes(s),'Exists in the course register');break
+ case 4:out=stamp(z,'Whole number')+stamp(z&&n>=1&&n<=30,'June day range')+stamp(z&&n>=15,'On or after day 15');break
+ case 5:case 6:out=stamp(s===(key===5?'CS12':'0148'),'Exact match')+(key===6?'If different, consult the source.':'Check each character against the source.');break
+ case 8:out=/^\d{7}$/.test(s)?working(calc(s)):'Enter exactly seven digits.';break
+ default:let isbn=key===9;if(!(isbn?/^\d{9}[0-9X]$/:/^\d{7}[0-9X]$/).test(s)){out='Use '+(isbn?9:7)+' digits followed by a digit or X.';break}
+ let a=calc(s.slice(0,-1),isbn);out=working(a)+stamp(s.endsWith(a.d),'Supplied digit matches the calculation')
+ }
+ $('msg').innerHTML=panel('Live checks',out)
+}
+function working(a){return a.total+' MOD 11 = '+a.rem+'<br>Check digit · <b>'+a.d+'</b>'}
+const tasks=[['Build a form'],['Test boundaries'],['Visual check'],['Double entry'],['Check digit lab']],modes=['01 · Learn','02 · Data lab','03 · Exam practice'],done=new Set(),answers={},scores={}
+let mode=0,i=0
+function award(ok,text){
+ if(ok)done.add('1-'+i);else done.delete('1-'+i)
+ $('msg').innerHTML=panel(ok?'✓ Solved':'Check your reasoning',text);side()
+}
+function invalidate(){$('msg').innerHTML='';done.delete('1-'+i);side()}
+const rules=['Presence','Length','Range','Limit','Format','Existence'],form=[
+['Name','Must contain something.','',0,s=>!!s.trim(),'Maya'],
+['Candidate code','Exactly four characters.','123',1,s=>s.length===4,'0042'],
+['Mark','A whole number from 0 to 100 inclusive.','105',2,s=>integer(s)&&+s>=0&&+s<=100,'78'],
+['Eligibility age','At least 16 years old.','15',3,s=>integer(s)&&+s>=16,'17'],
+['Class code','Two capital letters then two digits.','12CS',4,s=>/^[A-Z]{2}\d{2}$/.test(s),'CS12'],
+['Course','Must appear in CS12, MA11 or PH10.','CS99',5,s=>courses.includes(s),'PH10']]
+let inputs=form.map(f=>[f[2],-1])
+function builder(){
+ L.innerHTML='<small>Registration form</small><h2>Choose the rule and repair the data</h2><p>For each field choose the most specific check described. Correct the example so it passes. Use fictional data.</p>'+form.map(([t,h],j)=>'<label>'+t+' · '+h+'</label><div class="fields"><input aria-label="'+t+'" id="f'+j+'" maxlength="32"><select aria-label="'+t+' rule" id="r'+j+'"><option value="-1">Choose check</option>'+rules.map((x,k)=>'<option value="'+k+'">'+x+'</option>').join('')+'</select></div>').join('')+'<br>'+btn('Check form','gradeForm()','go')+btn('Reset','inputs=form.map(f=>[f[2],-1]);invalidate();builder()')
+ V.innerHTML='<h3>Validation report</h3><div id="msg" role="status"></div>'+hint('Hint','Presence checks for a value. Existence looks it up. A range has two bounds and a limit has one.')+hint('Show one solution',form.map(([t,,,k,,v])=>t+' · '+rules[k]+' · '+v).join('<br>'))
+ inputs.forEach(([s,k],j)=>{let f=$('f'+j),r=$('r'+j);f.value=s;r.value=k;f.oninput=r.onchange=()=>{inputs[j]=[f.value,+r.value];gradeForm()}})
+ gradeForm()
+}
+function gradeForm(){
+ let n=0,txt=form.map(([t,,,k,test],j)=>{let [v,r]=inputs[j],ok=k===r&&test(v);if(ok)n++;return stamp(ok,t+' · '+(r!==k?'Review the rule':ok?'Accepted':'Change the value'))}).join('')
+ award(n===6,n+' / 6 ready'+txt)
+}
+let low=0,high=100,guesses={}
+function boundary(){
+ L.innerHTML='<small>Boundary tests</small><h2>Which marks pass?</h2><p>Choose an inclusive range. Predict the result just outside, on and just inside each boundary.</p><div class="fields"><label>Minimum<input type="number" id="lo" value="'+low+'"></label><label>Maximum<input type="number" id="hi" value="'+high+'"></label></div>'+btn('Apply range','bounds()')+'<p id="error" class="bad"></p><div id="tests"></div>'
+ V.innerHTML='<h3>Applied rule</h3>'+panel(low+' ≤ mark ≤ '+high,'Both endpoints are included.')+'<div role="status" id="msg"></div>'+hint('Hint','Read ≤ as less than or equal to. A mark outside either bound must fail.')
+ let a=[low-1,low,low+1,high-1,high,high+1]
+ $('tests').innerHTML=a.map(n=>'<div class="row"><b style="min-width:60px">'+n+'</b>'+['Reject','Accept'].map((x,k)=>btn(x,'guesses['+n+']='+k+';invalidate();boundary()',guesses[n]===k?'on':'')).join('')+'</div>').join('')+'<br>'+btn('Check predictions','gradeBounds()','go')
+ if(done.has('1-1'))gradeBounds()
+}
+function bounds(){
+ let a=$('lo').value,b=$('hi').value
+ if(!integer(a)||!integer(b)||+a<0||+b>9999||+b-+a<3)return $('error').textContent='Use whole numbers from 0 to 9999 at least three apart so all six tests differ.'
+ low=+a;high=+b;guesses={};invalidate();boundary()
+}
+function gradeBounds(){let a=[low-1,low,low+1,high-1,high,high+1],ok=n=>guesses[n]===Number(n>=low&&n<=high);award(a.every(ok),a.map(n=>stamp(ok(n),n+' · '+(ok(n)?'Correct':guesses[n]==null?'Choose an outcome':'Review the boundary'))).join(''))}
+const record=[['Candidate','0067','0076'],['Surname','Martínez','Martínez'],['Course','CS12','CS12'],['Room','B104','B140'],['Mark','78','87'],['Session','AM','AM']],chosen=new Set()
+function visual(){
+ L.innerHTML='<small>Source document</small><h2>Find the copying errors</h2><p>Select each incorrect field in the database copy. Select again to undo.</p><div class="scroll"><table><tr><th>Field</th><th>Source</th><th>Database copy</th></tr>'+record.map(([t,a,b],j)=>'<tr><td>'+t+'</td><td>'+a+'</td><td>'+btn(b,'toggle('+j+')',chosen.has(j)?'on':'')+'</td></tr>').join('')+'</table></div>'+btn('Check selection','inspect()','go')+btn('Reset','chosen.clear();invalidate();visual()')
+ V.innerHTML='<h3>Review</h3><div id="msg" role="status"></div>'+hint('Show corrections',record.filter(r=>r[1]!==r[2]).map(r=>r[0]+' · '+r[2]+' → '+r[1]).join('<br>'))
+ if(done.has('1-2'))inspect()
+}
+function toggle(j){chosen.has(j)?chosen.delete(j):chosen.add(j);invalidate();visual()}
+function inspect(){let wrong=record.filter((r,j)=>chosen.has(j)!==(r[1]!==r[2]));award(!wrong.length,wrong.length?'Recheck '+wrong.map(r=>r[0]).join(', ')+'.':'Three errors found. All three values still had plausible formats.')}
+let first=null
+function doubleEntry(){
+ L.innerHTML='<small>Independent entry</small><h2>Enter the same code twice</h2>'+panel('Source · 041692','Try entering 041629 twice to see what the comparison misses.')+'<label>'+(first===null?'First':'Second')+' entry<input autocomplete="off" id="entry" maxlength="6" inputmode="numeric"></label>'+btn(first===null?'Hide first entry':'Compare entries','compare()','go')+btn('Start again','first=null;invalidate();doubleEntry()')
+ V.innerHTML='<h3>Compare with the source</h3><p>Complete this task by entering the original accurately twice. An identical mistake passes double entry.</p><div id="msg" role="status"></div>'
+ $('entry').oninput=invalidate;$('entry').onkeydown=e=>{if(e.key==='Enter')compare()}
+}
+function compare(){
+ let x=$('entry').value
+ if(!/^\d{6}$/.test(x))return award(false,'Enter six digits, including any leading zero.')
+ if(first===null){first=x;doubleEntry();$('entry').focus();return}
+ let match=first===x
+ award(match&&x==='041692',stamp(match,'Double entry · '+first+' and '+x)+stamp(match&&x==='041692','Both copies match the source')+(match&&x!=='041692'?'The same mistake was repeated. The system saw agreement, but the record is inaccurate.':match?'The copies agree with each other and the source.':'The entries disagree. Refer to the source before deciding which to correct.'))
+}
+let isbn=false,raw='4157610',step=0,codeInput='',prediction=''
+function load(x,b){raw=x;isbn=b;step=0;prediction=codeInput='';invalidate();calculator()}
+function calculator(){
+ let n=isbn?9:7
+ L.innerHTML='<small>Generate and test</small><h2>Check digit calculator</h2><div class="row">'+btn('7 data digits',"load('4157610',false)",isbn?'':'on')+btn('ISBN-10',"load('030640615',true)",isbn?'on':'')+'</div><label>Data digits · '+n+' required<input id="digits" maxlength="'+n+'" inputmode="numeric"></label><div class="row">'+btn('Random example','load(String(Math.floor(Math.random()*10**'+n+')).padStart('+n+',0),isbn)')+btn('Try X',isbn?"load('080442957',true)":"load('0000001',false)")+btn('Try zero',"load('"+(isbn?'000000014':'0000000')+"',isbn)")+'</div><p>Multiply from left to right with weights '+(isbn?'10 to 2':'7 to 1')+'.</p><label>Predict the check character<input id="guess" maxlength="1"></label>'+btn('Check prediction','predict()','go')+'<div id="msg" role="status"></div>'
+ $('digits').value=raw;$('guess').value=prediction
+ $('digits').oninput=e=>{raw=e.target.value;step=0;codeInput=prediction=$('guess').value='';invalidate();work()}
+ $('guess').oninput=e=>{prediction=e.target.value.toUpperCase();invalidate()}
+ work()
+}
+function predict(){if(!valid())return;let ok=prediction===calc(raw,isbn).d;award(ok,ok?'Correct. Test the complete code after the final step.':'Use the working on the right. Check the remainder and remember the special cases.')}
+function valid(){return /^\d+$/.test(raw)&&raw.length===(isbn?9:7)}
+function move(k){step=Math.min(5,Math.max(0,step+k));work()}
+function work(){
+ if(!valid()){V.innerHTML='<p>Enter exactly '+(isbn?9:7)+' numerical digits.</p>';return}
+ let a=calc(raw,isbn),r=a.rem,d=a.d,code=raw+d
+ let row=(t,arr,on)=>'<tr class="'+(on?'focus':'')+'"><th>'+t+'</th>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+ let txt=['Line up one weight beneath each data digit.',a.p.join(' + '),'Total = '+a.total,a.total+' = '+Math.floor(a.total/11)+' × 11 + '+r+'<br>Remainder = '+r,r===0?'The remainder is zero. Use 0.':'11 − '+r+' = '+(11-r)+(d==='X'?' · Write ten as X.':''),'Append '+d+' to get <b>'+code+'</b>.'+(isbn?' The complete weighted total is '+(a.total+(d==='X'?10:+d))+' and is divisible by 11.':'')]
+ V.innerHTML='<h3>Working · '+(step+1)+' / 6</h3><div class="scroll"><table>'+row('Digit',[...raw])+row('Weight',a.w,!step)+(step?row('Product',a.p,step===1):'')+'</table></div>'+panel(['Weights','Multiply','Add','MOD 11','Check character','Complete identifier'][step],txt[step])+'<div class="row">'+(step?btn('← Step','move(-1)'):'')+(step<5?btn('Next step →','move(1)','go'):'')+btn('Show working','move(5)')+'</div>'+hint('All calculations',a.p.join(' + ')+' = '+a.total+'<br>'+working(a))+(step===5?'<label>Change one digit to test the code<input id="complete" maxlength="'+code.length+'"></label><div id="verdict" aria-live="polite"></div>':'')
+ if(step===5){$('complete').value=codeInput||code;$('complete').oninput=validateCode;validateCode()}
+}
+function validateCode(){
+ let x=codeInput=$('complete').value.toUpperCase(),v=$('verdict')
+ if(!(isbn?/^\d{9}[0-9X]$/:/^\d{7}[0-9X]$/).test(x)){v.textContent='Enter the complete identifier. Only the last character can be X.';return}
+ let a=calc(x.slice(0,-1),isbn)
+ v.innerHTML=stamp(x.endsWith(a.d),'Expected '+a.d+' · entered '+x.at(-1))+(x.endsWith(a.d)?'Passes this rule. This does not prove the identifier exists.':'Mismatch detected. Recheck the original.')
+}
+const exam=[
+['Distinguish','The source says 26. A clerk enters 62. Explain why validation might accept the age and how verification could detect the error.', ['Validation checks values against rules.','62 is within the allowed range of 0 to 120.','Verification compares the entered data with its source.','Visual comparison reveals 62 differs from 26.'],'A range check accepts 62 because it falls between 0 and 120. This tests plausibility. A visual check against the source reveals that 26 was copied as 62.'],
+['Apply','Course codes consist of two uppercase letters and two digits. Explain two validation checks that prevent wrongly structured codes and codes for courses that are not offered.', ['Identify a format check.','Require two uppercase letters then two digits.','Identify an existence check.','Look the code up in the list of offered courses.'],'Use a format check to reject codes such as C123. Then check that the code exists in the school’s course table. CS99 has the right format but could still be absent.'],
+['Calculate','Use data digits 4157610, weights 7 to 1 and Modulus 11. Show the weighted sum, remainder, check digit and complete code.', ['Products are 28, 6, 25, 28, 18, 2 and 0.','Sum is 107.','107 MOD 11 gives 8.','11 − 8 gives 3 and the full code is 41576103.'],'4×7 + 1×6 + 5×5 + 7×4 + 6×3 + 1×2 + 0×1 = 107. Dividing by 11 leaves 8, so append 3 to give 41576103.'],
+['Evaluate','Describe double-entry verification of a candidate number and explain one limitation.', ['Enter the number twice independently.','Compare both entries.','Flag differences and consult the source.','The same incorrect value may be entered twice.'],'Hide the first entry while a second operator enters the number. Compare both values and investigate mismatches against the original. If both operators make the same error, the entries agree even though the number is wrong.']]
+const groups=[topics,tasks,exam]
+function paper(){
+ let [t,q,points,example]=exam[i];scores[i]??=points.map(()=>false)
+ L.innerHTML='<small>Original practice · '+points.length+' marks</small><h2>'+t+'</h2><p>'+q+'</p><label for="draft">Write your answer before revealing the mark scheme.</label><textarea id="draft" rows="8"></textarea><p class="muted">Your answer stays in this tab while you move between questions.</p>'
+ $('draft').value=answers[i]||'';$('draft').oninput=e=>answers[i]=e.target.value
+ V.innerHTML='<h3>Self-assessment</h3><div id="score"></div><details><summary>Reveal marking points</summary><p>Tick each point you covered. Accept equivalent wording.</p>'+points.map((x,j)=>'<p><label><input type="checkbox" '+(scores[i][j]?'checked':'')+' onchange="scores[i]['+j+']=this.checked;mark()"> '+x+'</label></p>').join('')+'</details>'+hint('Reveal model answer',example)
+ mark()
+}
+function mark(){let n=scores[i].filter(Boolean).length;$('score').textContent=n+' / '+scores[i].length+' marks awarded';if(n===scores[i].length)done.add('2-'+i);else done.delete('2-'+i);side()}
+function teachingMenu(){
+ let entry=k=>btn((done.has('0-'+k)?'✓ ':String(k+1).padStart(2,'0')+'　')+topics[k][0],'go(0,'+k+')',i===k?'on':'')
+ function group(start,end,title){
+ let items=''
+ for(let k=start;k<end;k++){
+ if(k===10)items+='<div class="sub">Data entry</div>'
+ if(k===12)items+='<div class="sub">Data transfer</div>'
+ items+=entry(k)
+ }
+ return '<details '+(i>=start&&i<end||i===0?'open':'')+'><summary>'+title+'</summary>'+items+'</details>'
+ }
+ return '<small>Teaching sequence</small>'+entry(0)+group(1,9,'Validation')+group(9,15,'Verification')
+}
+function side(){
+ let list=groups[mode],count=list.filter((_,k)=>done.has(mode+'-'+k)).length
+ document.querySelector('aside').classList.toggle('tree',mode===0);document.querySelector('aside').innerHTML=mode===0?teachingMenu():'<small>'+['Teaching sequence','Practical tasks','Written questions'][mode]+'</small>'+list.map(([name],k)=>btn((done.has(mode+'-'+k)?'✓ ':k+1+'　')+name,'go('+mode+','+k+')',i===k?'on':'')).join('')
+ $('count').textContent=count+' / '+list.length+[' reviewed',' solved',' full marks'][mode]
+ const el=document.querySelector('aside .on');el.parentElement.scrollLeft=el.offsetLeft-25
+}
+function go(m,k){
+ mode=m;i=k;document.querySelector('nav').innerHTML=modes.map((x,j)=>btn(x,'go('+j+',0)',mode===j?'on':'')).join('')
+ 
+ if(!mode){teach();V.insertAdjacentHTML('beforeend',btn(done.has('0-'+windowCurrent())?'✓ Reviewed':'Mark as reviewed','review(this)'))}
+ else if(mode===1){[builder,boundary,visual,doubleEntry,calculator][i]()}else paper()
+ side();$('prev').disabled=!mode&&!i;$('next').textContent=i===groups[mode].length-1?['Open data lab →','Exam practice →','Back to teaching ↺'][mode]:'Next →';window.scrollTo(0,0)
+}
+function windowCurrent(){return i}
+function review(el){let id='0-'+i;if(done.has(id))done.delete(id);else done.add(id);el.textContent=done.has(id)?'✓ Reviewed':'Mark as reviewed';side()}
+$('prev').onclick=()=>i?go(mode,i-1):go(mode-1,groups[mode-1].length-1)
+$('next').onclick=()=>i+1<groups[mode].length?go(mode,i+1):go((mode+1)%3,0)
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+document.onkeydown=e=>{if(e.target.matches('textarea,input,select')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()}
+go(0,0)
+</script></html>

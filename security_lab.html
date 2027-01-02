@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.1 · Data security | Kuhn Computing</title><link rel="icon" href="tavicon.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:1340px;background:#080f1c;color:#edf5ff;font:16px/1.53 system-ui;--m:#60efd0;--v:#c8afff;--l:#2a405a;color-scheme:dark}header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between}small,h3{font:bold 12px monospace;letter-spacing:1.35px;text-transform:uppercase;color:var(--m)}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-1.6px}h2{font-size:25px;line-height:1.2}p,li{color:#c3d2e6}button,a,textarea{font:inherit;color:inherit;background:#18283e;border:1px solid #354c67;border-radius:9px;padding:8px 12px;max-width:100%;min-width:0}button,a{cursor:pointer;text-decoration:none;font-size:14px;font-weight:600}button:hover,a:hover{border-color:var(--m)}button:disabled{opacity:.45}nav{margin:14px 0}nav button{flex:auto}button.on,.go{background:var(--m);color:#082136}section,aside{background:#101d30;border:1px solid var(--l);border-radius:16px;padding:18px;min-width:0}main{display:grid;grid-template-columns:215px minmax(0,1.08fr) minmax(0,1fr);gap:12px}aside{padding:10px}aside button{display:block;width:100%;margin:3px 0;text-align:left;background:transparent;border-color:transparent;padding:7px}b,strong{color:var(--m)}em{color:var(--v);font-style:normal;font-weight:bold}.box,details,pre,textarea{margin:12px 0;background:#081424;padding:13px;border-radius:10px;overflow-wrap:anywhere}pre,textarea{font:15px/1.6 monospace;white-space:pre-wrap;tab-size:2}textarea{width:100%;min-height:180px;resize:vertical;color:#e3f2ff}summary{cursor:pointer;color:#ffda83}footer{margin-top:15px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--l);white-space:nowrap}th{background:#1b3049;color:#b9daf7}tr:hover{background:#1b3746}.scroll{overflow:auto;max-height:340px;margin:9px 0 16px}.tip{border-left:3px solid #ffda83;padding:9px 14px;background:#273042;border-radius:4px;margin:14px 0}.bad{color:#ffb19b}ol{padding-left:22px}li{margin-bottom:9px}mark{background:#20495c;color:#fff}progress{accent-color:var(--m);max-width:100%}#msg{overflow-wrap:anywhere} @media(max-width:980px){main{grid-template-columns:repeat(2,minmax(0,1fr))}aside{grid-column:1/-1;display:flex;overflow:auto}aside button{width:auto;white-space:nowrap}aside small{display:none}}@media(max-width:690px){main{grid-template-columns:1fr}body{padding:10px}section{padding:12px}nav button{padding:6px}pre{font-size:14px}}
+</style>
+<header><div><small>Kuhn Computing　/　Cambridge 9618　·　6.1</small><h1>Protecting data &amp; computer systems<b>.</b></h1></div><div class="row"><a href="index.html">⌂ Home</a><a href="alevel.html">← A Level</a><button id="full">⛶ Full screen</button></div></header>
+<style>
+h1{font-size:clamp(23px,3vw,34px)}#visual{background:linear-gradient(145deg,#13243b,#0d192a)}.screen{background:#071423;border:1px solid #33516b;padding:15px;border-radius:12px;margin:12px 0}.screen strong{font: bold 21px monospace;display:block;margin:10px 0}.screen p{margin:5px 0}.tag{display:inline-block;background:#213953;color:#a8dbff;border-radius:6px;padding:4px 9px;font: bold 13px monospace}.good{color:var(--m)}.options button{display:block;width:100%;margin:7px 0;text-align:left}.options button.on{background:#433862;color:white;border-color:#c8afff}.wide{grid-column:2/-1}input[type=checkbox]{width:21px;height:21px;accent-color:var(--m);vertical-align:middle;cursor:pointer}select{font:inherit;padding:7px;background:#102840;color:white;border-radius:6px}td label{display:block;padding:6px;cursor:pointer}td:has(label),th{text-align:center}.matrix th{white-space:normal}.matrix th:first-child{text-align:left}.matrix td,.matrix th{padding:5px}.matrix td:first-child{position:sticky;left:0;background:#11243a}.matrix{max-height:none}.matrix td.err{background:#693345}.matrix td.ok{background:#124439}button[aria-pressed=true]{border-color:#60efd0}.route{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.route span{border:1px solid #486683;border-radius:9px;padding:10px;color:#dcceff}.flight{animation:appear .35s ease-out}@keyframes appear{from{transform:translateY(-5px);opacity:.2}}textarea{min-height:110px}.answer{border-left:3px solid var(--m);padding-left:12px}.muted{color:#b4cadf;font-size:14px}#count{letter-spacing:.5px}a{display:inline-block}aside button{font-size:13px}#visual h2{font-size:21px}summary{font-weight:bold} @media(max-width:980px){.wide{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.flight{animation:none}}
+</style>
+<nav></nav><main><aside></aside><section id="lesson"></section><section id="visual"></section></main>
+<footer><button id="prev">← Previous</button><small id="count"></small><button class="go" id="next">Next →</button></footer>
+<details><summary>Teacher notes · Cambridge 9618, section 6.1</summary><p>First explore the ten teaching panels. Ask students to predict each outcome before revealing it. Then let pairs work through the simulations and compare permission choices. Finish with an individual written response. The scenarios and marking points are original practice material. All names, permissions and records are fictional. No credentials are collected. Progress lasts until the page is reloaded.</p><p>This lesson focuses on protection. Network threats and their prevention are explored further in a separate lesson plan. Chapter 6.2 covers validation and verification.</p><a href="https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=24">9618 syllabus · p.24</a> <a href="https://pages.nist.gov/800-63-4-Implementation-Resources/faqs/index.html">Password guidance</a> <a href="https://csrc.nist.gov/glossary/term/dsig">Digital signatures</a> <a href="https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en">GDPR principles</a> <a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/rules-international-data-transfers_en">International transfers</a></details>
+<script>
+const $=id=>document.getElementById(id),L=$('lesson'),V=$('visual'),btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',hint=(t,x)=>'<details><summary>'+t+'</summary><p>'+x+'</p></details>',panel=(title,body)=>'<div class="screen flight"><strong>'+title+'</strong>'+body+'</div>',route=(...a)=>'<div class="route">'+a.map(x=>'<span>'+x+'</span>').join(' → ')+'</div>'
+const lessons=[
+['Three key terms','Who can trust the results?','A school keeps marks in a results portal. A parent asks whether the records are safe. What exactly does “safe” mean?',
+'Security|The safeguards that protect systems and data against unauthorised access, changes, damage or loss. An account with restricted permissions is one safeguard.',
+'Privacy|Who may collect, see or share personal information and for what purpose? A teacher may need marks for feedback but have no reason to publish the class list.',
+'Integrity|Can we rely on the records being accurate, consistent and complete? A mark copied incorrectly can damage integrity even when nobody breaks in.',
+'Could a record have a privacy problem even if the mark is correct?','Yes. Sharing an accurate mark with an inappropriate audience still discloses personal information.'],
+['Data or system?','Protect two different things','A school stores marks on a standalone laptop and also runs a networked portal.',
+'The data|Protect the files themselves. Encrypt the laptop drive to keep stored marks confidential if the device is lost. Keep separate, tested backups to recover deleted work.',
+'The computer system|Protect the devices, operating system and services. Install security updates, restrict software installation and control network connections.',
+'From one PC to a network|A local login protects one machine. A network may also need centrally managed accounts, shared folder permissions and a firewall at the network boundary.',
+'Would an encrypted drive keep a broken laptop working?','No. Encryption protects confidentiality. A replacement device and a usable backup help restore access.'],
+['Accounts & rights','Who are you? What may you do?','Sofia signs in successfully. She tries to change her own mark.',
+'Identification|A username tells the system which account the user claims. Separate accounts allow actions to be associated with individual users.',
+'Authentication|The system checks evidence of identity, such as a password or fingerprint. A username alone is insufficient evidence.',
+'Authorisation|The system checks the account’s permissions for the requested record and action. Apply least privilege by granting only the rights needed for the role.',
+'Should the portal reject Sofia’s password because editing is forbidden?','No. Authentication succeeded. Authorisation should deny the edit.'],
+['Passwords & MFA','What makes a login stronger?','A teacher uses the same password for a shopping account and the results portal.',
+'Something you know|A password is a secret checked during sign-in. Long, unpredictable and unique passwords reduce the risk of guessing and reuse. A password manager can generate and store them.',
+'Something you have|A registered security key adds a possession factor. Requiring it alongside the password means a stolen password alone is insufficient.',
+'When to change it|Replace a password if it is exposed or suspected to be compromised. Routine changes on a calendar can encourage predictable variations.',
+'Do a password and a PIN count as two different factors?','Both are knowledge factors. Two steps can still rely on only one kind of evidence.'],
+['Biometrics','Why might a fingerprint fail?','A teacher uses a fingerprint sensor to unlock a school laptop.',
+'Enrolment|A sensor captures a characteristic. The system extracts features and stores a reference template for comparison.',
+'Matching|A fresh reading is compared with the template. The system decides whether the match is close enough. A biometric is something you are.',
+'Limitations|A genuine user can be rejected, or a different user accepted. Templates need protection because a fingerprint is difficult to replace. Provide a secure fallback.',
+'Why might a stricter threshold inconvenience staff?','A slightly different reading from a genuine user is more likely to fall below the threshold.'],
+['Firewalls','Which traffic may pass?','A public school website and a private marks database share a network.',
+'Placement|A software firewall can protect a single PC. A network firewall can filter traffic between networks, for example between the internet and school services.',
+'Rules|A firewall compares traffic with rules using details such as direction, source, destination, protocol and port. It permits or blocks the connection and may log the decision.',
+'Limits|A permitted connection may still carry harmful content. Filtering a connection does not establish that a user is allowed to see a particular mark.',
+'Why keep a firewall on a laptop used at home?','The laptop is outside the school network perimeter. Its local firewall can still restrict unwanted connections.'],
+['Malware protection','What happens to a suspect file?','A teacher receives a spreadsheet attachment. The system flags it before it opens.',
+'Antivirus|Scans files or activity for known patterns and suspicious behaviour. It may block execution, quarantine a file or remove detected malware.',
+'Anti-spyware|Focuses on software that monitors users or collects information without permission. It can detect and remove unwanted monitoring components. Modern security suites often combine both functions.',
+'Limits|Update the tools and detection data regularly. A scan can miss a new threat or flag a legitimate file. Quarantine isolates a suspect file for review.',
+'Does a clean scan guarantee that the spreadsheet is safe?','No. The software may not recognise a new threat. Check the source and whether the file was expected.'],
+['Encryption','Who can read a copied file?','The exams officer takes an encrypted results file to another school site.',
+'Plaintext to ciphertext|Encryption uses an algorithm and a key to transform readable data into ciphertext. Decryption with the appropriate key recovers the plaintext.',
+'At rest and in transit|Encrypt stored files before a device is lost. Use an encrypted connection when transmitting results between systems.',
+'Limits|Protect the key separately. Someone using an already unlocked session may still see the data. Encryption alone does not ensure the mark was entered correctly.',
+'Would encryption recover a deleted file?','No. Keep a separate backup and test that it can be restored.'],
+['Digital signatures','Did this report change?','The exams officer sends a signed report. The recipient wants evidence of its origin and integrity.',
+'Sign|The sender uses their private signing key to generate a signature for the message. The signature is bound to the content.',
+'Verify|The recipient checks the message and signature with the sender’s trusted public key. A valid result supports the claimed origin and shows the signed content has remained unchanged.',
+'Limits|A signature alone leaves the message readable. It cannot prove the original mark was correct. Encryption can be added when confidentiality is required.',
+'What if the mark changes from 78 to 87 after signing?','The original signature will fail verification against the altered report. The failure alone does not identify who changed it.']]
+const pictures=[
+['Results portal','Select an incident to see its effect.',['Unknown account signs in','Teacher posts the class list','A mark is mistyped'],['Security · An unauthorised user gains access. Confidentiality is now at risk.','Privacy · Legitimate access does not justify public disclosure.','Integrity · The source sheet says 78. The stored mark is now 87.']],
+['Two incidents',['Choose the protection that addresses each incident.'].join(''),['Laptop stolen','Portal stops responding'],['Data · Encryption can keep the files unreadable to the thief. A backup can restore access to the records.','System · Restore service on working equipment. Protecting the file alone cannot make the portal available.']],
+['Access decision','Sofia has a verified student account.',['Read own result','Edit own result','Read another student’s result'],['Allowed · The result belongs to Sofia.','Denied · Student accounts have no edit right.','Denied · The read right is limited to Sofia’s records.']],
+['Login evidence','Compare the factors used in each sign-in.',['Password + PIN','Password + security key','Password + fingerprint'],['One factor type · Both are things you know.','Two factor types · Knowledge and possession.','Two factor types · Knowledge and a biometric characteristic.']],
+['Sensor simulator','These scores are invented to illustrate a threshold.',[],[]],
+['Network boundary','This example school permits public website visits and blocks direct public database access.',['Public website request','Public database request'],['Allowed · The public site accepts visitors.','Blocked · The records service is restricted to authorised internal connections.']],
+['Attachment check','Follow a suspicious file through three stages.',['1 · Scan','2 · Quarantine','3 · Review'],['A scan detects a pattern associated with malicious software.','The file is isolated so the user cannot open it normally.','An administrator reviews the alert and removes the confirmed threat or releases a false alarm.']],
+['Confidentiality','A conceptual display. The masked text represents ciphertext.',['Before encryption','Copy without the key','Open with the correct key'],['Daniel · Computer Science · 78','▧ ▦ ▨　▤ ▥ ▧ ▩　▦ ▨ ▥','Daniel · Computer Science · 78']],
+['Signature check','The officer signed a report containing 78. The recipient has a trusted public key.',['Verify original','Verify altered copy'],['Valid · The signature matches the report containing 78.','Invalid · The original signature does not match the edited report containing 87.']]]
+lessons.splice(1,0,['Data privacy'])
+const principles=[
+['Fair and lawful processing','Use a lawful basis, treat people fairly and explain what will happen to their data in language they understand.','The school introduces attendance tracking without telling families what it records or why.','Explain the purpose, identify the lawful basis and give families a clear privacy notice.','A secure system can still be unfair if people are misled about its use.'],
+['Purpose limitation','Collect data for a specific, clear purpose. Check whether a proposed new use is compatible with that purpose.','The school wants to use emergency contact numbers to promote a commercial summer camp.','Keep the emergency list for emergencies. Assess any new purpose and its lawful basis separately.','Knowing a phone number does not grant permission to use it for every purpose.'],
+['Data minimisation','Collect enough information for the task and avoid unnecessary detail.','A coding club asks for a full medical history and passport number to send meeting reminders.','Use the pupil’s name and school contact details. Remove unrelated fields.','Ask what would stop working if a field were removed.'],
+['Accuracy','Take reasonable steps to keep personal data accurate and up to date where necessary.','The school still sends reports to an old address after a family has moved.','Verify the updated details and correct the relevant records promptly.','Accuracy supports both privacy and data integrity.'],
+['Storage limitation','Keep identifiable information only for as long as there is a justified reason, taking required retention periods into account.','The school keeps every old trip sign-up sheet indefinitely, just in case.','Set a retention schedule. When the reason for keeping records ends, securely delete them or make them anonymous.','A locked archive still contains personal data.'],
+['Rights of the data subject','A data subject is the person the information is about. Respect applicable rights, such as access and correction.','A pupil asks to see their own details and correct a misspelt surname. The office refuses to consider the request.','Verify the requester’s identity, assess the request and correct inaccuracies. Protect other pupils’ information.','Rights depend on the circumstances. A request to erase data is not always an absolute right.'],
+['Security','Use suitable technical and organisational safeguards against loss, damage, unauthorised access and disclosure.','A teacher shares the complete marks sheet through a link anyone can open.','Restrict access to authorised staff and share each pupil’s own report privately. Review who had access.','The marks can be correct and still be exposed.'],
+['International transfers','Check the rules before personal data is transferred across borders. In the EU, special rules apply to transfers outside the European Economic Area (EEA).','The school wants a new provider outside the EEA to store student reports.','Check whether an adequacy decision covers the transfer. Otherwise assess appropriate safeguards, such as standard contractual clauses, or another applicable legal route before proceeding.','A foreign location alone does not decide whether a transfer is permitted.']]
+let pv=0,visited=new Set()
+function privacy(n=pv){
+ pv=n;visited.add(n)
+ let [title,rule,story,action,why]=principles[n]
+ L.innerHTML='<small>Teaching · 02</small><h2>Data privacy</h2><p>Personal data is information about an identifiable person. Privacy includes how the school collects, uses, shares and keeps that information, even when everyone involved has a valid login.</p><h3>Eight checks for handling data</h3><div class="options">'+principles.map(([t],j)=>btn((visited.has(j)?'✓ ':j+1+'　')+t,'privacy('+j+')',j===n?'on':'')).join('')+'</div><p class="muted">Laws vary by country. These are eight classroom prompts. Under the EU GDPR, individual rights and international transfers have separate provisions. Organisations must also demonstrate compliance (accountability).</p>'
+ V.innerHTML='<small>School case · '+(n+1)+' / 8</small><h2>'+title+'</h2><p>'+rule+'</p>'+panel('What would you advise?',story)+hint('Reveal suggested action',action+'<br><br><b>Why it matters</b><br>'+why)+'<div class="row">'+(n?btn('← Case','privacy('+(n-1)+')'):'')+(n<7?btn('Next case →','privacy('+(n+1)+')','go'):'')+'</div><p>'+visited.size+' of 8 cases opened</p>'+btn(done.has('0-1')?'✓ Reviewed':'Mark as reviewed','review(this)')
+}
+let stage=0,changed=false,other=false,real=null
+const words=['Daniel · Computer Science · 78','Daniel · Computer Science · 87']
+async function prepare(){
+ try{
+ const c=crypto.subtle,alg={name:'ECDSA',namedCurve:'P-256'},params={name:'ECDSA',hash:'SHA-256'},keys=await c.generateKey(alg,false,['sign','verify']),alt=await c.generateKey(alg,false,['sign','verify'])
+ const bytes=words.map(x=>new TextEncoder().encode(x)),hex=a=>Array.from(new Uint8Array(a),v=>v.toString(16).padStart(2,'0')).join(''),sig=await c.sign(params,keys.privateKey,bytes[0])
+ const hashes=await Promise.all(bytes.map(async b=>hex(await c.digest('SHA-256',b))))
+ const results=await Promise.all([keys,alt].flatMap(k=>bytes.map(b=>c.verify(params,k.publicKey,sig,b))))
+ real={hashes,results,sig:hex(sig)}
+ }catch{real=false}
+ if(mode===0&&i===9)signature()
+}
+function signature(){
+ const j=+changed,valid=real?real.results[2*Number(other)+j]:!changed&&!other
+ const hash=k=>real?real.hashes[k].slice(0,16)+'…':['Digest A','Digest B'][k]
+ L.innerHTML='<small>Teaching · 10　/　Chapter 17 preview</small><h2>Digital signatures</h2><p>A digital signature is a cryptographic stamp attached to a message or file. It helps the recipient verify its origin and detect any change to the signed content.</p><div class="options">'+['Hash the report','Sign with the private key','Send the report and signature','Hash the received copy','Verify with the public key'].map((t,k)=>btn((k+1)+' · '+t,'stepSig('+k+')',stage===k?'on':'')).join('')+'</div><div class="tip"><b>What does a valid signature tell us?</b><p>It links the unchanged message to the signing key. We need a trusted link between that key and the sender. A signature alone cannot hide a mark or prove the teacher entered it correctly.</p></div>'
+ const explain=['A hash function produces a fixed-length digest, like a fingerprint of the report. SHA-256 produces 256 bits. Even one edit normally gives a very different digest.','The signing algorithm uses the sender’s private key and the digest to create a digital signature. The private key stays with the sender.','The recipient gets the readable report and its signature. The original signed mark is 78. Try changing the delivered copy below.','The receiver independently hashes the received report using the same hash function. Compare the digest prefixes. The sender’s digest is shown here for teaching.','The receiver uses the trusted public key to verify the signature against the received message’s digest. A different key can cause failure even when the text matches.']
+ let tools=stage>=2?'<div class="row">'+btn(changed?'Restore 78':'Change 78 to 87','changed=!changed;signature()')+(stage===4?btn(other?'Use sender’s key':'Try another public key','other=!other;signature()'):'')+'</div>':''
+ V.innerHTML='<small>'+ (stage<2?'Sender':stage===2?'In transit':'Receiver')+' · '+(stage+1)+' / 5</small><h2>'+['Create a hash','Create the signature','Transfer the file','Calculate a fresh hash','Check the signature'][stage]+'</h2><p>'+explain[stage]+'</p>'+panel(words[stage<2?0:j],'<b>Original digest</b><br><code>'+hash(0)+'</code>'+(stage>=1?'<br><em>Signature</em><br><code>'+(real?real.sig.slice(0,16)+'…':'Signature A')+'</code>':'')+(stage>=3?'<br><b>Received digest</b><br><code>'+hash(j)+'</code>':''))+tools+(stage===4?'<div role="status" class="tip">'+(other?'Different public key':'Sender’s trusted public key')+'<br><b class="'+(valid?'good':'bad')+'">'+(valid?'✓ Valid · The original content verifies.':'✕ Invalid · '+(changed?'The mark changed. ':'')+(other?'The verification key is different.':''))+'</b></div>':'')+'<p class="muted">'+(real?'Live browser demonstration · ECDSA with SHA-256. Only the first 16 hexadecimal characters are shown.':real===null?'Preparing local keys…':'Illustrated example · Live cryptography unavailable in this browser.')+'</p><div class="row">'+(stage?btn('← Step','stepSig('+(stage-1)+')'):'')+(stage<4?btn('Next step →','stepSig('+(stage+1)+')','go'):'')+btn('Reset','changed=other=false;stepSig(0)')+'</div>'+btn(done.has('0-9')?'✓ Reviewed':'Mark as reviewed','review(this)')
+}
+function stepSig(k){stage=k;signature()}
+function teach(){
+ if(i===1)return privacy()
+ if(i===9)return signature()
+ const [,title,intro,...parts]=lessons[i]
+ L.innerHTML='<small>Teaching · 0'+(i+1)+'</small><h2>'+title+'</h2><p>'+intro+'</p>'+parts.slice(0,3).map(x=>{let [a,b]=x.split('|');return '<p><b>'+a+'</b><br>'+b+'</p>'}).join('')
+ demo(-1)
+}
+function demo(k){
+ const i=windowIndex()
+ let [t,desc,opts,out]=pictures[i],info=''
+ if(i===0)info='<div class="scroll"><table><tr><th>Student</th><th>Maths</th><th>Computing</th></tr><tr><td>James</td><td>72</td><td>85</td></tr><tr><td>Sofia</td><td>81</td><td>93</td></tr><tr><td>Daniel</td><td>65</td><td>'+(k===2?'<del>78</del> <b class="bad">87</b>':'78')+'</td></tr></table></div>'
+ if(i===4)info='<label>Match threshold　<b id="threshold"></b><input style="width:100%;accent-color:#60efd0" type="range" min="60" max="100" value="80" oninput="sensor(+this.value)"></label><div id="scores"></div><p>Try 70, 80 and 95. Which setting separates these two readings?</p>'
+ if(i===2)info=route('Sofia','Identity ✓','Check rights')
+ if(i===5)info=route('Internet','Firewall',k===1?'Database':'Website')
+ if(i===8)info=route('Report + signature','Verify','Decision')
+ V.innerHTML='<small>Interactive example</small><h2>'+t+'</h2><p>'+desc+'</p>'+info+'<div class="options">'+opts.map((x,j)=>btn(x,'demo('+j+')',k===j?'on':'')).join('')+'</div><div aria-live="polite">'+(k<0?'':panel('What happened?',out[k]))+'</div><div class="tip">'+lessons[i][6]+hint('Reveal explanation',lessons[i][7])+'</div>'
+ if(i===4)sensor(80)
+ if(k>=0)V.insertAdjacentHTML('beforeend',btn(done.has('0-'+windowCurrent())?'✓ Reviewed':'Mark as reviewed','review(this)'))
+}
+function windowIndex(){return i>1?i-1:i}
+function sensor(n){$('threshold').textContent=n;$('scores').innerHTML=[['Genuine user',89],['Different user',73]].map(([u,s],j)=>panel(u+' · '+s,'<progress max="100" value="'+s+'"></progress> <b class="'+((s>=n)===!!j?'bad':'good')+'">'+(s>=n?'Accepted':'Rejected')+'</b>')).join('')}
+const roles=['Student','Teacher','Nurse','IT administrator'],rights=['Own marks','Class marks','Edit class marks','Medical records','Manage accounts'],policy=[1,6,8,16],brief=['Students read only their own marks.','Teachers read and edit their assigned class marks.','The nurse reads medical records only.','IT staff manage accounts only.'],permissions=[0,0,0,0]
+let checked=false,model=false
+function manager(){
+ L.innerHTML='<small>Security manager · Least privilege</small><h2>Who needs which permissions?</h2><p>Use this school’s policy. Every tick grants a separate right. Editing does not automatically grant reading.</p><ol>'+brief.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="scroll matrix"><table><tr><th>Role</th>'+rights.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+roles.map((x,r)=>'<tr><td>'+x+'</td>'+rights.map((y,c)=>'<td id="cell'+r+c+'"><label><input aria-label="'+x+' '+y+'" type="checkbox" '+(permissions[r]&(1<<c)?'checked':'')+' onchange="change('+r+','+c+')"></label></td>').join('')+'</tr>').join('')+'</table></div><div class="row">'+btn('Test configuration','audit()','go')+btn('Show solution','fill(true)')+btn('Reset','fill(false)')+'</div><div id="report" aria-live="polite"></div>'
+ if(checked)audit()
+}
+function change(r,c){permissions[r]^=1<<c;model=false;if(checked)audit()}
+function fill(show){permissions.splice(0,4,...(show?policy:[0,0,0,0]));checked=model=show;manager();if(!show)done.delete('1-0');side()}
+function audit(){
+ checked=true;let errs=[]
+ roles.forEach((role,r)=>rights.forEach((right,c)=>{let bit=1<<c,wrong=(permissions[r]^policy[r])&bit;$('cell'+r+c).className=wrong?'err':'ok';if(wrong)errs.push(role+' · '+right+' — '+(permissions[r]&bit?'unnecessary access. Remove this right.':'required access is missing.'))}))
+ $('report').innerHTML=panel((model?'Model · ':'')+(20-errs.length)+' / 20 decisions match',errs.length?'<ul>'+errs.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'All four roles can do their jobs without unnecessary access. '+(model?'Reset to try independently.':''))
+ if(errs.length)done.delete('1-0');else if(!model)done.add('1-0');side()
+}
+const tasks=[
+['Access rights'],
+['Password choices','A teacher needs a new password for the results portal. Choose the most suitable approach.','Compare predictability, length and reuse. These are fictional examples. Never type a real password here.',[
+['School2027!','The school name and year are predictable despite the symbol.'],['Reuse a long email password','A breach of one account could expose the other.'],['Generate a long, unique password with a password manager','The new password is unpredictable and limited to one service. Add a second factor where available.']],2],
+['Sign-in decisions','A verified student requests another pupil’s report. What should the system do?','The student already passed the sign-in check.',[['Ask for the same password again','Repeating authentication does not grant permission.'],['Deny access after checking record ownership','The identity is known. The requested record is outside the authorised scope.'],['Allow every signed-in student','This would expose other students’ results.']],1],
+['Firewall rules','Choose the correct rule set for the school network.','Visitors must reach the website. Only internal staff devices may connect to the marks service. All other incoming traffic is blocked.',[['Allow all incoming connections','The database would accept unwanted connections.'],['Allow website visits and staff connections to the marks service, then block the rest','The two permitted routes stay open. Account permissions still apply.'],['Block every incoming connection','This stops legitimate visitors and staff too.']],1],
+['Malware protection','A tool reports software secretly tracking staff browsing. Which response best targets the problem?','Think about what each measure can detect.',[['Encrypt the existing results file','This does not remove software that monitors activity.'],['Back up the laptop and ignore the alert','A backup may include the unwanted software.'],['Use updated anti-spyware to isolate and remove the monitoring software','Anti-spyware targets covert monitoring. Review what information might have been exposed.']],2],
+['Confidentiality','A school sends reports over a network. An unauthorised observer must not be able to read them.','Choose the control that directly protects the content in transit.',[['Use an encrypted connection with verified endpoints','The transmitted data is ciphertext. Only endpoints with the appropriate keys can recover it.'],['Sign each report only','A signed report can still be readable.'],['Keep a backup','Recovery does not prevent disclosure.']],0],
+['Signed reports','A signature fails verification. Which conclusion is justified?','The recipient cannot establish a valid match between the report, signature and verification key.',[['The sender deliberately changed the grade','The failure cannot establish intent.'],['Do not rely on this copy until the document and key have been checked','Changed data, a damaged signature or the wrong key could all cause failure.'],['The mark must be wrong','A failed check says nothing conclusive about the original mark.']],1]]
+const exam=[
+['Distinguish','A teacher records a correct mark but shares it with unrelated families. Later, the mark is accidentally changed. Distinguish privacy from integrity using both events.', ['Privacy concerns appropriate use or disclosure of personal data.','Unrelated families received a result they should not see.','Integrity concerns accuracy and consistency of records.','The accidental change makes the stored mark disagree with its source.'],'The first event compromises privacy because the mark was disclosed to families who had no reason to see it, even though it was accurate. The later edit compromises integrity because the record no longer matches the original mark.'],
+['Explain','A school uses a standalone laptop and a network of shared computers. Explain one measure to protect stored data on the laptop and one to protect the network.', ['Identify a suitable data control such as disk encryption.','Explain how it protects the laptop’s data if stolen.','Identify a suitable system control such as a network firewall.','Explain how the control restricts unwanted network traffic.'],'Encrypt the laptop drive so someone taking the locked laptop cannot interpret its stored records without the key. A network firewall compares connection requests with rules and blocks unauthorised incoming traffic to the school’s private services.'],
+['Apply','Explain how a teacher can sign in to a portal yet be prevented from changing a different class’s marks.', ['The teacher identifies their account.','Authentication checks identity using a suitable factor.','Authorisation checks the role or class assignment.','The edit is refused because the target class falls outside that scope.'],'The teacher supplies a username and proves control of the account with a password. For each edit the portal compares the requested class with the classes assigned to that account. It denies changes outside those classes.'],
+['Evaluate','A school signs reports digitally. Explain two assurances this provides and why the school may also encrypt each report.', ['The signing algorithm uses a hash of the report and the sender’s private key.','The recipient verifies with the trusted public key, supporting origin authentication.','Changes to the signed content cause verification to fail.','A signature alone leaves the content readable.','Encryption protects confidentiality by requiring the appropriate decryption key.'],'The school hashes each report and signs the digest using its private signing key. Verification with its trusted public key supports the claimed origin and detects later alterations. A signature leaves the report readable, so the school encrypts it to prevent anyone without the appropriate key from reading the marks.']]
+const modes=['01 · Learn','02 · Security manager','03 · Exam practice'],groups=[lessons,tasks,exam],done=new Set(),responses={},answers={},scores={}
+let mode=0,i=0
+function quiz(){
+ let [t,q,context,opts]=tasks[i]
+ L.innerHTML='<small>Decide and justify</small><h2>'+t+'</h2><p>'+q+'</p><div class="options">'+opts.map(([x],j)=>btn(x,'pick('+j+')')).join('')+'</div>'
+ V.innerHTML='<h3>Case notes</h3>'+context+'<div role="status" id="feedback"></div>'+hint('Hint','Name the asset or action at risk. Which option addresses that risk directly?')
+ if(responses[i]!=null)pick(responses[i])
+}
+function pick(j){
+ let ok=j===tasks[i][4];responses[i]=j;L.querySelectorAll('button').forEach((el,k)=>el.classList.toggle('on',j===k));$('feedback').innerHTML=panel(ok?'Correct':'Try again',tasks[i][3][j][1]);if(ok)done.add('1-'+i);else done.delete('1-'+i);side()
+}
+function paper(){
+ let [t,q,points,example]=exam[i];scores[i]??=points.map(()=>false)
+ L.innerHTML='<small>Original practice · '+points.length+' marks</small><h2>'+t+'</h2><p>'+q+'</p><label for="draft">Write your answer before revealing the mark scheme.</label><textarea id="draft" rows="8"></textarea><p class="muted">Your answer stays in this tab while you move between questions.</p>'
+ $('draft').value=answers[i]||'';$('draft').oninput=e=>answers[i]=e.target.value
+ V.innerHTML='<h3>Self-assessment</h3><div id="score"></div><details><summary>Reveal marking points</summary><p>Tick each point you covered. Accept equivalent wording.</p>'+points.map((x,j)=>'<p><label><input type="checkbox" '+(scores[i][j]?'checked':'')+' onchange="scores[i]['+j+']=this.checked;mark()"> '+x+'</label></p>').join('')+'</details>'+hint('Reveal model answer',example)
+ mark()
+}
+function mark(){let n=scores[i].filter(Boolean).length;$('score').textContent=n+' / '+scores[i].length+' marks awarded';if(n===scores[i].length)done.add('2-'+i);else done.delete('2-'+i);side()}
+function side(){
+ let list=groups[mode],count=list.filter((_,k)=>done.has(mode+'-'+k)).length
+ document.querySelector('aside').innerHTML='<small>'+['Teaching sequence','Practical tasks','Written questions'][mode]+'</small>'+list.map(([name],k)=>btn((done.has(mode+'-'+k)?'✓ ':k+1+'　')+name,'go('+mode+','+k+')',i===k?'on':'')).join('')
+ $('count').textContent=count+' / '+list.length+[' reviewed',' solved',' full marks'][mode]
+ const el=document.querySelector('aside .on');el.parentElement.scrollLeft=el.offsetLeft-25
+}
+function go(m,k){
+ mode=m;i=k;document.querySelector('nav').innerHTML=modes.map((x,j)=>btn(x,'go('+j+',0)',mode===j?'on':'')).join('')
+ V.hidden=mode===1&&!i;L.classList.toggle('wide',V.hidden)
+ if(!mode){teach();if(i!==9&&i!==1)V.insertAdjacentHTML('beforeend',btn(done.has('0-'+windowCurrent())?'✓ Reviewed':'Mark as reviewed','review(this)'))}
+ else if(mode===1){if(i)quiz();else manager()}else paper()
+ side();$('prev').disabled=!mode&&!i;$('next').textContent=i===groups[mode].length-1?['Open security manager →','Exam practice →','Back to teaching ↺'][mode]:'Next →';window.scrollTo(0,0)
+}
+function windowCurrent(){return i}
+function review(el){let id='0-'+i;if(done.has(id))done.delete(id);else done.add(id);el.textContent=done.has(id)?'✓ Reviewed':'Mark as reviewed';side()}
+$('prev').onclick=()=>i?go(mode,i-1):go(mode-1,groups[mode-1].length-1)
+$('next').onclick=()=>i+1<groups[mode].length?go(mode,i+1):go((mode+1)%3,0)
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'
+document.onkeydown=e=>{if(e.target.matches('textarea,input,select')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()}
+go(0,0);prepare()
+</script></html>
