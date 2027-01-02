@@ -41,13 +41,18 @@ small,.tag{font:bold 12px/1.5 monospace;letter-spacing:1.6px;color:var(--c);text
 .lead p{font-size:18px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .course,.lab{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#101d30;scroll-margin:20px}
-.course{border-top:2px solid var(--c)}
+.course{position:relative;isolation:isolate;border-top:2px solid var(--c)}
 .pad,.lab{padding:26px 30px}
 .pad h2,.lab h2{margin:5px 0 10px}
 .stage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;min-height:240px;padding:16px;background:radial-gradient(#91c5ff20 1px,transparent 1px) center/18px 18px,radial-gradient(ellipse at center,color-mix(in srgb,var(--c) 16%,transparent),transparent 80%),#0a1627;border-block:1px solid var(--line)}
-.cta{display:flex;align-items:center;justify-content:space-between;border-radius:12px;background:var(--c);color:#081423;font-weight:750;padding:12px 18px}
-.cta:hover{filter:brightness(1.09);color:#081423;transform:translateY(-2px)}
-.cta span{font-size:22px}
+/* Extend each Explore link across its card while preserving the challenges and shortcuts. */
+.course .cta{display:block}
+.course .cta::after{content:"";position:absolute;inset:0;z-index:1}
+.course button,.course .examples a{position:relative;z-index:2}
+.course:has(.cta:focus-visible){outline:3px solid var(--c);outline-offset:3px}
+.cta .bar{transition:.18s;display:flex;align-items:center;justify-content:space-between;border-radius:12px;background:var(--c);color:#081423;font-weight:750;padding:12px 18px}
+.cta:hover .bar{filter:brightness(1.09);color:#081423;transform:translateY(-2px)}
+.cta .bar span{font-size:22px}
 .bits{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(3px,.5vw,8px);width:min(100%,440px)}
 .bits button{padding:0;font:700 clamp(18px,2.1vw,28px) monospace;height:54px;width:100%;margin-top:7px}
 .bits div{text-align:center;color:#bdd2e5;font:14px monospace}
@@ -95,7 +100,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var
 <div class="stage"><p>Toggle the bits to make <strong>42</strong> in binary.</p>
 <div id="bits" class="bits"></div><output id="result"></output></div>
 <div class="pad">
-<a class="cta" href="gcse.html">Explore GCSE <span>→</span></a>
+<a class="cta" href="gcse.html"><span class="bar">Explore GCSE <span>→</span></span></a>
 <div class="examples">
 <a href="gcse.html#binary"><b>0101</b>Binary &amp; hex</a>
 <a href="gcse.html#shift"><b>&lt;&lt; 1</b>Bit shifts</a>
@@ -105,7 +110,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var
 <div class="pad"><small>Cambridge International · 9618</small><h2>A Level</h2><p>Trace algorithms and simulate CPU scheduling.</p></div>
 <div class="stage"><div id="tree"></div><button id="run">Find 60 in the tree →</button></div>
 <div class="pad">
-<a class="cta" href="alevel.html">Explore A Level <span>→</span></a>
+<a class="cta" href="alevel.html"><span class="bar">Explore A Level <span>→</span></span></a>
 <div class="examples">
 <a href="bst_insertion.html"><b>BST</b>Insert a node</a>
 <a href="factorial.html"><b>5!</b>Recursion</a>
