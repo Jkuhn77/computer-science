@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; worker-src blob:; img-src data:; connect-src blob:"><title>Python Coach · Kuhn Computing</title>
+<link rel="stylesheet" href="coach.css">
+<header><div><small>Kuhn Computing　/　GCSE Python</small><h1>Python Coach<b>.</b></h1></div><div class="row"><a href="../index.html">⌂ Home</a><a href="../gcse.html">← GCSE</a><button id="full">⛶ Full screen</button></div></header>
+<nav><div class="row"><button id="guided">Question bank</button><button id="resume">Continue</button><button id="free">Free coding</button><button id="dashboard">My progress</button></div><span id="status" role="status"></span></nav>
+<p id="warning" hidden>Browser storage is unavailable. Save your Python file before leaving.</p>
+<div id="library"><section><div class="row spread"><div><small>GCSE practice</small><h2>Choose a challenge</h2></div><div id="total"></div></div>
+<div class="row filters"><label>Difficulty<select id="level"><option value="">All levels</option><option>Foundation</option><option>Intermediate</option><option>Advanced</option></select></label><label>Topic<select id="topic"></select></label><label>Progress<select id="state"><option value="">All questions</option><option>Not started</option><option>In progress</option><option>Completed</option></select></label><label>Find a question<input type="search" id="query" placeholder="Name, topic or number"></label><button id="resetFilters">Clear filters</button></div></section>
+<div class="row spread results"><small id="matches" aria-live="polite"></small><span>Select a card to start or resume.</span></div><div id="cards"></div></div>
+<div id="stats" hidden></div>
+<div id="chooser" class="row"><button id="prev">← Previous</button><select id="task" aria-label="Filtered questions"></select><button id="next">Next →</button><span id="position"></span></div>
+<div id="work"><main><section id="brief"></section><section><div class="row spread"><small>02　Your code</small><div class="row"><button id="save">↓ Save .py</button><button id="clear">Clear</button></div></div><textarea id="editor"></textarea><div class="row"><button id="run" class="primary">▶ Run</button><button id="check">✓ Check my code</button><button id="watch">Trace</button><button id="stop">■ Stop</button></div><p style="margin-top:14px"><label for="inputs">Inputs · one value per line, in the order requested</label></p><textarea id="inputs" spellcheck="false"></textarea><button id="reset">Restore example inputs</button></section>
+<section><small style="color:var(--purple)">03　Feedback</small><div id="feedback" aria-live="polite"></div></section></main>
+<section id="trace" hidden></section>
+</div><footer>Practice only · Your drafts and progress stay in this browser when storage is available. Tests run locally. Use your own trusted practice code. Avoid personal information.
+<details><summary>How checking works</summary><p>Run uses your input lines. Each input() consumes one line and its prompt is hidden. Check runs five fixed cases and compares printed lines, allowing small numeric differences. Extra labels or unused input can fail a test. Structure checks look for common Python patterns and can miss other valid approaches. Passing these examples cannot prove a solution works for every input. This is practice feedback, not an exam grade.</p><p>Trace records changes after each completed Python line for up to 300 steps. It shows common types and shortens long values. Imported library internals are skipped. Runs stop after 5 seconds or excessive output. Standard Python is included. No package installation, interactive windows or network access required.</p></details>
+<details><summary>Software credits</summary>Python via Pyodide 0.27.7 (MPL 2.0) · <a href="https://github.com/pyodide/pyodide/tree/0.27.7">Pyodide source</a> <a href="https://www.mozilla.org/MPL/2.0/">Licence</a> <a href="https://docs.python.org/3/license.html">Python licence</a><pre>MIT License
+
+Copyright (C) 2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></details></footer>
+<script src="runtime/editor.js"></script>
+<script src="schema.js"></script>
+<script src="questions/foundation.js"></script>
+<script src="questions/intermediate.js"></script>
+<script src="questions/advanced.js"></script>
+<script src="runtime/python.js"></script>
+<script src="coach.js"></script>
+</html>
